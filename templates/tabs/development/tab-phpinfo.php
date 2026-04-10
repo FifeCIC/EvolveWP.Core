@@ -1,50 +1,50 @@
 <?php
 /**
- * WPSeed Development - PHP Info Tab
+ * EvolveWP Core Development - PHP Info Tab
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Admin_Development_PHPInfo {
+class EvolveWP_Core_Admin_Development_PHPInfo {
     public static function output() {
         ?>
-        <div class="wpseed-dev-section">
-            <h2><?php esc_html_e('PHP Configuration', 'wpseed'); ?></h2>
+        <div class="evolvewp-core-dev-section">
+            <h2><?php esc_html_e('PHP Configuration', 'evolvewp-core'); ?></h2>
             
             <table class="widefat">
                 <tbody>
                     <tr>
-                        <th><?php esc_html_e('PHP Version', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('PHP Version', 'evolvewp-core'); ?></th>
                         <td><?php echo esc_html(PHP_VERSION); ?></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Memory Limit', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Memory Limit', 'evolvewp-core'); ?></th>
                         <td><?php echo esc_html(ini_get('memory_limit')); ?></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Max Execution Time', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Max Execution Time', 'evolvewp-core'); ?></th>
                         <td><?php echo esc_html(ini_get('max_execution_time')); ?> seconds</td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Max Upload Size', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Max Upload Size', 'evolvewp-core'); ?></th>
                         <td><?php echo esc_html(ini_get('upload_max_filesize')); ?></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Max Post Size', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Max Post Size', 'evolvewp-core'); ?></th>
                         <td><?php echo esc_html(ini_get('post_max_size')); ?></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Display Errors', 'wpseed'); ?></th>
-                        <td><?php echo ini_get('display_errors') ? esc_html__('On', 'wpseed') : esc_html__('Off', 'wpseed'); ?></td>
+                        <th><?php esc_html_e('Display Errors', 'evolvewp-core'); ?></th>
+                        <td><?php echo ini_get('display_errors') ? esc_html__('On', 'evolvewp-core') : esc_html__('Off', 'evolvewp-core'); ?></td>
                     </tr>
                 </tbody>
             </table>
 
-            <h3><?php esc_html_e('Loaded Extensions', 'wpseed'); ?></h3>
+            <h3><?php esc_html_e('Loaded Extensions', 'evolvewp-core'); ?></h3>
             <div style="columns: 3; column-gap: 20px;">
                 <?php
                 $extensions = get_loaded_extensions();

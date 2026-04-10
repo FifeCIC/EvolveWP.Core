@@ -15,101 +15,101 @@ Never hardcode colours, spacing, or typography values — use the tokens.
 
 ```css
 /* Primary brand */
---wpseed-color-primary        /* #2271b1 — WordPress blue */
---wpseed-color-primary-dark
---wpseed-color-primary-light
+--evolvewp-core-color-primary        /* #2271b1 — WordPress blue */
+--evolvewp-core-color-primary-dark
+--evolvewp-core-color-primary-light
 
 /* Accent (secondary brand) */
---wpseed-color-accent
---wpseed-color-accent-dark
---wpseed-color-accent-light
+--evolvewp-core-color-accent
+--evolvewp-core-color-accent-dark
+--evolvewp-core-color-accent-light
 
 /* Semantic */
---wpseed-color-success         /* Green */
---wpseed-color-warning         /* Amber */
---wpseed-color-error           /* Red */
---wpseed-color-info            /* Blue */
+--evolvewp-core-color-success         /* Green */
+--evolvewp-core-color-warning         /* Amber */
+--evolvewp-core-color-error           /* Red */
+--evolvewp-core-color-info            /* Blue */
 
 /* Neutral scale */
---wpseed-color-gray-50 through --wpseed-color-gray-900
---wpseed-color-white
---wpseed-color-black
+--evolvewp-core-color-gray-50 through --evolvewp-core-color-gray-900
+--evolvewp-core-color-white
+--evolvewp-core-color-black
 
 /* Status backgrounds (for notice boxes) */
---wpseed-status-success-bg / -border / -text
---wpseed-status-warning-bg / -border / -text
---wpseed-status-error-bg   / -border / -text
---wpseed-status-info-bg    / -border / -text
+--evolvewp-core-status-success-bg / -border / -text
+--evolvewp-core-status-warning-bg / -border / -text
+--evolvewp-core-status-error-bg   / -border / -text
+--evolvewp-core-status-info-bg    / -border / -text
 ```
 
 ### Spacing tokens
 
 ```css
---wpseed-spacing-xs    /* 4px */
---wpseed-spacing-sm    /* 8px */
---wpseed-spacing-md    /* 12px */
---wpseed-spacing-lg    /* 16px */
---wpseed-spacing-xl    /* 20px */
---wpseed-spacing-2xl   /* 24px */
---wpseed-spacing-3xl   /* 32px */
+--evolvewp-core-spacing-xs    /* 4px */
+--evolvewp-core-spacing-sm    /* 8px */
+--evolvewp-core-spacing-md    /* 12px */
+--evolvewp-core-spacing-lg    /* 16px */
+--evolvewp-core-spacing-xl    /* 20px */
+--evolvewp-core-spacing-2xl   /* 24px */
+--evolvewp-core-spacing-3xl   /* 32px */
 ```
 
 ### Typography tokens
 
 ```css
---wpseed-font-family-base   /* System font stack */
---wpseed-font-family-mono   /* Consolas, Monaco, monospace */
---wpseed-font-size-xs through --wpseed-font-size-3xl
---wpseed-font-weight-normal / -medium / -semibold / -bold
---wpseed-line-height-tight / -normal / -relaxed
+--evolvewp-core-font-family-base   /* System font stack */
+--evolvewp-core-font-family-mono   /* Consolas, Monaco, monospace */
+--evolvewp-core-font-size-xs through --evolvewp-core-font-size-3xl
+--evolvewp-core-font-weight-normal / -medium / -semibold / -bold
+--evolvewp-core-line-height-tight / -normal / -relaxed
 ```
 
 ### Other tokens
 
 ```css
 /* Borders */
---wpseed-border-radius / -sm / -md / -lg / -xl / -full
---wpseed-border-standard   /* 1px solid gray-300 */
+--evolvewp-core-border-radius / -sm / -md / -lg / -xl / -full
+--evolvewp-core-border-standard   /* 1px solid gray-300 */
 
 /* Shadows */
---wpseed-shadow-sm / (default) / -md / -lg / -xl
+--evolvewp-core-shadow-sm / (default) / -md / -lg / -xl
 
 /* Transitions */
---wpseed-transition-fast / -normal / -slow
+--evolvewp-core-transition-fast / -normal / -slow
 
 /* Focus (accessibility) */
---wpseed-focus-ring          /* 2px solid primary */
---wpseed-focus-ring-offset   /* 1px */
+--evolvewp-core-focus-ring          /* 2px solid primary */
+--evolvewp-core-focus-ring-offset   /* 1px */
 
 /* Z-index scale */
---wpseed-z-index-dropdown / -modal / -popover / -tooltip / -toast
+--evolvewp-core-z-index-dropdown / -modal / -popover / -tooltip / -toast
 ```
 
 ---
 
 ## Component CSS Naming Convention
 
-All CSS classes use the `.wpseed-` prefix to avoid conflicts with themes
+All CSS classes use the `.evolvewp-core-` prefix to avoid conflicts with themes
 and other plugins. When cloned, the prefix changes to the plugin's own
 (e.g. `.evolvewp-core-`).
 
-Pattern: `.wpseed-{component}-{element}--{modifier}`
+Pattern: `.evolvewp-core-{component}-{element}--{modifier}`
 
 ```css
 /* Component */
-.wpseed-card { }
+.evolvewp-core-card { }
 
 /* Element within component */
-.wpseed-card-header { }
-.wpseed-card-body { }
-.wpseed-card-footer { }
+.evolvewp-core-card-header { }
+.evolvewp-core-card-body { }
+.evolvewp-core-card-footer { }
 
 /* Modifier */
-.wpseed-card-interactive { }
+.evolvewp-core-card-interactive { }
 
 /* State */
-.wpseed-button:disabled { }
-.wpseed-button-loading { }
+.evolvewp-core-button:disabled { }
+.evolvewp-core-button-loading { }
 ```
 
 ---
@@ -143,7 +143,7 @@ what's needed.
 ### How it works
 
 1. `style-assets.php` returns an array of CSS files with `pages` arrays
-2. `WPSeed_Asset_Queue` detects the current admin page slug
+2. `EvolveWP_Core_Asset_Queue` detects the current admin page slug
 3. Only files whose `pages` array includes the current page (or `'all'`) are enqueued
 
 ### Page values
@@ -151,9 +151,9 @@ what's needed.
 | Value | When it loads |
 |---|---|
 | `'all'` | Every admin page |
-| `'wpseed_development'` | Development page only |
-| `'wpseed_settings'` | Settings page only |
-| `'wpseed_dashboard'` | Dashboard page only |
+| `'evolvewp_core_development'` | Development page only |
+| `'evolvewp_core_settings'` | Settings page only |
+| `'evolvewp_core_dashboard'` | Dashboard page only |
 | `'plugins'` | WordPress Plugins screen |
 | Custom slug | Your plugin's own page slugs |
 
@@ -168,7 +168,7 @@ what's needed.
 'my-component' => array(
     'path'         => 'css/components/my-component.css',
     'purpose'      => 'My custom component',
-    'pages'        => array( 'wpseed_development' ),
+    'pages'        => array( 'evolvewp_core_development' ),
     'dependencies' => array( 'variables' ),
 ),
 ```
@@ -177,7 +177,7 @@ what's needed.
 
 ## Core Components
 
-These are the components every plugin inherits. They use `--wpseed-*` variables
+These are the components every plugin inherits. They use `--evolvewp-core-*` variables
 throughout and are responsive down to 782px (WordPress admin minimum).
 
 | Component | File | What it provides |
@@ -201,8 +201,8 @@ throughout and are responsive down to 782px (WordPress admin minimum).
 
 After running the WPSeed cloning process:
 
-1. All `.wpseed-` class prefixes become your plugin's prefix
-2. All `--wpseed-` CSS variables become your plugin's prefix
+1. All `.evolvewp-core-` class prefixes become your plugin's prefix
+2. All `--evolvewp-core-` CSS variables become your plugin's prefix
 3. The `style-assets.php` page slugs need updating to your plugin's page slugs
 4. Delete any development-only files you don't need (charts, data-explorer, etc.)
 5. Keep all base/ and core component files — they're the UI foundation

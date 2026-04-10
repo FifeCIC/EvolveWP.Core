@@ -11,7 +11,7 @@ WPSeed includes a unified feature example that demonstrates how to create conten
 
 ## Core Concept
 
-All implementations use the **same core rendering function**: `WPSeed_Unified_Feature::render_content()`
+All implementations use the **same core rendering function**: `EvolveWP_Core_Unified_Feature::render_content()`
 
 This ensures:
 - Consistent output across all contexts
@@ -30,10 +30,10 @@ Automatically appears on WordPress dashboard for administrators.
 ### 2. Shortcode
 
 ```
-[wpseed_feature]
-[wpseed_feature title="Custom Title"]
-[wpseed_feature show_icon="no"]
-[wpseed_feature show_stats="no"]
+[evolvewp_core_feature]
+[evolvewp_core_feature title="Custom Title"]
+[evolvewp_core_feature show_icon="no"]
+[evolvewp_core_feature show_stats="no"]
 ```
 
 **Parameters**:

@@ -1,6 +1,6 @@
 <?php
 /**
- * WPSeed - Developer Toolbar
+ * EvolveWP Core - Developer Toolbar
  *
  * The developer toolbar requires the "seniordeveloper" custom capability. The
  * toolbar allows actions not all key holders should be giving access to. The
@@ -8,7 +8,7 @@
  *
  * @author   Ryan Bayne
  * @category Admin
- * @package  WPSeed/Toolbars
+ * @package  EvolveWP Core/Toolbars
  * @since    1.0.0
  * @version  1.2.0
  */
@@ -17,9 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }  
 
-if( !class_exists( 'WPSeed_Admin_Toolbar_Developers' ) ) :
+if( !class_exists( 'EvolveWP_Core_Admin_Toolbar_Developers' ) ) :
 
-class WPSeed_Admin_Toolbar_Developers {
+class EvolveWP_Core_Admin_Toolbar_Developers {
     public function __construct() {
         if( !current_user_can( 'seniordeveloper' ) ) return false;
         $this->init(); 
@@ -38,7 +38,7 @@ class WPSeed_Admin_Toolbar_Developers {
      * @return void
      */
     private function init() {
-        global $wp_admin_bar, $wpseed_settings;  
+        global $wp_admin_bar, $evolvewp_core_settings;  
         
         // Add custom icon CSS
         add_action('admin_head', array($this, 'add_toolbar_icon_css'));
@@ -46,16 +46,16 @@ class WPSeed_Admin_Toolbar_Developers {
         
         // Top Level/Level One
         $args = array(
-            'id'     => 'wpseed-toolbarmenu-developers',
-            'title'  => '<span class="ab-icon wpseed-toolbar-icon"></span><span class="ab-label">' . __( 'WP Seed Developers', 'wpseed' ) . '</span>',          
+            'id'     => 'evolvewp-core-toolbarmenu-developers',
+            'title'  => '<span class="ab-icon evolvewp-core-toolbar-icon"></span><span class="ab-label">' . __( 'WP Seed Developers', 'evolvewp-core' ) . '</span>',          
         );
         $wp_admin_bar->add_menu( $args );
         
             // Group - Debug Tools
             $args = array(
-                'id'     => 'wpseed-toolbarmenu-debugtools',
-                'parent' => 'wpseed-toolbarmenu-developers',
-                'title'  => __( 'Debug Tools', 'wpseed' ), 
+                'id'     => 'evolvewp-core-toolbarmenu-debugtools',
+                'parent' => 'evolvewp-core-toolbarmenu-developers',
+                'title'  => __( 'Debug Tools', 'evolvewp-core' ), 
                 'meta'   => array( 'class' => 'first-toolbar-group' )         
             );        
             $wp_admin_bar->add_menu( $args );
@@ -66,18 +66,18 @@ class WPSeed_Admin_Toolbar_Developers {
                 $page_param = ( current_user_can( 'seniordeveloper' ) && isset( $_GET['page'] ) )
                     ? sanitize_key( wp_unslash( $_GET['page'] ) )
                     : '';
-                $href = wp_nonce_url( admin_url() . 'admin.php?page=' . $page_param . '&wpseedaction=' . 'debugmodeswitch'  . '', 'debugmodeswitch' );
-                if( !isset( $wpseed_settings['displayerrors'] ) || $wpseed_settings['displayerrors'] !== true ) 
+                $href = wp_nonce_url( admin_url() . 'admin.php?page=' . $page_param . '&evolvewp-coreaction=' . 'debugmodeswitch'  . '', 'debugmodeswitch' );
+                if( !isset( $evolvewp_core_settings['displayerrors'] ) || $evolvewp_core_settings['displayerrors'] !== true ) 
                 {
-                    $error_display_title = __( 'Hide Errors', 'wpseed' );
+                    $error_display_title = __( 'Hide Errors', 'evolvewp-core' );
                 } 
                 else 
                 {
-                    $error_display_title = __( 'Display Errors', 'wpseed' );
+                    $error_display_title = __( 'Display Errors', 'evolvewp-core' );
                 }
                 $args = array(
-                    'id'     => 'wpseed-toolbarmenu-errordisplay',
-                    'parent' => 'wpseed-toolbarmenu-debugtools',
+                    'id'     => 'evolvewp-core-toolbarmenu-errordisplay',
+                    'parent' => 'evolvewp-core-toolbarmenu-debugtools',
                     'title'  => $error_display_title,
                     'href'   => $href,            
                 );
@@ -90,7 +90,7 @@ class WPSeed_Admin_Toolbar_Developers {
     public function add_toolbar_icon_css() {
         ?>
         <style>
-            #wpadminbar .wpseed-toolbar-icon:before {
+            #wpadminbar .evolvewp-core-toolbar-icon:before {
                 content: '';
                 display: inline-block;
                 width: 20px;
@@ -110,4 +110,4 @@ class WPSeed_Admin_Toolbar_Developers {
 
 endif;
 
-return new WPSeed_Admin_Toolbar_Developers();
+return new EvolveWP_Core_Admin_Toolbar_Developers();

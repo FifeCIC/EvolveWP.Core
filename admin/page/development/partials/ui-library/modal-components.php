@@ -2,36 +2,36 @@
 /**
  * UI Library Modal Components Partial
  *
- * @package wpseed/Admin/Views/Partials
+ * @package evolvewp-core/Admin/Views/Partials
  * @version 1.0.6
  */
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Modal Components', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Dialog boxes or pop-up windows that are displayed on top of the current page.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Modal Components', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Dialog boxes or pop-up windows that are displayed on top of the current page.', 'evolvewp-core'); ?></p>
 
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Basic Modal Demo -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Basic Modal', 'wpseed'); ?></h4>
-            <button class="tp-button tp-button-primary" id="open-demo-modal"><?php esc_html_e('Open Modal', 'wpseed'); ?></button>
+            <h4><?php esc_html_e('Basic Modal', 'evolvewp-core'); ?></h4>
+            <button class="tp-button tp-button-primary" id="open-demo-modal"><?php esc_html_e('Open Modal', 'evolvewp-core'); ?></button>
 
             <!-- Modal Structure (hidden by default) -->
-            <div id="ui-library-demo-modal" class="wpseed-modal" style="display:none;">
-                <div class="wpseed-modal-content">
-                    <div class="wpseed-modal-header">
-                        <h2><?php esc_html_e('Sample Modal Title', 'wpseed'); ?></h2>
-                        <button class="wpseed-modal-close" aria-label="<?php esc_attr_e('Close modal', 'wpseed'); ?>">&times;</button>
+            <div id="ui-library-demo-modal" class="evolvewp-core-modal" style="display:none;">
+                <div class="evolvewp-core-modal-content">
+                    <div class="evolvewp-core-modal-header">
+                        <h2><?php esc_html_e('Sample Modal Title', 'evolvewp-core'); ?></h2>
+                        <button class="evolvewp-core-modal-close" aria-label="<?php esc_attr_e('Close modal', 'evolvewp-core'); ?>">&times;</button>
                     </div>
-                    <div class="wpseed-modal-body">
-                        <p><?php esc_html_e('This is the content of the modal. You can put any HTML here, including forms, text, or other components.', 'wpseed'); ?></p>
-                        <p><?php esc_html_e('Modal dialogs are useful for displaying additional information, forms, or confirmation messages without navigating away from the current page.', 'wpseed'); ?></p>
+                    <div class="evolvewp-core-modal-body">
+                        <p><?php esc_html_e('This is the content of the modal. You can put any HTML here, including forms, text, or other components.', 'evolvewp-core'); ?></p>
+                        <p><?php esc_html_e('Modal dialogs are useful for displaying additional information, forms, or confirmation messages without navigating away from the current page.', 'evolvewp-core'); ?></p>
                     </div>
-                    <div class="wpseed-modal-footer">
-                        <button class="tp-button tp-button-secondary close-demo-modal"><?php esc_html_e('Cancel', 'wpseed'); ?></button>
-                        <button class="tp-button tp-button-primary"><?php esc_html_e('Save Changes', 'wpseed'); ?></button>
+                    <div class="evolvewp-core-modal-footer">
+                        <button class="tp-button tp-button-secondary close-demo-modal"><?php esc_html_e('Cancel', 'evolvewp-core'); ?></button>
+                        <button class="tp-button tp-button-primary"><?php esc_html_e('Save Changes', 'evolvewp-core'); ?></button>
                     </div>
                 </div>
             </div>
@@ -39,52 +39,52 @@ defined('ABSPATH') || exit;
 
         <!-- Task Detail Modal Demo -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Task Detail Modal', 'wpseed'); ?></h4>
-            <button class="tp-button tp-button-secondary" id="open-task-modal"><?php esc_html_e('View Task Details', 'wpseed'); ?></button>
+            <h4><?php esc_html_e('Task Detail Modal', 'evolvewp-core'); ?></h4>
+            <button class="tp-button tp-button-secondary" id="open-task-modal"><?php esc_html_e('View Task Details', 'evolvewp-core'); ?></button>
 
             <!-- Task Detail Modal Structure -->
-            <div id="ui-library-task-modal" class="wpseed-modal" style="display:none;">
-                <div class="wpseed-modal-content">
-                    <div class="wpseed-modal-header">
-                        <h2><?php esc_html_e('Task Details', 'wpseed'); ?></h2>
-                        <button class="wpseed-modal-close" aria-label="<?php esc_attr_e('Close modal', 'wpseed'); ?>">&times;</button>
+            <div id="ui-library-task-modal" class="evolvewp-core-modal" style="display:none;">
+                <div class="evolvewp-core-modal-content">
+                    <div class="evolvewp-core-modal-header">
+                        <h2><?php esc_html_e('Task Details', 'evolvewp-core'); ?></h2>
+                        <button class="evolvewp-core-modal-close" aria-label="<?php esc_attr_e('Close modal', 'evolvewp-core'); ?>">&times;</button>
                     </div>
-                    <div class="wpseed-modal-body">
-                        <div class="wpseed-task-detail-header">
-                            <h3 class="wpseed-task-detail-title"><?php esc_html_e('Analyze AAPL Stock Performance', 'wpseed'); ?></h3>
+                    <div class="evolvewp-core-modal-body">
+                        <div class="evolvewp-core-task-detail-header">
+                            <h3 class="evolvewp-core-task-detail-title"><?php esc_html_e('Analyze AAPL Stock Performance', 'evolvewp-core'); ?></h3>
                         </div>
                         
-                        <div class="wpseed-task-detail-meta">
-                            <div class="wpseed-task-detail-meta-item">
-                                <span class="wpseed-task-detail-meta-label"><?php esc_html_e('Status:', 'wpseed'); ?></span>
-                                <span class="status-active"><?php esc_html_e('Active', 'wpseed'); ?></span>
+                        <div class="evolvewp-core-task-detail-meta">
+                            <div class="evolvewp-core-task-detail-meta-item">
+                                <span class="evolvewp-core-task-detail-meta-label"><?php esc_html_e('Status:', 'evolvewp-core'); ?></span>
+                                <span class="status-active"><?php esc_html_e('Active', 'evolvewp-core'); ?></span>
                             </div>
-                            <div class="wpseed-task-detail-meta-item">
-                                <span class="wpseed-task-detail-meta-label"><?php esc_html_e('Priority:', 'wpseed'); ?></span>
-                                <span class="priority-high"><?php esc_html_e('High', 'wpseed'); ?></span>
+                            <div class="evolvewp-core-task-detail-meta-item">
+                                <span class="evolvewp-core-task-detail-meta-label"><?php esc_html_e('Priority:', 'evolvewp-core'); ?></span>
+                                <span class="priority-high"><?php esc_html_e('High', 'evolvewp-core'); ?></span>
                             </div>
-                            <div class="wpseed-task-detail-meta-item">
-                                <span class="wpseed-task-detail-meta-label"><?php esc_html_e('Created:', 'wpseed'); ?></span>
+                            <div class="evolvewp-core-task-detail-meta-item">
+                                <span class="evolvewp-core-task-detail-meta-label"><?php esc_html_e('Created:', 'evolvewp-core'); ?></span>
                                 <span><?php echo esc_html( gmdate( 'Y-m-d H:i' ) ); ?></span>
                             </div>
                         </div>
 
-                        <div class="wpseed-task-description">
-                            <h4><?php esc_html_e('Description', 'wpseed'); ?></h4>
-                            <p><?php esc_html_e('Complete technical analysis of Apple Inc. (AAPL) stock performance over the last quarter. Include price movements, volume analysis, and comparison with sector averages.', 'wpseed'); ?></p>
+                        <div class="evolvewp-core-task-description">
+                            <h4><?php esc_html_e('Description', 'evolvewp-core'); ?></h4>
+                            <p><?php esc_html_e('Complete technical analysis of Apple Inc. (AAPL) stock performance over the last quarter. Include price movements, volume analysis, and comparison with sector averages.', 'evolvewp-core'); ?></p>
                         </div>
 
-                        <div class="wpseed-task-attachments">
-                            <h4><?php esc_html_e('Attachments', 'wpseed'); ?></h4>
+                        <div class="evolvewp-core-task-attachments">
+                            <h4><?php esc_html_e('Attachments', 'evolvewp-core'); ?></h4>
                             <ul>
                                 <li><span class="dashicons dashicons-media-spreadsheet"></span> AAPL_Q3_Data.xlsx</li>
                                 <li><span class="dashicons dashicons-chart-line"></span> Technical_Indicators.pdf</li>
                             </ul>
                         </div>
                     </div>
-                    <div class="wpseed-modal-footer">
-                        <button class="tp-button tp-button-secondary close-task-modal"><?php esc_html_e('Close', 'wpseed'); ?></button>
-                        <button class="tp-button tp-button-primary"><?php esc_html_e('Edit Task', 'wpseed'); ?></button>
+                    <div class="evolvewp-core-modal-footer">
+                        <button class="tp-button tp-button-secondary close-task-modal"><?php esc_html_e('Close', 'evolvewp-core'); ?></button>
+                        <button class="tp-button tp-button-primary"><?php esc_html_e('Edit Task', 'evolvewp-core'); ?></button>
                     </div>
                 </div>
             </div>
@@ -92,19 +92,19 @@ defined('ABSPATH') || exit;
 
         <!-- Loading Modal Demo -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Loading Modal', 'wpseed'); ?></h4>
-            <button class="tp-button tp-button-secondary" id="open-loading-modal"><?php esc_html_e('Show Loading', 'wpseed'); ?></button>
+            <h4><?php esc_html_e('Loading Modal', 'evolvewp-core'); ?></h4>
+            <button class="tp-button tp-button-secondary" id="open-loading-modal"><?php esc_html_e('Show Loading', 'evolvewp-core'); ?></button>
 
             <!-- Loading Modal Structure -->
-            <div id="ui-library-loading-modal" class="wpseed-modal" style="display:none;">
-                <div class="wpseed-modal-content">
-                    <div class="wpseed-modal-header">
-                        <h2><?php esc_html_e('Processing Request', 'wpseed'); ?></h2>
+            <div id="ui-library-loading-modal" class="evolvewp-core-modal" style="display:none;">
+                <div class="evolvewp-core-modal-content">
+                    <div class="evolvewp-core-modal-header">
+                        <h2><?php esc_html_e('Processing Request', 'evolvewp-core'); ?></h2>
                     </div>
-                    <div class="wpseed-modal-body">
-                        <div class="wpseed-loading-spinner">
+                    <div class="evolvewp-core-modal-body">
+                        <div class="evolvewp-core-loading-spinner">
                             <span class="spinner is-active"></span>
-                            <p><?php esc_html_e('Please wait while we process your request...', 'wpseed'); ?></p>
+                            <p><?php esc_html_e('Please wait while we process your request...', 'evolvewp-core'); ?></p>
                         </div>
                     </div>
                 </div>
@@ -113,28 +113,28 @@ defined('ABSPATH') || exit;
 
         <!-- Confirmation Modal Demo -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Confirmation Modal', 'wpseed'); ?></h4>
-            <button class="tp-button tp-button-danger" id="open-confirm-modal"><?php esc_html_e('Delete Item', 'wpseed'); ?></button>
+            <h4><?php esc_html_e('Confirmation Modal', 'evolvewp-core'); ?></h4>
+            <button class="tp-button tp-button-danger" id="open-confirm-modal"><?php esc_html_e('Delete Item', 'evolvewp-core'); ?></button>
 
             <!-- Confirmation Modal Structure -->
-            <div id="ui-library-confirm-modal" class="wpseed-modal" style="display:none;">
-                <div class="wpseed-modal-content">
-                    <div class="wpseed-modal-header">
-                        <h2><?php esc_html_e('Confirm Deletion', 'wpseed'); ?></h2>
-                        <button class="wpseed-modal-close" aria-label="<?php esc_attr_e('Close modal', 'wpseed'); ?>">&times;</button>
+            <div id="ui-library-confirm-modal" class="evolvewp-core-modal" style="display:none;">
+                <div class="evolvewp-core-modal-content">
+                    <div class="evolvewp-core-modal-header">
+                        <h2><?php esc_html_e('Confirm Deletion', 'evolvewp-core'); ?></h2>
+                        <button class="evolvewp-core-modal-close" aria-label="<?php esc_attr_e('Close modal', 'evolvewp-core'); ?>">&times;</button>
                     </div>
-                    <div class="wpseed-modal-body">
+                    <div class="evolvewp-core-modal-body">
                         <div style="display: flex; align-items: center; gap: 15px;">
                             <span class="dashicons dashicons-warning" style="color: #d63638; font-size: 32px; width: 32px; height: 32px;"></span>
                             <div>
-                                <p style="margin: 0; font-weight: 600;"><?php esc_html_e('Are you sure you want to delete this item?', 'wpseed'); ?></p>
-                                <p style="margin: 5px 0 0 0; color: #646970;"><?php esc_html_e('This action cannot be undone.', 'wpseed'); ?></p>
+                                <p style="margin: 0; font-weight: 600;"><?php esc_html_e('Are you sure you want to delete this item?', 'evolvewp-core'); ?></p>
+                                <p style="margin: 5px 0 0 0; color: #646970;"><?php esc_html_e('This action cannot be undone.', 'evolvewp-core'); ?></p>
                             </div>
                         </div>
                     </div>
-                    <div class="wpseed-modal-footer">
-                        <button class="tp-button tp-button-secondary close-confirm-modal"><?php esc_html_e('Cancel', 'wpseed'); ?></button>
-                        <button class="tp-button tp-button-danger"><?php esc_html_e('Delete', 'wpseed'); ?></button>
+                    <div class="evolvewp-core-modal-footer">
+                        <button class="tp-button tp-button-secondary close-confirm-modal"><?php esc_html_e('Cancel', 'evolvewp-core'); ?></button>
+                        <button class="tp-button tp-button-danger"><?php esc_html_e('Delete', 'evolvewp-core'); ?></button>
                     </div>
                 </div>
             </div>
@@ -143,7 +143,7 @@ defined('ABSPATH') || exit;
 
     <?php
     // Add inline script for modal functionality using existing patterns
-    $wpseed_modal_script = "
+    $evolvewp_core_modal_script = "
         jQuery(document).ready(function($) {
             // Basic modal functionality
             $('#open-demo-modal').on('click', function() {
@@ -169,13 +169,13 @@ defined('ABSPATH') || exit;
             });
 
             // Close modal functionality
-            $('.wpseed-modal-close, .close-demo-modal, .close-task-modal, .close-confirm-modal').on('click', function() {
-                $(this).closest('.wpseed-modal').hide().removeClass('open');
+            $('.evolvewp-core-modal-close, .close-demo-modal, .close-task-modal, .close-confirm-modal').on('click', function() {
+                $(this).closest('.evolvewp-core-modal').hide().removeClass('open');
             });
 
             // Close modal by clicking outside
-            $('.wpseed-modal').on('click', function(event) {
-                if ($(event.target).is('.wpseed-modal')) {
+            $('.evolvewp-core-modal').on('click', function(event) {
+                if ($(event.target).is('.evolvewp-core-modal')) {
                     $(this).hide().removeClass('open');
                 }
             });
@@ -183,12 +183,12 @@ defined('ABSPATH') || exit;
             // Escape key to close modal
             $(document).on('keydown', function(event) {
                 if (event.keyCode === 27) { // ESC key
-                    $('.wpseed-modal:visible').hide().removeClass('open');
+                    $('.evolvewp-core-modal:visible').hide().removeClass('open');
                 }
             });
         });
     ";
 
-    wp_add_inline_script('jquery', $wpseed_modal_script);
+    wp_add_inline_script('jquery', $evolvewp_core_modal_script);
     ?>
 </div>

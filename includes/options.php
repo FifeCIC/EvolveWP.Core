@@ -1,6 +1,6 @@
 <?php         
 /**
- * WPSeed - Options Table Interface
+ * EvolveWP Core - Options Table Interface
  *
  * Manage individual and groups of options. Contains methods for interfacing
  * with WordPress options. A key feature is controlling the update of individual
@@ -14,7 +14,7 @@
  *
  * @author   Ryan Bayne
  * @category Configuration
- * @package  WPSeed/Core
+ * @package  EvolveWP Core/Core
  * @since    1.0.0
  * @version  1.2.0
  */
@@ -31,11 +31,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  * @version 1.0 
  */
-class WPSeed_Options {
-    use WPSeed_OptionsTrait;
+class EvolveWP_Core_Options {
+    use EvolveWP_Core_OptionsTrait;
 }
 
-trait WPSeed_OptionsTrait {
+trait EvolveWP_Core_OptionsTrait {
     
     /**
     * Array of the option types that are grouped (array of many options)
@@ -43,8 +43,8 @@ trait WPSeed_OptionsTrait {
     * @var mixed
     */
     private static $grouped_options = array(      
-        'compact' => 'wpseed_options',
-        'private' => 'wpseed_private_options',
+        'compact' => 'evolvewp_core_options',
+        'private' => 'evolvewp_core_private_options',
     );
 
     /**
@@ -59,7 +59,7 @@ trait WPSeed_OptionsTrait {
     public static function get_option_names( $type = 'compact' ) {           
         switch ( $type ) {
 
-            //Individual options here, will be prepended with "wpseed".
+            //Individual options here, will be prepended with evolvewp-core".
             case 'non_compact' :
                 return array(
                     'exampleoption1', // Example individual option.
@@ -125,9 +125,9 @@ trait WPSeed_OptionsTrait {
         switch ( $type ) {        
             case 'single':
             
-                // Remember the real option names are prepend with "wpseed".
+                // Remember the real option names are prepend with evolvewp-core".
                 $single_options = array(  
-                    // WPSeed core options.                                  
+                    // EvolveWP Core core options.                                  
                     'example1' => array( 1,1,1, 'thevalue1' ),// Description of option.     
                     'example2' => array( 1,0,1, 'thevalue2' ),// Description of option.
                     'example3' => array( 1,0,1, 'thevalue3' ),// Description of option.
@@ -257,8 +257,8 @@ trait WPSeed_OptionsTrait {
     }
 
     /**
-     * Returns the requested option.  Looks in wpseed_options group 
-     * or wpseed_$name as appropriate.
+     * Returns the requested option.  Looks in evolvewp_core_options group 
+     * or evolvewp_core_$name as appropriate.
      *
      * @version 1.2
      * @param string $name Option name
@@ -273,7 +273,7 @@ trait WPSeed_OptionsTrait {
                                     
         // First check if the requested option is a non_compact one.
         if ( self::is_valid( $name, 'non_compact' ) ) {
-            $option_value = get_option( "wpseed_$name", $default );
+            $option_value = get_option( "evolvewp_core_$name", $default );
             if( $maybe_unserialize )
             {
                 return maybe_unserialize( $option_value );
@@ -310,7 +310,7 @@ trait WPSeed_OptionsTrait {
 
     /**
      * Updates the single given option.
-     * Updates wpseed_options or wpseed_$name as appropriate.
+     * Updates evolvewp_core_options or evolvewp_core_$name as appropriate.
      *
      * @since   1.0.0
      * @version 1.2.0
@@ -327,9 +327,9 @@ trait WPSeed_OptionsTrait {
              * @link https://github.com/WordPress/WordPress/commit/305cf8b95
              */
             if ( version_compare( $GLOBALS['wp_version'], '4.2', '>=' ) ) {
-                return update_option( "wpseed_$name", $value, $autoload );
+                return update_option( "evolvewp_core_$name", $value, $autoload );
             }
-            return update_option( "wpseed_$name", $value );
+            return update_option( "evolvewp_core_$name", $value );
         }
 
         foreach ( array_keys( self::$grouped_options ) as $group ) {
@@ -340,7 +340,7 @@ trait WPSeed_OptionsTrait {
 
         // _doing_it_wrong() integrates with WP_DEBUG and is silenced in production,
         // replacing trigger_error() which can expose file paths.
-        _doing_it_wrong( __METHOD__, sprintf( 'Invalid WPSeed option name: %s', esc_html( $name ) ), '1.0.0' );
+        _doing_it_wrong( __METHOD__, sprintf( 'Invalid EvolveWP Core option name: %s', esc_html( $name ) ), '1.0.0' );
 
         return false;
     }
@@ -360,7 +360,7 @@ trait WPSeed_OptionsTrait {
         foreach ( array_diff( $names, self::get_option_names(), self::get_option_names( 'non_compact' ), self::get_option_names( 'private' ) ) as $unknown_name ) {
             // _doing_it_wrong() integrates with WP_DEBUG and is silenced in production,
             // replacing trigger_error() which can expose file paths.
-            _doing_it_wrong( __METHOD__, sprintf( 'Invalid WPSeed option name: %s', esc_html( $unknown_name ) ), '1.0.0' );
+            _doing_it_wrong( __METHOD__, sprintf( 'Invalid EvolveWP Core option name: %s', esc_html( $unknown_name ) ), '1.0.0' );
             unset( $array[ $unknown_name ] );
         }
 
@@ -371,7 +371,7 @@ trait WPSeed_OptionsTrait {
 
     /**
      * Deletes the given option. May be passed multiple option names as an array.
-     * Updates wpseed_options and/or deletes wpseed_$name as appropriate.
+     * Updates evolvewp_core_options and/or deletes evolvewp_core_$name as appropriate.
      *
      * @since   1.0.0
      * @version 1.2.0
@@ -386,13 +386,13 @@ trait WPSeed_OptionsTrait {
         if ( ! self::is_valid( $names ) ) {
             // _doing_it_wrong() integrates with WP_DEBUG and is silenced in production,
             // replacing trigger_error() which can expose file paths.
-            _doing_it_wrong( __METHOD__, sprintf( 'Invalid WPSeed option names: %s', wp_json_encode( $names ) ), '1.0.0' );
+            _doing_it_wrong( __METHOD__, sprintf( 'Invalid EvolveWP Core option names: %s', wp_json_encode( $names ) ), '1.0.0' );
 
             return false;
         }
 
         foreach ( array_intersect( $names, self::get_option_names( 'non_compact' ) ) as $name ) {
-            if ( ! delete_option( "wpseed_$name" ) ) {
+            if ( ! delete_option( "evolvewp_core_$name" ) ) {
                 $result = false;
             }
         }

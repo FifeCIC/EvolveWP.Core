@@ -1,12 +1,12 @@
 <?php
 /**
- * WPSeed - Load Frontend Scripts
+ * EvolveWP Core - Load Frontend Scripts
  *
  * Register and queue scripts, css and filters that are not used globally. 
  * 
  * @author   Ryan Bayne
  * @category Scripts
- * @package  WPSeed/Core
+ * @package  EvolveWP Core/Core
  * @since    1.0.0
  */
  
@@ -14,27 +14,27 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if( !class_exists( 'WPSeed_Frontend_Scripts' ) ) : 
+if( !class_exists( 'EvolveWP_Core_Frontend_Scripts' ) ) : 
 
 /**
- * WPSeed_Frontend_Scripts Class.
+ * EvolveWP_Core_Frontend_Scripts Class.
  */
-class WPSeed_Frontend_Scripts {
+class EvolveWP_Core_Frontend_Scripts {
                                             
     /**
-     * Contains an array of script handles registered by WPSeed.
+     * Contains an array of script handles registered by EvolveWP Core.
      * @var array
      */
     private static $scripts = array();
 
     /**
-     * Contains an array of script handles registered by WPSeed.
+     * Contains an array of script handles registered by EvolveWP Core.
      * @var array
      */
     private static $styles = array();
 
     /**
-     * Contains an array of script handles localized by WPSeed.
+     * Contains an array of script handles localized by EvolveWP Core.
      * @var array
      */
     private static $wp_localize_scripts = array();
@@ -54,11 +54,11 @@ class WPSeed_Frontend_Scripts {
      * @return array
      */
     public static function get_styles() {                 
-        return apply_filters( 'wpseed_enqueue_styles', array(
-            'wpseed-general' => array(
-                'src'     => str_replace( array( 'http:', 'https:' ), '', WPSeed()->plugin_url() ) . '/assets/css/wpseed.css',
+        return apply_filters( 'evolvewp_core_enqueue_styles', array(
+            'evolvewp-core-general' => array(
+                'src'     => str_replace( array( 'http:', 'https:' ), '', EvolveWPCore()->plugin_url() ) . '/assets/css/evolvewp-core.css',
                 'deps'    => '',
-                'version' => WPSEED_VERSION,
+                'version' => EVOLVEWP_CORE_VERSION,
                 'media'   => 'all'
             ),
         ) );
@@ -75,7 +75,7 @@ class WPSeed_Frontend_Scripts {
      * @param  string   $version
      * @param  string   $media
      */
-    private static function register_style( $handle, $path, $deps = array(), $version = WPSEED_VERSION, $media = 'all' ) {
+    private static function register_style( $handle, $path, $deps = array(), $version = EVOLVEWP_CORE_VERSION, $media = 'all' ) {
         self::$styles[] = $handle;
         wp_register_style( $handle, $path, $deps, $version, $media );
     }
@@ -91,7 +91,7 @@ class WPSeed_Frontend_Scripts {
      * @param  string   $version
      * @param  string   $media
      */
-    private static function enqueue_style( $handle, $path = '', $deps = array(), $version = WPSEED_VERSION, $media = 'all' ) {
+    private static function enqueue_style( $handle, $path = '', $deps = array(), $version = EVOLVEWP_CORE_VERSION, $media = 'all' ) {
         if ( ! in_array( $handle, self::$styles ) && $path ) {
             self::register_style( $handle, $path, $deps, $version, $media );
         }
@@ -109,7 +109,7 @@ class WPSeed_Frontend_Scripts {
      * @param  string   $version
      * @param  boolean  $in_footer
      */
-    private static function register_script( $handle, $path, $deps = array( 'jquery' ), $version = WPSEED_VERSION, $in_footer = true ) {
+    private static function register_script( $handle, $path, $deps = array( 'jquery' ), $version = EVOLVEWP_CORE_VERSION, $in_footer = true ) {
         self::$scripts[] = $handle;
         wp_register_script( $handle, $path, $deps, $version, $in_footer );
     }
@@ -125,7 +125,7 @@ class WPSeed_Frontend_Scripts {
      * @param  string   $version
      * @param  boolean  $in_footer
      */
-    private static function enqueue_script( $handle, $path = '', $deps = array( 'jquery' ), $version = WPSEED_VERSION, $in_footer = true ) {
+    private static function enqueue_script( $handle, $path = '', $deps = array( 'jquery' ), $version = EVOLVEWP_CORE_VERSION, $in_footer = true ) {
         if ( ! in_array( $handle, self::$scripts ) && $path ) {
             self::register_script( $handle, $path, $deps, $version, $in_footer );
         }
@@ -138,17 +138,17 @@ class WPSeed_Frontend_Scripts {
     public static function load_scripts() {
         global $post;
 
-        if ( ! did_action( 'before_wpseed_init' ) ) {
+        if ( ! did_action( 'before_evolvewp_core_init' ) ) {
             return;
         }                   
 
         $suffix               = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-        $assets_path          = str_replace( array( 'http:', 'https:' ), '', WPSeed()->plugin_url() ) . '/assets/';
+        $assets_path          = str_replace( array( 'http:', 'https:' ), '', EvolveWPCore()->plugin_url() ) . '/assets/';
         $frontend_script_path = $assets_path . 'js/frontend/';
     }
 
     /**
-     * Localize a WPSeed script once.
+     * Localize a EvolveWP Core script once.
      * @access private
      * @since  2.3.0 this needs less wp_script_is() calls due to https://core.trac.wordpress.org/ticket/28404 being added in WP 4.0.
      * @param  string $handle
@@ -185,4 +185,4 @@ class WPSeed_Frontend_Scripts {
 
 endif;
 
-return WPSeed_Frontend_Scripts::init();
+return EvolveWP_Core_Frontend_Scripts::init();

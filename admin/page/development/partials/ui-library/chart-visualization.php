@@ -2,30 +2,30 @@
 /**
  * UI Library Chart Visualization Partial
  *
- * @package wpseed/Admin/Views/Partials
+ * @package evolvewp-core/Admin/Views/Partials
  * @version 1.0.0
  */
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Chart Visualization', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Chart components for financial data visualization, trading patterns, and performance monitoring using existing wpseed styles.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Chart Visualization', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Chart components for financial data visualization, trading patterns, and performance monitoring using existing evolvewp-core styles.', 'evolvewp-core'); ?></p>
     
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Candlestick Chart Placeholder -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Candlestick Chart', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Candlestick Chart', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="chart-card">
                     <div class="chart-card-header">
-                        <h5><?php esc_html_e('AAPL - Apple Inc.', 'wpseed'); ?></h5>
+                        <h5><?php esc_html_e('AAPL - Apple Inc.', 'evolvewp-core'); ?></h5>
                         <div class="chart-controls">
                             <select class="chart-period-select">
-                                <option value="1d"><?php esc_html_e('1D', 'wpseed'); ?></option>
-                                <option value="1w" selected><?php esc_html_e('1W', 'wpseed'); ?></option>
-                                <option value="1m"><?php esc_html_e('1M', 'wpseed'); ?></option>
-                                <option value="3m"><?php esc_html_e('3M', 'wpseed'); ?></option>
+                                <option value="1d"><?php esc_html_e('1D', 'evolvewp-core'); ?></option>
+                                <option value="1w" selected><?php esc_html_e('1W', 'evolvewp-core'); ?></option>
+                                <option value="1m"><?php esc_html_e('1M', 'evolvewp-core'); ?></option>
+                                <option value="3m"><?php esc_html_e('3M', 'evolvewp-core'); ?></option>
                             </select>
                         </div>
                     </div>
@@ -43,26 +43,26 @@ defined('ABSPATH') || exit;
                             </div>
                             <div class="chart-placeholder-text">
                                 <span class="dashicons dashicons-chart-line"></span>
-                                <?php esc_html_e('Interactive candlestick chart would be rendered here', 'wpseed'); ?>
+                                <?php esc_html_e('Interactive candlestick chart would be rendered here', 'evolvewp-core'); ?>
                             </div>
                         </div>
                     </div>
                     <div class="chart-card-footer">
                         <div class="chart-metrics">
                             <div class="chart-metric">
-                                <span class="metric-label"><?php esc_html_e('Open', 'wpseed'); ?></span>
+                                <span class="metric-label"><?php esc_html_e('Open', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$168.22</span>
                             </div>
                             <div class="chart-metric">
-                                <span class="metric-label"><?php esc_html_e('High', 'wpseed'); ?></span>
+                                <span class="metric-label"><?php esc_html_e('High', 'evolvewp-core'); ?></span>
                                 <span class="metric-value positive">$172.45</span>
                             </div>
                             <div class="chart-metric">
-                                <span class="metric-label"><?php esc_html_e('Low', 'wpseed'); ?></span>
+                                <span class="metric-label"><?php esc_html_e('Low', 'evolvewp-core'); ?></span>
                                 <span class="metric-value negative">$166.80</span>
                             </div>
                             <div class="chart-metric">
-                                <span class="metric-label"><?php esc_html_e('Close', 'wpseed'); ?></span>
+                                <span class="metric-label"><?php esc_html_e('Close', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$170.15</span>
                             </div>
                         </div>
@@ -73,22 +73,22 @@ defined('ABSPATH') || exit;
         
         <!-- Line Chart Performance -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Performance Line Chart', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Performance Line Chart', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="chart-card">
                     <div class="chart-card-header">
-                        <h5><?php esc_html_e('Portfolio Performance', 'wpseed'); ?></h5>
+                        <h5><?php esc_html_e('Portfolio Performance', 'evolvewp-core'); ?></h5>
                         <div class="chart-toolbar">
-                            <button class="chart-tool-button active" title="<?php esc_attr_e('Line Chart', 'wpseed'); ?>">
+                            <button class="chart-tool-button active" title="<?php esc_attr_e('Line Chart', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-chart-line"></span>
                             </button>
-                            <button class="chart-tool-button" title="<?php esc_attr_e('Area Chart', 'wpseed'); ?>">
+                            <button class="chart-tool-button" title="<?php esc_attr_e('Area Chart', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-chart-area"></span>
                             </button>
                             <select class="chart-timeframe-selector">
-                                <option value="ytd"><?php esc_html_e('YTD', 'wpseed'); ?></option>
-                                <option value="1y" selected><?php esc_html_e('1Y', 'wpseed'); ?></option>
-                                <option value="5y"><?php esc_html_e('5Y', 'wpseed'); ?></option>
+                                <option value="ytd"><?php esc_html_e('YTD', 'evolvewp-core'); ?></option>
+                                <option value="1y" selected><?php esc_html_e('1Y', 'evolvewp-core'); ?></option>
+                                <option value="5y"><?php esc_html_e('5Y', 'evolvewp-core'); ?></option>
                             </select>
                         </div>
                     </div>
@@ -109,7 +109,7 @@ defined('ABSPATH') || exit;
                             </svg>
                             <div class="chart-placeholder-overlay">
                                 <span class="dashicons dashicons-chart-line"></span>
-                                <?php esc_html_e('Interactive line chart would be rendered here', 'wpseed'); ?>
+                                <?php esc_html_e('Interactive line chart would be rendered here', 'evolvewp-core'); ?>
                             </div>
                         </div>
                     </div>
@@ -117,11 +117,11 @@ defined('ABSPATH') || exit;
                         <div class="chart-legend">
                             <div class="chart-legend-item">
                                 <span class="legend-color" style="background-color: #00ba37;"></span>
-                                <span class="legend-text"><?php esc_html_e('Portfolio Value', 'wpseed'); ?></span>
+                                <span class="legend-text"><?php esc_html_e('Portfolio Value', 'evolvewp-core'); ?></span>
                             </div>
                             <div class="chart-legend-item">
                                 <span class="legend-color" style="background-color: #2271b1;"></span>
-                                <span class="legend-text"><?php esc_html_e('Benchmark (S&P 500)', 'wpseed'); ?></span>
+                                <span class="legend-text"><?php esc_html_e('Benchmark (S&P 500)', 'evolvewp-core'); ?></span>
                             </div>
                         </div>
                     </div>
@@ -131,43 +131,43 @@ defined('ABSPATH') || exit;
         
         <!-- Bar Chart Comparison -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Sector Performance Bar Chart', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Sector Performance Bar Chart', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="chart-card">
                     <div class="chart-card-header">
-                        <h5><?php esc_html_e('Sector Performance (YTD)', 'wpseed'); ?></h5>
+                        <h5><?php esc_html_e('Sector Performance (YTD)', 'evolvewp-core'); ?></h5>
                     </div>
                     <div class="chart-card-body">
                         <div class="bar-chart-placeholder">
                             <div class="bar-chart-grid">
                                 <div class="bar-chart-column">
                                     <div class="bar-chart-bar positive" style="height: 85%;" data-value="24.5%"></div>
-                                    <div class="bar-chart-label"><?php esc_html_e('Technology', 'wpseed'); ?></div>
+                                    <div class="bar-chart-label"><?php esc_html_e('Technology', 'evolvewp-core'); ?></div>
                                     <div class="bar-chart-value positive">+24.5%</div>
                                 </div>
                                 <div class="bar-chart-column">
                                     <div class="bar-chart-bar positive" style="height: 70%;" data-value="18.2%"></div>
-                                    <div class="bar-chart-label"><?php esc_html_e('Healthcare', 'wpseed'); ?></div>
+                                    <div class="bar-chart-label"><?php esc_html_e('Healthcare', 'evolvewp-core'); ?></div>
                                     <div class="bar-chart-value positive">+18.2%</div>
                                 </div>
                                 <div class="bar-chart-column">
                                     <div class="bar-chart-bar positive" style="height: 55%;" data-value="12.7%"></div>
-                                    <div class="bar-chart-label"><?php esc_html_e('Finance', 'wpseed'); ?></div>
+                                    <div class="bar-chart-label"><?php esc_html_e('Finance', 'evolvewp-core'); ?></div>
                                     <div class="bar-chart-value positive">+12.7%</div>
                                 </div>
                                 <div class="bar-chart-column">
                                     <div class="bar-chart-bar positive" style="height: 45%;" data-value="8.9%"></div>
-                                    <div class="bar-chart-label"><?php esc_html_e('Consumer', 'wpseed'); ?></div>
+                                    <div class="bar-chart-label"><?php esc_html_e('Consumer', 'evolvewp-core'); ?></div>
                                     <div class="bar-chart-value positive">+8.9%</div>
                                 </div>
                                 <div class="bar-chart-column">
                                     <div class="bar-chart-bar negative" style="height: 20%;" data-value="-3.2%"></div>
-                                    <div class="bar-chart-label"><?php esc_html_e('Energy', 'wpseed'); ?></div>
+                                    <div class="bar-chart-label"><?php esc_html_e('Energy', 'evolvewp-core'); ?></div>
                                     <div class="bar-chart-value negative">-3.2%</div>
                                 </div>
                                 <div class="bar-chart-column">
                                     <div class="bar-chart-bar negative" style="height: 35%;" data-value="-8.1%"></div>
-                                    <div class="bar-chart-label"><?php esc_html_e('Real Estate', 'wpseed'); ?></div>
+                                    <div class="bar-chart-label"><?php esc_html_e('Real Estate', 'evolvewp-core'); ?></div>
                                     <div class="bar-chart-value negative">-8.1%</div>
                                 </div>
                             </div>
@@ -179,11 +179,11 @@ defined('ABSPATH') || exit;
         
         <!-- Pie Chart Asset Allocation -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Asset Allocation Pie Chart', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Asset Allocation Pie Chart', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="chart-card">
                     <div class="chart-card-header">
-                        <h5><?php esc_html_e('Portfolio Allocation', 'wpseed'); ?></h5>
+                        <h5><?php esc_html_e('Portfolio Allocation', 'evolvewp-core'); ?></h5>
                     </div>
                     <div class="chart-card-body">
                         <div class="pie-chart-container">
@@ -200,25 +200,25 @@ defined('ABSPATH') || exit;
                                 </svg>
                                 <div class="pie-chart-center">
                                     <div class="pie-chart-value">$124.5K</div>
-                                    <div class="pie-chart-label"><?php esc_html_e('Total', 'wpseed'); ?></div>
+                                    <div class="pie-chart-label"><?php esc_html_e('Total', 'evolvewp-core'); ?></div>
                                 </div>
                             </div>
                             <div class="pie-chart-legend">
                                 <div class="pie-legend-item">
                                     <span class="pie-legend-color" style="background-color: #2271b1;"></span>
-                                    <span class="pie-legend-text"><?php esc_html_e('Stocks (45%)', 'wpseed'); ?></span>
+                                    <span class="pie-legend-text"><?php esc_html_e('Stocks (45%)', 'evolvewp-core'); ?></span>
                                 </div>
                                 <div class="pie-legend-item">
                                     <span class="pie-legend-color" style="background-color: #00ba37;"></span>
-                                    <span class="pie-legend-text"><?php esc_html_e('Bonds (25%)', 'wpseed'); ?></span>
+                                    <span class="pie-legend-text"><?php esc_html_e('Bonds (25%)', 'evolvewp-core'); ?></span>
                                 </div>
                                 <div class="pie-legend-item">
                                     <span class="pie-legend-color" style="background-color: #dba617;"></span>
-                                    <span class="pie-legend-text"><?php esc_html_e('ETFs (18%)', 'wpseed'); ?></span>
+                                    <span class="pie-legend-text"><?php esc_html_e('ETFs (18%)', 'evolvewp-core'); ?></span>
                                 </div>
                                 <div class="pie-legend-item">
                                     <span class="pie-legend-color" style="background-color: #d63638;"></span>
-                                    <span class="pie-legend-text"><?php esc_html_e('Cash (12%)', 'wpseed'); ?></span>
+                                    <span class="pie-legend-text"><?php esc_html_e('Cash (12%)', 'evolvewp-core'); ?></span>
                                 </div>
                             </div>
                         </div>
@@ -229,11 +229,11 @@ defined('ABSPATH') || exit;
         
         <!-- Heatmap Visualization -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Stock Performance Heatmap', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Stock Performance Heatmap', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="heatmap-container">
                     <div class="heatmap-header">
-                        <h5><?php esc_html_e('Top Holdings Performance', 'wpseed'); ?></h5>
+                        <h5><?php esc_html_e('Top Holdings Performance', 'evolvewp-core'); ?></h5>
                     </div>
                     <div class="heatmap-body">
                         <div class="heatmap-grid">
@@ -277,17 +277,17 @@ defined('ABSPATH') || exit;
         
         <!-- Technical Indicators Dashboard -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Technical Indicators Dashboard', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
-                <div class="wpseed-grid wpseed-grid-2-cols">
+            <h4><?php esc_html_e('Technical Indicators Dashboard', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
+                <div class="evolvewp-core-grid evolvewp-core-grid-2-cols">
                     <div class="indicator-card">
                         <div class="indicator-header">
-                            <h5><?php esc_html_e('RSI (14)', 'wpseed'); ?></h5>
+                            <h5><?php esc_html_e('RSI (14)', 'evolvewp-core'); ?></h5>
                             <span class="indicator-value positive">65.2</span>
                         </div>
                         <div class="indicator-body">
                             <div class="indicator-description">
-                                <p><?php esc_html_e('Relative Strength Index indicates momentum', 'wpseed'); ?></p>
+                                <p><?php esc_html_e('Relative Strength Index indicates momentum', 'evolvewp-core'); ?></p>
                             </div>
                             <div class="media-progress-bar">
                                 <div style="width: 65.2%;"></div>
@@ -297,17 +297,17 @@ defined('ABSPATH') || exit;
                     
                     <div class="indicator-card">
                         <div class="indicator-header">
-                            <h5><?php esc_html_e('MACD', 'wpseed'); ?></h5>
+                            <h5><?php esc_html_e('MACD', 'evolvewp-core'); ?></h5>
                             <span class="indicator-value positive">+0.24</span>
                         </div>
                         <div class="indicator-body">
                             <div class="indicator-description">
-                                <p><?php esc_html_e('Moving Average Convergence Divergence', 'wpseed'); ?></p>
+                                <p><?php esc_html_e('Moving Average Convergence Divergence', 'evolvewp-core'); ?></p>
                             </div>
                             <div class="indicator-interpretation">
-                                <h6><?php esc_html_e('Signal:', 'wpseed'); ?></h6>
+                                <h6><?php esc_html_e('Signal:', 'evolvewp-core'); ?></h6>
                                 <ul>
-                                    <li class="bullish"><?php esc_html_e('Bullish crossover detected', 'wpseed'); ?></li>
+                                    <li class="bullish"><?php esc_html_e('Bullish crossover detected', 'evolvewp-core'); ?></li>
                                 </ul>
                             </div>
                         </div>
@@ -315,24 +315,24 @@ defined('ABSPATH') || exit;
                     
                     <div class="indicator-card">
                         <div class="indicator-header">
-                            <h5><?php esc_html_e('Bollinger Bands', 'wpseed'); ?></h5>
+                            <h5><?php esc_html_e('Bollinger Bands', 'evolvewp-core'); ?></h5>
                             <span class="indicator-value warning">Near Upper</span>
                         </div>
                         <div class="indicator-body">
                             <div class="indicator-description">
-                                <p><?php esc_html_e('Price approaching upper resistance band', 'wpseed'); ?></p>
+                                <p><?php esc_html_e('Price approaching upper resistance band', 'evolvewp-core'); ?></p>
                             </div>
                         </div>
                     </div>
                     
                     <div class="indicator-card">
                         <div class="indicator-header">
-                            <h5><?php esc_html_e('Volume MA', 'wpseed'); ?></h5>
+                            <h5><?php esc_html_e('Volume MA', 'evolvewp-core'); ?></h5>
                             <span class="indicator-value positive">Above Avg</span>
                         </div>
                         <div class="indicator-body">
                             <div class="indicator-description">
-                                <p><?php esc_html_e('Trading volume above 20-day average', 'wpseed'); ?></p>
+                                <p><?php esc_html_e('Trading volume above 20-day average', 'evolvewp-core'); ?></p>
                             </div>
                         </div>
                     </div>
@@ -343,7 +343,7 @@ defined('ABSPATH') || exit;
     
     <?php
     // Add interactive demo script
-    $wpseed_chart_script = "
+    $evolvewp_core_chart_script = "
         jQuery(document).ready(function($) {
             // Chart period selector
             $('.chart-period-select').on('change', function() {
@@ -399,6 +399,6 @@ defined('ABSPATH') || exit;
         });
     ";
     
-    wp_add_inline_script('jquery', $wpseed_chart_script);
+    wp_add_inline_script('jquery', $evolvewp_core_chart_script);
     ?>
 </div>

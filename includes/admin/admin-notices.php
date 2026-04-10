@@ -1,12 +1,12 @@
 <?php
 /**
- * WPSeed - Admin Notices
+ * EvolveWP Core - Admin Notices
  *
  * Management of notice data and arguments controlling notice presentation. 
  *
  * @author   Ryan Bayne
  * @category User Interface
- * @package  WPSeed/Notices
+ * @package  EvolveWP Core/Notices
  * @since    1.0.0
  * @version  1.2.0
  */
@@ -15,9 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if( !class_exists( 'WPSeed_Admin_Notices') ) :
+if( !class_exists( 'EvolveWP_Core_Admin_Notices') ) :
 
-class WPSeed_Admin_Notices {
+class EvolveWP_Core_Admin_Notices {
 
     /**
     * Stores notices.
@@ -37,16 +37,16 @@ class WPSeed_Admin_Notices {
     /**
      * Constructor.
      * 
-     * @package WPSeed
+     * @package EvolveWP Core
      */
     public static function init() {             
-        self::$notices = get_option( 'wpseed_admin_notices', array() );
-        add_action( 'wpseed_installed', array( __CLASS__, 'reset_admin_notices' ) );
+        self::$notices = get_option( 'evolvewp_core_admin_notices', array() );
+        add_action( 'evolvewp_core_installed', array( __CLASS__, 'reset_admin_notices' ) );
         add_action( 'wp_loaded', array( __CLASS__, 'hide_notices' ) );
         add_action( 'shutdown', array( __CLASS__, 'store_notices' ) );
 
         // Display administrator (staff) only notices.
-        if ( function_exists('current_user_can') && current_user_can( 'manage_wpseed' ) ) {
+        if ( function_exists('current_user_can') && current_user_can( 'manage_evolvewp-core' ) ) {
             add_action( 'admin_print_styles', array( __CLASS__, 'add_notices' ) );
         }
     }
@@ -57,11 +57,11 @@ class WPSeed_Admin_Notices {
     * Includes HTML5 progress bars.
     * 
     * @author Ryan Bayne
-    * @package WPSeed
+    * @package EvolveWP Core
     */    
     public function progress_box( $title, $intro, $progress_array = array() ){    
         echo '
-        <div class="wpseed_status_box_container">
+        <div class="evolvewp_core_status_box_container">
             <div class="welcome-panel">
             
                 <h3>' . esc_html(ucfirst( $title )) . '</h3>
@@ -76,7 +76,7 @@ class WPSeed_Admin_Notices {
                     Premium Edition: <progress max="100" value="36"></progress> <br>
                     Support Content: <progress max="100" value="67"></progress> <br>
                     Translation: <progress max="100" value="87"></progress>' )) .'
-                    <p>' . esc_html__( 'Pledge £9.99 to the Multitool project for 50% discount on the premium edition.', 'wpseed' ) . '</p>                                                     
+                    <p>' . esc_html__( 'Pledge £9.99 to the Multitool project for 50% discount on the premium edition.', 'evolvewp-core' ) . '</p>                                                     
                 </div>
 
             </div> 
@@ -110,9 +110,9 @@ class WPSeed_Admin_Notices {
         if ( isset( $_GET[ $dismissable_id ], $_GET['_wpnonce'] ) ) {
             // Unslash and sanitise the nonce into a local variable so PHPCS
             // recognises it as sanitised before it is passed to wp_verify_nonce().
-            $wpseed_dismiss_nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
+            $evolvewp_core_dismiss_nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
 
-            if ( 'dismiss' === $_GET[ $dismissable_id ] && wp_verify_nonce( $wpseed_dismiss_nonce, 'dismiss_notice' ) ) {
+            if ( 'dismiss' === $_GET[ $dismissable_id ] && wp_verify_nonce( $evolvewp_core_dismiss_nonce, 'dismiss_notice' ) ) {
                 add_user_meta( $current_user->ID, $dismissable_id, 'true', true );
                 return;
             }
@@ -140,7 +140,7 @@ class WPSeed_Admin_Notices {
         $dismissable_button = '';
         if( $dismissable_id !== false ) {
             $dismissable_button = sprintf( 
-                ' <a href="%s&%s=dismiss&_wpnonce=%s" class="button button-primary"> ' . esc_html__( 'Hide', 'wpseed' ) . ' </a>', 
+                ' <a href="%s&%s=dismiss&_wpnonce=%s" class="button button-primary"> ' . esc_html__( 'Hide', 'evolvewp-core' ) . ' </a>', 
                 esc_url(isset($_SERVER['REQUEST_URI']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])) : ''), 
                 esc_attr($dismissable_id),
                 wp_create_nonce('dismiss_notice')
@@ -148,7 +148,7 @@ class WPSeed_Admin_Notices {
         }
                 
         echo '
-        <div class="wpseed_status_box_container">
+        <div class="evolvewp_core_status_box_container">
             <div class="welcome-panel">
                 <div class="welcome-panel-content">
                     
@@ -173,7 +173,7 @@ class WPSeed_Admin_Notices {
     * @param mixed $message
     * 
     * @author Ryan Bayne
-    * @package WPSeed 
+    * @package EvolveWP Core 
     */
     public function info_area( $title, $message, $admin_only = true ){   
         if( $admin_only == true && function_exists('current_user_can') && current_user_can( 'manage_options' ) || $admin_only !== true){
@@ -195,7 +195,7 @@ class WPSeed_Admin_Notices {
      * Store notices to DB
      */
     public static function store_notices() {
-        update_option( 'wpseed_admin_notices', self::get_notices() );
+        update_option( 'evolvewp_core_admin_notices', self::get_notices() );
     }
                                 
     /**
@@ -227,7 +227,7 @@ class WPSeed_Admin_Notices {
      */
     public static function remove_notice( $name ) {
         self::$notices = array_diff( self::get_notices(), array( $name ) );
-        delete_option( 'wpseed_admin_notice_' . $name );
+        delete_option( 'evolvewp_core_admin_notice_' . $name );
     }
 
     /**
@@ -250,18 +250,18 @@ class WPSeed_Admin_Notices {
      * Hide a notice if the GET variable is set.
      */
     public static function hide_notices() {
-        if ( isset( $_GET['wpseed-hide-notice'] ) && isset( $_GET['_wpseed_notice_nonce'] ) ) {
-            if ( ! wp_verify_nonce( sanitize_text_field(wp_unslash($_GET['_wpseed_notice_nonce'])), 'wpseed_hide_notices_nonce' ) ) {
-                wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'wpseed' ) );
+        if ( isset( $_GET['evolvewp-core-hide-notice'] ) && isset( $_GET['_evolvewp_core_notice_nonce'] ) ) {
+            if ( ! wp_verify_nonce( sanitize_text_field(wp_unslash($_GET['_evolvewp_core_notice_nonce'])), 'evolvewp_core_hide_notices_nonce' ) ) {
+                wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'evolvewp-core' ) );
             }
 
-            if ( function_exists('current_user_can') && ! current_user_can( 'manage_wpseed' ) ) {
-                wp_die( esc_html__( 'Cheatin&#8217; huh?', 'wpseed' ) );
+            if ( function_exists('current_user_can') && ! current_user_can( 'manage_evolvewp-core' ) ) {
+                wp_die( esc_html__( 'Cheatin&#8217; huh?', 'evolvewp-core' ) );
             }
 
-            $hide_notice = sanitize_text_field( wp_unslash($_GET['wpseed-hide-notice']) );
+            $hide_notice = sanitize_text_field( wp_unslash($_GET['evolvewp-core-hide-notice']) );
             self::remove_notice( $hide_notice );
-            do_action( 'wpseed_hide_' . $hide_notice . '_notice' );
+            do_action( 'evolvewp_core_hide_' . $hide_notice . '_notice' );
         }
     }
                                          
@@ -272,9 +272,9 @@ class WPSeed_Admin_Notices {
         $notices = self::get_notices();
 
         if ( ! empty( $notices ) ) {
-            wp_enqueue_style( 'wpseed-activation', plugins_url(  '/assets/css/activation.css', WPSEED_PLUGIN_FILE ), array(), WPSEED_VERSION );
+            wp_enqueue_style( 'evolvewp-core-activation', plugins_url(  '/assets/css/activation.css', EVOLVEWP_CORE_PLUGIN_FILE ), array(), EVOLVEWP_CORE_VERSION );
             foreach ( $notices as $notice ) {
-                if ( ! empty( self::$core_notices[ $notice ] ) && apply_filters( 'wpseed_show_admin_notice', true, $notice ) ) {
+                if ( ! empty( self::$core_notices[ $notice ] ) && apply_filters( 'evolvewp_core_show_admin_notice', true, $notice ) ) {
                     add_action( 'admin_notices', array( __CLASS__, self::$core_notices[ $notice ] ) );
                 } else {
                     add_action( 'admin_notices', array( __CLASS__, 'output_custom_notices' ) );
@@ -286,14 +286,14 @@ class WPSeed_Admin_Notices {
     /**
      * Add a custom notice.
      * 
-     * Example: WPSeed_Admin_Notices::add_custom_notice( 'mycustomnotice', 'My name is <strong>Ryan Bayne</strong>' );
+     * Example: EvolveWP_Core_Admin_Notices::add_custom_notice( 'mycustomnotice', 'My name is <strong>Ryan Bayne</strong>' );
      * 
      * @param string $name
      * @param string $notice_html
      */
     public static function add_custom_notice( $name, $notice_html ) {
         self::add_notice( $name );
-        update_option( 'wpseed_admin_notice_' . $name, wp_kses_post( $notice_html ) );
+        update_option( 'evolvewp_core_admin_notice_' . $name, wp_kses_post( $notice_html ) );
     }
                                         
     /**
@@ -305,7 +305,7 @@ class WPSeed_Admin_Notices {
         if ( ! empty( $notices ) ) {
             foreach ( $notices as $notice ) {
                 if ( empty( self::$core_notices[ $notice ] ) ) {
-                    $notice_html = get_option( 'wpseed_admin_notice_' . $notice );
+                    $notice_html = get_option( 'evolvewp_core_admin_notice_' . $notice );
 
                     if ( $notice_html ) {
                         include( 'notices/custom.php' );
@@ -319,7 +319,7 @@ class WPSeed_Admin_Notices {
      * If we need to update, include a message with the update button.
      *
      * Verifies a nonce and manage_options capability before acting on the
-     * do_update_wpseed GET parameter, preventing unauthorised or forged
+     * do_update_evolvewp-core GET parameter, preventing unauthorised or forged
      * update requests from triggering the updater.
      *
      * @since   1.0.0
@@ -327,20 +327,20 @@ class WPSeed_Admin_Notices {
      * @return void
      */
     public static function update_notice() {
-        if ( version_compare( get_option( 'wpseed_db_version' ), WPSEED_VERSION, '<' ) ) {
-            $updater = new WPSeed_Background_Updater();
+        if ( version_compare( get_option( 'evolvewp_core_db_version' ), EVOLVEWP_CORE_VERSION, '<' ) ) {
+            $updater = new EvolveWP_Core_Background_Updater();
 
             // Verify nonce and capability before treating the GET parameter as
             // an instruction to run the updater — prevents CSRF and privilege abuse.
-            $wpseed_do_update = false;
-            if ( isset( $_GET['do_update_wpseed'], $_GET['_wpseed_update_nonce'] ) ) {
-                $wpseed_update_nonce = sanitize_text_field( wp_unslash( $_GET['_wpseed_update_nonce'] ) );
-                if ( wp_verify_nonce( $wpseed_update_nonce, 'wpseed_do_update' ) && current_user_can( 'manage_options' ) ) {
-                    $wpseed_do_update = true;
+            $evolvewp_core_do_update = false;
+            if ( isset( $_GET['do_update_evolvewp-core'], $_GET['_evolvewp_core_update_nonce'] ) ) {
+                $evolvewp_core_update_nonce = sanitize_text_field( wp_unslash( $_GET['_evolvewp_core_update_nonce'] ) );
+                if ( wp_verify_nonce( $evolvewp_core_update_nonce, 'evolvewp_core_do_update' ) && current_user_can( 'manage_options' ) ) {
+                    $evolvewp_core_do_update = true;
                 }
             }
 
-            if ( $updater->is_updating() || $wpseed_do_update ) {
+            if ( $updater->is_updating() || $evolvewp_core_do_update ) {
                 include( 'notices/updating.php' );
             } else {
                 include( 'notices/update.php' );
@@ -361,4 +361,4 @@ class WPSeed_Admin_Notices {
 endif;
 
 // Initialize only after WordPress is loaded
-add_action('init', array('WPSeed_Admin_Notices', 'init'));
+add_action('init', array('EvolveWP_Core_Admin_Notices', 'init'));

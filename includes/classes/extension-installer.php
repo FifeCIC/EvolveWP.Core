@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Extension Installer
+ * EvolveWP Core Extension Installer
  *
  * Handles downloading and installing extensions from remote servers
  *
- * @package WPSeed/Classes
+ * @package EvolveWP Core/Classes
  * @version 1.2.0
  */
 
@@ -13,9 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WPSeed_Extension_Installer Class
+ * EvolveWP_Core_Extension_Installer Class
  */
-class WPSeed_Extension_Installer {
+class EvolveWP_Core_Extension_Installer {
 
     /**
      * Server URL
@@ -29,14 +29,14 @@ class WPSeed_Extension_Installer {
         $this->server_url = trailingslashit( $server_url );
         
         add_action( 'admin_init', array( $this, 'handle_install' ) );
-        add_action( 'wp_ajax_wpseed_install_extension', array( $this, 'ajax_install_extension' ) );
+        add_action( 'wp_ajax_evolvewp_core_install_extension', array( $this, 'ajax_install_extension' ) );
     }
 
     /**
      * Get available extensions
      */
     public function get_extensions( $license_key = '' ) {
-        $response = wp_remote_get( $this->server_url . 'wp-json/wpseed-extensions/v1/list', array(
+        $response = wp_remote_get( $this->server_url . 'wp-json/evolvewp-core-extensions/v1/list', array(
             'body' => array(
                 'license_key' => $license_key,
             ),
@@ -91,7 +91,7 @@ class WPSeed_Extension_Installer {
      * Get download URL for extension
      */
     private function get_download_url( $extension_slug, $license_key = '' ) {
-        $response = wp_remote_post( $this->server_url . 'wp-json/wpseed-extensions/v1/download', array(
+        $response = wp_remote_post( $this->server_url . 'wp-json/evolvewp-core-extensions/v1/download', array(
             'body' => array(
                 'extension'   => $extension_slug,
                 'license_key' => $license_key,
@@ -108,7 +108,7 @@ class WPSeed_Extension_Installer {
         $data = json_decode( $body, true );
 
         if ( ! isset( $data['download_url'] ) ) {
-            return new WP_Error( 'no_download_url', $data['message'] ?? __( 'Could not get download URL.', 'wpseed' ) );
+            return new WP_Error( 'no_download_url', $data['message'] ?? __( 'Could not get download URL.', 'evolvewp-core' ) );
         }
 
         return $data['download_url'];
@@ -118,18 +118,18 @@ class WPSeed_Extension_Installer {
      * Handle extension installation from admin
      */
     public function handle_install() {
-        if ( ! isset( $_GET['wpseed_install_extension'] ) ) {
+        if ( ! isset( $_GET['evolvewp_core_install_extension'] ) ) {
             return;
         }
 
-        check_admin_referer( 'wpseed_install_extension' );
+        check_admin_referer( 'evolvewp_core_install_extension' );
 
         if ( ! current_user_can( 'install_plugins' ) ) {
-            wp_die( esc_html__( 'You do not have permission to install plugins.', 'wpseed' ) );
+            wp_die( esc_html__( 'You do not have permission to install plugins.', 'evolvewp-core' ) );
         }
 
-        $extension_slug = sanitize_text_field( wp_unslash( $_GET['wpseed_install_extension'] ) );
-        $license_key = get_option( 'wpseed_license_key', '' );
+        $extension_slug = sanitize_text_field( wp_unslash( $_GET['evolvewp_core_install_extension'] ) );
+        $license_key = get_option( 'evolvewp_core_license_key', '' );
 
         $result = $this->install_extension( $extension_slug, $license_key );
 
@@ -137,7 +137,7 @@ class WPSeed_Extension_Installer {
             wp_die( esc_html( $result->get_error_message() ) );
         }
 
-        wp_safe_redirect( admin_url( 'plugins.php?wpseed_extension_installed=1' ) );
+        wp_safe_redirect( admin_url( 'plugins.php?evolvewp_core_extension_installed=1' ) );
         exit;
     }
 
@@ -145,21 +145,21 @@ class WPSeed_Extension_Installer {
      * AJAX handler for extension installation
      */
     public function ajax_install_extension() {
-        check_ajax_referer( 'wpseed_install_extension', 'nonce' );
+        check_ajax_referer( 'evolvewp_core_install_extension', 'nonce' );
 
         if ( ! current_user_can( 'install_plugins' ) ) {
-            wp_send_json_error( array( 'message' => __( 'Permission denied.', 'wpseed' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Permission denied.', 'evolvewp-core' ) ) );
         }
 
         if ( empty( $_POST['extension'] ) ) {
-            wp_send_json_error( array( 'message' => __( 'Extension slug is required.', 'wpseed' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Extension slug is required.', 'evolvewp-core' ) ) );
         }
 
         $extension_slug = sanitize_text_field( wp_unslash( $_POST['extension'] ) );
-        $license_key = get_option( 'wpseed_license_key', '' );
+        $license_key = get_option( 'evolvewp_core_license_key', '' );
 
         if ( empty( $extension_slug ) ) {
-            wp_send_json_error( array( 'message' => __( 'Extension slug is required.', 'wpseed' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Extension slug is required.', 'evolvewp-core' ) ) );
         }
 
         $result = $this->install_extension( $extension_slug, $license_key );
@@ -168,7 +168,7 @@ class WPSeed_Extension_Installer {
             wp_send_json_error( array( 'message' => $result->get_error_message() ) );
         }
 
-        wp_send_json_success( array( 'message' => __( 'Extension installed successfully!', 'wpseed' ) ) );
+        wp_send_json_success( array( 'message' => __( 'Extension installed successfully!', 'evolvewp-core' ) ) );
     }
 
     /**

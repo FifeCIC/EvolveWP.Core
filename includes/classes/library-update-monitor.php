@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 
  * Tracks bundled third-party libraries and checks for updates via GitHub API
  */
-class WPSeed_Library_Update_Monitor {
+class EvolveWP_Core_Library_Update_Monitor {
     
     private static $instance = null;
     private $libraries = array();
@@ -23,7 +23,7 @@ class WPSeed_Library_Update_Monitor {
     private function __construct() {
         $this->register_libraries();
         add_action( 'admin_init', array( $this, 'check_outdated_libraries' ) );
-        add_action( 'wp_ajax_wpseed_dismiss_library_notice', array( $this, 'ajax_dismiss_notice' ) );
+        add_action( 'wp_ajax_evolvewp_core_dismiss_library_notice', array( $this, 'ajax_dismiss_notice' ) );
     }
     
     /**
@@ -75,7 +75,7 @@ class WPSeed_Library_Update_Monitor {
             return new WP_Error( 'invalid_library', 'Library not found' );
         }
         
-        $transient_key = 'wpseed_library_update_' . $slug;
+        $transient_key = 'evolvewp_core_library_update_' . $slug;
         $cached = get_transient( $transient_key );
         
         if ( false !== $cached ) {
@@ -152,7 +152,7 @@ class WPSeed_Library_Update_Monitor {
             return;
         }
         
-        $dismissed = get_user_meta( get_current_user_id(), 'wpseed_library_notice_dismissed', true );
+        $dismissed = get_user_meta( get_current_user_id(), 'evolvewp_core_library_notice_dismissed', true );
         if ( $dismissed && $dismissed > strtotime( '-1 week' ) ) {
             return;
         }
@@ -166,10 +166,10 @@ class WPSeed_Library_Update_Monitor {
         
         if ( ! empty( $outdated ) ) {
             add_action( 'admin_notices', function() use ( $outdated ) {
-                $url = admin_url( 'admin.php?page=wpseed_development&tab=libraries' );
-                echo '<div class="notice notice-warning is-dismissible" data-notice="wpseed-library-outdated">';
-                echo '<p><strong>WPSeed:</strong> ' . esc_html( count( $outdated ) ) . ' bundled ' . esc_html( _n( 'library is', 'libraries are', count( $outdated ), 'wpseed' ) ) . ' outdated (6+ months): ' . esc_html( implode( ', ', $outdated ) ) . '</p>';
-                echo '<p><a href="' . esc_url( $url ) . '" class="button button-primary">Check for Updates</a> <button type="button" class="button wpseed-dismiss-library-notice">Remind Me Later</button></p>';
+                $url = admin_url( 'admin.php?page=evolvewp_core_development&tab=libraries' );
+                echo '<div class="notice notice-warning is-dismissible" data-notice="evolvewp-core-library-outdated">';
+                echo '<p><strong>EvolveWP Core:</strong> ' . esc_html( count( $outdated ) ) . ' bundled ' . esc_html( _n( 'library is', 'libraries are', count( $outdated ), 'evolvewp-core' ) ) . ' outdated (6+ months): ' . esc_html( implode( ', ', $outdated ) ) . '</p>';
+                echo '<p><a href="' . esc_url( $url ) . '" class="button button-primary">Check for Updates</a> <button type="button" class="button evolvewp-core-dismiss-library-notice">Remind Me Later</button></p>';
                 echo '</div>';
             } );
         }
@@ -180,10 +180,10 @@ class WPSeed_Library_Update_Monitor {
      */
     public function clear_cache( $slug = null ) {
         if ( $slug ) {
-            delete_transient( 'wpseed_library_update_' . $slug );
+            delete_transient( 'evolvewp_core_library_update_' . $slug );
         } else {
             foreach ( $this->libraries as $slug => $library ) {
-                delete_transient( 'wpseed_library_update_' . $slug );
+                delete_transient( 'evolvewp_core_library_update_' . $slug );
             }
         }
     }
@@ -192,10 +192,10 @@ class WPSeed_Library_Update_Monitor {
      * AJAX handler for dismissing notice
      */
     public function ajax_dismiss_notice() {
-        update_user_meta( get_current_user_id(), 'wpseed_library_notice_dismissed', time() );
+        update_user_meta( get_current_user_id(), 'evolvewp_core_library_notice_dismissed', time() );
         wp_send_json_success();
     }
 }
 
 // Initialize
-WPSeed_Library_Update_Monitor::instance();
+EvolveWP_Core_Library_Update_Monitor::instance();

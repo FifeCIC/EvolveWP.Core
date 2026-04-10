@@ -4,8 +4,8 @@
  *
  * ROLE: ajax-handler
  *
- * Single responsibility: Detect WPSeed AJAX requests (both admin-ajax.php and
- * custom ?wpseed-ajax= endpoints), verify nonces, set appropriate headers, and
+ * Single responsibility: Detect EvolveWP Core AJAX requests (both admin-ajax.php and
+ * custom ?evolvewp-core-ajax= endpoints), verify nonces, set appropriate headers, and
  * dispatch to registered action handlers. Does NOT implement any specific AJAX
  * actions — those are registered by other classes via the $ajax_events array.
  *
@@ -18,21 +18,21 @@
  *   - Any class that registers AJAX events via the $ajax_events array
  *
  * DATA FLOW:
- *   Input  → $_GET['wpseed-ajax'], $_GET['_wpnonce']
- *   Output → Fires wpseed_ajax_{action} action, sends headers, dies
+ *   Input  → $_GET['evolvewp-core-ajax'], $_GET['_wpnonce']
+ *   Output → Fires evolvewp_core_ajax_{action} action, sends headers, dies
  *
- * @package  WPSeed\Core
+ * @package  EvolveWP\Core\Core
  * @since    1.0.0
  */
 
-namespace WPSeed\Core;
+namespace EvolveWP\Core\Core;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Handles WPSeed AJAX request detection, nonce verification, and dispatch.
+ * Handles EvolveWP Core AJAX request detection, nonce verification, and dispatch.
  *
  * Single responsibility: AJAX infrastructure. Does NOT implement specific
  * AJAX actions — those are registered by domain-specific handler classes.
@@ -49,12 +49,12 @@ class AJAX_Handler {
 	 */
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'define_ajax' ), 0 );
-		add_action( 'template_redirect', array( __CLASS__, 'do_wpseed_ajax' ), 0 );
+		add_action( 'template_redirect', array( __CLASS__, 'do_evolvewp_core_ajax' ), 0 );
 		self::add_ajax_events();
 	}
 
 	/**
-	 * Get the WPSeed AJAX endpoint URL.
+	 * Get the EvolveWP Core AJAX endpoint URL.
 	 *
 	 * @since  1.0.0
 	 * @param  string $request Optional action name to append.
@@ -62,33 +62,33 @@ class AJAX_Handler {
 	 */
 	public static function get_endpoint( $request = '' ) {
 		return esc_url_raw( apply_filters(
-			'wpseed_ajax_get_endpoint',
-			add_query_arg( 'wpseed-ajax', $request, remove_query_arg( array( 'remove_item', 'add-to-cart', 'added-to-cart' ) ) ),
+			'evolvewp_core_ajax_get_endpoint',
+			add_query_arg( 'evolvewp-core-ajax', $request, remove_query_arg( array( 'remove_item', 'add-to-cart', 'added-to-cart' ) ) ),
 			$request
 		) );
 	}
 
 	/**
-	 * Detect a WPSeed AJAX request and set constants/headers.
+	 * Detect a EvolveWP Core AJAX request and set constants/headers.
 	 *
 	 * Runs at init priority 0. Only detects whether a request is in progress —
-	 * nonce verification happens in do_wpseed_ajax() after WordPress is fully
+	 * nonce verification happens in do_evolvewp_core_ajax() after WordPress is fully
 	 * bootstrapped.
 	 *
 	 * @since  1.0.0
 	 * @return void
 	 */
 	public static function define_ajax() {
-		$wpseed_ajax_action = isset( $_GET['wpseed-ajax'] )
-			? sanitize_text_field( wp_unslash( $_GET['wpseed-ajax'] ) )
+		$evolvewp_core_ajax_action = isset( $_GET['evolvewp-core-ajax'] )
+			? sanitize_text_field( wp_unslash( $_GET['evolvewp-core-ajax'] ) )
 			: '';
 
-		if ( ! empty( $wpseed_ajax_action ) ) {
+		if ( ! empty( $evolvewp_core_ajax_action ) ) {
 			if ( ! defined( 'DOING_AJAX' ) ) {
 				define( 'DOING_AJAX', true );
 			}
-			if ( ! defined( 'WPSEED_DOING_AJAX' ) ) {
-				define( 'WPSEED_DOING_AJAX', true );
+			if ( ! defined( 'EVOLVEWP_CORE_DOING_AJAX' ) ) {
+				define( 'EVOLVEWP_CORE_DOING_AJAX', true );
 			}
 			if ( ! WP_DEBUG || ( WP_DEBUG && ! WP_DEBUG_DISPLAY ) ) {
 				@ini_set( 'display_errors', 0 ); // phpcs:ignore WordPress.PHP.IniSet.display_errors_Disallowed
@@ -98,12 +98,12 @@ class AJAX_Handler {
 	}
 
 	/**
-	 * Send appropriate headers for WPSeed AJAX responses.
+	 * Send appropriate headers for EvolveWP Core AJAX responses.
 	 *
 	 * @since  1.0.0
 	 * @return void
 	 */
-	private static function wpseed_ajax_headers() {
+	private static function evolvewp_core_ajax_headers() {
 		send_origin_headers();
 		@header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
 		@header( 'X-Robots-Tag: noindex' );
@@ -113,28 +113,28 @@ class AJAX_Handler {
 	}
 
 	/**
-	 * Check for a WPSeed AJAX request, verify nonce, and fire the action.
+	 * Check for a EvolveWP Core AJAX request, verify nonce, and fire the action.
 	 *
 	 * @since  1.0.0
 	 * @return void
 	 */
-	public static function do_wpseed_ajax() {
+	public static function do_evolvewp_core_ajax() {
 		global $wp_query;
 
-		if ( ! empty( $_GET['wpseed-ajax'] ) ) {
+		if ( ! empty( $_GET['evolvewp-core-ajax'] ) ) {
 			if ( empty( $_GET['_wpnonce'] ) ) {
-				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'wpseed' ) );
+				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'evolvewp-core' ) );
 			}
-			$wpseed_ajax_nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
-			if ( ! wp_verify_nonce( $wpseed_ajax_nonce, 'wpseed-ajax-action' ) ) {
-				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'wpseed' ) );
+			$evolvewp_core_ajax_nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
+			if ( ! wp_verify_nonce( $evolvewp_core_ajax_nonce, 'evolvewp-core-ajax-action' ) ) {
+				wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'evolvewp-core' ) );
 			}
-			$wp_query->set( 'wpseed-ajax', sanitize_text_field( wp_unslash( $_GET['wpseed-ajax'] ) ) );
+			$wp_query->set( 'evolvewp-core-ajax', sanitize_text_field( wp_unslash( $_GET['evolvewp-core-ajax'] ) ) );
 		}
 
-		if ( $action = $wp_query->get( 'wpseed-ajax' ) ) {
-			self::wpseed_ajax_headers();
-			do_action( 'wpseed_ajax_' . sanitize_text_field( $action ) );
+		if ( $action = $wp_query->get( 'evolvewp-core-ajax' ) ) {
+			self::evolvewp_core_ajax_headers();
+			do_action( 'evolvewp_core_ajax_' . sanitize_text_field( $action ) );
 			die();
 		}
 	}
@@ -149,15 +149,15 @@ class AJAX_Handler {
 	 * @return void
 	 */
 	public static function add_ajax_events() {
-		// Format: 'wpseed_EVENT' => nopriv (true = available to logged-out users)
+		// Format: 'evolvewp_core_EVENT' => nopriv (true = available to logged-out users)
 		$ajax_events = array();
 
 		foreach ( $ajax_events as $ajax_event => $nopriv ) {
-			add_action( 'wp_ajax_wpseed_' . $ajax_event, array( __CLASS__, $ajax_event ) );
+			add_action( 'wp_ajax_evolvewp_core_' . $ajax_event, array( __CLASS__, $ajax_event ) );
 
 			if ( $nopriv ) {
-				add_action( 'wp_ajax_nopriv_wpseed_' . $ajax_event, array( __CLASS__, $ajax_event ) );
-				add_action( 'wpseed_ajax_' . $ajax_event, array( __CLASS__, $ajax_event ) );
+				add_action( 'wp_ajax_nopriv_evolvewp_core_' . $ajax_event, array( __CLASS__, $ajax_event ) );
+				add_action( 'evolvewp_core_ajax_' . $ajax_event, array( __CLASS__, $ajax_event ) );
 			}
 		}
 	}

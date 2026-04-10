@@ -8,8 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 ?>
-<div id="message" class="updated wpseed-message wpseed-connect">
-    <a class="wpseed-message-close notice-dismiss" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'wpseed-hide-notice', 'update', remove_query_arg( 'do_update_wpseed' ) ), 'wpseed_hide_notices_nonce', '_wpseed_notice_nonce' ) ); ?>"><?php esc_html_e( 'Dismiss', 'wpseed' ); ?></a>
+<div id="message" class="updated evolvewp-core-message evolvewp-core-connect">
+    <a class="evolvewp-core-message-close notice-dismiss" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'evolvewp-core-hide-notice', 'update', remove_query_arg( 'do_update_evolvewp-core' ) ), 'evolvewp_core_hide_notices_nonce', '_evolvewp_core_notice_nonce' ) ); ?>"><?php esc_html_e( 'Dismiss', 'evolvewp-core' ); ?></a>
 
-    <p><?php esc_html_e( 'WPSeed data update complete. Thank you for updating to the latest version!', 'wpseed' ); ?></p>
+    <p><?php esc_html_e( 'EvolveWP Core data update complete. Thank you for updating to the latest version!', 'evolvewp-core' ); ?></p>
 </div>

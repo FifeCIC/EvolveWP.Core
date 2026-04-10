@@ -1,6 +1,6 @@
-/* WPSeed Import/Export Settings Styles */
+/* EvolveWP Core Import/Export Settings Styles */
 
-.wpseed-import-export {
+.evolvewp-core-import-export {
     max-width: 800px;
     background: #fff;
     padding: 20px;
@@ -9,15 +9,15 @@
     border-radius: 3px;
 }
 
-.wpseed-import-export h2 {
+.evolvewp-core-import-export h2 {
     margin-top: 0;
 }
 
-.wpseed-import-export .dashicons {
+.evolvewp-core-import-export .dashicons {
     margin-right: 5px;
 }
 
-.wpseed-import-section,
-.wpseed-export-section {
+.evolvewp-core-import-section,
+.evolvewp-core-export-section {
     margin: 20px 0;
 }

@@ -3,7 +3,7 @@ c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\functions.php
 c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\install.php
 c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\loader.php
 c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\uninstall.php
-c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\wpseed.php
+c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\evolvewp-core.php
 c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\admin\config\admin-menus.php
 c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\admin\notifications\notifications.php
 c:\wamp64\www\WPSeed\wp-content\plugins\wpseed\admin\page\license-management.php

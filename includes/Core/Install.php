@@ -11,9 +11,9 @@
  *
  * DEPENDS ON:
  *   - WordPress functions: add_option, get_option, dbDelta, add_role, flush_rewrite_rules
- *   - WPSeed_Admin_Notices (not yet migrated — referenced via global class name)
- *   - WPSeed_Admin_Settings (not yet migrated — referenced via global class name)
- *   - global WPSeed() function in functions.php
+ *   - EvolveWP_Core_Admin_Notices (not yet migrated — referenced via global class name)
+ *   - EvolveWP_Core_Admin_Settings (not yet migrated — referenced via global class name)
+ *   - global EvolveWP Core() function in functions.php
  *
  * CONSUMED BY:
  *   - loader.php: register_activation_hook, register_deactivation_hook
@@ -21,14 +21,14 @@
  *   - Hook: admin_init for update actions
  *
  * DATA FLOW:
- *   Input  → wpseed_version option, wpseed_db_version option
+ *   Input  → evolvewp_core_version option, evolvewp_core_db_version option
  *   Output → DB tables created, options set, roles created, transients cleaned
  *
- * @package  WPSeed\Core
+ * @package  EvolveWP\Core\Core
  * @since    1.0.0
  */
 
-namespace WPSeed\Core;
+namespace EvolveWP\Core\Core;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -47,8 +47,8 @@ class Install {
 	/** @var array DB updates and callbacks that need to be run per version. */
 	private static $db_updates = array(
 		'0.0.0' => array(
-			'wpseed_update_000_file_paths',
-			'wpseed_update_000_db_version',
+			'evolvewp_core_update_000_file_paths',
+			'evolvewp_core_update_000_db_version',
 		),
 	);
 
@@ -61,8 +61,8 @@ class Install {
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'check_version' ), 5 );
 		add_action( 'admin_init', array( __CLASS__, 'install_actions' ) );
-		add_action( 'in_plugin_update_message-wpseed/wpseed.php', array( __CLASS__, 'in_plugin_update_message' ) );
-		add_filter( 'plugin_action_links_' . WPSEED_PLUGIN_BASENAME, array( __CLASS__, 'plugin_action_links' ) );
+		add_action( 'in_plugin_update_message-evolvewp-core/evolvewp-core.php', array( __CLASS__, 'in_plugin_update_message' ) );
+		add_filter( 'plugin_action_links_' . EVOLVEWP_CORE_PLUGIN_BASENAME, array( __CLASS__, 'plugin_action_links' ) );
 		add_filter( 'plugin_row_meta', array( __CLASS__, 'plugin_row_meta' ), 10, 2 );
 	}
 
@@ -73,8 +73,8 @@ class Install {
 	 * @return void
 	 */
 	private static function update_package_version() {
-		delete_option( 'wpseed_version' );
-		add_option( 'wpseed_version', \WPSeed()->version );
+		delete_option( 'evolvewp_core_version' );
+		add_option( 'evolvewp_core_version', \EvolveWPCore()->version );
 	}
 
 	/**
@@ -85,7 +85,7 @@ class Install {
 	 * @return void
 	 */
 	public static function check_version() {
-		if ( ! defined( 'IFRAME_REQUEST' ) && get_option( 'wpseed_version' ) !== \WPSeed()->version ) {
+		if ( ! defined( 'IFRAME_REQUEST' ) && get_option( 'evolvewp_core_version' ) !== \EvolveWPCore()->version ) {
 			self::install();
 		}
 	}
@@ -108,10 +108,10 @@ class Install {
 	 * @return void
 	 */
 	public static function install_action_do_update() {
-		if ( ! empty( $_GET['do_update_wpseed'] ) && current_user_can( 'manage_options' ) ) {
-			if ( isset( $_GET['_wpseed_update_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpseed_update_nonce'] ) ), 'wpseed_do_update' ) ) {
+		if ( ! empty( $_GET['do_update_evolvewp-core'] ) && current_user_can( 'manage_options' ) ) {
+			if ( isset( $_GET['_evolvewp_core_update_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_evolvewp_core_update_nonce'] ) ), 'evolvewp_core_do_update' ) ) {
 				self::install();
-				\WPSeed_Admin_Notices::add_notice( 'update' );
+				\EvolveWP_Core_Admin_Notices::add_notice( 'update' );
 			}
 		}
 	}
@@ -123,20 +123,20 @@ class Install {
 	 * @return void
 	 */
 	public static function install_action_updater_cron() {
-		if ( empty( $_GET['force_update_wpseed'] ) || ! current_user_can( 'manage_options' ) ) {
+		if ( empty( $_GET['force_update_evolvewp-core'] ) || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
-		$wpseed_nonce = isset( $_GET['_wpseed_force_nonce'] )
-			? sanitize_text_field( wp_unslash( $_GET['_wpseed_force_nonce'] ) )
+		$evolvewp_core_nonce = isset( $_GET['_evolvewp_core_force_nonce'] )
+			? sanitize_text_field( wp_unslash( $_GET['_evolvewp_core_force_nonce'] ) )
 			: '';
 
-		if ( ! wp_verify_nonce( $wpseed_nonce, 'wpseed_force_update' ) ) {
-			wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'wpseed' ) );
+		if ( ! wp_verify_nonce( $evolvewp_core_nonce, 'evolvewp_core_force_update' ) ) {
+			wp_die( esc_html__( 'Action failed. Please refresh the page and retry.', 'evolvewp-core' ) );
 		}
 
-		do_action( 'wpseed_updater_cron' );
-		wp_safe_redirect( admin_url( 'options-general.php?page=wpseed-settings' ) );
+		do_action( 'evolvewp_core_updater_cron' );
+		wp_safe_redirect( admin_url( 'options-general.php?page=evolvewp-core-settings' ) );
 		exit;
 	}
 
@@ -152,32 +152,32 @@ class Install {
 	public static function install() {
 		global $wpdb;
 
-		if ( ! defined( 'WPSEED_INSTALLING' ) ) {
-			define( 'WPSEED_INSTALLING', true );
+		if ( ! defined( 'EVOLVEWP_CORE_INSTALLING' ) ) {
+			define( 'EVOLVEWP_CORE_INSTALLING', true );
 		}
 
-		// WPSeed_Admin_Notices is not yet namespaced — load via legacy path.
-		if ( ! class_exists( 'WPSeed_Admin_Notices' ) ) {
-			include_once WPSEED_PLUGIN_DIR_PATH . 'includes/admin/admin-notices.php';
+		// EvolveWP_Core_Admin_Notices is not yet namespaced — load via legacy path.
+		if ( ! class_exists( 'EvolveWP_Core_Admin_Notices' ) ) {
+			include_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'includes/admin/admin-notices.php';
 		}
 
-		\WPSeed_Admin_Notices::remove_all_notices();
+		\EvolveWP_Core_Admin_Notices::remove_all_notices();
 
 		self::create_options();
 		self::create_roles();
 		self::create_files();
 		self::create_tables();
 
-		$current_installed_version = get_option( 'wpseed_version', null );
-		$current_db_version        = get_option( 'wpseed_db_version', null );
+		$current_installed_version = get_option( 'evolvewp_core_version', null );
+		$current_db_version        = get_option( 'evolvewp_core_db_version', null );
 
-		if ( is_null( $current_installed_version ) && is_null( $current_db_version ) && apply_filters( 'wpseed_enable_setup_wizard', true ) ) {
-			\WPSeed_Admin_Notices::add_notice( 'install' );
-			set_transient( '_wpseed_activation_redirect', 1, 30 );
+		if ( is_null( $current_installed_version ) && is_null( $current_db_version ) && apply_filters( 'evolvewp_core_enable_setup_wizard', true ) ) {
+			\EvolveWP_Core_Admin_Notices::add_notice( 'install' );
+			set_transient( '_evolvewp_core_activation_redirect', 1, 30 );
 		}
 
 		if ( ! is_null( $current_db_version ) && version_compare( $current_db_version, max( array_keys( self::$db_updates ) ), '<' ) ) {
-			\WPSeed_Admin_Notices::add_notice( 'update' );
+			\EvolveWP_Core_Admin_Notices::add_notice( 'update' );
 		} else {
 			self::update_db_version();
 		}
@@ -197,7 +197,7 @@ class Install {
 			time()
 		) );
 
-		do_action( 'wpseed_installed' );
+		do_action( 'evolvewp_core_installed' );
 	}
 
 	/**
@@ -208,12 +208,12 @@ class Install {
 	 * @return void
 	 */
 	public static function in_plugin_update_message( $args ) {
-		$transient_name = 'wpseed_upgrade_notice_' . $args['Version'];
+		$transient_name = 'evolvewp_core_upgrade_notice_' . $args['Version'];
 
 		if ( false === ( $upgrade_notice = get_transient( $transient_name ) ) ) {
 			$response = '';
-			if ( defined( 'WPSEED_WORDPRESSORG_SLUG' ) && WPSEED_WORDPRESSORG_SLUG !== false && is_string( WPSEED_WORDPRESSORG_SLUG ) ) {
-				$response = wp_safe_remote_get( 'https://plugins.svn.wordpress.org/' . WPSEED_WORDPRESSORG_SLUG . '/trunk/readme.txt' );
+			if ( defined( 'EVOLVEWP_CORE_WORDPRESSORG_SLUG' ) && EVOLVEWP_CORE_WORDPRESSORG_SLUG !== false && is_string( EVOLVEWP_CORE_WORDPRESSORG_SLUG ) ) {
+				$response = wp_safe_remote_get( 'https://plugins.svn.wordpress.org/' . EVOLVEWP_CORE_WORDPRESSORG_SLUG . '/trunk/readme.txt' );
 
 				if ( ! is_wp_error( $response ) && ! empty( $response['body'] ) ) {
 					$upgrade_notice = self::parse_update_notice( $response['body'], $args['new_version'] );
@@ -234,7 +234,7 @@ class Install {
 	 */
 	public static function plugin_action_links( $links ) {
 		$action_links = array(
-			'settings' => '<a href="' . admin_url( 'options-general.php?page=wpseed-settings' ) . '" title="' . esc_attr( __( 'View WPSeed Settings', 'wpseed' ) ) . '">' . __( 'Settings', 'wpseed' ) . '</a>',
+			'settings' => '<a href="' . admin_url( 'options-general.php?page=evolvewp-core-settings' ) . '" title="' . esc_attr( __( 'View EvolveWP Core Settings', 'evolvewp-core' ) ) . '">' . __( 'Settings', 'evolvewp-core' ) . '</a>',
 		);
 		return array_merge( $action_links, $links );
 	}
@@ -248,11 +248,10 @@ class Install {
 	 * @return array Modified row meta.
 	 */
 	public static function plugin_row_meta( $links, $file ) {
-		if ( $file === WPSEED_PLUGIN_BASENAME ) {
+		if ( $file === EVOLVEWP_CORE_PLUGIN_BASENAME ) {
 			$row_meta = array(
-				'docs'    => '<a href="' . esc_url( apply_filters( 'wpseed_docs_url', WPSEED_DOCS ) ) . '">' . __( 'Docs', 'wpseed' ) . '</a>',
-				'support' => '<a href="' . esc_url( apply_filters( 'wpseed_support_url', WPSEED_GITHUB . '/issues' ) ) . '">' . __( 'Support', 'wpseed' ) . '</a>',
-				'donate'  => '<a href="' . esc_url( apply_filters( 'wpseed_donate_url', WPSEED_DONATE ) ) . '">' . __( 'Donate', 'wpseed' ) . '</a>',
+				'docs'    => '<a href="' . esc_url( apply_filters( 'evolvewp_core_docs_url', EVOLVEWP_CORE_DOCS ) ) . '">' . __( 'Docs', 'evolvewp-core' ) . '</a>',
+				'support' => '<a href="' . esc_url( apply_filters( 'evolvewp_core_support_url', EVOLVEWP_CORE_GITHUB . '/issues' ) ) . '">' . __( 'Support', 'evolvewp-core' ) . '</a>',
 			);
 			return array_merge( $links, $row_meta );
 		}
@@ -282,7 +281,7 @@ class Install {
 			$wp_roles = new \WP_Roles();
 		}
 
-		add_role( 'seniordeveloper', __( 'Senior Developer', 'wpseed' ), array(
+		add_role( 'seniordeveloper', __( 'Senior Developer', 'evolvewp-core' ), array(
 			'level_9'                => true, 'level_8'                => true,
 			'level_7'                => true, 'level_6'                => true,
 			'level_5'                => true, 'level_4'                => true,
@@ -338,16 +337,16 @@ class Install {
 	 */
 	private static function create_files() {
 		$upload_dir      = wp_upload_dir();
-		$download_method = get_option( 'wpseed_file_download_method', 'force' );
+		$download_method = get_option( 'evolvewp_core_file_download_method', 'force' );
 
 		$files = array(
-			array( 'base' => $upload_dir['basedir'] . '/wpseed_uploads', 'file' => 'index.html', 'content' => '' ),
-			array( 'base' => WPSEED_LOG_DIR, 'file' => '.htaccess', 'content' => 'deny from all' ),
-			array( 'base' => WPSEED_LOG_DIR, 'file' => 'index.html', 'content' => '' ),
+			array( 'base' => $upload_dir['basedir'] . '/evolvewp_core_uploads', 'file' => 'index.html', 'content' => '' ),
+			array( 'base' => EVOLVEWP_CORE_LOG_DIR, 'file' => '.htaccess', 'content' => 'deny from all' ),
+			array( 'base' => EVOLVEWP_CORE_LOG_DIR, 'file' => 'index.html', 'content' => '' ),
 		);
 
 		if ( 'redirect' !== $download_method ) {
-			$files[] = array( 'base' => $upload_dir['basedir'] . '/wpseed_uploads', 'file' => '.htaccess', 'content' => 'deny from all' );
+			$files[] = array( 'base' => $upload_dir['basedir'] . '/evolvewp_core_uploads', 'file' => '.htaccess', 'content' => 'deny from all' );
 		}
 
 		foreach ( $files as $file ) {
@@ -370,11 +369,11 @@ class Install {
 	 * @return void
 	 */
 	private static function create_options() {
-		if ( ! class_exists( 'WPSeed_Admin_Settings' ) ) {
-			include_once WPSEED_PLUGIN_DIR_PATH . 'includes/admin/admin-settings.php';
+		if ( ! class_exists( 'EvolveWP_Core_Admin_Settings' ) ) {
+			include_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'includes/admin/admin-settings.php';
 		}
 
-		$settings = \WPSeed_Admin_Settings::get_settings_pages();
+		$settings = \EvolveWP_Core_Admin_Settings::get_settings_pages();
 
 		foreach ( $settings as $section ) {
 			if ( ! method_exists( $section, 'get_settings' ) ) {
@@ -401,8 +400,8 @@ class Install {
 	 * @return void
 	 */
 	public static function update_db_version( $version = null ) {
-		delete_option( 'wpseed_db_version' );
-		add_option( 'wpseed_db_version', is_null( $version ) ? \WPSeed()->version : $version );
+		delete_option( 'evolvewp_core_db_version' );
+		add_option( 'evolvewp_core_db_version', is_null( $version ) ? \EvolveWPCore()->version : $version );
 	}
 
 	/**
@@ -418,7 +417,7 @@ class Install {
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
-		$sql = "CREATE TABLE {$wpdb->prefix}wpseed_api_calls (
+		$sql = "CREATE TABLE {$wpdb->prefix}evolvewp_core_api_calls (
 			entryid bigint(20) NOT NULL AUTO_INCREMENT,
 			service varchar(100) NOT NULL,
 			`type` varchar(20) NOT NULL,
@@ -437,7 +436,7 @@ class Install {
 		) $charset_collate;";
 		dbDelta( $sql );
 
-		$sql = "CREATE TABLE {$wpdb->prefix}wpseed_api_endpoints (
+		$sql = "CREATE TABLE {$wpdb->prefix}evolvewp_core_api_endpoints (
 			endpointid bigint(20) NOT NULL AUTO_INCREMENT,
 			entryid bigint(20) NOT NULL,
 			service varchar(100) NOT NULL,
@@ -452,7 +451,7 @@ class Install {
 		) $charset_collate;";
 		dbDelta( $sql );
 
-		$sql = "CREATE TABLE {$wpdb->prefix}wpseed_api_errors (
+		$sql = "CREATE TABLE {$wpdb->prefix}evolvewp_core_api_errors (
 			errorid bigint(20) NOT NULL AUTO_INCREMENT,
 			entryid bigint(20) NOT NULL,
 			code varchar(50) NOT NULL,
@@ -467,7 +466,7 @@ class Install {
 		) $charset_collate;";
 		dbDelta( $sql );
 
-		$sql = "CREATE TABLE {$wpdb->prefix}wpseed_ai_usage (
+		$sql = "CREATE TABLE {$wpdb->prefix}evolvewp_core_ai_usage (
 			id bigint(20) NOT NULL AUTO_INCREMENT,
 			provider varchar(50) NOT NULL,
 			task_type varchar(50) NOT NULL,
@@ -480,7 +479,7 @@ class Install {
 		) $charset_collate;";
 		dbDelta( $sql );
 
-		$sql = "CREATE TABLE {$wpdb->prefix}wpseed_debug_logs (
+		$sql = "CREATE TABLE {$wpdb->prefix}evolvewp_core_debug_logs (
 			id bigint(20) NOT NULL AUTO_INCREMENT,
 			request_uri varchar(255) NOT NULL,
 			query_count int(11) DEFAULT 0,
@@ -498,7 +497,7 @@ class Install {
 		) $charset_collate;";
 		dbDelta( $sql );
 
-		$sql = "CREATE TABLE {$wpdb->prefix}wpseed_notifications (
+		$sql = "CREATE TABLE {$wpdb->prefix}evolvewp_core_notifications (
 			id mediumint(9) NOT NULL AUTO_INCREMENT,
 			type varchar(50) NOT NULL,
 			message text NOT NULL,

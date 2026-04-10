@@ -11,21 +11,21 @@
  *
  * DEPENDS ON:
  *   - WordPress Plugin_Upgrader, WP_Ajax_Upgrader_Skin (wp-admin includes)
- *   - Filter: wpseed_ecosystem_available_plugins
+ *   - Filter: evolvewp_core_ecosystem_available_plugins
  *
  * CONSUMED BY:
  *   - Hook: admin_menu (registers the installer submenu page)
- *   - Hook: wp_ajax_wpseed_install_plugin
+ *   - Hook: wp_ajax_evolvewp_core_install_plugin
  *
  * DATA FLOW:
  *   Input  → $_POST['slug'] via AJAX, available_plugins filter
  *   Output → Plugin installed to wp-content/plugins/ via Plugin_Upgrader
  *
- * @package  WPSeed\Ecosystem
+ * @package  EvolveWP\Core\Ecosystem
  * @since    1.0.0
  */
 
-namespace WPSeed\Ecosystem;
+namespace EvolveWP\Core\Ecosystem;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -52,7 +52,7 @@ class Installer {
 	public function __construct() {
 		$this->define_available_plugins();
 		add_action( 'admin_menu', array( $this, 'add_installer_page' ) );
-		add_action( 'wp_ajax_wpseed_install_plugin', array( $this, 'ajax_install_plugin' ) );
+		add_action( 'wp_ajax_evolvewp_core_install_plugin', array( $this, 'ajax_install_plugin' ) );
 	}
 
 	/**
@@ -62,11 +62,11 @@ class Installer {
 	 * @return void
 	 */
 	private function define_available_plugins() {
-		$this->available_plugins = apply_filters( 'wpseed_ecosystem_available_plugins', array(
-			'wpseed' => array(
-				'name'            => 'WPSeed',
+		$this->available_plugins = apply_filters( 'evolvewp_core_ecosystem_available_plugins', array(
+			'evolvewp-core' => array(
+				'name'            => 'EvolveWP Core',
 				'description'     => 'WordPress plugin boilerplate for the EvolveWP ecosystem.',
-				'download_url'    => 'https://github.com/FifeCIC/wpseed/archive/main.zip',
+				'download_url'    => 'https://github.com/FifeCIC/evolvewp-core/archive/main.zip',
 				'required_by'     => array(),
 				'integrates_with' => array(),
 			),
@@ -74,18 +74,18 @@ class Installer {
 	}
 
 	/**
-	 * Register the installer submenu page under WPSeed settings.
+	 * Register the installer submenu page under EvolveWP Core settings.
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
 	public function add_installer_page() {
 		add_submenu_page(
-			'wpseed-settings',
-			__( 'Install Ecosystem Plugins', 'wpseed' ),
-			__( 'Install Plugins', 'wpseed' ),
+			'evolvewp-core-settings',
+			__( 'Install Ecosystem Plugins', 'evolvewp-core' ),
+			__( 'Install Plugins', 'evolvewp-core' ),
 			'install_plugins',
-			'wpseed-ecosystem-installer',
+			'evolvewp-core-ecosystem-installer',
 			array( $this, 'render_installer_page' )
 		);
 	}
@@ -99,8 +99,8 @@ class Installer {
 	public function render_installer_page() {
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Ecosystem Plugin Installer', 'wpseed' ); ?></h1>
-			<p><?php esc_html_e( 'Install related EvolveWP plugins with one click.', 'wpseed' ); ?></p>
+			<h1><?php esc_html_e( 'Ecosystem Plugin Installer', 'evolvewp-core' ); ?></h1>
+			<p><?php esc_html_e( 'Install related EvolveWP plugins with one click.', 'evolvewp-core' ); ?></p>
 
 			<div class="ecosystem-plugins-grid">
 				<?php foreach ( $this->available_plugins as $slug => $plugin ) : ?>
@@ -115,7 +115,7 @@ class Installer {
 
 							<?php if ( ! empty( $plugin['integrates_with'] ) ) : ?>
 								<p class="plugin-integrations">
-									<strong><?php esc_html_e( 'Integrates with:', 'wpseed' ); ?></strong>
+									<strong><?php esc_html_e( 'Integrates with:', 'evolvewp-core' ); ?></strong>
 									<?php echo esc_html( implode( ', ', $plugin['integrates_with'] ) ); ?>
 								</p>
 							<?php endif; ?>
@@ -125,17 +125,17 @@ class Installer {
 							<?php if ( $is_active ) : ?>
 								<span class="button button-disabled">
 									<span class="dashicons dashicons-yes-alt"></span>
-									<?php esc_html_e( 'Active', 'wpseed' ); ?>
+									<?php esc_html_e( 'Active', 'evolvewp-core' ); ?>
 								</span>
 							<?php elseif ( $is_installed ) : ?>
 								<a href="<?php echo esc_url( wp_nonce_url( 'plugins.php?action=activate&plugin=' . $slug, 'activate-plugin_' . $slug ) ); ?>" class="button button-primary">
-									<?php esc_html_e( 'Activate', 'wpseed' ); ?>
+									<?php esc_html_e( 'Activate', 'evolvewp-core' ); ?>
 								</a>
 							<?php else : ?>
 								<button class="button button-primary install-plugin"
 										data-slug="<?php echo esc_attr( $slug ); ?>"
 										data-name="<?php echo esc_attr( $plugin['name'] ); ?>">
-									<?php esc_html_e( 'Install Now', 'wpseed' ); ?>
+									<?php esc_html_e( 'Install Now', 'evolvewp-core' ); ?>
 								</button>
 							<?php endif; ?>
 						</div>
@@ -153,20 +153,20 @@ class Installer {
 	 * @return void
 	 */
 	public function ajax_install_plugin() {
-		check_ajax_referer( 'wpseed_install_plugin', 'nonce' );
+		check_ajax_referer( 'evolvewp_core_install_plugin', 'nonce' );
 
 		if ( ! current_user_can( 'install_plugins' ) ) {
-			wp_send_json_error( __( 'Insufficient permissions.', 'wpseed' ) );
+			wp_send_json_error( __( 'Insufficient permissions.', 'evolvewp-core' ) );
 		}
 
 		if ( empty( $_POST['slug'] ) ) {
-			wp_send_json_error( __( 'Plugin slug is required.', 'wpseed' ) );
+			wp_send_json_error( __( 'Plugin slug is required.', 'evolvewp-core' ) );
 		}
 
 		$slug = sanitize_text_field( wp_unslash( $_POST['slug'] ) );
 
 		if ( ! isset( $this->available_plugins[ $slug ] ) ) {
-			wp_send_json_error( __( 'Invalid plugin.', 'wpseed' ) );
+			wp_send_json_error( __( 'Invalid plugin.', 'evolvewp-core' ) );
 		}
 
 		$plugin = $this->available_plugins[ $slug ];

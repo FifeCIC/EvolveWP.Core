@@ -1,11 +1,11 @@
 /**
- * WPSeed Notification Center Styles
+ * EvolveWP Core Notification Center Styles
  * 
- * @package WPSeed/CSS
+ * @package EvolveWP Core/CSS
  * @version 1.2.0
  */
 
-.wpseed-notification-center .notification-header {
+.evolvewp-core-notification-center .notification-header {
     display: flex;
     justify-content: space-between;
     align-items: center;

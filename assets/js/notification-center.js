@@ -1,7 +1,7 @@
 /**
- * WPSeed Notification Center
+ * EvolveWP Core Notification Center
  * 
- * @package WPSeed/JS
+ * @package EvolveWP Core/JS
  * @version 1.2.0
  */
 

@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed - Developer Toolbar
+ * EvolveWP Core - Developer Toolbar
  *
- * @package WPSeed/Toolbars
+ * @package EvolveWP Core/Toolbars
  * @since 1.0.0
  */
  
@@ -10,9 +10,9 @@ if (!defined('ABSPATH')) {
     exit;
 }  
 
-if (!class_exists('WPSeed_Admin_Toolbar_Developers')) :
+if (!class_exists('EvolveWP_Core_Admin_Toolbar_Developers')) :
 
-class WPSeed_Admin_Toolbar_Developers {
+class EvolveWP_Core_Admin_Toolbar_Developers {
     public function __construct() {
         if (!current_user_can('manage_options')) {
             return false;
@@ -32,8 +32,8 @@ class WPSeed_Admin_Toolbar_Developers {
         global $wp_admin_bar;   
         
         $args = array(
-            'id'     => 'wpseed-toolbarmenu-developers',
-            'title'  => __('WPSeed Dev', 'wpseed'),          
+            'id'     => 'evolvewp-core-toolbarmenu-developers',
+            'title'  => __('EvolveWP Core Dev', 'evolvewp-core'),          
         );
         $wp_admin_bar->add_menu($args);        
     }
@@ -43,28 +43,28 @@ class WPSeed_Admin_Toolbar_Developers {
         
         // Group - Developer Tools
         $args = array(
-            'id'     => 'wpseed-toolbarmenu-devtools',
-            'parent' => 'wpseed-toolbarmenu-developers',
-            'title'  => __('Developer Tools', 'wpseed'), 
+            'id'     => 'evolvewp-core-toolbarmenu-devtools',
+            'parent' => 'evolvewp-core-toolbarmenu-developers',
+            'title'  => __('Developer Tools', 'evolvewp-core'), 
             'meta'   => array('class' => 'second-toolbar-group')         
         );        
         $wp_admin_bar->add_menu($args);        
             
         // Demo Mode Switch
-        $thisaction = 'wpseed_demo_mode_switch';
+        $thisaction = 'evolvewp_core_demo_mode_switch';
         $href = admin_url('admin-post.php?action=' . $thisaction);
         
-        $is_demo = get_option('wpseed_demo_mode', false);
+        $is_demo = get_option('evolvewp_core_demo_mode', false);
         
         if ($is_demo) {
-            $title = __('✅ Demo Mode: ON', 'wpseed');        
+            $title = __('✅ Demo Mode: ON', 'evolvewp-core');        
         } else {
-            $title = __('❌ Demo Mode: OFF', 'wpseed');    
+            $title = __('❌ Demo Mode: OFF', 'evolvewp-core');    
         }
            
         $args = array(
-            'id'     => 'wpseed-toolbarmenu-toggledemomode',
-            'parent' => 'wpseed-toolbarmenu-devtools',
+            'id'     => 'evolvewp-core-toolbarmenu-toggledemomode',
+            'parent' => 'evolvewp-core-toolbarmenu-devtools',
             'title'  => $title,
             'href'   => esc_url($href),            
         );
@@ -72,24 +72,24 @@ class WPSeed_Admin_Toolbar_Developers {
         $wp_admin_bar->add_menu($args);
         
         // Reset Pointers
-        $thisaction = 'wpseed_reset_pointers';
+        $thisaction = 'evolvewp_core_reset_pointers';
         $href = admin_url('admin-post.php?action=' . $thisaction);
         
         $args = array(
-            'id'     => 'wpseed-toolbarmenu-resetpointers',
-            'parent' => 'wpseed-toolbarmenu-devtools',
-            'title'  => __('Reset Pointers', 'wpseed'),
-            'href'   => esc_url(wp_nonce_url($href, 'wpseed_reset_pointers')),
+            'id'     => 'evolvewp-core-toolbarmenu-resetpointers',
+            'parent' => 'evolvewp-core-toolbarmenu-devtools',
+            'title'  => __('Reset Pointers', 'evolvewp-core'),
+            'href'   => esc_url(wp_nonce_url($href, 'evolvewp_core_reset_pointers')),
         );
         
         $wp_admin_bar->add_menu($args);
         
         // Link to Development Page
         $args = array(
-            'id'     => 'wpseed-toolbarmenu-devpage',
-            'parent' => 'wpseed-toolbarmenu-devtools',
-            'title'  => __('Development Page', 'wpseed'),
-            'href'   => admin_url('admin.php?page=wpseed_development'),
+            'id'     => 'evolvewp-core-toolbarmenu-devpage',
+            'parent' => 'evolvewp-core-toolbarmenu-devtools',
+            'title'  => __('Development Page', 'evolvewp-core'),
+            'href'   => admin_url('admin.php?page=evolvewp_core_development'),
         );
         
         $wp_admin_bar->add_menu($args);
@@ -99,5 +99,5 @@ class WPSeed_Admin_Toolbar_Developers {
 endif;
 
 if (current_user_can('manage_options')) {
-    return new WPSeed_Admin_Toolbar_Developers();
+    return new EvolveWP_Core_Admin_Toolbar_Developers();
 }

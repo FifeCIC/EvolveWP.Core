@@ -6,7 +6,7 @@
         "includes/libraries/action-scheduler/",
         "includes/libraries/carbon-fields/"
     ],
-    "wpseed_core_files_fixed": [
+    "evolvewp_core_core_files_fixed": [
         "admin/notifications/notifications.php",
         "admin/config/admin-menus.php",
         "admin/page/development/view/tasks-monitor.php",

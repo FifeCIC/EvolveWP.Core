@@ -10,8 +10,8 @@
  * Does NOT handle structured trace logging — that is Core\Logger.
  *
  * DEPENDS ON:
- *   - WPSeed_Developer_Mode::is_dev_environment() in includes/classes/developer-mode.php
- *   - WPSeed\Core\Logger (optional — used for cross-referencing trace data)
+ *   - EvolveWP_Core_Developer_Mode::is_dev_environment() in includes/classes/developer-mode.php
+ *   - EvolveWP Core\Core\Logger (optional — used for cross-referencing trace data)
  *   - WordPress globals: $wpdb
  *
  * CONSUMED BY:
@@ -20,13 +20,13 @@
  *
  * DATA FLOW:
  *   Input  → WordPress query, hook, HTTP, and error events during a request
- *   Output → {prefix}wpseed_debug_logs DB table
+ *   Output → {prefix}evolvewp_core_debug_logs DB table
  *
- * @package  WPSeed\Core
+ * @package  EvolveWP\Core\Core
  * @since    1.0.0
  */
 
-namespace WPSeed\Core;
+namespace EvolveWP\Core\Core;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -75,7 +75,7 @@ class Enhanced_Logger {
 	}
 
 	private function __construct() {
-		if ( ! \WPSeed_Developer_Mode::is_dev_environment() ) {
+		if ( ! \EvolveWP_Core_Developer_Mode::is_dev_environment() ) {
 			return;
 		}
 
@@ -301,13 +301,13 @@ class Enhanced_Logger {
 	public function save_logs() {
 		global $wpdb;
 
-		$table     = $wpdb->prefix . 'wpseed_debug_logs';
-		$cache_key = 'wpseed_logger_table_exists';
-		$exists    = wp_cache_get( $cache_key, 'wpseed_logger' );
+		$table     = $wpdb->prefix . 'evolvewp_core_debug_logs';
+		$cache_key = 'evolvewp_core_logger_table_exists';
+		$exists    = wp_cache_get( $cache_key, 'evolvewp_core_logger' );
 
 		if ( false === $exists ) {
 			$exists = ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table );
-			wp_cache_set( $cache_key, $exists, 'wpseed_logger', 3600 );
+			wp_cache_set( $cache_key, $exists, 'evolvewp_core_logger', 3600 );
 		}
 
 		if ( ! $exists ) {
@@ -342,7 +342,7 @@ class Enhanced_Logger {
 	public static function create_table() {
 		global $wpdb;
 
-		$table   = $wpdb->prefix . 'wpseed_debug_logs';
+		$table   = $wpdb->prefix . 'evolvewp_core_debug_logs';
 		$charset = $wpdb->get_charset_collate();
 
 		$sql = "CREATE TABLE IF NOT EXISTS $table (
@@ -376,10 +376,10 @@ class Enhanced_Logger {
 	public static function get_recent_logs( $limit = 50 ) {
 		global $wpdb;
 
-		$table     = $wpdb->prefix . 'wpseed_debug_logs';
+		$table     = $wpdb->prefix . 'evolvewp_core_debug_logs';
 		$safe      = esc_sql( $table );
-		$cache_key = 'wpseed_recent_logs_' . absint( $limit );
-		$cached    = wp_cache_get( $cache_key, 'wpseed_logger' );
+		$cache_key = 'evolvewp_core_recent_logs_' . absint( $limit );
+		$cached    = wp_cache_get( $cache_key, 'evolvewp_core_logger' );
 
 		if ( false !== $cached ) {
 			return $cached;
@@ -390,7 +390,7 @@ class Enhanced_Logger {
 			absint( $limit )
 		) );
 
-		wp_cache_set( $cache_key, $results, 'wpseed_logger', 60 );
+		wp_cache_set( $cache_key, $results, 'evolvewp_core_logger', 60 );
 		return $results;
 	}
 
@@ -404,24 +404,24 @@ class Enhanced_Logger {
 	public static function clear_old_logs( $days = 7 ) {
 		global $wpdb;
 
-		$table  = $wpdb->prefix . 'wpseed_debug_logs';
+		$table  = $wpdb->prefix . 'evolvewp_core_debug_logs';
 		$safe   = esc_sql( $table );
 		$result = $wpdb->query( $wpdb->prepare(
 			'DELETE FROM `' . $safe . '` WHERE created_at < DATE_SUB(NOW(), INTERVAL %d DAY)',
 			absint( $days )
 		) );
 
-		wp_cache_delete( 'wpseed_recent_logs_50', 'wpseed_logger' );
-		wp_cache_delete( 'wpseed_logger_table_exists', 'wpseed_logger' );
+		wp_cache_delete( 'evolvewp_core_recent_logs_50', 'evolvewp_core_logger' );
+		wp_cache_delete( 'evolvewp_core_logger_table_exists', 'evolvewp_core_logger' );
 
 		return $result;
 	}
 }
 
 // Initialize only in dev environments.
-if ( \WPSeed_Developer_Mode::is_dev_environment() ) {
+if ( \EvolveWP_Core_Developer_Mode::is_dev_environment() ) {
 	Enhanced_Logger::instance();
 }
 
 // Create table on activation.
-register_activation_hook( WPSEED_PLUGIN_FILE, array( __NAMESPACE__ . '\\Enhanced_Logger', 'create_table' ) );
+register_activation_hook( EVOLVEWP_CORE_PLUGIN_FILE, array( __NAMESPACE__ . '\\Enhanced_Logger', 'create_table' ) );

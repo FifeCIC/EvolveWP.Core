@@ -1,49 +1,49 @@
 /**
- * wpseed - Shortcodes Layout Styles
+ * evolvewp-core - Shortcodes Layout Styles
  * 
  * Layout structures for shortcodes pages.
  * 
- * @package wpseed/CSS/Layouts
+ * @package evolvewp-core/CSS/Layouts
  * @since 1.0.0
  */
 
 /* Shortcodes Grid Layout */
-.wpseed-shortcode-grid {
+.evolvewp-core-shortcode-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    grid-gap: var(--wpseed-spacing-lg);
-    margin-bottom: var(--wpseed-spacing-xl);
+    grid-gap: var(--evolvewp-core-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
 /* Shortcode Documentation Section */
-.wpseed-shortcode-documentation {
-    background-color: var(--wpseed-color-white);
-    border: var(--wpseed-border-standard);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-xl);
-    margin-top: var(--wpseed-spacing-xl);
+.evolvewp-core-shortcode-documentation {
+    background-color: var(--evolvewp-core-color-white);
+    border: var(--evolvewp-core-border-standard);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-xl);
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-shortcode-documentation h3 {
+.evolvewp-core-shortcode-documentation h3 {
     margin-top: 0;
-    margin-bottom: var(--wpseed-spacing-lg);
-    padding-bottom: var(--wpseed-spacing-sm);
-    border-bottom: var(--wpseed-border-standard);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
+    padding-bottom: var(--evolvewp-core-spacing-sm);
+    border-bottom: var(--evolvewp-core-border-standard);
 }
 
 /* Shortcodes Settings Container */
-.wpseed-shortcodes-settings {
-    margin: var(--wpseed-spacing-xl) 0;
+.evolvewp-core-shortcodes-settings {
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
 /* Responsive Adjustments */
 @media screen and (max-width: 782px) {
-    .wpseed-shortcode-grid {
+    .evolvewp-core-shortcode-grid {
         grid-template-columns: 1fr;
     }
     
-    .wpseed-shortcode-documentation {
-        padding: var(--wpseed-spacing-lg);
+    .evolvewp-core-shortcode-documentation {
+        padding: var(--evolvewp-core-spacing-lg);
     }
 }
 

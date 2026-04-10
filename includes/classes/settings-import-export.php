@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Settings Import/Export
+ * EvolveWP Core Settings Import/Export
  *
- * @package WPSeed/Admin
+ * @package EvolveWP Core/Admin
  * @version 1.2.0
  */
 
@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WPSeed_Settings_Import_Export Class
+ * EvolveWP_Core_Settings_Import_Export Class
  */
-class WPSeed_Settings_Import_Export {
+class EvolveWP_Core_Settings_Import_Export {
 
     /**
      * Initialize
@@ -21,32 +21,32 @@ class WPSeed_Settings_Import_Export {
     public static function init() {
         add_action( 'admin_init', array( __CLASS__, 'handle_export' ) );
         add_action( 'admin_init', array( __CLASS__, 'handle_import' ) );
-        add_action( 'wpseed_settings_export_import', array( __CLASS__, 'output_ui' ) );
+        add_action( 'evolvewp_core_settings_export_import', array( __CLASS__, 'output_ui' ) );
     }
 
     /**
      * Handle settings export
      */
     public static function handle_export() {
-        if ( ! isset( $_POST['wpseed_export_settings'] ) ) {
+        if ( ! isset( $_POST['evolvewp_core_export_settings'] ) ) {
             return;
         }
 
-        check_admin_referer( 'wpseed_export_settings' );
+        check_admin_referer( 'evolvewp_core_export_settings' );
 
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You do not have permission to export settings.', 'wpseed' ) );
+            wp_die( esc_html__( 'You do not have permission to export settings.', 'evolvewp-core' ) );
         }
 
         $settings = self::get_all_settings();
         $export_data = array(
-            'version'   => WPSEED_VERSION,
+            'version'   => EVOLVEWP_CORE_VERSION,
             'timestamp' => current_time( 'mysql' ),
             'site_url'  => get_site_url(),
             'settings'  => $settings,
         );
 
-        $filename = 'wpseed-settings-' . gmdate( 'Y-m-d-His' ) . '.json';
+        $filename = 'evolvewp-core-settings-' . gmdate( 'Y-m-d-His' ) . '.json';
 
         header( 'Content-Type: application/json' );
         header( 'Content-Disposition: attachment; filename=' . $filename );
@@ -72,69 +72,69 @@ class WPSeed_Settings_Import_Export {
      * @return void
      */
     public static function handle_import() {
-        if ( ! isset( $_POST['wpseed_import_settings'] ) ) {
+        if ( ! isset( $_POST['evolvewp_core_import_settings'] ) ) {
             return;
         }
 
-        check_admin_referer( 'wpseed_import_settings' );
+        check_admin_referer( 'evolvewp_core_import_settings' );
 
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You do not have permission to import settings.', 'wpseed' ) );
+            wp_die( esc_html__( 'You do not have permission to import settings.', 'evolvewp-core' ) );
         }
 
         if ( empty( $_FILES['import_file']['tmp_name'] ) ) {
-            add_settings_error( 'wpseed_import', 'no_file', __( 'Please select a file to import.', 'wpseed' ) );
+            add_settings_error( 'evolvewp_core_import', 'no_file', __( 'Please select a file to import.', 'evolvewp-core' ) );
             return;
         }
 
         // Validate the original filename carries a .json extension before
         // touching the temporary file — rejects non-JSON uploads early.
-        $wpseed_original_name = isset( $_FILES['import_file']['name'] )
+        $evolvewp_core_original_name = isset( $_FILES['import_file']['name'] )
             ? sanitize_file_name( wp_unslash( $_FILES['import_file']['name'] ) )
             : '';
 
-        $wpseed_filetype = wp_check_filetype( $wpseed_original_name, array( 'json' => 'application/json' ) );
+        $evolvewp_core_filetype = wp_check_filetype( $evolvewp_core_original_name, array( 'json' => 'application/json' ) );
 
-        if ( empty( $wpseed_filetype['ext'] ) ) {
-            add_settings_error( 'wpseed_import', 'invalid_type', __( 'Only JSON files may be imported.', 'wpseed' ) );
+        if ( empty( $evolvewp_core_filetype['ext'] ) ) {
+            add_settings_error( 'evolvewp_core_import', 'invalid_type', __( 'Only JSON files may be imported.', 'evolvewp-core' ) );
             return;
         }
 
         // Resolve the server-generated tmp_name to a real path so PHPCS
         // recognises the local variable as validated before file_get_contents().
-        $wpseed_tmp_path = realpath( wp_unslash( $_FILES['import_file']['tmp_name'] ) );
+        $evolvewp_core_tmp_path = realpath( wp_unslash( $_FILES['import_file']['tmp_name'] ) );
 
-        if ( false === $wpseed_tmp_path || ! is_file( $wpseed_tmp_path ) ) {
-            add_settings_error( 'wpseed_import', 'invalid_file', __( 'Uploaded file could not be read.', 'wpseed' ) );
+        if ( false === $evolvewp_core_tmp_path || ! is_file( $evolvewp_core_tmp_path ) ) {
+            add_settings_error( 'evolvewp_core_import', 'invalid_file', __( 'Uploaded file could not be read.', 'evolvewp-core' ) );
             return;
         }
 
-        $file_content = file_get_contents( $wpseed_tmp_path );
+        $file_content = file_get_contents( $evolvewp_core_tmp_path );
         $import_data  = json_decode( $file_content, true );
 
         if ( json_last_error() !== JSON_ERROR_NONE ) {
-            add_settings_error( 'wpseed_import', 'invalid_json', __( 'Invalid JSON file.', 'wpseed' ) );
+            add_settings_error( 'evolvewp_core_import', 'invalid_json', __( 'Invalid JSON file.', 'evolvewp-core' ) );
             return;
         }
 
         if ( ! isset( $import_data['settings'] ) ) {
-            add_settings_error( 'wpseed_import', 'invalid_format', __( 'Invalid settings file format.', 'wpseed' ) );
+            add_settings_error( 'evolvewp_core_import', 'invalid_format', __( 'Invalid settings file format.', 'evolvewp-core' ) );
             return;
         }
 
         $imported = self::import_settings( $import_data['settings'] );
 
         if ( $imported ) {
-            add_settings_error( 'wpseed_import', 'success', __( 'Settings imported successfully!', 'wpseed' ), 'success' );
+            add_settings_error( 'evolvewp_core_import', 'success', __( 'Settings imported successfully!', 'evolvewp-core' ), 'success' );
         } else {
-            add_settings_error( 'wpseed_import', 'failed', __( 'Failed to import settings.', 'wpseed' ) );
+            add_settings_error( 'evolvewp_core_import', 'failed', __( 'Failed to import settings.', 'evolvewp-core' ) );
         }
     }
 
     /**
      * Get all plugin settings.
      *
-     * Uses wp_load_alloptions() filtered by the wpseed_ prefix to avoid a
+     * Uses wp_load_alloptions() filtered by the evolvewp_core_ prefix to avoid a
      * direct database query. wp_load_alloptions() is cached by WordPress core
      * after its first call, so no additional caching layer is required here.
      * Non-autoloaded options are retrieved individually via get_option(), which
@@ -153,7 +153,7 @@ class WPSeed_Settings_Import_Export {
         $all_options = wp_load_alloptions();
 
         foreach ( $all_options as $option_name => $option_value ) {
-            if ( strpos( $option_name, 'wpseed_' ) === 0 ) {
+            if ( strpos( $option_name, 'evolvewp_core_' ) === 0 ) {
                 // Use get_option() so non-autoloaded values are also captured
                 // and the WordPress object cache is respected throughout.
                 $settings[ $option_name ] = get_option( $option_name );
@@ -172,8 +172,8 @@ class WPSeed_Settings_Import_Export {
         }
 
         foreach ( $settings as $option_name => $option_value ) {
-            // Only import wpseed options
-            if ( strpos( $option_name, 'wpseed_' ) === 0 ) {
+            // Only import evolvewp-core options
+            if ( strpos( $option_name, 'evolvewp_core_' ) === 0 ) {
                 update_option( $option_name, $option_value );
             }
         }
@@ -186,47 +186,47 @@ class WPSeed_Settings_Import_Export {
      */
     public static function output_ui() {
         ?>
-        <div class="wpseed-import-export">
-            <h2><?php esc_html_e( 'Import/Export Settings', 'wpseed' ); ?></h2>
+        <div class="evolvewp-core-import-export">
+            <h2><?php esc_html_e( 'Import/Export Settings', 'evolvewp-core' ); ?></h2>
             
-            <?php settings_errors( 'wpseed_import' ); ?>
+            <?php settings_errors( 'evolvewp_core_import' ); ?>
 
-            <div class="wpseed-export-section">
-                <h3><?php esc_html_e( 'Export Settings', 'wpseed' ); ?></h3>
-                <p><?php esc_html_e( 'Export your plugin settings as a JSON file for backup or transfer to another site.', 'wpseed' ); ?></p>
+            <div class="evolvewp-core-export-section">
+                <h3><?php esc_html_e( 'Export Settings', 'evolvewp-core' ); ?></h3>
+                <p><?php esc_html_e( 'Export your plugin settings as a JSON file for backup or transfer to another site.', 'evolvewp-core' ); ?></p>
                 
                 <form method="post">
-                    <?php wp_nonce_field( 'wpseed_export_settings' ); ?>
-                    <button type="submit" name="wpseed_export_settings" class="button button-primary">
+                    <?php wp_nonce_field( 'evolvewp_core_export_settings' ); ?>
+                    <button type="submit" name="evolvewp_core_export_settings" class="button button-primary">
                         <span class="dashicons dashicons-download" style="vertical-align: middle;"></span>
-                        <?php esc_html_e( 'Export Settings', 'wpseed' ); ?>
+                        <?php esc_html_e( 'Export Settings', 'evolvewp-core' ); ?>
                     </button>
                 </form>
             </div>
 
             <hr style="margin: 30px 0;">
 
-            <div class="wpseed-import-section">
-                <h3><?php esc_html_e( 'Import Settings', 'wpseed' ); ?></h3>
-                <p><?php esc_html_e( 'Import settings from a previously exported JSON file.', 'wpseed' ); ?></p>
+            <div class="evolvewp-core-import-section">
+                <h3><?php esc_html_e( 'Import Settings', 'evolvewp-core' ); ?></h3>
+                <p><?php esc_html_e( 'Import settings from a previously exported JSON file.', 'evolvewp-core' ); ?></p>
                 
                 <div class="notice notice-warning inline">
                     <p>
-                        <strong><?php esc_html_e( 'Warning:', 'wpseed' ); ?></strong>
-                        <?php esc_html_e( 'Importing will overwrite your current settings. Make sure to export your current settings first as a backup.', 'wpseed' ); ?>
+                        <strong><?php esc_html_e( 'Warning:', 'evolvewp-core' ); ?></strong>
+                        <?php esc_html_e( 'Importing will overwrite your current settings. Make sure to export your current settings first as a backup.', 'evolvewp-core' ); ?>
                     </p>
                 </div>
 
                 <form method="post" enctype="multipart/form-data">
-                    <?php wp_nonce_field( 'wpseed_import_settings' ); ?>
+                    <?php wp_nonce_field( 'evolvewp_core_import_settings' ); ?>
                     
                     <p>
                         <input type="file" name="import_file" accept=".json" required />
                     </p>
                     
-                    <button type="submit" name="wpseed_import_settings" class="button button-secondary">
+                    <button type="submit" name="evolvewp_core_import_settings" class="button button-secondary">
                         <span class="dashicons dashicons-upload" style="vertical-align: middle;"></span>
-                        <?php esc_html_e( 'Import Settings', 'wpseed' ); ?>
+                        <?php esc_html_e( 'Import Settings', 'evolvewp-core' ); ?>
                     </button>
                 </form>
             </div>
@@ -235,4 +235,4 @@ class WPSeed_Settings_Import_Export {
     }
 }
 
-WPSeed_Settings_Import_Export::init();
+EvolveWP_Core_Settings_Import_Export::init();

@@ -29,14 +29,14 @@ In your plugin's main file or configuration:
 
 ```php
 // Initialize license manager
-$license_manager = new WPSeed_License_Manager(
+$license_manager = new EvolveWP_Core_License_Manager(
     'https://your-license-server.com',  // License server URL
     'your-product-id',                   // Unique product ID
     '1.0.0'                              // Product version
 );
 
 // Initialize extension installer
-$extension_installer = new WPSeed_Extension_Installer(
+$extension_installer = new EvolveWP_Core_Extension_Installer(
     'https://your-extension-server.com'  // Extension server URL
 );
 ```
@@ -46,8 +46,8 @@ $extension_installer = new WPSeed_Extension_Installer(
 Define in your plugin constants:
 
 ```php
-define( 'WPSEED_LICENSE_SERVER', 'https://your-server.com' );
-define( 'WPSEED_PRODUCT_ID', 'wpseed-plugin' );
+define( 'EVOLVEWP_CORE_LICENSE_SERVER', 'https://your-server.com' );
+define( 'EVOLVEWP_CORE_PRODUCT_ID', 'evolvewp-core-plugin' );
 ```
 
 ## License Types
@@ -116,7 +116,7 @@ Your license server should implement these REST API endpoints:
 
 ### Activate License
 ```
-POST /wp-json/wpseed-license/v1/activate
+POST /wp-json/evolvewp-core-license/v1/activate
 ```
 
 **Parameters:**
@@ -136,12 +136,12 @@ POST /wp-json/wpseed-license/v1/activate
 
 ### Deactivate License
 ```
-POST /wp-json/wpseed-license/v1/deactivate
+POST /wp-json/evolvewp-core-license/v1/deactivate
 ```
 
 ### Check License Status
 ```
-POST /wp-json/wpseed-license/v1/check
+POST /wp-json/evolvewp-core-license/v1/check
 ```
 
 **Response:**
@@ -157,7 +157,7 @@ POST /wp-json/wpseed-license/v1/check
 
 ### Check for Updates
 ```
-POST /wp-json/wpseed-license/v1/update_check
+POST /wp-json/evolvewp-core-license/v1/update_check
 ```
 
 **Response:**
@@ -172,19 +172,19 @@ POST /wp-json/wpseed-license/v1/update_check
 
 ### Get Plugin Info
 ```
-POST /wp-json/wpseed-license/v1/plugin_info
+POST /wp-json/evolvewp-core-license/v1/plugin_info
 ```
 
 ### Get License Info
 ```
-POST /wp-json/wpseed-license/v1/info
+POST /wp-json/evolvewp-core-license/v1/info
 ```
 
 ## Extension System
 
 ### List Extensions
 ```
-GET /wp-json/wpseed-extensions/v1/list
+GET /wp-json/evolvewp-core-extensions/v1/list
 ```
 
 **Response:**
@@ -215,7 +215,7 @@ GET /wp-json/wpseed-extensions/v1/list
 
 ### Download Extension
 ```
-POST /wp-json/wpseed-extensions/v1/download
+POST /wp-json/evolvewp-core-extensions/v1/download
 ```
 
 **Parameters:**
@@ -235,10 +235,10 @@ POST /wp-json/wpseed-extensions/v1/download
 ### Check if License is Active
 
 ```php
-$license_manager = new WPSeed_License_Manager(
-    WPSEED_LICENSE_SERVER,
-    WPSEED_PRODUCT_ID,
-    WPSEED_VERSION
+$license_manager = new EvolveWP_Core_License_Manager(
+    EVOLVEWP_CORE_LICENSE_SERVER,
+    EVOLVEWP_CORE_PRODUCT_ID,
+    EVOLVEWP_CORE_VERSION
 );
 
 if ( $license_manager->is_license_active() ) {
@@ -260,7 +260,7 @@ if ( $license_info ) {
 ### Install Extension
 
 ```php
-$installer = new WPSeed_Extension_Installer( WPSEED_LICENSE_SERVER );
+$installer = new EvolveWP_Core_Extension_Installer( EVOLVEWP_CORE_LICENSE_SERVER );
 
 $result = $installer->install_extension( 'premium-feature', $license_key );
 
@@ -298,7 +298,7 @@ if ( $installer->is_extension_active( 'premium-feature' ) ) {
 All forms include nonce verification:
 
 ```php
-check_admin_referer( 'wpseed_license_action' );
+check_admin_referer( 'evolvewp_core_license_action' );
 ```
 
 ### Capability Checks
@@ -314,7 +314,7 @@ if ( ! current_user_can( 'manage_options' ) ) {
 ### Custom License Validation
 
 ```php
-add_filter( 'wpseed_license_validation', function( $is_valid, $license_key ) {
+add_filter( 'evolvewp_core_license_validation', function( $is_valid, $license_key ) {
     // Custom validation logic
     return $is_valid;
 }, 10, 2 );
@@ -323,7 +323,7 @@ add_filter( 'wpseed_license_validation', function( $is_valid, $license_key ) {
 ### Custom Update Check Interval
 
 ```php
-add_filter( 'wpseed_update_check_interval', function( $interval ) {
+add_filter( 'evolvewp_core_update_check_interval', function( $interval ) {
     return DAY_IN_SECONDS * 7; // Check weekly
 } );
 ```
@@ -331,7 +331,7 @@ add_filter( 'wpseed_update_check_interval', function( $interval ) {
 ### Modify Extension List
 
 ```php
-add_filter( 'wpseed_extensions_list', function( $extensions ) {
+add_filter( 'evolvewp_core_extensions_list', function( $extensions ) {
     // Add or modify extensions
     return $extensions;
 } );
@@ -349,7 +349,7 @@ add_filter( 'wpseed_extensions_list', function( $extensions ) {
 ### Updates Not Showing
 
 1. Verify license is active
-2. Check update check transient: `wpseed_license_check_{product_id}`
+2. Check update check transient: `evolvewp_core_license_check_{product_id}`
 3. Clear transient to force check
 4. Verify server returns correct version number
 

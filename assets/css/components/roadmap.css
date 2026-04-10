@@ -2,21 +2,21 @@
  * Roadmap component styles.
  *
  * Ported from WPVerifier's wp-verifier-tabs.css roadmap section.
- * All class prefixes use wpseed- for plugin-agnostic reuse.
+ * All class prefixes use evolvewp-core- for plugin-agnostic reuse.
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @since   3.0.0
  */
 
 /* Status grid */
-.wpseed-roadmap-status-grid {
+.evolvewp-core-roadmap-status-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 12px;
     margin-bottom: 24px;
 }
 
-.wpseed-roadmap-status-card {
+.evolvewp-core-roadmap-status-card {
     background: #fff;
     border: 1px solid #c3c4c7;
     border-radius: 4px;
@@ -25,41 +25,41 @@
     border-top: 3px solid #c3c4c7;
 }
 
-.wpseed-roadmap-status-card h3 {
+.evolvewp-core-roadmap-status-card h3 {
     margin: 0 0 4px;
     font-size: 13px;
     color: #646970;
 }
 
-.wpseed-status-title {
+.evolvewp-core-status-title {
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 8px;
 }
 
-.wpseed-status-badge {
+.evolvewp-core-status-badge {
     font-size: 12px;
     font-weight: 600;
 }
 
-.wpseed-status-completed { border-top-color: #00a32a; }
-.wpseed-status-active    { border-top-color: #2271b1; }
-.wpseed-status-pending   { border-top-color: #dba617; }
+.evolvewp-core-status-completed { border-top-color: #00a32a; }
+.evolvewp-core-status-active    { border-top-color: #2271b1; }
+.evolvewp-core-status-pending   { border-top-color: #dba617; }
 
 /* Phase accordion */
-.wpseed-roadmap-phase {
+.evolvewp-core-roadmap-phase {
     background: #fff;
     border: 1px solid #c3c4c7;
     border-radius: 4px;
     margin-bottom: 12px;
 }
 
-.wpseed-roadmap-phase-active {
+.evolvewp-core-roadmap-phase-active {
     border-color: #2271b1;
     border-width: 2px;
 }
 
-.wpseed-roadmap-phase-header {
+.evolvewp-core-roadmap-phase-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -68,27 +68,27 @@
     user-select: none;
 }
 
-.wpseed-roadmap-phase-header:hover {
+.evolvewp-core-roadmap-phase-header:hover {
     background: #f6f7f7;
 }
 
-.wpseed-roadmap-phase-header h2 {
+.evolvewp-core-roadmap-phase-header h2 {
     margin: 0;
     font-size: 15px;
     font-weight: 600;
 }
 
-.wpseed-roadmap-phase-toggle {
+.evolvewp-core-roadmap-phase-toggle {
     font-size: 14px;
     color: #646970;
 }
 
-.wpseed-roadmap-phase-content {
+.evolvewp-core-roadmap-phase-content {
     padding: 0 18px 18px;
 }
 
 /* Objective block */
-.wpseed-roadmap-objective {
+.evolvewp-core-roadmap-objective {
     background: #f0f6fc;
     border-left: 4px solid #2271b1;
     padding: 12px 16px;
@@ -97,18 +97,18 @@
 }
 
 /* Section header with priority badge */
-.wpseed-roadmap-section-header {
+.evolvewp-core-roadmap-section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
 }
 
-.wpseed-roadmap-section-header h3 {
+.evolvewp-core-roadmap-section-header h3 {
     margin: 0;
 }
 
-.wpseed-priority-badge {
+.evolvewp-core-priority-badge {
     font-size: 11px;
     font-weight: 700;
     padding: 3px 10px;
@@ -117,25 +117,25 @@
     letter-spacing: 0.5px;
 }
 
-.wpseed-priority-high   { background: #fcf0f1; color: #d63638; }
-.wpseed-priority-medium { background: #fef8ee; color: #dba617; }
-.wpseed-priority-low    { background: #edf5e6; color: #00a32a; }
+.evolvewp-core-priority-high   { background: #fcf0f1; color: #d63638; }
+.evolvewp-core-priority-medium { background: #fef8ee; color: #dba617; }
+.evolvewp-core-priority-low    { background: #edf5e6; color: #00a32a; }
 
 /* Two-column task/architecture grid */
-.wpseed-roadmap-tasks-grid {
+.evolvewp-core-roadmap-tasks-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
 @media (max-width: 960px) {
-    .wpseed-roadmap-tasks-grid {
+    .evolvewp-core-roadmap-tasks-grid {
         grid-template-columns: 1fr;
     }
 }
 
-.wpseed-roadmap-tasks-column h4,
-.wpseed-roadmap-architecture-column h4 {
+.evolvewp-core-roadmap-tasks-column h4,
+.evolvewp-core-roadmap-architecture-column h4 {
     margin: 0 0 10px;
     font-size: 13px;
     color: #1d2327;
@@ -144,7 +144,7 @@
 }
 
 /* Task checkboxes */
-.wpseed-roadmap-task {
+.evolvewp-core-roadmap-task {
     display: flex;
     align-items: flex-start;
     gap: 8px;
@@ -154,25 +154,25 @@
     border: 1px solid transparent;
 }
 
-.wpseed-roadmap-task:hover {
+.evolvewp-core-roadmap-task:hover {
     background: #f6f7f7;
     transform: translateX(3px);
     border-color: #2271b1;
 }
 
-.wpseed-roadmap-task label {
+.evolvewp-core-roadmap-task label {
     font-size: 13px;
     line-height: 1.5;
     cursor: pointer;
 }
 
-.wpseed-task-checkbox {
+.evolvewp-core-task-checkbox {
     margin-top: 3px;
     flex-shrink: 0;
 }
 
 /* Architecture column items */
-.wpseed-roadmap-arch-item {
+.evolvewp-core-roadmap-arch-item {
     background: #f6f7f7;
     border: 1px solid #e0e0e0;
     border-radius: 4px;
@@ -182,11 +182,11 @@
     transition: background 0.15s;
 }
 
-.wpseed-roadmap-arch-item:hover {
+.evolvewp-core-roadmap-arch-item:hover {
     background: #e3f2fd;
 }
 
-.wpseed-roadmap-arch-item code {
+.evolvewp-core-roadmap-arch-item code {
     font-size: 12px;
     background: #e8e8e8;
     padding: 1px 5px;
@@ -194,7 +194,7 @@
 }
 
 /* Progress bars */
-.wpseed-roadmap-summary {
+.evolvewp-core-roadmap-summary {
     background: #fff;
     border: 1px solid #c3c4c7;
     border-radius: 4px;
@@ -202,22 +202,22 @@
     margin-top: 20px;
 }
 
-.wpseed-roadmap-summary h3 {
+.evolvewp-core-roadmap-summary h3 {
     margin: 0 0 14px;
 }
 
-.wpseed-progress-item {
+.evolvewp-core-progress-item {
     margin-bottom: 14px;
 }
 
-.wpseed-progress-item label {
+.evolvewp-core-progress-item label {
     display: block;
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 4px;
 }
 
-.wpseed-progress-bar {
+.evolvewp-core-progress-bar {
     height: 10px;
     background: #e0e0e0;
     border-radius: 5px;
@@ -225,23 +225,23 @@
     margin-bottom: 3px;
 }
 
-.wpseed-progress-fill {
+.evolvewp-core-progress-fill {
     height: 100%;
     background: linear-gradient(90deg, #2271b1, #46b450);
     border-radius: 5px;
     transition: width 0.4s ease;
 }
 
-.wpseed-progress-text {
+.evolvewp-core-progress-text {
     font-size: 12px;
     color: #646970;
 }
 
 /* Intro */
-.wpseed-roadmap-intro {
+.evolvewp-core-roadmap-intro {
     margin-bottom: 20px;
 }
 
-.wpseed-roadmap-intro p {
+.evolvewp-core-roadmap-intro p {
     color: #646970;
 }

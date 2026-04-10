@@ -1,16 +1,16 @@
 <?php
 /**
- * WPSeed Style Assets Registry
+ * EvolveWP Core Style Assets Registry
  *
  * Central catalogue of all CSS files with page-based loading rules.
  * The Asset Queue reads this to enqueue only what's needed per page.
  *
  * Classifications:
  *   - 'all'                → loads on every admin page
- *   - 'wpseed_development' → loads only on the Development page
+ *   - 'evolvewp_core_development' → loads only on the Development page
  *   - specific page slug   → loads only on that page
  *
- * @package WPSeed/Assets
+ * @package EvolveWP Core/Assets
  * @version 3.1.0
  */
 
@@ -91,25 +91,25 @@ return array(
 		'api-layout' => array(
 			'path'         => 'css/layouts/api.css',
 			'purpose'      => 'API management page layout',
-			'pages'        => array( 'wpseed_api' ),
+			'pages'        => array( 'evolvewp_core_api' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'database-layout' => array(
 			'path'         => 'css/layouts/database.css',
 			'purpose'      => 'Database admin page layout',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'features-layout' => array(
 			'path'         => 'css/layouts/features.css',
 			'purpose'      => 'Feature toggle layout',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'shortcodes-layout' => array(
 			'path'         => 'css/layouts/shortcodes.css',
 			'purpose'      => 'Shortcode output layout',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 	),
@@ -287,121 +287,121 @@ return array(
 		'architecture' => array(
 			'path'         => 'css/components/architecture.css',
 			'purpose'      => 'Architecture tab styles',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'roadmap' => array(
 			'path'         => 'css/components/roadmap.css',
 			'purpose'      => 'Roadmap tab styles',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'animations' => array(
 			'path'         => 'css/components/animations.css',
 			'purpose'      => 'CSS animation showcase',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'charts' => array(
 			'path'         => 'css/components/charts.css',
 			'purpose'      => 'Chart visualisation',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'data-analysis' => array(
 			'path'         => 'css/components/data-analysis.css',
 			'purpose'      => 'Data analysis components',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'data-explorer' => array(
 			'path'         => 'css/components/data-explorer.css',
 			'purpose'      => 'Data explorer UI',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'data-filters' => array(
 			'path'         => 'css/components/data-filters.css',
 			'purpose'      => 'Data filter components',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'diagnostics' => array(
 			'path'         => 'css/components/diagnostics.css',
 			'purpose'      => 'Diagnostic panels',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'log-viewer' => array(
 			'path'         => 'css/components/log-viewer.css',
 			'purpose'      => 'Log viewer UI',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'pointers' => array(
 			'path'         => 'css/components/pointers.css',
 			'purpose'      => 'WordPress pointer styles',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'help-tooltips' => array(
 			'path'         => 'css/components/help-tooltips.css',
 			'purpose'      => 'Contextual help tooltips for development pages',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'task-details' => array(
 			'path'         => 'css/components/task-details.css',
 			'purpose'      => 'Task detail panels',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'task-items' => array(
 			'path'         => 'css/components/task-items.css',
 			'purpose'      => 'Task list items',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'task-selection' => array(
 			'path'         => 'css/components/task-selection.css',
 			'purpose'      => 'Task selection UI',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'working-notes' => array(
 			'path'         => 'css/components/working-notes.css',
 			'purpose'      => 'Working notes display',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'development-page' => array(
 			'path'         => 'css/pages/development.css',
 			'purpose'      => 'Development page base styles',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'development-assets' => array(
 			'path'         => 'css/pages/development-assets.css',
 			'purpose'      => 'Development assets tab',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'development-tasks' => array(
 			'path'         => 'css/pages/development-tasks.css',
 			'purpose'      => 'Development tasks tab',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'development-current-task' => array(
 			'path'         => 'css/pages/development-current-task.css',
 			'purpose'      => 'Current task display',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'ui-library' => array(
 			'path'         => 'css/pages/ui-library.css',
 			'purpose'      => 'UI library showcase',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 	),
@@ -415,61 +415,61 @@ return array(
 		'dashboard' => array(
 			'path'         => 'css/pages/dashboard.css',
 			'purpose'      => 'Main dashboard page',
-			'pages'        => array( 'wpseed_dashboard', 'toplevel_page_wpseed' ),
+			'pages'        => array( 'evolvewp_core_dashboard', 'toplevel_page_evolvewp-core' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'api-management' => array(
 			'path'         => 'css/pages/api-management.css',
 			'purpose'      => 'API management page',
-			'pages'        => array( 'wpseed_api' ),
+			'pages'        => array( 'evolvewp_core_api' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'settings-general' => array(
 			'path'         => 'css/pages/settings-general.css',
 			'purpose'      => 'General settings page',
-			'pages'        => array( 'wpseed_settings', 'wpseed-settings' ),
+			'pages'        => array( 'evolvewp_core_settings', 'evolvewp-core-settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'settings-database' => array(
 			'path'         => 'css/pages/settings-database.css',
 			'purpose'      => 'Database settings',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'settings-shortcodes' => array(
 			'path'         => 'css/pages/settings-shortcodes.css',
 			'purpose'      => 'Shortcode settings',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'settings-features' => array(
 			'path'         => 'css/pages/settings-tab-features.css',
 			'purpose'      => 'Feature tab settings',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'setup' => array(
 			'path'         => 'css/pages/setup.css',
 			'purpose'      => 'Setup wizard page',
-			'pages'        => array( 'wpseed_setup', 'wpseed-setup' ),
+			'pages'        => array( 'evolvewp_core_setup', 'evolvewp-core-setup' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'assets-page' => array(
 			'path'         => 'css/pages/assets.css',
 			'purpose'      => 'Assets tracker page',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'tasks-page' => array(
 			'path'         => 'css/pages/tasks.css',
 			'purpose'      => 'Tasks page',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'jquery-ui' => array(
 			'path'         => 'external',
 			'purpose'      => 'jQuery UI styles',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array(),
 			'external'     => array( 'wp-jquery-ui-dialog' ),
 		),
@@ -496,43 +496,43 @@ return array(
 		'credits' => array(
 			'path'         => 'css/credits.css',
 			'purpose'      => 'Credits tab',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'developer-checklist' => array(
 			'path'         => 'css/developer-checklist.css',
 			'purpose'      => 'Developer checklist',
-			'pages'        => array( 'wpseed_development' ),
+			'pages'        => array( 'evolvewp_core_development' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'ecosystem-installer' => array(
 			'path'         => 'css/ecosystem-installer.css',
 			'purpose'      => 'Ecosystem installer page',
-			'pages'        => array( 'wpseed_ecosystem_installer' ),
+			'pages'        => array( 'evolvewp_core_ecosystem_installer' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'license-manager' => array(
 			'path'         => 'css/license-manager.css',
 			'purpose'      => 'Licence management page',
-			'pages'        => array( 'wpseed_license' ),
+			'pages'        => array( 'evolvewp_core_license' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'notification-center' => array(
 			'path'         => 'css/notification-center.css',
 			'purpose'      => 'Notification centre',
-			'pages'        => array( 'wpseed_notifications' ),
+			'pages'        => array( 'evolvewp_core_notifications' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'settings-import-export' => array(
 			'path'         => 'css/settings-import-export.css',
 			'purpose'      => 'Settings import/export',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'settings-repeater' => array(
 			'path'         => 'css/settings-repeater.css',
 			'purpose'      => 'Repeater field styles',
-			'pages'        => array( 'wpseed_settings' ),
+			'pages'        => array( 'evolvewp_core_settings' ),
 			'dependencies' => array( 'variables' ),
 		),
 		'tooltips-root' => array(
@@ -547,10 +547,10 @@ return array(
 			'pages'        => array( 'plugins' ),
 			'dependencies' => array(),
 		),
-		'wpseed-setup' => array(
-			'path'         => 'css/wpseed-setup.css',
+		'evolvewp-core-setup' => array(
+			'path'         => 'css/evolvewp-core-setup.css',
 			'purpose'      => 'Setup wizard',
-			'pages'        => array( 'wpseed_setup', 'wpseed-setup' ),
+			'pages'        => array( 'evolvewp_core_setup', 'evolvewp-core-setup' ),
 			'dependencies' => array( 'variables' ),
 		),
 	),

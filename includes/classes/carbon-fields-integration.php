@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Carbon Fields Integration
+ * EvolveWP Core Carbon Fields Integration
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 1.2.0
  */
 
@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) exit;
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
-class WPSeed_Carbon_Fields {
+class EvolveWP_Core_Carbon_Fields {
 
     private static $instance = null;
 
@@ -33,7 +33,7 @@ class WPSeed_Carbon_Fields {
 
     public function register_fields() {
         // Hook for custom field registration
-        do_action('wpseed_carbon_fields_register');
+        do_action('evolvewp_core_carbon_fields_register');
     }
 
     /**
@@ -75,5 +75,5 @@ class WPSeed_Carbon_Fields {
 
 // Initialize only after WordPress is loaded
 add_action('init', function() {
-    WPSeed_Carbon_Fields::instance();
+    EvolveWP_Core_Carbon_Fields::instance();
 });

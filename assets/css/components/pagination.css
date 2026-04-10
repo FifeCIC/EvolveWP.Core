@@ -1,71 +1,71 @@
 /**
- * wpseed - Pagination Component Styles
+ * evolvewp-core - Pagination Component Styles
  * 
  * Styles for pagination navigation controls.
  * 
  * HTML Structure:
- * <div class="wpseed-pagination">
- *   <a href="#" class="wpseed-pagination-prev">Previous</a>
- *   <ul class="wpseed-pagination-list">
- *     <li><a href="#" class="wpseed-pagination-item active">1</a></li>
- *     <li><a href="#" class="wpseed-pagination-item">2</a></li>
+ * <div class="evolvewp-core-pagination">
+ *   <a href="#" class="evolvewp-core-pagination-prev">Previous</a>
+ *   <ul class="evolvewp-core-pagination-list">
+ *     <li><a href="#" class="evolvewp-core-pagination-item active">1</a></li>
+ *     <li><a href="#" class="evolvewp-core-pagination-item">2</a></li>
  *   </ul>
- *   <a href="#" class="wpseed-pagination-next">Next</a>
+ *   <a href="#" class="evolvewp-core-pagination-next">Next</a>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
-.wpseed-pagination {
+.evolvewp-core-pagination {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: var(--wpseed-spacing-xl) 0;
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
-.wpseed-pagination-list {
+.evolvewp-core-pagination-list {
     display: flex;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.wpseed-pagination-item {
+.evolvewp-core-pagination-item {
     display: inline-block;
     padding: 6px 12px;
     margin: 0 2px;
-    border: var(--wpseed-border-standard);
-    border-radius: var(--wpseed-border-radius);
+    border: var(--evolvewp-core-border-standard);
+    border-radius: var(--evolvewp-core-border-radius);
     text-decoration: none;
     color: #2271b1;
 }
 
-.wpseed-pagination-item:hover {
-    background-color: var(--wpseed-color-gray-50);
+.evolvewp-core-pagination-item:hover {
+    background-color: var(--evolvewp-core-color-gray-50);
     color: #135e96;
 }
 
-.wpseed-pagination-item.active {
+.evolvewp-core-pagination-item.active {
     background-color: #2271b1;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
     border-color: #2271b1;
 }
 
-.wpseed-pagination-prev,
-.wpseed-pagination-next {
+.evolvewp-core-pagination-prev,
+.evolvewp-core-pagination-next {
     padding: 6px 12px;
     text-decoration: none;
     color: #2271b1;
 }
 
-.wpseed-pagination-prev:hover,
-.wpseed-pagination-next:hover {
+.evolvewp-core-pagination-prev:hover,
+.evolvewp-core-pagination-next:hover {
     color: #135e96;
 }
 
-.wpseed-pagination-prev.disabled,
-.wpseed-pagination-next.disabled {
+.evolvewp-core-pagination-prev.disabled,
+.evolvewp-core-pagination-next.disabled {
     color: #ccc;
     cursor: not-allowed;
 }
@@ -75,7 +75,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: var(--wpseed-spacing-xl) 0;
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
 .task-pagination-list {
@@ -89,20 +89,20 @@
     display: inline-block;
     padding: 6px 12px;
     margin: 0 2px;
-    border: var(--wpseed-border-standard);
-    border-radius: var(--wpseed-border-radius);
+    border: var(--evolvewp-core-border-standard);
+    border-radius: var(--evolvewp-core-border-radius);
     text-decoration: none;
     color: #2271b1;
 }
 
 .task-pagination-item:hover {
-    background-color: var(--wpseed-color-gray-50);
+    background-color: var(--evolvewp-core-color-gray-50);
     color: #135e96;
 }
 
 .task-pagination-item.active {
     background-color: #2271b1;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
     border-color: #2271b1;
 }
 
@@ -145,13 +145,13 @@
     padding: 0 8px;
     border-radius: 4px;
     text-decoration: none;
-    color: var(--wpseed-color-text);
-    background-color: var(--wpseed-color-background-light);
+    color: var(--evolvewp-core-color-text);
+    background-color: var(--evolvewp-core-color-background-light);
 }
 
 .pagination-item.active {
-    background-color: var(--wpseed-color-primary);
-    color: var(--wpseed-color-background);
+    background-color: var(--evolvewp-core-color-primary);
+    color: var(--evolvewp-core-color-background);
 }
 
 .pagination-item.disabled {
@@ -189,7 +189,7 @@
 }
 
 .pagination-status {
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
     font-size: 0.9em;
 }
 
@@ -212,14 +212,14 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    background-color: var(--wpseed-color-background-light);
-    border: 1px solid var(--wpseed-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     cursor: pointer;
 }
 
 .pagination-button:hover {
-    background-color: var(--wpseed-color-background-hover);
+    background-color: var(--evolvewp-core-color-background-hover);
 }
 
 .pagination-button:disabled {
@@ -228,13 +228,13 @@
 }
 
 .pagination-info {
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
     font-size: 0.9em;
 }
 
 /* Infinite Scroll */
 .infinite-scroll-container {
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     padding: 15px;
 }
@@ -245,7 +245,7 @@
 
 .infinite-scroll-item {
     padding: 15px;
-    border-bottom: 1px solid var(--wpseed-color-border-light);
+    border-bottom: 1px solid var(--evolvewp-core-color-border-light);
 }
 
 .infinite-scroll-item:last-child {
@@ -263,7 +263,7 @@
     width: 20px;
     height: 20px;
     border: 2px solid rgba(0, 0, 0, 0.1);
-    border-left-color: var(--wpseed-color-primary);
+    border-left-color: var(--evolvewp-core-color-primary);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -283,22 +283,22 @@
 
 /* Pagination Showcase Container */
 .pagination-showcase {
-    background: var(--wpseed-color-white);
-    border: 2px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-lg);
-    margin-bottom: var(--wpseed-spacing-xl);
+    background: var(--evolvewp-core-color-white);
+    border: 2px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
 .pagination-showcase h4 {
-    margin: 0 0 var(--wpseed-spacing-md) 0;
-    color: var(--wpseed-color-text);
+    margin: 0 0 var(--evolvewp-core-spacing-md) 0;
+    color: var(--evolvewp-core-color-text);
     font-size: 16px;
     font-weight: 600;
 }
 
 .pagination-showcase .pagination-demo {
-    margin-bottom: var(--wpseed-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
 }
 
 .pagination-showcase .pagination-demo:last-child {
@@ -307,23 +307,23 @@
 
 /* Pagination Text Labels */
 .pagination-text {
-    color: var(--wpseed-color-text-muted);
+    color: var(--evolvewp-core-color-text-muted);
     font-size: 14px;
     font-weight: 500;
-    margin: 0 var(--wpseed-spacing-md);
+    margin: 0 var(--evolvewp-core-spacing-md);
     white-space: nowrap;
 }
 
 .pagination-text.pagination-total {
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
 .pagination-text.pagination-range {
-    background: var(--wpseed-color-bg-secondary);
+    background: var(--evolvewp-core-color-bg-secondary);
     padding: 4px 8px;
-    border-radius: var(--wpseed-border-radius-sm);
-    border: 1px solid var(--wpseed-color-border-light);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    border: 1px solid var(--evolvewp-core-color-border-light);
 }
 
 /* Pagination Ellipsis */
@@ -333,7 +333,7 @@
     justify-content: center;
     min-width: 32px;
     height: 32px;
-    color: var(--wpseed-color-text-muted);
+    color: var(--evolvewp-core-color-text-muted);
     font-weight: 500;
     cursor: default;
     user-select: none;
@@ -348,13 +348,13 @@
 .pagination-ellipsis.interactive {
     cursor: pointer;
     transition: all 0.2s ease;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
     background: transparent;
 }
 
 .pagination-ellipsis.interactive:hover {
-    background: var(--wpseed-color-bg-hover);
-    color: var(--wpseed-color-primary);
+    background: var(--evolvewp-core-color-bg-hover);
+    color: var(--evolvewp-core-color-primary);
     transform: translateY(-1px);
 }
 
@@ -363,26 +363,26 @@
     display: inline-block;
     width: 12px;
     height: 12px;
-    border: 2px solid rgba(var(--wpseed-color-primary-rgb), 0.3);
-    border-left-color: var(--wpseed-color-primary);
+    border: 2px solid rgba(var(--evolvewp-core-color-primary-rgb), 0.3);
+    border-left-color: var(--evolvewp-core-color-primary);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
 
 /* Enhanced pagination display for trading data */
 .pagination-showcase .trading-pagination {
-    background: linear-gradient(135deg, var(--wpseed-color-bg-secondary) 0%, var(--wpseed-color-white) 100%);
-    border: 1px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-md);
+    background: linear-gradient(135deg, var(--evolvewp-core-color-bg-secondary) 0%, var(--evolvewp-core-color-white) 100%);
+    border: 1px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-md);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .pagination-showcase .trading-pagination .pagination-text {
-    background: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-color-border-light);
+    background: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-color-border-light);
     padding: 6px 12px;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
@@ -391,29 +391,29 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--wpseed-color-white);
-    border: 2px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-md);
+    background: var(--evolvewp-core-color-white);
+    border: 2px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-md);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .pagination-showcase .market-data-pagination .pagination-text.data-count {
-    color: var(--wpseed-color-primary);
+    color: var(--evolvewp-core-color-primary);
     font-weight: 600;
-    background: rgba(var(--wpseed-color-primary-rgb), 0.1);
-    border-color: var(--wpseed-color-primary);
+    background: rgba(var(--evolvewp-core-color-primary-rgb), 0.1);
+    border-color: var(--evolvewp-core-color-primary);
 }
 
 /* Responsive pagination showcase */
 @media screen and (max-width: 768px) {
     .pagination-showcase {
-        padding: var(--wpseed-spacing-md);
+        padding: var(--evolvewp-core-spacing-md);
     }
     
     .pagination-showcase .market-data-pagination {
         flex-direction: column;
-        gap: var(--wpseed-spacing-sm);
+        gap: var(--evolvewp-core-spacing-sm);
         align-items: stretch;
     }
     

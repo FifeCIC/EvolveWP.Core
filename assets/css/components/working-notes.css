@@ -1,10 +1,10 @@
 /**
- * wpseed Working Notes
+ * evolvewp-core Working Notes
  *
  * Styles for working notes editor and display
  * Used in current-task page
  *
- * @package wpseed/Assets/CSS
+ * @package evolvewp-core/Assets/CSS
  * @since 1.0.5
  */
 
@@ -14,32 +14,32 @@
 
 /* Notes Showcase Container */
 .notes-showcase {
-    background: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-xl);
-    margin-bottom: var(--wpseed-spacing-xl);
+    background: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
 /* Working Notes Tags System */
 .working-notes-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-sm);
+    gap: var(--evolvewp-core-spacing-sm);
     align-items: center;
-    padding: var(--wpseed-spacing-md);
-    background: var(--wpseed-color-bg-secondary);
-    border: 1px solid var(--wpseed-color-border-light);
-    border-radius: var(--wpseed-border-radius);
-    margin-bottom: var(--wpseed-spacing-md);
+    padding: var(--evolvewp-core-spacing-md);
+    background: var(--evolvewp-core-color-bg-secondary);
+    border: 1px solid var(--evolvewp-core-color-border-light);
+    border-radius: var(--evolvewp-core-border-radius);
+    margin-bottom: var(--evolvewp-core-spacing-md);
     min-height: 44px;
 }
 
 .working-notes-tag-label {
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
     font-size: 14px;
-    margin-right: var(--wpseed-spacing-sm);
+    margin-right: var(--evolvewp-core-spacing-sm);
     white-space: nowrap;
     flex-shrink: 0;
 }
@@ -47,9 +47,9 @@
 .working-notes-tag {
     display: inline-flex;
     align-items: center;
-    gap: var(--wpseed-spacing-xs);
-    background: var(--wpseed-color-primary);
-    color: var(--wpseed-color-white);
+    gap: var(--evolvewp-core-spacing-xs);
+    background: var(--evolvewp-core-color-primary);
+    color: var(--evolvewp-core-color-white);
     padding: 6px 12px;
     border-radius: 18px;
     font-size: 13px;
@@ -59,7 +59,7 @@
 }
 
 .working-notes-tag:hover {
-    background: var(--wpseed-color-primary-dark);
+    background: var(--evolvewp-core-color-primary-dark);
     transform: translateY(-1px);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -77,7 +77,7 @@
     justify-content: center;
     width: 18px;
     height: 18px;
-    margin-left: var(--wpseed-spacing-xs);
+    margin-left: var(--evolvewp-core-spacing-xs);
 }
 
 .working-notes-tag-remove:hover {
@@ -100,63 +100,63 @@
     background: transparent;
     padding: 8px 12px;
     font-size: 14px;
-    color: var(--wpseed-color-text);
-    border-radius: var(--wpseed-border-radius);
+    color: var(--evolvewp-core-color-text);
+    border-radius: var(--evolvewp-core-border-radius);
     transition: all 0.2s ease;
 }
 
 .working-notes-tag-input:focus {
-    background: var(--wpseed-color-white);
-    box-shadow: 0 0 0 2px var(--wpseed-color-primary-light);
+    background: var(--evolvewp-core-color-white);
+    box-shadow: 0 0 0 2px var(--evolvewp-core-color-primary-light);
 }
 
 .working-notes-tag-input::placeholder {
-    color: var(--wpseed-color-text-muted);
+    color: var(--evolvewp-core-color-text-muted);
     font-style: italic;
 }
 
 /* Tag Categories for Trading Environment */
 .working-notes-tag.tag-strategy {
-    background: var(--wpseed-color-success);
+    background: var(--evolvewp-core-color-success);
 }
 
 .working-notes-tag.tag-risk {
-    background: var(--wpseed-color-warning);
+    background: var(--evolvewp-core-color-warning);
 }
 
 .working-notes-tag.tag-alert {
-    background: var(--wpseed-color-danger);
+    background: var(--evolvewp-core-color-danger);
 }
 
 .working-notes-tag.tag-market {
-    background: var(--wpseed-color-info);
+    background: var(--evolvewp-core-color-info);
 }
 
 .working-notes-tag.tag-analysis {
-    background: var(--wpseed-color-purple);
+    background: var(--evolvewp-core-color-purple);
 }
 
 /* Trading-specific enhancements */
 .working-notes-tags.trading-context {
-    background: linear-gradient(135deg, var(--wpseed-color-bg-secondary) 0%, rgba(var(--wpseed-color-primary-rgb), 0.05) 100%);
-    border-left: 4px solid var(--wpseed-color-primary);
+    background: linear-gradient(135deg, var(--evolvewp-core-color-bg-secondary) 0%, rgba(var(--evolvewp-core-color-primary-rgb), 0.05) 100%);
+    border-left: 4px solid var(--evolvewp-core-color-primary);
 }
 
 .working-notes-tags.trading-context .working-notes-tag-label::before {
     content: "📊 ";
-    margin-right: var(--wpseed-spacing-xs);
+    margin-right: var(--evolvewp-core-spacing-xs);
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
     .working-notes-tags {
-        padding: var(--wpseed-spacing-sm);
+        padding: var(--evolvewp-core-spacing-sm);
         min-height: auto;
     }
     
     .working-notes-tag-label {
         font-size: 13px;
-        margin-bottom: var(--wpseed-spacing-xs);
+        margin-bottom: var(--evolvewp-core-spacing-xs);
         width: 100%;
     }
     
@@ -174,10 +174,10 @@
 /* Notes Container */
 .working-notes-container {
     margin: 20px 0;
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     overflow: hidden;
-    background-color: var(--wpseed-color-background);
+    background-color: var(--evolvewp-core-color-background);
 }
 
 /* Notes Header */
@@ -186,13 +186,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 15px;
-    background-color: var(--wpseed-color-background-light);
-    border-bottom: 1px solid var(--wpseed-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
 }
 
 .working-notes-title {
     font-weight: 500;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
     font-size: 15px;
     margin: 0;
 }
@@ -211,7 +211,7 @@
     width: 100%;
     min-height: 200px;
     padding: 12px;
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
     font-size: 14px;
@@ -220,14 +220,14 @@
 }
 
 .working-notes-textarea:focus {
-    border-color: var(--wpseed-color-primary);
-    box-shadow: 0 0 0 1px var(--wpseed-color-primary-light);
+    border-color: var(--evolvewp-core-color-primary);
+    box-shadow: 0 0 0 1px var(--evolvewp-core-color-primary-light);
     outline: none;
 }
 
 /* Rich Text Editor */
 .working-notes-rich-editor {
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     overflow: hidden;
 }
@@ -237,8 +237,8 @@
     flex-wrap: wrap;
     gap: 5px;
     padding: 8px;
-    background-color: var(--wpseed-color-background-light);
-    border-bottom: 1px solid var(--wpseed-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
 }
 
 .editor-tool-button {
@@ -251,22 +251,22 @@
     border: none;
     border-radius: 3px;
     cursor: pointer;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
 .editor-tool-button:hover {
-    background-color: var(--wpseed-color-background-hover);
+    background-color: var(--evolvewp-core-color-background-hover);
 }
 
 .editor-tool-button.active {
-    background-color: var(--wpseed-color-primary-light);
-    color: var(--wpseed-color-primary);
+    background-color: var(--evolvewp-core-color-primary-light);
+    color: var(--evolvewp-core-color-primary);
 }
 
 .editor-tool-separator {
     width: 1px;
     height: 20px;
-    background-color: var(--wpseed-color-border);
+    background-color: var(--evolvewp-core-color-border);
     margin: 0 5px;
 }
 
@@ -279,15 +279,15 @@
 /* Notes Display */
 .working-notes-display {
     padding: 15px;
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
-    background-color: var(--wpseed-color-background-light);
+    background-color: var(--evolvewp-core-color-background-light);
     min-height: 100px;
 }
 
 .working-notes-content {
     line-height: 1.6;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
 .working-notes-content h1, 
@@ -315,7 +315,7 @@
 }
 
 .working-notes-content pre {
-    background-color: var(--wpseed-color-background);
+    background-color: var(--evolvewp-core-color-background);
     padding: 15px;
     border-radius: 3px;
     overflow-x: auto;
@@ -324,16 +324,16 @@
 }
 
 .working-notes-content code {
-    background-color: var(--wpseed-color-background);
+    background-color: var(--evolvewp-core-color-background);
     padding: 2px 5px;
     border-radius: 3px;
     font-family: monospace;
 }
 
 .working-notes-content blockquote {
-    border-left: 3px solid var(--wpseed-color-primary);
+    border-left: 3px solid var(--evolvewp-core-color-primary);
     padding-left: 15px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
     font-style: italic;
     margin-left: 0;
     margin-right: 0;
@@ -346,13 +346,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 15px;
-    background-color: var(--wpseed-color-background-light);
-    border-top: 1px solid var(--wpseed-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
+    border-top: 1px solid var(--evolvewp-core-color-border);
 }
 
 .working-notes-meta {
     font-size: 12px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
 .working-notes-buttons {

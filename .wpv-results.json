@@ -1,6 +1,6 @@
 {
     "generated_at": "2026-04-01 09:26:08",
-    "plugin": "wpseed/wpseed.php",
+    "plugin": evolvewp-core/evolvewp-core.php",
     "readiness": {
         "overall": 85,
         "errors": 1,

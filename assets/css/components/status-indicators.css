@@ -4,35 +4,35 @@
  */
 
 .status-example {
-    margin-bottom: var(--wpseed-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
 .status-badges-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-sm);
-    margin-top: var(--wpseed-spacing-xs);
+    gap: var(--evolvewp-core-spacing-sm);
+    margin-top: var(--evolvewp-core-spacing-xs);
 }
 
 /* Connection Status */
 .connection-status-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 .connection-status-item {
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
     overflow: hidden;
 }
 
 .connection-status-header {
     display: flex;
     align-items: center;
-    padding: var(--wpseed-spacing-sm);
-    background-color: var(--wpseed-color-background-light);
-    border-bottom: 1px solid var(--wpseed-border-color);
+    padding: var(--evolvewp-core-spacing-sm);
+    background-color: var(--evolvewp-core-color-background-light);
+    border-bottom: 1px solid var(--evolvewp-core-border-color);
 }
 
 .connection-status-dot {
@@ -40,61 +40,61 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    margin-right: var(--wpseed-spacing-sm);
+    margin-right: var(--evolvewp-core-spacing-sm);
 }
 
 .connection-status-connected {
-    background-color: var(--wpseed-color-success);
+    background-color: var(--evolvewp-core-color-success);
 }
 
 .connection-status-warning {
-    background-color: var(--wpseed-color-warning);
+    background-color: var(--evolvewp-core-color-warning);
 }
 
 .connection-status-error {
-    background-color: var(--wpseed-color-error);
+    background-color: var(--evolvewp-core-color-error);
 }
 
 .connection-status-label {
-    font-weight: var(--wpseed-font-weight-medium);
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
 .connection-status-details {
-    padding: var(--wpseed-spacing-sm);
+    padding: var(--evolvewp-core-spacing-sm);
 }
 
 /* Performance Indicators */
 .performance-indicators-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 .performance-card {
-    padding: var(--wpseed-spacing-md);
-    background-color: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
+    padding: var(--evolvewp-core-spacing-md);
+    background-color: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
     text-align: center;
 }
 
 .performance-value {
     font-size: 1.5em;
-    font-weight: var(--wpseed-font-weight-bold);
-    margin-bottom: var(--wpseed-spacing-xs);
+    font-weight: var(--evolvewp-core-font-weight-bold);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
 .performance-value.positive {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .performance-value.negative {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 .performance-label {
-    color: var(--wpseed-color-gray-600);
-    margin-bottom: var(--wpseed-spacing-sm);
+    color: var(--evolvewp-core-color-gray-600);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 .performance-trend {
@@ -111,15 +111,15 @@
 
 /* Activity Status */
 .activity-status-list {
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
     overflow: hidden;
 }
 
 .activity-status-item {
     display: flex;
-    padding: var(--wpseed-spacing-sm);
-    border-bottom: 1px solid var(--wpseed-border-color);
+    padding: var(--evolvewp-core-spacing-sm);
+    border-bottom: 1px solid var(--evolvewp-core-border-color);
 }
 
 .activity-status-item:last-child {
@@ -127,7 +127,7 @@
 }
 
 .activity-status-icon {
-    margin-right: var(--wpseed-spacing-sm);
+    margin-right: var(--evolvewp-core-spacing-sm);
     display: flex;
     align-items: center;
 }
@@ -137,51 +137,51 @@
 }
 
 .activity-status-title {
-    font-weight: var(--wpseed-font-weight-medium);
-    margin-bottom: var(--wpseed-spacing-xs);
+    font-weight: var(--evolvewp-core-font-weight-medium);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
 .activity-status-description {
     font-size: 0.9em;
-    margin-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
 .activity-status-time {
     font-size: 0.8em;
-    color: var(--wpseed-color-gray-500);
+    color: var(--evolvewp-core-color-gray-500);
 }
 
 .activity-success .activity-status-icon {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .activity-error .activity-status-icon {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 /* Data Freshness */
 .data-freshness-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 .data-freshness-item {
-    background-color: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-sm);
+    background-color: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-sm);
 }
 
 .data-freshness-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 .data-freshness-title {
-    font-weight: var(--wpseed-font-weight-medium);
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
 .data-freshness-indicator {
@@ -192,51 +192,51 @@
 }
 
 .data-freshness-indicator.fresh {
-    background-color: var(--wpseed-color-success);
+    background-color: var(--evolvewp-core-color-success);
 }
 
 .data-freshness-indicator.stale {
-    background-color: var(--wpseed-color-warning);
+    background-color: var(--evolvewp-core-color-warning);
 }
 
 .data-freshness-timestamp {
     font-size: 0.8em;
-    color: var(--wpseed-color-gray-600);
+    color: var(--evolvewp-core-color-gray-600);
 }
 
 /* Health Check */
 .health-check-container {
-    background-color: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-md);
+    background-color: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-md);
 }
 
 .health-check-overall {
     display: flex;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-md);
-    padding-bottom: var(--wpseed-spacing-md);
-    border-bottom: 1px solid var(--wpseed-border-color);
+    margin-bottom: var(--evolvewp-core-spacing-md);
+    padding-bottom: var(--evolvewp-core-spacing-md);
+    border-bottom: 1px solid var(--evolvewp-core-border-color);
 }
 
 .health-check-score {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-right: var(--wpseed-spacing-md);
+    margin-right: var(--evolvewp-core-spacing-md);
 }
 
 .health-score-value {
     font-size: 1.8em;
-    font-weight: var(--wpseed-font-weight-bold);
-    color: var(--wpseed-color-success);
+    font-weight: var(--evolvewp-core-font-weight-bold);
+    color: var(--evolvewp-core-color-success);
 }
 
 .health-score-label {
     font-size: 0.9em;
-    color: var(--wpseed-color-gray-600);
-    margin-top: var(--wpseed-spacing-xs);
+    color: var(--evolvewp-core-color-gray-600);
+    margin-top: var(--evolvewp-core-spacing-xs);
 }
 
 .health-check-status {
@@ -244,74 +244,74 @@
 }
 
 .health-good {
-    color: var(--wpseed-color-success);
-    font-weight: var(--wpseed-font-weight-medium);
+    color: var(--evolvewp-core-color-success);
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
 .health-check-details {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: var(--wpseed-spacing-sm);
+    gap: var(--evolvewp-core-spacing-sm);
 }
 
 .health-check-item {
     display: flex;
     align-items: center;
-    padding: var(--wpseed-spacing-sm);
-    background-color: var(--wpseed-color-background-light);
-    border-radius: var(--wpseed-border-radius);
+    padding: var(--evolvewp-core-spacing-sm);
+    background-color: var(--evolvewp-core-color-background-light);
+    border-radius: var(--evolvewp-core-border-radius);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .health-check-item:hover {
-    background-color: var(--wpseed-color-background-hover);
+    background-color: var(--evolvewp-core-color-background-hover);
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .health-check-icon {
-    margin-right: var(--wpseed-spacing-sm);
+    margin-right: var(--evolvewp-core-spacing-sm);
     font-size: 16px;
     width: 16px;
     height: 16px;
 }
 
 .health-check-icon.health-check-pass {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .health-check-icon.health-check-warning {
-    color: var(--wpseed-color-warning);
+    color: var(--evolvewp-core-color-warning);
 }
 
 .health-check-label {
-    font-weight: var(--wpseed-font-weight-medium);
-    margin-right: var(--wpseed-spacing-sm);
+    font-weight: var(--evolvewp-core-font-weight-medium);
+    margin-right: var(--evolvewp-core-spacing-sm);
     flex-grow: 1;
 }
 
 .health-check-value {
-    font-family: var(--wpseed-font-mono);
-    color: var(--wpseed-color-gray-700);
-    background-color: var(--wpseed-color-white);
+    font-family: var(--evolvewp-core-font-mono);
+    color: var(--evolvewp-core-color-gray-700);
+    background-color: var(--evolvewp-core-color-white);
     padding: 2px 6px;
     border-radius: 3px;
-    border: 1px solid var(--wpseed-color-border-light);
+    border: 1px solid var(--evolvewp-core-color-border-light);
 }
 
 /* Signal Status */
 .signals-status-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 .signal-status-card {
-    background-color: var(--wpseed-color-white);
-    border: 2px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-md);
+    background-color: var(--evolvewp-core-color-white);
+    border: 2px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-md);
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
@@ -323,7 +323,7 @@
 }
 
 .signal-bullish {
-    border-left: 4px solid var(--wpseed-color-success);
+    border-left: 4px solid var(--evolvewp-core-color-success);
 }
 
 .signal-bullish:hover {
@@ -331,7 +331,7 @@
 }
 
 .signal-bearish {
-    border-left: 4px solid var(--wpseed-color-error);
+    border-left: 4px solid var(--evolvewp-core-color-error);
 }
 
 .signal-bearish:hover {
@@ -339,7 +339,7 @@
 }
 
 .signal-neutral {
-    border-left: 4px solid var(--wpseed-color-gray-400);
+    border-left: 4px solid var(--evolvewp-core-color-gray-400);
 }
 
 .signal-neutral:hover {
@@ -350,7 +350,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: var(--wpseed-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 .signal-status-icon {
@@ -360,51 +360,51 @@
 }
 
 .signal-bullish .signal-status-icon {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .signal-bearish .signal-status-icon {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 .signal-neutral .signal-status-icon {
-    color: var(--wpseed-color-gray-500);
+    color: var(--evolvewp-core-color-gray-500);
 }
 
 .signal-status-label {
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     font-size: 16px;
-    margin-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
 .signal-status-count {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--wpseed-color-primary);
-    color: var(--wpseed-color-white);
+    background-color: var(--evolvewp-core-color-primary);
+    color: var(--evolvewp-core-color-white);
     border-radius: 50%;
     width: 24px;
     height: 24px;
     font-size: 12px;
-    font-weight: var(--wpseed-font-weight-bold);
-    margin-left: var(--wpseed-spacing-xs);
+    font-weight: var(--evolvewp-core-font-weight-bold);
+    margin-left: var(--evolvewp-core-spacing-xs);
 }
 
 .signal-bullish .signal-status-count {
-    background-color: var(--wpseed-color-success);
+    background-color: var(--evolvewp-core-color-success);
 }
 
 .signal-bearish .signal-status-count {
-    background-color: var(--wpseed-color-error);
+    background-color: var(--evolvewp-core-color-error);
 }
 
 .signal-neutral .signal-status-count {
-    background-color: var(--wpseed-color-gray-500);
+    background-color: var(--evolvewp-core-color-gray-500);
 }
 
 .signal-status-description {
-    color: var(--wpseed-color-gray-600);
+    color: var(--evolvewp-core-color-gray-600);
     font-size: 14px;
     line-height: 1.4;
 }
@@ -435,7 +435,7 @@
     .signal-status-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--wpseed-spacing-xs);
+        gap: var(--evolvewp-core-spacing-xs);
     }
     
     .signal-status-count {
@@ -446,28 +446,28 @@
 /* Real-time Animation Effects for Trading Environment */
 @keyframes pulse-success {
     0%, 100% { 
-        box-shadow: 0 0 0 0 rgba(var(--wpseed-color-success-rgb), 0.7);
+        box-shadow: 0 0 0 0 rgba(var(--evolvewp-core-color-success-rgb), 0.7);
     }
     50% { 
-        box-shadow: 0 0 0 8px rgba(var(--wpseed-color-success-rgb), 0);
+        box-shadow: 0 0 0 8px rgba(var(--evolvewp-core-color-success-rgb), 0);
     }
 }
 
 @keyframes pulse-error {
     0%, 100% { 
-        box-shadow: 0 0 0 0 rgba(var(--wpseed-color-error-rgb), 0.7);
+        box-shadow: 0 0 0 0 rgba(var(--evolvewp-core-color-error-rgb), 0.7);
     }
     50% { 
-        box-shadow: 0 0 0 8px rgba(var(--wpseed-color-error-rgb), 0);
+        box-shadow: 0 0 0 8px rgba(var(--evolvewp-core-color-error-rgb), 0);
     }
 }
 
 @keyframes pulse-warning {
     0%, 100% { 
-        box-shadow: 0 0 0 0 rgba(var(--wpseed-color-warning-rgb), 0.7);
+        box-shadow: 0 0 0 0 rgba(var(--evolvewp-core-color-warning-rgb), 0.7);
     }
     50% { 
-        box-shadow: 0 0 0 8px rgba(var(--wpseed-color-warning-rgb), 0);
+        box-shadow: 0 0 0 8px rgba(var(--evolvewp-core-color-warning-rgb), 0);
     }
 }
 
@@ -504,24 +504,24 @@
 .performance-value.positive::before {
     content: "▲";
     margin-right: 4px;
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .performance-value.negative::before {
     content: "▼";
     margin-right: 4px;
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 /* Enhanced Activity Status for Trading Events */
 .activity-status-item.activity-success {
-    border-left: 3px solid var(--wpseed-color-success);
-    background: linear-gradient(90deg, rgba(var(--wpseed-color-success-rgb), 0.05) 0%, transparent 100%);
+    border-left: 3px solid var(--evolvewp-core-color-success);
+    background: linear-gradient(90deg, rgba(var(--evolvewp-core-color-success-rgb), 0.05) 0%, transparent 100%);
 }
 
 .activity-status-item.activity-error {
-    border-left: 3px solid var(--wpseed-color-error);
-    background: linear-gradient(90deg, rgba(var(--wpseed-color-error-rgb), 0.05) 0%, transparent 100%);
+    border-left: 3px solid var(--evolvewp-core-color-error);
+    background: linear-gradient(90deg, rgba(var(--evolvewp-core-color-error-rgb), 0.05) 0%, transparent 100%);
 }
 
 /* Enhanced hover effects for interactive elements */
@@ -529,10 +529,10 @@
 .activity-status-item:hover,
 .data-freshness-item:hover {
     cursor: pointer;
-    border-color: var(--wpseed-color-primary);
+    border-color: var(--evolvewp-core-color-primary);
 }
 
-.status-badges-row .wpseed-badge:hover {
+.status-badges-row .evolvewp-core-badge:hover {
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
@@ -542,8 +542,8 @@
     .signal-status-card,
     .performance-card,
     .health-check-container {
-        background-color: var(--wpseed-color-dark-bg, #1a1a1a);
-        border-color: var(--wpseed-color-dark-border, #333);
-        color: var(--wpseed-color-dark-text, #e0e0e0);
+        background-color: var(--evolvewp-core-color-dark-bg, #1a1a1a);
+        border-color: var(--evolvewp-core-color-dark-border, #333);
+        color: var(--evolvewp-core-color-dark-text, #e0e0e0);
     }
 }

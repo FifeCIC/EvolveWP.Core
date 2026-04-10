@@ -1,127 +1,127 @@
 /**
- * wpseed - API Layout Styles
+ * evolvewp-core - API Layout Styles
  * 
  * Layout structures for API pages.
  * 
- * @package wpseed/CSS/Layouts
+ * @package evolvewp-core/CSS/Layouts
  * @since 1.0.0
  */
 
 /* API Configuration Content */
-.wpseed-api-configuration-content {
-    padding: var(--wpseed-spacing-lg);
+.evolvewp-core-api-configuration-content {
+    padding: var(--evolvewp-core-spacing-lg);
 }
 
 /* API Details and Sidebar Layout */
-.wpseed-api-details {
+.evolvewp-core-api-details {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-xl);
-    margin-bottom: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-api-main-content {
+.evolvewp-core-api-main-content {
     flex: 1;
     min-width: 500px;
 }
 
-.wpseed-api-sidebar {
+.evolvewp-core-api-sidebar {
     width: 300px;
 }
 
 /* API Capabilities */
-.wpseed-api-capabilities {
-    padding: var(--wpseed-spacing-lg);
+.evolvewp-core-api-capabilities {
+    padding: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-capability-item {
+.evolvewp-core-capability-item {
     display: flex;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-capability-item .dashicons {
-    margin-right: var(--wpseed-spacing-md);
+.evolvewp-core-capability-item .dashicons {
+    margin-right: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-capability-item.available .dashicons-yes {
+.evolvewp-core-capability-item.available .dashicons-yes {
     color: #46b450;
 }
 
-.wpseed-capability-item.unavailable .dashicons-no {
+.evolvewp-core-capability-item.unavailable .dashicons-no {
     color: #dc3232;
 }
 
-.wpseed-capability-text {
+.evolvewp-core-capability-text {
     flex: 1;
 }
 
-.wpseed-premium-badge {
+.evolvewp-core-premium-badge {
     display: inline-block;
     background: #f18200;
     color: white;
     font-size: 10px;
     padding: 2px 5px;
     border-radius: 3px;
-    margin-left: var(--wpseed-spacing-xs);
+    margin-left: var(--evolvewp-core-spacing-xs);
 }
 
 /* Endpoints List */
-.wpseed-endpoints-list {
-    padding: var(--wpseed-spacing-lg);
+.evolvewp-core-endpoints-list {
+    padding: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-endpoint-item {
-    margin-bottom: var(--wpseed-spacing-lg);
-    padding-bottom: var(--wpseed-spacing-lg);
-    border-bottom: 1px solid var(--wpseed-color-gray-200);
+.evolvewp-core-endpoint-item {
+    margin-bottom: var(--evolvewp-core-spacing-lg);
+    padding-bottom: var(--evolvewp-core-spacing-lg);
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-200);
 }
 
-.wpseed-endpoint-item:last-child {
+.evolvewp-core-endpoint-item:last-child {
     border-bottom: none;
 }
 
-.wpseed-endpoint-name {
-    font-weight: var(--wpseed-font-weight-semibold);
-    margin-bottom: var(--wpseed-spacing-xs);
+.evolvewp-core-endpoint-name {
+    font-weight: var(--evolvewp-core-font-weight-semibold);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-endpoint-function {
-    margin-bottom: var(--wpseed-spacing-xs);
+.evolvewp-core-endpoint-function {
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-endpoint-function code {
+.evolvewp-core-endpoint-function code {
     background: #f8f8f8;
     padding: 3px 5px;
     font-size: 12px;
 }
 
-.wpseed-endpoint-view-all {
-    margin-top: var(--wpseed-spacing-lg);
+.evolvewp-core-endpoint-view-all {
+    margin-top: var(--evolvewp-core-spacing-lg);
     text-align: center;
 }
 
-/* wpseed API Settings */
-.wpseed-api-settings-container {
+/* evolvewp-core API Settings */
+.evolvewp-core-api-settings-container {
     margin-top: 30px;
-    padding: var(--wpseed-spacing-xl);
+    padding: var(--evolvewp-core-spacing-xl);
 }
 
 /* API Credentials Testing */
-.wpseed-api-test-credentials {
-    margin-top: var(--wpseed-spacing-lg);
-    margin-bottom: var(--wpseed-spacing-lg);
+.evolvewp-core-api-test-credentials {
+    margin-top: var(--evolvewp-core-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-test-credentials-buttons {
+.evolvewp-core-test-credentials-buttons {
     display: flex;
     flex-direction: row;
-    gap: var(--wpseed-spacing-md);
-    margin-bottom: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
 /* Animation for tool sections */
-.wpseed-tool-section {
+.evolvewp-core-tool-section {
     animation: fadeEffect 0.5s;
 }
 
@@ -130,7 +130,7 @@
     to {opacity: 1;}
 }
 
-.wpseed-loading-spinner {
+.evolvewp-core-loading-spinner {
     animation: spin 1.5s linear infinite;
 }
 

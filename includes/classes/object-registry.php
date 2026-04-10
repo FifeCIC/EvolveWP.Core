@@ -4,12 +4,12 @@
  * 
  * Provides object access throughout WordPress without using globals
  * 
- * @package WPSeed
+ * @package EvolveWP Core
  */
 
 defined( 'ABSPATH' ) || die;
 
-class WPSeed_Object_Registry {
+class EvolveWP_Core_Object_Registry {
 
     private static $storage = array();
 

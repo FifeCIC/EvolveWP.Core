@@ -1,12 +1,12 @@
 <?php
 /**
- * WPSeed - Toolbars Class by Ryan Bayne
+ * EvolveWP Core - Toolbars Class by Ryan Bayne
  *
  * Add menus to the admin toolbar, front and backend.  
  *
  * @author   Ryan Bayne
  * @category Admin
- * @package  WPSeed/Toolbars
+ * @package  EvolveWP Core/Toolbars
  * @since    1.0.0
  */
  
@@ -14,9 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }  
 
-if( !class_exists( 'WPSeed_Toolbars' ) ) :
+if( !class_exists( 'EvolveWP_Core_Toolbars' ) ) :
 
-class WPSeed_Toolbars {
+class EvolveWP_Core_Toolbars {
     
     public function __construct() {
         add_action( 'wp_before_admin_bar_render', array( $this, 'admin_only_toolbars' ) );                
@@ -27,10 +27,10 @@ class WPSeed_Toolbars {
         
         // Even administrators need protected from the power of some tools
         if( !current_user_can( 'seniordeveloper' ) ) return;
-        include_once( 'class.wpseed-toolbar-developers.php' );
+        include_once( 'class.evolvewp-core-toolbar-developers.php' );
     } 
 }
 
 endif;
 
-return new WPSeed_Toolbars();
+return new EvolveWP_Core_Toolbars();

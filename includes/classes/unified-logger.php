@@ -1,15 +1,15 @@
 <?php
 /**
- * WPSeed Unified Logger
+ * EvolveWP Core Unified Logger
  * Enhanced logging with loop counting and streamlined traces
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 2.0.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Unified_Logger {
+class EvolveWP_Core_Unified_Logger {
     
     private static $instance = null;
     private $logs = array();
@@ -59,7 +59,7 @@ class WPSeed_Unified_Logger {
      * @return void
      */
     public function trace( $type, $message, $data = array() ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! evolvewp_core_is_developer_mode() ) {
             return;
         }
 
@@ -236,7 +236,7 @@ class WPSeed_Unified_Logger {
      * @return void
      */
     private function output_trace( $log_entry ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! evolvewp_core_is_developer_mode() ) {
             return;
         }
 
@@ -261,7 +261,7 @@ class WPSeed_Unified_Logger {
         }
 
         // write_log() handles the WP_DEBUG / WP_DEBUG_LOG gate — no error_log() used.
-        $this->write_log( 'WPSeed_Trace: ' . $output );
+        $this->write_log( 'EvolveWP_Core_Trace: ' . $output );
     }
     
     /**
@@ -274,7 +274,7 @@ class WPSeed_Unified_Logger {
     public function end_context( $summary = array() ) {
         $this->trace( 'CONTEXT_END', "Ending {$this->current_context}", $summary );
 
-        if ( wpseed_is_developer_mode() ) {
+        if ( evolvewp_core_is_developer_mode() ) {
             $this->output_summary();
         }
 
@@ -294,7 +294,7 @@ class WPSeed_Unified_Logger {
         $total_logs = count( $this->logs );
         $duration   = ( microtime( true ) - $this->start_time ) * 1000;
 
-        $this->write_log( "WPSeed_Summary: Context '{$this->current_context}' - {$total_logs} logs in " . number_format( $duration, 2 ) . 'ms' );
+        $this->write_log( "EvolveWP_Core_Summary: Context '{$this->current_context}' - {$total_logs} logs in " . number_format( $duration, 2 ) . 'ms' );
 
         // Tally entries by type so the summary shows which trace types fired most.
         $type_counts = array();
@@ -307,13 +307,13 @@ class WPSeed_Unified_Logger {
         }
 
         foreach ( $type_counts as $type => $count ) {
-            $this->write_log( "WPSeed_Summary: {$type}: {$count}" );
+            $this->write_log( "EvolveWP_Core_Summary: {$type}: {$count}" );
         }
 
         // Include loop iteration counts so runaway loops are visible in the summary.
         $loop_summary = $this->get_loop_summary();
         if ( ! empty( $loop_summary ) ) {
-            $this->write_log( 'WPSeed_Summary: Loops: ' . wp_json_encode( $loop_summary ) );
+            $this->write_log( 'EvolveWP_Core_Summary: Loops: ' . wp_json_encode( $loop_summary ) );
         }
     }
     
@@ -340,18 +340,18 @@ class WPSeed_Unified_Logger {
 }
 
 // JavaScript logging helper
-function wpseed_js_log_helper() {
-    if (!wpseed_is_developer_mode()) return;
+function evolvewp_core_js_log_helper() {
+    if (!evolvewp_core_is_developer_mode()) return;
     ?>
     <script>
-    window.WPSeedLogger = {
+    window.EvolveWPCoreLogger = {
         context: '',
         loopCounters: {},
         
         startContext: function(context) {
             this.context = context;
             this.loopCounters = {};
-            console.log(`WPSeed_JS: CONTEXT_START - ${context}`);
+            console.log(`EvolveWP_Core_JS: CONTEXT_START - ${context}`);
         },
         
         trace: function(type, message, data = {}) {
@@ -363,7 +363,7 @@ function wpseed_js_log_helper() {
             }
             this.loopCounters[logKey]++;
             
-            const output = `WPSeed_JS: [${type}] ${this.context} (+${timestamp.toFixed(2)}ms): ${message}`;
+            const output = `EvolveWP_Core_JS: [${type}] ${this.context} (+${timestamp.toFixed(2)}ms): ${message}`;
             
             if (this.loopCounters[logKey] > 1) {
                 console.log(`${output} (×${this.loopCounters[logKey]})`);
@@ -372,7 +372,7 @@ function wpseed_js_log_helper() {
             }
             
             if (Object.keys(data).length > 0) {
-                console.log('WPSeed_JS_Data:', data);
+                console.log('EvolveWP_Core_JS_Data:', data);
             }
         },
         
@@ -412,7 +412,7 @@ function wpseed_js_log_helper() {
             });
             
             if (Object.keys(loopSummary).length > 0) {
-                console.log('WPSeed_JS_Summary: Loops:', loopSummary);
+                console.log('EvolveWP_Core_JS_Summary: Loops:', loopSummary);
             }
             
             this.context = '';
@@ -423,13 +423,13 @@ function wpseed_js_log_helper() {
 }
 
 // Initialize
-add_action('admin_footer', 'wpseed_js_log_helper');
+add_action('admin_footer', 'evolvewp_core_js_log_helper');
 
 // Global helper functions
-function wpseed_log() {
-    return WPSeed_Unified_Logger::instance();
+function evolvewp_core_log() {
+    return EvolveWP_Core_Unified_Logger::instance();
 }
 
-function wpseed_trace($type, $message, $data = array()) {
-    WPSeed_Unified_Logger::instance()->trace($type, $message, $data);
+function evolvewp_core_trace($type, $message, $data = array()) {
+    EvolveWP_Core_Unified_Logger::instance()->trace($type, $message, $data);
 }

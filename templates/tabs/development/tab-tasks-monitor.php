@@ -1,22 +1,22 @@
 <?php
 /**
- * WPSeed Development - Tasks Monitor
+ * EvolveWP Core Development - Tasks Monitor
  *
- * @package WPSeed/Admin/Development
+ * @package EvolveWP Core/Admin/Development
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Admin_Development_Tasks_Monitor {
+class EvolveWP_Core_Admin_Development_Tasks_Monitor {
     
     public static function output() {
         if (!function_exists('as_get_scheduled_actions')) {
-            echo '<div class="notice notice-warning"><p>' . esc_html__('Action Scheduler library not loaded.', 'wpseed') . '</p></div>';;
+            echo '<div class="notice notice-warning"><p>' . esc_html__('Action Scheduler library not loaded.', 'evolvewp-core') . '</p></div>';;
             return;
         }
 
-        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'] ?? '')), 'wpseed_tasks_filter')) {
+        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'] ?? '')), 'evolvewp_core_tasks_filter')) {
             $status = 'pending';
             $group = '';
         } else {
@@ -25,7 +25,7 @@ class WPSeed_Admin_Development_Tasks_Monitor {
         }
         
         ?>
-        <div class="wpseed-tasks-monitor">
+        <div class="evolvewp-core-tasks-monitor">
             
             <?php self::output_filters($status, $group); ?>
             
@@ -39,20 +39,20 @@ class WPSeed_Admin_Development_Tasks_Monitor {
     
     private static function output_filters($current_status, $current_group) {
         $statuses = array(
-            'pending' => __('Pending', 'wpseed'),
-            'in-progress' => __('In Progress', 'wpseed'),
-            'complete' => __('Complete', 'wpseed'),
-            'failed' => __('Failed', 'wpseed'),
-            'canceled' => __('Canceled', 'wpseed'),
+            'pending' => __('Pending', 'evolvewp-core'),
+            'in-progress' => __('In Progress', 'evolvewp-core'),
+            'complete' => __('Complete', 'evolvewp-core'),
+            'failed' => __('Failed', 'evolvewp-core'),
+            'canceled' => __('Canceled', 'evolvewp-core'),
         );
         
         ?>
-        <div class="wpseed-tasks-filters" style="margin: 20px 0; padding: 15px; background: #fff; border: 1px solid #ccd0d4;">
-            <h3><?php esc_html_e('Filter Tasks', 'wpseed'); ?></h3>
+        <div class="evolvewp-core-tasks-filters" style="margin: 20px 0; padding: 15px; background: #fff; border: 1px solid #ccd0d4;">
+            <h3><?php esc_html_e('Filter Tasks', 'evolvewp-core'); ?></h3>
             
             <div style="display: flex; gap: 20px; align-items: center;">
                 <div>
-                    <label><strong><?php esc_html_e('Status:', 'wpseed'); ?></strong></label>
+                    <label><strong><?php esc_html_e('Status:', 'evolvewp-core'); ?></strong></label>
                     <select id="task-status-filter" style="margin-left: 10px;">
                         <?php foreach ($statuses as $value => $label) : ?>
                             <option value="<?php echo esc_attr($value); ?>" <?php selected($current_status, $value); ?>>
@@ -63,23 +63,23 @@ class WPSeed_Admin_Development_Tasks_Monitor {
                 </div>
                 
                 <div>
-                    <label><strong><?php esc_html_e('Group:', 'wpseed'); ?></strong></label>
+                    <label><strong><?php esc_html_e('Group:', 'evolvewp-core'); ?></strong></label>
                     <input type="text" id="task-group-filter" value="<?php echo esc_attr($current_group); ?>" 
-                           placeholder="<?php esc_attr_e('All groups', 'wpseed'); ?>" style="margin-left: 10px;">
+                           placeholder="<?php esc_attr_e('All groups', 'evolvewp-core'); ?>" style="margin-left: 10px;">
                 </div>
                 
-                <button type="button" class="button button-primary" onclick="wpseedFilterTasks()">
-                    <?php esc_html_e('Apply Filters', 'wpseed'); ?>
+                <button type="button" class="button button-primary" onclick=evolvewp-coreFilterTasks()">
+                    <?php esc_html_e('Apply Filters', 'evolvewp-core'); ?>
                 </button>
                 
-                <button type="button" class="button" onclick="wpseedResetFilters()">
-                    <?php esc_html_e('Reset', 'wpseed'); ?>
+                <button type="button" class="button" onclick=evolvewp-coreResetFilters()">
+                    <?php esc_html_e('Reset', 'evolvewp-core'); ?>
                 </button>
             </div>
         </div>
         
         <script>
-        function wpseedFilterTasks() {
+        function evolvewp-coreFilterTasks() {
             var status = document.getElementById('task-status-filter').value;
             var group = document.getElementById('task-group-filter').value;
             var url = new URL(window.location.href);
@@ -92,7 +92,7 @@ class WPSeed_Admin_Development_Tasks_Monitor {
             window.location.href = url.toString();
         }
         
-        function wpseedResetFilters() {
+        function evolvewp-coreResetFilters() {
             var url = new URL(window.location.href);
             url.searchParams.delete('status');
             url.searchParams.delete('group');
@@ -111,26 +111,26 @@ class WPSeed_Admin_Development_Tasks_Monitor {
         );
         
         ?>
-        <div class="wpseed-tasks-stats" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0;">
+        <div class="evolvewp-core-tasks-stats" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0;">
             
             <div style="background: #fff; padding: 20px; border-left: 4px solid #2271b1; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                 <div style="font-size: 32px; font-weight: bold; color: #2271b1;"><?php echo number_format($stats['pending']); ?></div>
-                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Pending', 'wpseed'); ?></div>
+                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Pending', 'evolvewp-core'); ?></div>
             </div>
             
             <div style="background: #fff; padding: 20px; border-left: 4px solid #f0b849; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                 <div style="font-size: 32px; font-weight: bold; color: #f0b849;"><?php echo number_format($stats['in-progress']); ?></div>
-                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('In Progress', 'wpseed'); ?></div>
+                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('In Progress', 'evolvewp-core'); ?></div>
             </div>
             
             <div style="background: #fff; padding: 20px; border-left: 4px solid #00a32a; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                 <div style="font-size: 32px; font-weight: bold; color: #00a32a;"><?php echo number_format($stats['complete']); ?></div>
-                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Complete', 'wpseed'); ?></div>
+                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Complete', 'evolvewp-core'); ?></div>
             </div>
             
             <div style="background: #fff; padding: 20px; border-left: 4px solid #d63638; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                 <div style="font-size: 32px; font-weight: bold; color: #d63638;"><?php echo number_format($stats['failed']); ?></div>
-                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Failed', 'wpseed'); ?></div>
+                <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Failed', 'evolvewp-core'); ?></div>
             </div>
             
         </div>
@@ -150,23 +150,23 @@ class WPSeed_Admin_Development_Tasks_Monitor {
         $actions = as_get_scheduled_actions($args, 'OBJECT');
         
         ?>
-        <div class="wpseed-tasks-table" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4;">
+        <div class="evolvewp-core-tasks-table" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4;">
             <h3><?php
             /* translators: %s: Task status */
-            printf(esc_html__('Tasks (%s)', 'wpseed'), esc_html(ucfirst($status))); ?></h3>
+            printf(esc_html__('Tasks (%s)', 'evolvewp-core'), esc_html(ucfirst($status))); ?></h3>
             
             <?php if (empty($actions)) : ?>
-                <p><?php esc_html_e('No tasks found.', 'wpseed'); ?></p>
+                <p><?php esc_html_e('No tasks found.', 'evolvewp-core'); ?></p>
             <?php else : ?>
                 <table class="wp-list-table widefat fixed striped">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Hook', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Status', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Group', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Arguments', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Scheduled', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Actions', 'wpseed'); ?></th>
+                            <th><?php esc_html_e('Hook', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Status', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Group', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Arguments', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Scheduled', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Actions', 'evolvewp-core'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -199,7 +199,7 @@ class WPSeed_Admin_Development_Tasks_Monitor {
                                 <td>
                                     <a href="<?php echo esc_url(admin_url('tools.php?page=action-scheduler&s=' . urlencode($action->get_hook()))); ?>" 
                                        class="button button-small">
-                                        <?php esc_html_e('View Details', 'wpseed'); ?>
+                                        <?php esc_html_e('View Details', 'evolvewp-core'); ?>
                                     </a>
                                 </td>
                             </tr>
@@ -209,7 +209,7 @@ class WPSeed_Admin_Development_Tasks_Monitor {
                 
                 <p style="margin-top: 15px;">
                     <a href="<?php echo esc_url(admin_url('tools.php?page=action-scheduler')); ?>" class="button button-primary">
-                        <?php esc_html_e('View All in Action Scheduler', 'wpseed'); ?>
+                        <?php esc_html_e('View All in Action Scheduler', 'evolvewp-core'); ?>
                     </a>
                 </p>
             <?php endif; ?>

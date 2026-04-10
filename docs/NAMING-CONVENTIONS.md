@@ -13,13 +13,13 @@
 
 | Type | WPSeed prefix | Example after cloning to EvolveWP.Verifier |
 |---|---|---|
-| PHP constants | `WPSEED_` | `EVOLVEWP_VERIFIER_` |
-| PHP functions | `wpseed_` | `evolvewp_verifier_` |
-| Global classes | `WPSeed_` | `EvolveWP_Verifier_` |
+| PHP constants | `EVOLVEWP_CORE_` | `EVOLVEWP_VERIFIER_` |
+| PHP functions | `evolvewp_core_` | `evolvewp_verifier_` |
+| Global classes | `EvolveWP_Core_` | `EvolveWP_Verifier_` |
 | Namespace root | `WPSeed\` | `EvolveWP\Verifier\` |
 | Text domain | `wpseed` | `evolvewp-verifier` |
-| Option prefix | `wpseed_` | `evolvewp_verifier_` |
-| Hook prefix | `wpseed_` | `evolvewp_verifier_` |
+| Option prefix | `evolvewp_core_` | `evolvewp_verifier_` |
+| Hook prefix | `evolvewp_core_` | `evolvewp_verifier_` |
 
 ---
 
@@ -40,7 +40,7 @@
 
 | Type | Convention | Example |
 |---|---|---|
-| Legacy global class | `WPSeed_Category_Name` | `WPSeed_Admin_Settings` |
+| Legacy global class | `EvolveWP_Core_Category_Name` | `EvolveWP_Core_Admin_Settings` |
 | Namespaced class | `PascalCase` (no prefix — namespace provides context) | `WPSeed\Core\Install` → class `Install` |
 | Abstract class | `Abstract_Name` or just the name with docblock noting it is abstract | `WPSeed\API\REST_Controller` |
 | Interface | `Name_Interface` | `WPSeed\Core\Logger_Interface` |
@@ -65,7 +65,7 @@ WPSeed\CLI\        → includes/CLI/         WP-CLI command classes
 `WPSeed\Core\Install` → `includes/Core/Install.php`
 `WPSeed\Ecosystem\Registry` → `includes/Ecosystem/Registry.php`
 
-**When cloning:** replace `WPSeed\\` with your namespace in both PHP files and
+**When cloning:** replace `EvolveWP\Core\\` with your namespace in both PHP files and
 in the `composer.json` autoload section.
 
 ---
@@ -86,15 +86,15 @@ in the `composer.json` autoload section.
 ## Constant Naming
 
 ```
-WPSEED_VERSION          Plugin version string
-WPSEED_PLUGIN_FILE      Absolute path to main plugin file (__FILE__)
-WPSEED_PLUGIN_DIR_PATH  Absolute path to plugin root directory (trailing slash)
-WPSEED_PLUGIN_URL       Plugin root URL (trailing slash)
-WPSEED_LOG_DIR          Absolute path to log directory
-WPSEED_DEV_MODE         Boolean — true enables developer tooling
+EVOLVEWP_CORE_VERSION          Plugin version string
+EVOLVEWP_CORE_PLUGIN_FILE      Absolute path to main plugin file (__FILE__)
+EVOLVEWP_CORE_PLUGIN_DIR_PATH  Absolute path to plugin root directory (trailing slash)
+EVOLVEWP_CORE_PLUGIN_URL       Plugin root URL (trailing slash)
+EVOLVEWP_CORE_LOG_DIR          Absolute path to log directory
+EVOLVEWP_CORE_DEV_MODE         Boolean — true enables developer tooling
 ```
 
-All constants guarded with `if ( ! defined( 'WPSEED_CONSTANT_NAME' ) )`.
+All constants guarded with `if ( ! defined( 'EVOLVEWP_CORE_CONSTANT_NAME' ) )`.
 
 ---
 
@@ -102,17 +102,17 @@ All constants guarded with `if ( ! defined( 'WPSEED_CONSTANT_NAME' ) )`.
 
 ```
 Pattern:   {prefix}_{noun}_{verb}
-Examples:  wpseed_plugin_registered
-           wpseed_ecosystem_loaded
-           wpseed_settings_saved
+Examples:  evolvewp_core_plugin_registered
+           evolvewp_core_ecosystem_loaded
+           evolvewp_core_settings_saved
 
 Filter:    {prefix}_{noun}           (returns a value)
-Examples:  wpseed_menu_location
-           wpseed_registered_plugins
+Examples:  evolvewp_core_menu_location
+           evolvewp_core_registered_plugins
 
 AJAX:      {prefix}_{action}
-Examples:  wpseed_save_settings
-           wpseed_get_status
+Examples:  evolvewp_core_save_settings
+           evolvewp_core_get_status
 ```
 
 ---
@@ -121,10 +121,10 @@ Examples:  wpseed_save_settings
 
 ```
 Pattern:   {prefix}_{setting_name}
-Examples:  wpseed_version
-           wpseed_db_version
-           wpseed_ecosystem_mode
-           wpseed_ecosystem_plugins
+Examples:  evolvewp_core_version
+           evolvewp_core_db_version
+           evolvewp_core_ecosystem_mode
+           evolvewp_core_ecosystem_plugins
 ```
 
 ---
@@ -133,9 +133,9 @@ Examples:  wpseed_version
 
 ```
 Pattern:   {prefix}_{action_description}
-Examples:  wpseed_save_settings
-           wpseed_do_update
-           wpseed_force_update
+Examples:  evolvewp_core_save_settings
+           evolvewp_core_do_update
+           evolvewp_core_force_update
 ```
 
 ---
@@ -144,9 +144,9 @@ Examples:  wpseed_save_settings
 
 ```
 Pattern:   {wpdb->prefix}{plugin_prefix}_{table_name}
-Examples:  wp_wpseed_api_calls
-           wp_wpseed_debug_logs
-           wp_wpseed_notifications
+Examples:  wp_evolvewp_core_api_calls
+           wp_evolvewp_core_debug_logs
+           wp_evolvewp_core_notifications
 ```
 
 ---
@@ -155,7 +155,7 @@ Examples:  wp_wpseed_api_calls
 
 ```
 Pattern:   {plugin-slug}-{asset-name}
-Examples:  wpseed-admin
-           wpseed-roadmap
-           wpseed-ecosystem
+Examples:  evolvewp-core-admin
+           evolvewp-core-roadmap
+           evolvewp-core-ecosystem
 ```

@@ -6,24 +6,24 @@
  *
  * Single responsibility: Add a notification bell icon to the WordPress admin
  * bar showing the unread notification count. Does NOT manage notifications
- * themselves — that is WPSeed_Notifications.
+ * themselves — that is EvolveWP_Core_Notifications.
  *
  * DEPENDS ON:
- *   - WPSeed_Notifications::get_unread_count() (not yet migrated)
+ *   - EvolveWP_Core_Notifications::get_unread_count() (not yet migrated)
  *
  * CONSUMED BY:
  *   - Hook: admin_bar_menu (priority 999)
  *   - Hook: admin_enqueue_scripts
  *
  * DATA FLOW:
- *   Input  → WPSeed_Notifications unread count
+ *   Input  → EvolveWP_Core_Notifications unread count
  *   Output → Admin bar node HTML
  *
- * @package  WPSeed\Admin
+ * @package  EvolveWP\Core\Admin
  * @since    1.0.0
  */
 
-namespace WPSeed\Admin;
+namespace EvolveWP\Core\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -59,13 +59,13 @@ class Notification_Bell {
 			return;
 		}
 
-		$unread_count = \WPSeed_Notifications::get_unread_count( get_current_user_id() );
+		$unread_count = \EvolveWP_Core_Notifications::get_unread_count( get_current_user_id() );
 
 		$wp_admin_bar->add_node( array(
-			'id'    => 'wpseed-notifications',
+			'id'    => 'evolvewp-core-notifications',
 			'title' => self::get_bell_html( $unread_count ),
-			'href'  => admin_url( 'admin.php?page=wpseed-notifications' ),
-			'meta'  => array( 'class' => 'wpseed-notification-bell' ),
+			'href'  => admin_url( 'admin.php?page=evolvewp-core-notifications' ),
+			'meta'  => array( 'class' => 'evolvewp-core-notification-bell' ),
 		) );
 	}
 
@@ -79,7 +79,7 @@ class Notification_Bell {
 	private static function get_bell_html( $count ) {
 		$html = '<span class="ab-icon dashicons dashicons-bell"></span>';
 		if ( $count > 0 ) {
-			$html .= '<span class="wpseed-notification-count">' . (int) $count . '</span>';
+			$html .= '<span class="evolvewp-core-notification-count">' . (int) $count . '</span>';
 		}
 		return $html;
 	}
@@ -92,9 +92,9 @@ class Notification_Bell {
 	 */
 	public static function enqueue_assets() {
 		wp_add_inline_style( 'admin-bar', '
-			#wp-admin-bar-wpseed-notifications .ab-icon { font-size: 20px; margin-top: 2px; }
-			.wpseed-notification-count { display: inline-block; background: #d63638; color: #fff; border-radius: 10px; padding: 2px 6px; font-size: 11px; font-weight: 600; margin-left: 5px; line-height: 1; }
-			#wp-admin-bar-wpseed-notifications:hover .ab-icon { color: #00a0d2; }
+			#wp-admin-bar-evolvewp-core-notifications .ab-icon { font-size: 20px; margin-top: 2px; }
+			.evolvewp-core-notification-count { display: inline-block; background: #d63638; color: #fff; border-radius: 10px; padding: 2px 6px; font-size: 11px; font-weight: 600; margin-left: 5px; line-height: 1; }
+			#wp-admin-bar-evolvewp-core-notifications:hover .ab-icon { color: #00a0d2; }
 		' );
 	}
 }

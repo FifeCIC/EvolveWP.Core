@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Development - Database Diagnosis Tab
+ * EvolveWP Core Development - Database Diagnosis Tab
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  * @version 2.0.0
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Admin_Development_Database {
+class EvolveWP_Core_Admin_Development_Database {
 
     /**
      * Output the database diagnosis tab.
@@ -29,55 +29,55 @@ class WPSeed_Admin_Development_Database {
     public static function output() {
         global $wpdb;
         ?>
-        <div class="wpseed-dev-section">
-            <h2><?php esc_html_e('Database Information', 'wpseed'); ?></h2>
+        <div class="evolvewp-core-dev-section">
+            <h2><?php esc_html_e('Database Information', 'evolvewp-core'); ?></h2>
             
             <table class="widefat">
                 <tbody>
                     <tr>
-                        <th><?php esc_html_e('Database Name', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Database Name', 'evolvewp-core'); ?></th>
                         <td><code><?php echo esc_html(DB_NAME); ?></code></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Database Host', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Database Host', 'evolvewp-core'); ?></th>
                         <td><code><?php echo esc_html(DB_HOST); ?></code></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Table Prefix', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Table Prefix', 'evolvewp-core'); ?></th>
                         <td><code><?php echo esc_html($wpdb->prefix); ?></code></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Database Charset', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Database Charset', 'evolvewp-core'); ?></th>
                         <td><code><?php echo esc_html(DB_CHARSET); ?></code></td>
                     </tr>
                     <tr>
-                        <th><?php esc_html_e('Database Collate', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Database Collate', 'evolvewp-core'); ?></th>
                         <td><code><?php echo esc_html(DB_COLLATE ? DB_COLLATE : 'default'); ?></code></td>
                     </tr>
                 </tbody>
             </table>
 
-            <h3><?php esc_html_e('WordPress Tables', 'wpseed'); ?></h3>
+            <h3><?php esc_html_e('WordPress Tables', 'evolvewp-core'); ?></h3>
             <?php
             // SHOW TABLES has no WP API equivalent. Cached for 5 minutes so
             // repeated renders within the same request do not re-query.
-            $tables_cache_key = 'wpseed_dev_tables_' . md5( $wpdb->prefix );
-            $tables           = wp_cache_get( $tables_cache_key, 'wpseed_dev' );
+            $tables_cache_key = 'evolvewp_core_dev_tables_' . md5( $wpdb->prefix );
+            $tables           = wp_cache_get( $tables_cache_key, 'evolvewp_core_dev' );
             if ( false === $tables ) {
                 // $wpdb->prepare() used for the dynamic prefix value.
                 $tables = $wpdb->get_results(
                     $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . '%' ),
                     ARRAY_N
                 );
-                wp_cache_set( $tables_cache_key, $tables, 'wpseed_dev', 5 * MINUTE_IN_SECONDS );
+                wp_cache_set( $tables_cache_key, $tables, 'evolvewp_core_dev', 5 * MINUTE_IN_SECONDS );
             }
             ?>
             <table class="widefat">
                 <thead>
                     <tr>
-                        <th><?php esc_html_e('Table Name', 'wpseed'); ?></th>
-                        <th><?php esc_html_e('Rows', 'wpseed'); ?></th>
-                        <th><?php esc_html_e('Size', 'wpseed'); ?></th>
+                        <th><?php esc_html_e('Table Name', 'evolvewp-core'); ?></th>
+                        <th><?php esc_html_e('Rows', 'evolvewp-core'); ?></th>
+                        <th><?php esc_html_e('Size', 'evolvewp-core'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -89,23 +89,23 @@ class WPSeed_Admin_Development_Database {
 
                         // COUNT(*) on an arbitrary table — no WP API equivalent.
                         // Cached per table name for 5 minutes.
-                        $count_cache_key = 'wpseed_dev_count_' . md5( $table_name );
-                        $row_count       = wp_cache_get( $count_cache_key, 'wpseed_dev' );
+                        $count_cache_key = 'evolvewp_core_dev_count_' . md5( $table_name );
+                        $row_count       = wp_cache_get( $count_cache_key, 'evolvewp_core_dev' );
                         if ( false === $row_count ) {
                             $row_count = $wpdb->get_var( 'SELECT COUNT(*) FROM `' . $safe_table . '`' );
-                            wp_cache_set( $count_cache_key, $row_count, 'wpseed_dev', 5 * MINUTE_IN_SECONDS );
+                            wp_cache_set( $count_cache_key, $row_count, 'evolvewp_core_dev', 5 * MINUTE_IN_SECONDS );
                         }
 
                         // SHOW TABLE STATUS has no WP API equivalent.
                         // Cached per table name for 5 minutes.
-                        $status_cache_key = 'wpseed_dev_status_' . md5( $table_name );
-                        $table_status     = wp_cache_get( $status_cache_key, 'wpseed_dev' );
+                        $status_cache_key = 'evolvewp_core_dev_status_' . md5( $table_name );
+                        $table_status     = wp_cache_get( $status_cache_key, 'evolvewp_core_dev' );
                         if ( false === $table_status ) {
                             // $wpdb->prepare() used for the dynamic table name value.
                             $table_status = $wpdb->get_row(
                                 $wpdb->prepare( 'SHOW TABLE STATUS LIKE %s', $table_name )
                             );
-                            wp_cache_set( $status_cache_key, $table_status, 'wpseed_dev', 5 * MINUTE_IN_SECONDS );
+                            wp_cache_set( $status_cache_key, $table_status, 'evolvewp_core_dev', 5 * MINUTE_IN_SECONDS );
                         }
 
                         $size = $table_status

@@ -22,7 +22,7 @@ WPSeed uses a **dual-documentation system** that separates technical reference f
 
 ### 2. Training Documentation (Database)
 **Format**: Database records  
-**Location**: `wp_wpseed_lessons` table  
+**Location**: `wp_evolvewp_core_lessons` table  
 **Audience**: End users, plugin users  
 **Version Control**: Exported via REST API
 
@@ -37,7 +37,7 @@ WPSeed uses a **dual-documentation system** that separates technical reference f
 ## Built-in Learning Center
 
 **Access**: WPSeed → Learning Center  
-**Export**: `/wp-json/wpseed/v1/education/export`
+**Export**: `/wp-json/evolvewp-core/v1/education/export`
 
 ## Website Sync
 

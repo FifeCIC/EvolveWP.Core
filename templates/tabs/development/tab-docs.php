@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Documentation Viewer
+ * EvolveWP Core Documentation Viewer
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  * @version 1.1.0
  */
 
@@ -11,12 +11,12 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * WPSeed_Admin_Development_Docs Class.
+ * EvolveWP_Core_Admin_Development_Docs Class.
  *
  * @since   1.1.0
  * @version 1.2.0
  */
-class WPSeed_Admin_Development_Docs {
+class EvolveWP_Core_Admin_Development_Docs {
     
     /**
      * Output the documentation viewer.
@@ -30,7 +30,7 @@ class WPSeed_Admin_Development_Docs {
      * @return void
      */
     public static function output() {
-        $docs_dir = WPSEED_PLUGIN_DIR_PATH . 'docs/';
+        $docs_dir = EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'docs/';
 
         // Read-only navigation parameter — selects which doc file to render.
         // Restricted to administrators; sanitize_file_name() prevents path traversal.
@@ -39,45 +39,45 @@ class WPSeed_Admin_Development_Docs {
             : 'GETTING-STARTED';
         
         ?>
-        <div class="wpseed-docs-viewer">
-            <div class="wpseed-docs-sidebar">
-                <h3><?php esc_html_e('Documentation', 'wpseed'); ?></h3>
+        <div class="evolvewp-core-docs-viewer">
+            <div class="evolvewp-core-docs-sidebar">
+                <h3><?php esc_html_e('Documentation', 'evolvewp-core'); ?></h3>
                 <?php self::render_docs_menu($docs_dir, $current_doc); ?>
             </div>
             
-            <div class="wpseed-docs-content">
+            <div class="evolvewp-core-docs-content">
                 <?php self::render_doc_content($docs_dir, $current_doc); ?>
             </div>
         </div>
         
         <style>
-            .wpseed-docs-viewer {
+            .evolvewp-core-docs-viewer {
                 display: flex;
                 gap: 20px;
                 margin-top: 20px;
             }
-            .wpseed-docs-sidebar {
+            .evolvewp-core-docs-sidebar {
                 width: 250px;
                 background: #fff;
                 padding: 20px;
                 border: 1px solid #ddd;
                 border-radius: 3px;
             }
-            .wpseed-docs-sidebar h3 {
+            .evolvewp-core-docs-sidebar h3 {
                 margin-top: 0;
                 padding-bottom: 10px;
                 border-bottom: 2px solid #0073aa;
             }
-            .wpseed-docs-sidebar ul {
+            .evolvewp-core-docs-sidebar ul {
                 list-style: none;
                 margin: 0;
                 padding: 0;
             }
-            .wpseed-docs-sidebar li {
+            .evolvewp-core-docs-sidebar li {
                 margin: 0;
                 padding: 0;
             }
-            .wpseed-docs-sidebar a {
+            .evolvewp-core-docs-sidebar a {
                 display: block;
                 padding: 8px 12px;
                 text-decoration: none;
@@ -85,15 +85,15 @@ class WPSeed_Admin_Development_Docs {
                 border-radius: 3px;
                 transition: background 0.2s;
             }
-            .wpseed-docs-sidebar a:hover {
+            .evolvewp-core-docs-sidebar a:hover {
                 background: #f0f0f0;
             }
-            .wpseed-docs-sidebar a.active {
+            .evolvewp-core-docs-sidebar a.active {
                 background: #0073aa;
                 color: #fff;
                 font-weight: 600;
             }
-            .wpseed-docs-content {
+            .evolvewp-core-docs-content {
                 flex: 1;
                 background: #fff;
                 padding: 30px;
@@ -101,47 +101,47 @@ class WPSeed_Admin_Development_Docs {
                 border-radius: 3px;
                 max-width: 900px;
             }
-            .wpseed-docs-content h1 {
+            .evolvewp-core-docs-content h1 {
                 margin-top: 0;
                 padding-bottom: 15px;
                 border-bottom: 2px solid #0073aa;
             }
-            .wpseed-docs-content h2 {
+            .evolvewp-core-docs-content h2 {
                 margin-top: 30px;
                 color: #0073aa;
             }
-            .wpseed-docs-content pre {
+            .evolvewp-core-docs-content pre {
                 background: #f5f5f5;
                 padding: 15px;
                 border-left: 3px solid #0073aa;
                 overflow-x: auto;
             }
-            .wpseed-docs-content code {
+            .evolvewp-core-docs-content code {
                 background: #f5f5f5;
                 padding: 2px 6px;
                 border-radius: 3px;
                 font-size: 0.9em;
             }
-            .wpseed-docs-content pre code {
+            .evolvewp-core-docs-content pre code {
                 background: none;
                 padding: 0;
             }
-            .wpseed-docs-content table {
+            .evolvewp-core-docs-content table {
                 width: 100%;
                 border-collapse: collapse;
                 margin: 20px 0;
             }
-            .wpseed-docs-content table th,
-            .wpseed-docs-content table td {
+            .evolvewp-core-docs-content table th,
+            .evolvewp-core-docs-content table td {
                 padding: 10px;
                 border: 1px solid #ddd;
                 text-align: left;
             }
-            .wpseed-docs-content table th {
+            .evolvewp-core-docs-content table th {
                 background: #f5f5f5;
                 font-weight: 600;
             }
-            .wpseed-docs-content blockquote {
+            .evolvewp-core-docs-content blockquote {
                 border-left: 4px solid #0073aa;
                 padding-left: 20px;
                 margin-left: 0;
@@ -157,15 +157,15 @@ class WPSeed_Admin_Development_Docs {
      */
     private static function render_docs_menu($docs_dir, $current_doc) {
         $docs = array(
-            'GETTING-STARTED' => __('Getting Started', 'wpseed'),
-            'REPEATER-FIELDS' => __('Repeater Fields', 'wpseed'),
-            'REPEATER-QUICK-REFERENCE' => __('Repeater Quick Ref', 'wpseed'),
-            'ADVANCED-FEATURES' => __('Advanced Features', 'wpseed'),
-            'INTEGRATIONS' => __('Integrations', 'wpseed'),
-            'DEVELOPER-CHECKLIST' => __('Developer Checklist', 'wpseed'),
-            'ECOSYSTEM' => __('Ecosystem', 'wpseed'),
-            'UNIFIED-FEATURE' => __('Unified Feature', 'wpseed'),
-            'DOCUMENTATION-STANDARD' => __('Doc Standards', 'wpseed'),
+            'GETTING-STARTED' => __('Getting Started', 'evolvewp-core'),
+            'REPEATER-FIELDS' => __('Repeater Fields', 'evolvewp-core'),
+            'REPEATER-QUICK-REFERENCE' => __('Repeater Quick Ref', 'evolvewp-core'),
+            'ADVANCED-FEATURES' => __('Advanced Features', 'evolvewp-core'),
+            'INTEGRATIONS' => __('Integrations', 'evolvewp-core'),
+            'DEVELOPER-CHECKLIST' => __('Developer Checklist', 'evolvewp-core'),
+            'ECOSYSTEM' => __('Ecosystem', 'evolvewp-core'),
+            'UNIFIED-FEATURE' => __('Unified Feature', 'evolvewp-core'),
+            'DOCUMENTATION-STANDARD' => __('Doc Standards', 'evolvewp-core'),
         );
         
         echo '<ul>';
@@ -192,7 +192,7 @@ class WPSeed_Admin_Development_Docs {
         $file_path = $docs_dir . $current_doc . '.md';
         
         if (!file_exists($file_path)) {
-            echo '<p>' . esc_html__('Documentation file not found.', 'wpseed') . '</p>';
+            echo '<p>' . esc_html__('Documentation file not found.', 'evolvewp-core') . '</p>';
             return;
         }
         

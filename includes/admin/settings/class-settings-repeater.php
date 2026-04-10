@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Settings Repeater Field Handler
+ * EvolveWP Core Settings Repeater Field Handler
  *
  * @author   Ryan Bayne
  * @category Admin
- * @package  WPSeed/Admin/Settings
+ * @package  EvolveWP Core/Admin/Settings
  * @version  1.1.0
  */
 
@@ -13,15 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WPSeed_Settings_Repeater Class.
+ * EvolveWP_Core_Settings_Repeater Class.
  */
-class WPSeed_Settings_Repeater {
+class EvolveWP_Core_Settings_Repeater {
 
     /**
      * Initialize repeater field functionality.
      */
     public static function init() {
-        add_action( 'wpseed_admin_field_repeater', array( __CLASS__, 'output_repeater_field' ), 10, 1 );
+        add_action( 'evolvewp_core_admin_field_repeater', array( __CLASS__, 'output_repeater_field' ), 10, 1 );
     }
 
     /**
@@ -34,17 +34,17 @@ class WPSeed_Settings_Repeater {
             return;
         }
 
-        $option_value = WPSeed_Admin_Settings::get_option( $value['id'], array() );
+        $option_value = EvolveWP_Core_Admin_Settings::get_option( $value['id'], array() );
         
         if ( ! is_array( $option_value ) ) {
             $option_value = array();
         }
 
-        $field_description = WPSeed_Admin_Settings::get_field_description( $value );
+        $field_description = EvolveWP_Core_Admin_Settings::get_field_description( $value );
         extract( $field_description );
 
         ?>
-        <tr valign="top" class="wpseed-repeater-row">
+        <tr valign="top" class="evolvewp-core-repeater-row">
             <th scope="row" class="titledesc">
                 <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?></label>
                 <?php echo wp_kses_post( $tooltip_html ); ?>
@@ -52,8 +52,8 @@ class WPSeed_Settings_Repeater {
             <td class="forminp forminp-repeater">
                 <?php echo wp_kses_post( $description ); ?>
                 
-                <div class="wpseed-repeater-container" data-field-id="<?php echo esc_attr( $value['id'] ); ?>">
-                    <div class="wpseed-repeater-items">
+                <div class="evolvewp-core-repeater-container" data-field-id="<?php echo esc_attr( $value['id'] ); ?>">
+                    <div class="evolvewp-core-repeater-items">
                         <?php
                         if ( ! empty( $option_value ) ) {
                             foreach ( $option_value as $index => $item_values ) {
@@ -63,12 +63,12 @@ class WPSeed_Settings_Repeater {
                         ?>
                     </div>
                     
-                    <button type="button" class="button wpseed-repeater-add">
-                        <?php echo esc_html( isset( $value['add_button_text'] ) ? $value['add_button_text'] : __( 'Add Item', 'wpseed' ) ); ?>
+                    <button type="button" class="button evolvewp-core-repeater-add">
+                        <?php echo esc_html( isset( $value['add_button_text'] ) ? $value['add_button_text'] : __( 'Add Item', 'evolvewp-core' ) ); ?>
                     </button>
                     
                     <!-- Template for new items -->
-                    <script type="text/template" class="wpseed-repeater-template">
+                    <script type="text/template" class="evolvewp-core-repeater-template">
                         <?php self::output_repeater_item( $value, array(), '{{INDEX}}' ); ?>
                     </script>
                 </div>
@@ -86,22 +86,22 @@ class WPSeed_Settings_Repeater {
      */
     private static function output_repeater_item( $field_config, $values, $index ) {
         ?>
-        <div class="wpseed-repeater-item" data-index="<?php echo esc_attr( $index ); ?>">
-            <div class="wpseed-repeater-item-header">
-                <span class="wpseed-repeater-handle dashicons dashicons-menu"></span>
-                <span class="wpseed-repeater-title">
-                    <?php echo esc_html( isset( $field_config['item_title'] ) ? $field_config['item_title'] : __( 'Item', 'wpseed' ) ); ?>
-                    #<span class="wpseed-repeater-number"><?php echo esc_html( is_numeric( $index ) ? $index + 1 : '' ); ?></span>
+        <div class="evolvewp-core-repeater-item" data-index="<?php echo esc_attr( $index ); ?>">
+            <div class="evolvewp-core-repeater-item-header">
+                <span class="evolvewp-core-repeater-handle dashicons dashicons-menu"></span>
+                <span class="evolvewp-core-repeater-title">
+                    <?php echo esc_html( isset( $field_config['item_title'] ) ? $field_config['item_title'] : __( 'Item', 'evolvewp-core' ) ); ?>
+                    #<span class="evolvewp-core-repeater-number"><?php echo esc_html( is_numeric( $index ) ? $index + 1 : '' ); ?></span>
                 </span>
-                <button type="button" class="button-link wpseed-repeater-toggle">
+                <button type="button" class="button-link evolvewp-core-repeater-toggle">
                     <span class="dashicons dashicons-arrow-down-alt2"></span>
                 </button>
-                <button type="button" class="button-link wpseed-repeater-remove">
+                <button type="button" class="button-link evolvewp-core-repeater-remove">
                     <span class="dashicons dashicons-trash"></span>
                 </button>
             </div>
             
-            <div class="wpseed-repeater-item-content">
+            <div class="evolvewp-core-repeater-item-content">
                 <?php
                 foreach ( $field_config['fields'] as $field ) {
                     $field_name = $field_config['id'] . '[' . $index . '][' . $field['id'] . ']';
@@ -131,7 +131,7 @@ class WPSeed_Settings_Repeater {
         $class = isset( $field['class'] ) ? $field['class'] : '';
         
         ?>
-        <div class="wpseed-repeater-field wpseed-repeater-field-<?php echo esc_attr( $type ); ?>">
+        <div class="evolvewp-core-repeater-field evolvewp-core-repeater-field-<?php echo esc_attr( $type ); ?>">
             <?php if ( $label ) : ?>
                 <label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
             <?php endif; ?>
@@ -206,4 +206,4 @@ class WPSeed_Settings_Repeater {
     }
 }
 
-WPSeed_Settings_Repeater::init();
+EvolveWP_Core_Settings_Repeater::init();

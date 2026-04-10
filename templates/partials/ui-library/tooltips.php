@@ -2,46 +2,46 @@
 /**
  * UI Library Tooltips Partial
  *
- * @package wpseed/Admin/Views/Partials
+ * @package evolvewp-core/Admin/Views/Partials
  * @version 1.0.0
  */
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Tooltips', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Contextual information displays for trading data, technical indicators, and user guidance using existing wpseed styles.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Tooltips', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Contextual information displays for trading data, technical indicators, and user guidance using existing evolvewp-core styles.', 'evolvewp-core'); ?></p>
     
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Basic Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Basic Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Basic Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="tooltip-examples">
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('This is a basic tooltip with simple information', 'wpseed'); ?>">
-                            <?php esc_html_e('Hover for basic tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('This is a basic tooltip with simple information', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Hover for basic tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-info"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger tooltip-warning" data-tooltip="<?php esc_attr_e('Warning: High volatility detected in this symbol', 'wpseed'); ?>">
-                            <?php esc_html_e('Warning tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger tooltip-warning" data-tooltip="<?php esc_attr_e('Warning: High volatility detected in this symbol', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Warning tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-warning"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger tooltip-success" data-tooltip="<?php esc_attr_e('Success: Order executed successfully', 'wpseed'); ?>">
-                            <?php esc_html_e('Success tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger tooltip-success" data-tooltip="<?php esc_attr_e('Success: Order executed successfully', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Success tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-yes-alt"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger tooltip-error" data-tooltip="<?php esc_attr_e('Error: Insufficient funds for this trade', 'wpseed'); ?>">
-                            <?php esc_html_e('Error tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger tooltip-error" data-tooltip="<?php esc_attr_e('Error: Insufficient funds for this trade', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Error tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-dismiss"></span>
                         </span>
                     </div>
@@ -51,13 +51,13 @@ defined('ABSPATH') || exit;
         
         <!-- Trading Data Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Trading Data Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Trading Data Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="trading-metrics-grid">
                     <div class="metric-card">
                         <div class="metric-header">
-                            <span class="metric-label"><?php esc_html_e('RSI', 'wpseed'); ?></span>
-                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Relative Strength Index (RSI) measures momentum. Values above 70 suggest overbought conditions, below 30 suggest oversold conditions.', 'wpseed'); ?>">
+                            <span class="metric-label"><?php esc_html_e('RSI', 'evolvewp-core'); ?></span>
+                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Relative Strength Index (RSI) measures momentum. Values above 70 suggest overbought conditions, below 30 suggest oversold conditions.', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-info-outline"></span>
                             </span>
                         </div>
@@ -66,8 +66,8 @@ defined('ABSPATH') || exit;
                     
                     <div class="metric-card">
                         <div class="metric-header">
-                            <span class="metric-label"><?php esc_html_e('MACD', 'wpseed'); ?></span>
-                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Moving Average Convergence Divergence (MACD) is a trend-following momentum indicator. Current value shows bullish momentum.', 'wpseed'); ?>">
+                            <span class="metric-label"><?php esc_html_e('MACD', 'evolvewp-core'); ?></span>
+                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Moving Average Convergence Divergence (MACD) is a trend-following momentum indicator. Current value shows bullish momentum.', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-info-outline"></span>
                             </span>
                         </div>
@@ -76,8 +76,8 @@ defined('ABSPATH') || exit;
                     
                     <div class="metric-card">
                         <div class="metric-header">
-                            <span class="metric-label"><?php esc_html_e('Beta', 'wpseed'); ?></span>
-                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Beta measures volatility relative to the market. Beta > 1 means more volatile than market, Beta < 1 means less volatile.', 'wpseed'); ?>">
+                            <span class="metric-label"><?php esc_html_e('Beta', 'evolvewp-core'); ?></span>
+                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Beta measures volatility relative to the market. Beta > 1 means more volatile than market, Beta < 1 means less volatile.', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-info-outline"></span>
                             </span>
                         </div>
@@ -89,8 +89,8 @@ defined('ABSPATH') || exit;
         
         <!-- Rich Content Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Rich Content Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Rich Content Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="symbol-list">
                     <div class="symbol-row">
                         <div class="symbol-info">
@@ -134,20 +134,20 @@ defined('ABSPATH') || exit;
                         </div>
                         <div class="tooltip-metrics">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$2.85T</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">28.5</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">45.2M</span>
                             </div>
                         </div>
                         <div class="tooltip-footer">
-                            <small><?php esc_html_e('Last updated: 2 minutes ago', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Last updated: 2 minutes ago', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                     
@@ -157,20 +157,20 @@ defined('ABSPATH') || exit;
                         </div>
                         <div class="tooltip-metrics">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$780B</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">58.3</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">125.8M</span>
                             </div>
                         </div>
                         <div class="tooltip-footer">
-                            <small><?php esc_html_e('Last updated: 1 minute ago', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Last updated: 1 minute ago', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                     
@@ -180,20 +180,20 @@ defined('ABSPATH') || exit;
                         </div>
                         <div class="tooltip-metrics">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$2.92T</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">32.1</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">28.9M</span>
                             </div>
                         </div>
                         <div class="tooltip-footer">
-                            <small><?php esc_html_e('Last updated: 3 minutes ago', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Last updated: 3 minutes ago', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                 </div>
@@ -202,26 +202,26 @@ defined('ABSPATH') || exit;
         
         <!-- Interactive Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Interactive Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Interactive Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="interactive-tooltip-examples">
                     <div class="tooltip-item">
                         <span class="interactive-tooltip-trigger" data-tooltip-content="strategy-help">
-                            <?php esc_html_e('Strategy Help', 'wpseed'); ?>
+                            <?php esc_html_e('Strategy Help', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-editor-help"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
                         <span class="interactive-tooltip-trigger" data-tooltip-content="risk-settings">
-                            <?php esc_html_e('Risk Settings', 'wpseed'); ?>
+                            <?php esc_html_e('Risk Settings', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-shield"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
                         <span class="interactive-tooltip-trigger" data-tooltip-content="api-status">
-                            <?php esc_html_e('API Status', 'wpseed'); ?>
+                            <?php esc_html_e('API Status', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-admin-plugins"></span>
                         </span>
                     </div>
@@ -231,64 +231,64 @@ defined('ABSPATH') || exit;
                 <div class="interactive-tooltip-templates" style="display: none;">
                     <div class="interactive-tooltip-content" data-content="strategy-help">
                         <div class="tooltip-header">
-                            <strong><?php esc_html_e('Strategy Configuration', 'wpseed'); ?></strong>
+                            <strong><?php esc_html_e('Strategy Configuration', 'evolvewp-core'); ?></strong>
                         </div>
                         <div class="tooltip-body">
-                            <p><?php esc_html_e('Configure your trading strategy parameters:', 'wpseed'); ?></p>
+                            <p><?php esc_html_e('Configure your trading strategy parameters:', 'evolvewp-core'); ?></p>
                             <ul>
-                                <li><?php esc_html_e('Set entry and exit conditions', 'wpseed'); ?></li>
-                                <li><?php esc_html_e('Define risk management rules', 'wpseed'); ?></li>
-                                <li><?php esc_html_e('Configure position sizing', 'wpseed'); ?></li>
+                                <li><?php esc_html_e('Set entry and exit conditions', 'evolvewp-core'); ?></li>
+                                <li><?php esc_html_e('Define risk management rules', 'evolvewp-core'); ?></li>
+                                <li><?php esc_html_e('Configure position sizing', 'evolvewp-core'); ?></li>
                             </ul>
                         </div>
                         <div class="tooltip-actions">
-                            <button class="wpseed-button wpseed-button-small wpseed-button-primary"><?php esc_html_e('Learn More', 'wpseed'); ?></button>
+                            <button class="evolvewp-core-button evolvewp-core-button-small evolvewp-core-button-primary"><?php esc_html_e('Learn More', 'evolvewp-core'); ?></button>
                         </div>
                     </div>
                     
                     <div class="interactive-tooltip-content" data-content="risk-settings">
                         <div class="tooltip-header">
-                            <strong><?php esc_html_e('Risk Management', 'wpseed'); ?></strong>
+                            <strong><?php esc_html_e('Risk Management', 'evolvewp-core'); ?></strong>
                         </div>
                         <div class="tooltip-body">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Max Risk per Trade:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Max Risk per Trade:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">2%</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Daily Loss Limit:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Daily Loss Limit:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">5%</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Position Size:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Position Size:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">Auto</span>
                             </div>
                         </div>
                         <div class="tooltip-actions">
-                            <button class="wpseed-button wpseed-button-small wpseed-button-secondary"><?php esc_html_e('Adjust', 'wpseed'); ?></button>
+                            <button class="evolvewp-core-button evolvewp-core-button-small evolvewp-core-button-secondary"><?php esc_html_e('Adjust', 'evolvewp-core'); ?></button>
                         </div>
                     </div>
                     
                     <div class="interactive-tooltip-content" data-content="api-status">
                         <div class="tooltip-header">
-                            <strong><?php esc_html_e('API Connection Status', 'wpseed'); ?></strong>
+                            <strong><?php esc_html_e('API Connection Status', 'evolvewp-core'); ?></strong>
                         </div>
                         <div class="tooltip-body">
                             <div class="api-status-list">
                                 <div class="api-status-item">
                                     <span class="status-dot status-connected"></span>
-                                    <span class="api-name"><?php esc_html_e('Alpha Vantage', 'wpseed'); ?></span>
-                                    <span class="api-status"><?php esc_html_e('Connected', 'wpseed'); ?></span>
+                                    <span class="api-name"><?php esc_html_e('Alpha Vantage', 'evolvewp-core'); ?></span>
+                                    <span class="api-status"><?php esc_html_e('Connected', 'evolvewp-core'); ?></span>
                                 </div>
                                 <div class="api-status-item">
                                     <span class="status-dot status-warning"></span>
-                                    <span class="api-name"><?php esc_html_e('Trading Platform', 'wpseed'); ?></span>
-                                    <span class="api-status"><?php esc_html_e('Limited', 'wpseed'); ?></span>
+                                    <span class="api-name"><?php esc_html_e('Trading Platform', 'evolvewp-core'); ?></span>
+                                    <span class="api-status"><?php esc_html_e('Limited', 'evolvewp-core'); ?></span>
                                 </div>
                             </div>
                         </div>
                         <div class="tooltip-actions">
-                            <button class="wpseed-button wpseed-button-small wpseed-button-primary"><?php esc_html_e('Check Status', 'wpseed'); ?></button>
+                            <button class="evolvewp-core-button evolvewp-core-button-small evolvewp-core-button-primary"><?php esc_html_e('Check Status', 'evolvewp-core'); ?></button>
                         </div>
                     </div>
                 </div>
@@ -297,28 +297,28 @@ defined('ABSPATH') || exit;
         
         <!-- Positional Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Tooltip Positioning', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Tooltip Positioning', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="positioning-demo">
                     <div class="positioning-grid">
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-top" data-tooltip="<?php esc_attr_e('Tooltip positioned above', 'wpseed'); ?>">
-                                <?php esc_html_e('Top', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-top" data-tooltip="<?php esc_attr_e('Tooltip positioned above', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Top', 'evolvewp-core'); ?>
                             </span>
                         </div>
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-right" data-tooltip="<?php esc_attr_e('Tooltip positioned to the right', 'wpseed'); ?>">
-                                <?php esc_html_e('Right', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-right" data-tooltip="<?php esc_attr_e('Tooltip positioned to the right', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Right', 'evolvewp-core'); ?>
                             </span>
                         </div>
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-bottom" data-tooltip="<?php esc_attr_e('Tooltip positioned below', 'wpseed'); ?>">
-                                <?php esc_html_e('Bottom', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-bottom" data-tooltip="<?php esc_attr_e('Tooltip positioned below', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Bottom', 'evolvewp-core'); ?>
                             </span>
                         </div>
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-left" data-tooltip="<?php esc_attr_e('Tooltip positioned to the left', 'wpseed'); ?>">
-                                <?php esc_html_e('Left', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-left" data-tooltip="<?php esc_attr_e('Tooltip positioned to the left', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Left', 'evolvewp-core'); ?>
                             </span>
                         </div>
                     </div>
@@ -328,12 +328,12 @@ defined('ABSPATH') || exit;
         
         <!-- Chart Tooltip Integration -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Chart Data Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Chart Data Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="chart-tooltip-demo">
                     <div class="mini-chart">
                         <div class="chart-header">
-                            <h5><?php esc_html_e('AAPL - 1 Day Chart', 'wpseed'); ?></h5>
+                            <h5><?php esc_html_e('AAPL - 1 Day Chart', 'evolvewp-core'); ?></h5>
                         </div>
                         <div class="chart-body">
                             <div class="chart-points">
@@ -362,11 +362,11 @@ defined('ABSPATH') || exit;
                             <div class="tooltip-time"></div>
                             <div class="tooltip-metrics">
                                 <div class="tooltip-metric">
-                                    <span class="metric-name"><?php esc_html_e('Price:', 'wpseed'); ?></span>
+                                    <span class="metric-name"><?php esc_html_e('Price:', 'evolvewp-core'); ?></span>
                                     <span class="metric-value price-value"></span>
                                 </div>
                                 <div class="tooltip-metric">
-                                    <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                    <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                     <span class="metric-value volume-value"></span>
                                 </div>
                             </div>
@@ -379,14 +379,14 @@ defined('ABSPATH') || exit;
     
     <?php
     // Add interactive demo script
-    $wpseed_tooltip_script = "
+    $evolvewp_core_tooltip_script = "
         jQuery(document).ready(function($) {
             var activeTooltip = null;
             
             // Basic tooltip functionality
             $('.tooltip-trigger').on('mouseenter', function() {
                 var tooltipText = $(this).data('tooltip');
-                var tooltip = $('<div class=\"wpseed-tooltip\">' + tooltipText + '</div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip\">' + tooltipText + '</div>');
                 $('body').append(tooltip);
                 
                 var trigger = $(this);
@@ -447,7 +447,7 @@ defined('ABSPATH') || exit;
                 var symbol = $(this).data('symbol');
                 var template = $('.rich-tooltip-content[data-template=\"' + symbol + '\"]').clone();
                 
-                var tooltip = $('<div class=\"wpseed-tooltip wpseed-rich-tooltip\"></div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip evolvewp-core-rich-tooltip\"></div>');
                 tooltip.html(template.html());
                 $('body').append(tooltip);
                 
@@ -485,9 +485,9 @@ defined('ABSPATH') || exit;
                 var template = $('.interactive-tooltip-content[data-content=\"' + contentKey + '\"]').clone();
                 
                 // Remove any existing interactive tooltips
-                $('.wpseed-interactive-tooltip').remove();
+                $('.evolvewp-core-interactive-tooltip').remove();
                 
-                var tooltip = $('<div class=\"wpseed-tooltip wpseed-interactive-tooltip\"></div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip evolvewp-core-interactive-tooltip\"></div>');
                 tooltip.html(template.html());
                 $('body').append(tooltip);
                 
@@ -527,7 +527,7 @@ defined('ABSPATH') || exit;
                 template.find('.price-value').text('$' + price);
                 template.find('.volume-value').text(volume);
                 
-                var tooltip = $('<div class=\"wpseed-tooltip wpseed-chart-tooltip\"></div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip evolvewp-core-chart-tooltip\"></div>');
                 tooltip.html(template.html());
                 $('body').append(tooltip);
                 
@@ -560,8 +560,8 @@ defined('ABSPATH') || exit;
             
             // Close interactive tooltips when clicking outside
             $(document).on('click', function(e) {
-                if (!$(e.target).closest('.wpseed-interactive-tooltip, .interactive-tooltip-trigger').length) {
-                    $('.wpseed-interactive-tooltip').fadeOut(200, function() {
+                if (!$(e.target).closest('.evolvewp-core-interactive-tooltip, .interactive-tooltip-trigger').length) {
+                    $('.evolvewp-core-interactive-tooltip').fadeOut(200, function() {
                         $(this).remove();
                     });
                 }
@@ -569,6 +569,6 @@ defined('ABSPATH') || exit;
         });
     ";
     
-    wp_add_inline_script('jquery', $wpseed_tooltip_script);
+    wp_add_inline_script('jquery', $evolvewp_core_tooltip_script);
     ?>
 </div>

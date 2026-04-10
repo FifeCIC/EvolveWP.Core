@@ -1,81 +1,81 @@
 /**
- * wpseed - Form Controls Component Styles
+ * evolvewp-core - Form Controls Component Styles
  * 
  * Special form controls beyond basic inputs.
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Radio Group */
-.wpseed-radio-group {
+.evolvewp-core-radio-group {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: var(--wpseed-spacing-md);
-    margin-top: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
 /* Weekday Checkboxes */
-.wpseed-weekday-checkboxes {
+.evolvewp-core-weekday-checkboxes {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: var(--wpseed-spacing-md);
-    margin-top: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
 /* Form Row */
-.wpseed-form-row {
+.evolvewp-core-form-row {
     display: flex;
     flex-wrap: wrap;
     margin: 0 -10px;
 }
 
-.wpseed-form-group.half {
+.evolvewp-core-form-group.half {
     flex: 0 0 calc(50% - 20px);
     margin: 0 10px;
 }
 
 /* Schedule Actions */
-.wpseed-schedule-actions {
-    margin-top: var(--wpseed-spacing-xl);
+.evolvewp-core-schedule-actions {
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
 /* Log Controls */
-.wpseed-log-controls {
+.evolvewp-core-log-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-xl);
-    padding: var(--wpseed-spacing-lg);
-    background: var(--wpseed-color-white);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
+    padding: var(--evolvewp-core-spacing-lg);
+    background: var(--evolvewp-core-color-white);
     border: 1px solid #ccd0d4;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
-.wpseed-log-filter {
+.evolvewp-core-log-filter {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 /* Trade Filters */
-.wpseed-trades-filters {
-    margin-bottom: var(--wpseed-spacing-xl);
-    padding: var(--wpseed-spacing-lg);
-    background: var(--wpseed-color-white);
+.evolvewp-core-trades-filters {
+    margin-bottom: var(--evolvewp-core-spacing-xl);
+    padding: var(--evolvewp-core-spacing-lg);
+    background: var(--evolvewp-core-color-white);
     border: 1px solid #ccd0d4;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
-.wpseed-filter-row {
+.evolvewp-core-filter-row {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--wpseed-spacing-lg);
+    gap: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-filter-group {
+.evolvewp-core-filter-group {
     flex: 1 1 auto;
     min-width: 150px;
 }

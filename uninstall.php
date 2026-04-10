@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall WPSeed.
+ * Uninstall EvolveWP Core.
  *
  * Runs once when the plugin is deleted via the WordPress Plugins screen.
  * Direct $wpdb queries are used throughout because bulk DELETE by LIKE
@@ -13,7 +13,7 @@
  *
  * @author      Ryan Bayne
  * @category    Core
- * @package     WPSeed/Uninstaller
+ * @package     EvolveWP Core/Uninstaller
  * @version     2.0.0
  */
 
@@ -33,7 +33,7 @@ global $wpdb;
 $wpdb->query(
     $wpdb->prepare(
         "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-        $wpdb->esc_like( 'wpseed_' ) . '%'
+        $wpdb->esc_like( 'evolvewp_core_' ) . '%'
     )
 );
 // Invalidate the alloptions cache so subsequent get_option() calls do not
@@ -51,13 +51,13 @@ wp_cache_delete( 'notoptions', 'options' );
 $wpdb->query(
     $wpdb->prepare(
         "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-        $wpdb->esc_like( '_transient_wpseed_' ) . '%'
+        $wpdb->esc_like( '_transient_evolvewp_core_' ) . '%'
     )
 );
 $wpdb->query(
     $wpdb->prepare(
         "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-        $wpdb->esc_like( '_transient_timeout_wpseed_' ) . '%'
+        $wpdb->esc_like( '_transient_timeout_evolvewp_core_' ) . '%'
     )
 );
 // Flush the entire object cache after transient removal to ensure no
@@ -74,7 +74,7 @@ wp_cache_flush();
 $wpdb->query(
     $wpdb->prepare(
         "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s",
-        $wpdb->esc_like( 'wpseed_' ) . '%'
+        $wpdb->esc_like( 'evolvewp_core_' ) . '%'
     )
 );
 // Flush the object cache again after user meta removal so no cached user
@@ -82,7 +82,7 @@ $wpdb->query(
 wp_cache_flush();
 
 // Remove any scheduled cron events registered by the plugin.
-wp_clear_scheduled_hook( 'wpseed_daily_cleanup' );
+wp_clear_scheduled_hook( 'evolvewp_core_daily_cleanup' );
 
 // Flush rewrite rules to remove any plugin-registered rewrite entries.
 flush_rewrite_rules();

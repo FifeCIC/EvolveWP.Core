@@ -2,7 +2,7 @@
 /**
  * Multisite Support
  *
- * @package WPSeed/Multisite
+ * @package EvolveWP Core/Multisite
  * @version 1.0.0
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Multisite {
+class EvolveWP_Core_Multisite {
     
     public function __construct() {
         if (is_multisite()) {
@@ -28,7 +28,7 @@ class WPSeed_Multisite {
         }
         
         $plugins = get_site_option('active_sitewide_plugins');
-        return isset($plugins[plugin_basename(WPSEED_PLUGIN_FILE)]);
+        return isset($plugins[plugin_basename(EVOLVEWP_CORE_PLUGIN_FILE)]);
     }
     
     public static function get_sites() {
@@ -40,4 +40,4 @@ class WPSeed_Multisite {
     }
 }
 
-return new WPSeed_Multisite();
+return new EvolveWP_Core_Multisite();

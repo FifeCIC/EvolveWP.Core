@@ -1,12 +1,12 @@
 <?php
 /**
- * WPSeed Notifications
+ * EvolveWP Core Notifications
  *
  * Uses custom database table for performance with high-volume transient notification data.
  * Custom table provides proper indexing and query optimisation that would not be possible
  * with WordPress core tables (posts/options).
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 2.0.0
  */
 
@@ -14,20 +14,20 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Notifications {
+class EvolveWP_Core_Notifications {
 
     private static $notification_types = array();
 
     public static function init() {
-        self::register_notification_type('system_alert', __('System Alerts', 'wpseed'));
-        self::register_notification_type('update_notice', __('Update Notices', 'wpseed'));
+        self::register_notification_type('system_alert', __('System Alerts', 'evolvewp-core'));
+        self::register_notification_type('update_notice', __('Update Notices', 'evolvewp-core'));
         
-        do_action('wpseed_register_notification_types');
+        do_action('evolvewp_core_register_notification_types');
         
-        add_action('wpseed_process_notifications', array(__CLASS__, 'process_pending_notifications'));
+        add_action('evolvewp_core_process_notifications', array(__CLASS__, 'process_pending_notifications'));
         
-        if (!wp_next_scheduled('wpseed_process_notifications')) {
-            wp_schedule_event(time(), 'hourly', 'wpseed_process_notifications');
+        if (!wp_next_scheduled('evolvewp_core_process_notifications')) {
+            wp_schedule_event(time(), 'hourly', 'evolvewp_core_process_notifications');
         }
     }
 
@@ -64,7 +64,7 @@ class WPSeed_Notifications {
             self::send_email_notification($notification_id, $type, $message, $args);
         }
         
-        do_action('wpseed_notification_created', $notification_id, $type, $message, $args);
+        do_action('evolvewp_core_notification_created', $notification_id, $type, $message, $args);
         
         return $notification_id;
     }
@@ -72,7 +72,7 @@ class WPSeed_Notifications {
     private static function store_notification($type, $message, $args) {
         global $wpdb;
         
-        $table_name = $wpdb->prefix . 'wpseed_notifications';
+        $table_name = $wpdb->prefix . 'evolvewp_core_notifications';
         
         self::maybe_create_tables();
         
@@ -110,14 +110,14 @@ class WPSeed_Notifications {
         }
         
         /* translators: 1: Site name, 2: Notification type label */
-        $subject = sprintf(__('[%1$s] %2$s Notification', 'wpseed'), 
+        $subject = sprintf(__('[%1$s] %2$s Notification', 'evolvewp-core'), 
             get_bloginfo('name'), 
             self::$notification_types[$type]['label']
         );
         
         /* translators: 1: User name, 2: Notification message, 3: Site name */
         $email_body = sprintf(
-            __("Hello %1\$s,\n\nYou have received a new notification:\n\n%2\$s\n\nRegards,\n%3\$s Team", 'wpseed'),
+            __("Hello %1\$s,\n\nYou have received a new notification:\n\n%2\$s\n\nRegards,\n%3\$s Team", 'evolvewp-core'),
             $user_name,
             $message,
             get_bloginfo('name')
@@ -129,7 +129,7 @@ class WPSeed_Notifications {
     /**
      * Process pending notifications by marking expired entries as read.
      *
-     * Runs on the wpseed_process_notifications cron hook (hourly). A transient
+     * Runs on the evolvewp_core_process_notifications cron hook (hourly). A transient
      * lock prevents redundant runs within the same hour. The direct UPDATE on
      * the custom table is necessary — no WordPress API equivalent exists for a
      * bulk expiry sweep across a plugin-owned table. $wpdb->prepare() is used
@@ -145,25 +145,25 @@ class WPSeed_Notifications {
         // Use a transient as a run-once lock for the current cron interval.
         // This satisfies the caching requirement alongside the direct write query
         // and prevents duplicate sweeps if the hook fires more than once per hour.
-        $lock_key = 'wpseed_notifications_sweep_lock';
-        if ( wp_cache_get( $lock_key, 'wpseed_notifications' ) ) {
+        $lock_key = 'evolvewp_core_notifications_sweep_lock';
+        if ( wp_cache_get( $lock_key, 'evolvewp_core_notifications' ) ) {
             return;
         }
 
         // Mark all expired notifications as read. Custom table — no WP API
         // equivalent for a bulk conditional UPDATE of this kind.
         $wpdb->query( $wpdb->prepare(
-            'UPDATE ' . esc_sql( $wpdb->prefix . 'wpseed_notifications' ) . ' SET is_read = 1 WHERE expires_at IS NOT NULL AND expires_at < %s',
+            'UPDATE ' . esc_sql( $wpdb->prefix . 'evolvewp_core_notifications' ) . ' SET is_read = 1 WHERE expires_at IS NOT NULL AND expires_at < %s',
             current_time( 'mysql' )
         ) );
 
         // Lock for 55 minutes so the next scheduled run (hourly) can proceed.
-        wp_cache_set( $lock_key, true, 'wpseed_notifications', 55 * MINUTE_IN_SECONDS );
+        wp_cache_set( $lock_key, true, 'evolvewp_core_notifications', 55 * MINUTE_IN_SECONDS );
 
         // Flush cached reads so the updated state is visible immediately.
-        wp_cache_flush_group( 'wpseed_notifications' );
+        wp_cache_flush_group( 'evolvewp_core_notifications' );
 
-        do_action( 'wpseed_process_scheduled_notifications' );
+        do_action( 'evolvewp_core_process_scheduled_notifications' );
     }
 
     /**
@@ -188,8 +188,8 @@ class WPSeed_Notifications {
         $args = wp_parse_args($args, $defaults);
         
         // Cache key for this query
-        $cache_key = 'wpseed_notifications_' . md5(serialize(array($user_id, $args)));
-        $notifications = wp_cache_get($cache_key, 'wpseed_notifications');
+        $cache_key = 'evolvewp_core_notifications_' . md5(serialize(array($user_id, $args)));
+        $notifications = wp_cache_get($cache_key, 'evolvewp_core_notifications');
         
         if (false === $notifications) {
             // 1. Setup the WHERE clause and its values
@@ -224,7 +224,7 @@ class WPSeed_Notifications {
             // 4. Execute with ONE prepare call.
             // esc_sql() used for table/column identifiers — %i requires WP 6.2+
             // and this plugin targets WP 4.4+.
-            $safe_table   = esc_sql( $wpdb->prefix . 'wpseed_notifications' );
+            $safe_table   = esc_sql( $wpdb->prefix . 'evolvewp_core_notifications' );
             $safe_orderby = esc_sql( $orderby );
 
             $sql = $wpdb->prepare(
@@ -241,7 +241,7 @@ class WPSeed_Notifications {
                 $notification->data = maybe_unserialize( $notification->data );
             }
             
-            wp_cache_set( $cache_key, $notifications, 'wpseed_notifications', 300 ); // 5 min cache
+            wp_cache_set( $cache_key, $notifications, 'evolvewp_core_notifications', 300 ); // 5 min cache
         }
         
         return $notifications;
@@ -250,7 +250,7 @@ class WPSeed_Notifications {
     public static function mark_as_read( $notification_id, $user_id = 0 ) {
         global $wpdb;
         
-        $table_name = $wpdb->prefix . 'wpseed_notifications';
+        $table_name = $wpdb->prefix . 'evolvewp_core_notifications';
         
         $where = array( 'id' => $notification_id );
         
@@ -265,8 +265,8 @@ class WPSeed_Notifications {
         );
         
         if ($updated !== false) {
-            wp_cache_delete( 'wpseed_unread_count_' . $user_id, 'wpseed_notifications' );
-            wp_cache_flush_group( 'wpseed_notifications' );
+            wp_cache_delete( 'evolvewp_core_unread_count_' . $user_id, 'evolvewp_core_notifications' );
+            wp_cache_flush_group( 'evolvewp_core_notifications' );
         }
         
         return $updated !== false;
@@ -275,21 +275,21 @@ class WPSeed_Notifications {
     public static function maybe_create_tables() {
         global $wpdb;
         
-        $table_name = $wpdb->prefix . 'wpseed_notifications';
+        $table_name = $wpdb->prefix . 'evolvewp_core_notifications';
         
         // Check cache first
-        $cache_key = 'wpseed_table_exists_' . $table_name;
-        $table_exists = wp_cache_get($cache_key, 'wpseed_notifications');
+        $cache_key = 'evolvewp_core_table_exists_' . $table_name;
+        $table_exists = wp_cache_get($cache_key, 'evolvewp_core_notifications');
         
         if (false === $table_exists) {
             $table_exists = $wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table_name)) === $table_name;
-            wp_cache_set($cache_key, $table_exists, 'wpseed_notifications', 3600);
+            wp_cache_set($cache_key, $table_exists, 'evolvewp_core_notifications', 3600);
         }
         
         if (!$table_exists) {
             $charset_collate = $wpdb->get_charset_collate();
             
-            $sql = "CREATE TABLE {$wpdb->prefix}wpseed_notifications (
+            $sql = "CREATE TABLE {$wpdb->prefix}evolvewp_core_notifications (
                 id mediumint(9) NOT NULL AUTO_INCREMENT,
                 type varchar(50) NOT NULL,
                 message text NOT NULL,
@@ -321,7 +321,7 @@ class WPSeed_Notifications {
     public static function snooze_notification($notification_id, $duration = 3600) {
         global $wpdb;
         
-        $table = $wpdb->prefix . 'wpseed_notifications';
+        $table = $wpdb->prefix . 'evolvewp_core_notifications';
         $snooze_until = gmdate('Y-m-d H:i:s', time() + $duration);
         
         return $wpdb->update(
@@ -342,7 +342,7 @@ class WPSeed_Notifications {
     public static function mark_all_read($user_id) {
         global $wpdb;
         
-        $table = $wpdb->prefix . 'wpseed_notifications';
+        $table = $wpdb->prefix . 'evolvewp_core_notifications';
         
         $result = $wpdb->update(
             $table,
@@ -351,8 +351,8 @@ class WPSeed_Notifications {
         );
         
         if ($result !== false) {
-            wp_cache_delete('wpseed_unread_count_' . $user_id, 'wpseed_notifications');
-            wp_cache_flush_group('wpseed_notifications');
+            wp_cache_delete('evolvewp_core_unread_count_' . $user_id, 'evolvewp_core_notifications');
+            wp_cache_flush_group('evolvewp_core_notifications');
         }
         
         return $result;
@@ -364,12 +364,12 @@ class WPSeed_Notifications {
     public static function delete_notification($notification_id) {
         global $wpdb;
         
-        $table = $wpdb->prefix . 'wpseed_notifications';
+        $table = $wpdb->prefix . 'evolvewp_core_notifications';
         
         $result = $wpdb->delete($table, array('id' => $notification_id));
         
         if ($result !== false) {
-            wp_cache_flush_group('wpseed_notifications');
+            wp_cache_flush_group('evolvewp_core_notifications');
         }
         
         return $result;
@@ -381,19 +381,19 @@ class WPSeed_Notifications {
     public static function get_unread_count($user_id) {
         global $wpdb;
         
-        $cache_key = 'wpseed_unread_count_' . $user_id;
-        $count = wp_cache_get($cache_key, 'wpseed_notifications');
+        $cache_key = 'evolvewp_core_unread_count_' . $user_id;
+        $count = wp_cache_get($cache_key, 'evolvewp_core_notifications');
         
         if (false === $count) {
-            $table = $wpdb->prefix . 'wpseed_notifications';
+            $table = $wpdb->prefix . 'evolvewp_core_notifications';
             
             // Check if table exists first (with caching)
-            $table_cache_key = 'wpseed_table_exists_' . $table;
-            $table_exists = wp_cache_get($table_cache_key, 'wpseed_notifications');
+            $table_cache_key = 'evolvewp_core_table_exists_' . $table;
+            $table_exists = wp_cache_get($table_cache_key, 'evolvewp_core_notifications');
             
             if (false === $table_exists) {
                 $table_exists = $wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table)) === $table;
-                wp_cache_set($table_cache_key, $table_exists, 'wpseed_notifications', 3600);
+                wp_cache_set($table_cache_key, $table_exists, 'evolvewp_core_notifications', 3600);
             }
             
             if (!$table_exists) {
@@ -401,16 +401,16 @@ class WPSeed_Notifications {
             }
             
             $count = $wpdb->get_var($wpdb->prepare(
-                "SELECT COUNT(*) FROM {$wpdb->prefix}wpseed_notifications WHERE (user_id = %d OR user_id = 0) AND is_read = 0 AND (expires_at IS NULL OR expires_at > %s)",
+                "SELECT COUNT(*) FROM {$wpdb->prefix}evolvewp_core_notifications WHERE (user_id = %d OR user_id = 0) AND is_read = 0 AND (expires_at IS NULL OR expires_at > %s)",
                 $user_id,
                 current_time('mysql')
             ));
             
-            wp_cache_set($cache_key, $count, 'wpseed_notifications', 60); // 1 min cache
+            wp_cache_set($cache_key, $count, 'evolvewp_core_notifications', 60); // 1 min cache
         }
         
         return $count;
     }
 }
 
-add_action('init', array('WPSeed_Notifications', 'init'));
+add_action('init', array('EvolveWP_Core_Notifications', 'init'));

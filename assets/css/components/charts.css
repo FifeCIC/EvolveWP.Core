@@ -1,18 +1,18 @@
 /**
- * wpseed Chart Components
+ * evolvewp-core Chart Components
  *
  * CSS for chart visualizations and data presentation components
  * including candlestick charts, line charts, bar charts, and other
  * financial data visualization elements.
  *
- * @package wpseed/Assets/CSS/Components
+ * @package evolvewp-core/Assets/CSS/Components
  * @since 1.0.0
  */
 
 /* --------------------------------------------------------------------------
    Chart Container & Base Styles
    -------------------------------------------------------------------------- */
-.wpseed-chart-container {
+.evolvewp-core-chart-container {
     position: relative;
     width: 100%;
     min-height: 300px;
@@ -23,18 +23,18 @@
     overflow: hidden;
 }
 
-.wpseed-chart-container.dark-theme {
+.evolvewp-core-chart-container.dark-theme {
     background-color: #222;
     color: #eee;
 }
 
-.wpseed-chart {
+.evolvewp-core-chart {
     width: 100%;
     height: 100%;
     min-height: 250px;
 }
 
-.wpseed-chart-title {
+.evolvewp-core-chart-title {
     font-size: 16px;
     font-weight: 600;
     margin: 0 0 10px 0;
@@ -42,17 +42,17 @@
     color: #333;
 }
 
-.wpseed-chart-subtitle {
+.evolvewp-core-chart-subtitle {
     font-size: 13px;
     color: #666;
     margin: -8px 0 12px 0;
 }
 
-.dark-theme .wpseed-chart-title {
+.dark-theme .evolvewp-core-chart-title {
     color: #eee;
 }
 
-.dark-theme .wpseed-chart-subtitle {
+.dark-theme .evolvewp-core-chart-subtitle {
     color: #aaa;
 }
 
@@ -60,7 +60,7 @@
    Chart Card Component
    -------------------------------------------------------------------------- */
 .chart-card {
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     margin-bottom: 20px;
     background-color: #fff;
@@ -71,14 +71,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    border-bottom: 1px solid var(--wpseed-color-border);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
 }
 
 .chart-card-header h5 {
     margin: 0;
     font-size: 16px;
     font-weight: 500;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
 .chart-card-body {
@@ -178,9 +178,9 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    background-color: var(--wpseed-color-background-light);
+    background-color: var(--evolvewp-core-color-background-light);
     border-radius: 4px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
 .chart-placeholder-text {
@@ -214,7 +214,7 @@
     display: flex;
     height: 100%;
     align-items: flex-end;
-    background-color: var(--wpseed-color-background-light);
+    background-color: var(--evolvewp-core-color-background-light);
     border-radius: 4px;
     padding: 10px;
 }
@@ -258,7 +258,7 @@
 .candlestick-wick {
     position: absolute;
     width: 2px;
-    background-color: var(--wpseed-color-text-light);
+    background-color: var(--evolvewp-core-color-text-light);
     left: 50%;
     transform: translateX(-50%);
 }
@@ -304,7 +304,7 @@
     justify-content: center;
     padding: 15px;
     border-radius: 4px;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
     transition: transform 0.2s;
 }
 
@@ -323,11 +323,11 @@
 }
 
 .heatmap-cell-value.positive {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .heatmap-cell-value.negative {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 .heatmap-container.dark-theme {
@@ -1204,7 +1204,7 @@
 }
 
 /* Grid Layout Helper */
-.wpseed-grid-2-cols {
+.evolvewp-core-grid-2-cols {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;

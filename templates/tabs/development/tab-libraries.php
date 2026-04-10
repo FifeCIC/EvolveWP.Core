@@ -3,32 +3,32 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$monitor = WPSeed_Library_Update_Monitor::instance();
-$wpseed_libraries = $monitor->get_libraries();
+$monitor = EvolveWP_Core_Library_Update_Monitor::instance();
+$evolvewp_core_libraries = $monitor->get_libraries();
 $updates = array();
 
 // Check for updates if requested
-if ( isset( $_GET['check_updates'] ) && isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'wpseed_check_library_updates' ) ) {
+if ( isset( $_GET['check_updates'] ) && isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'evolvewp_core_check_library_updates' ) ) {
     $monitor->clear_cache();
     $updates = $monitor->check_all_updates();
     echo '<div class="notice notice-success is-dismissible"><p>Library updates checked successfully.</p></div>';
 }
 
 // Get cached updates
-foreach ( $wpseed_libraries as $slug => $library ) {
+foreach ( $evolvewp_core_libraries as $slug => $library ) {
     $updates[ $slug ] = $monitor->check_updates( $slug );
 }
 ?>
 
-<div class="wrap wpseed-libraries-tab">
+<div class="wrap evolvewp-core-libraries-tab">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <h2>Bundled Libraries</h2>
-        <a href="<?php echo esc_url( add_query_arg( array( 'check_updates' => '1', '_wpnonce' => wp_create_nonce( 'wpseed_check_library_updates' ) ) ) ); ?>" class="button button-primary">
+        <a href="<?php echo esc_url( add_query_arg( array( 'check_updates' => '1', '_wpnonce' => wp_create_nonce( 'evolvewp_core_check_library_updates' ) ) ) ); ?>" class="button button-primary">
             <span class="dashicons dashicons-update" style="margin-top: 3px;"></span> Check for Updates
         </a>
     </div>
     
-    <p>WPSeed bundles the following third-party libraries. Updates are checked automatically every 6 hours.</p>
+    <p>EvolveWP Core bundles the following third-party libraries. Updates are checked automatically every 6 hours.</p>
     
     <table class="wp-list-table widefat fixed striped">
         <thead>
@@ -42,7 +42,7 @@ foreach ( $wpseed_libraries as $slug => $library ) {
             </tr>
         </thead>
         <tbody>
-            <?php foreach ( $wpseed_libraries as $slug => $library ) : 
+            <?php foreach ( $evolvewp_core_libraries as $slug => $library ) : 
                 $update = $updates[ $slug ];
                 $is_outdated = $monitor->is_outdated( $slug );
                 $needs_update = ! is_wp_error( $update ) && ! empty( $update['needs_update'] );
@@ -103,7 +103,7 @@ foreach ( $wpseed_libraries as $slug => $library ) {
                 </td>
             </tr>
             <?php if ( ! is_wp_error( $update ) && ! empty( $update['release_notes'] ) && $needs_update ) : ?>
-            <tr class="wpseed-release-notes" style="display: none;" data-library="<?php echo esc_attr( $slug ); ?>">
+            <tr class="evolvewp-core-release-notes" style="display: none;" data-library="<?php echo esc_attr( $slug ); ?>">
                 <td colspan="6" style="background: #f9f9f9; padding: 15px;">
                     <strong>Release Notes:</strong>
                     <div style="margin-top: 10px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; font-family: monospace; font-size: 12px;">
@@ -120,7 +120,7 @@ foreach ( $wpseed_libraries as $slug => $library ) {
     <div style="margin-top: 30px; padding: 20px; background: #f0f6fc; border-left: 4px solid #0073aa;">
         <h3 style="margin-top: 0;">About Library Updates</h3>
         <ul style="margin-bottom: 0;">
-            <li><strong>Automatic Checking:</strong> WPSeed checks for updates every 6 hours via GitHub API</li>
+            <li><strong>Automatic Checking:</strong> EvolveWP Core checks for updates every 6 hours via GitHub API</li>
             <li><strong>Outdated Warning:</strong> Libraries bundled 6+ months ago show a warning</li>
             <li><strong>Manual Updates:</strong> Currently requires manual download and replacement (automated updates coming soon)</li>
             <li><strong>Backup First:</strong> Always backup before updating libraries</li>
@@ -138,11 +138,11 @@ foreach ( $wpseed_libraries as $slug => $library ) {
 </div>
 
 <style>
-.wpseed-libraries-tab .wp-list-table td {
+.evolvewp-core-libraries-tab .wp-list-table td {
     vertical-align: top;
     padding: 12px 10px;
 }
-.wpseed-libraries-tab .button-small {
+.evolvewp-core-libraries-tab .button-small {
     height: auto;
     padding: 4px 8px;
     font-size: 12px;
@@ -152,10 +152,10 @@ foreach ( $wpseed_libraries as $slug => $library ) {
 <script>
 jQuery(document).ready(function($) {
     // Dismiss library notice
-    $(document).on('click', '.wpseed-dismiss-library-notice', function(e) {
+    $(document).on('click', '.evolvewp-core-dismiss-library-notice', function(e) {
         e.preventDefault();
         $.post(ajaxurl, {
-            action: 'wpseed_dismiss_library_notice'
+            action: 'evolvewp_core_dismiss_library_notice'
         });
         $(this).closest('.notice').fadeOut();
     });

@@ -14,8 +14,8 @@
  *     get_userdata, do_action, apply_filters
  *
  * CONSUMED BY:
- *   - functions.php: wpseed_user_can() global accessor
- *   - WPSeed\Core\Install: delegates capability installation here
+ *   - functions.php: evolvewp_core_user_can() global accessor
+ *   - EvolveWP Core\Core\Install: delegates capability installation here
  *   - REST controllers, admin pages, AJAX handlers — anywhere a permission
  *     check is needed
  *   - EvolveWP Core (elevates this into cross-plugin permission management)
@@ -24,12 +24,12 @@
  *   Input  → Capability definitions registered via register()
  *   Output → WordPress role capabilities added/removed
  *
- * @package  WPSeed\Core
+ * @package  EvolveWP\Core\Core
  * @category Core
  * @since    3.1.0
  */
 
-namespace WPSeed\Core;
+namespace EvolveWP\Core\Core;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -49,14 +49,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Usage:
  *
  *     // Register capabilities (during plugin init).
- *     Capability_Manager::register( 'wpseed_manage_settings', array(
+ *     Capability_Manager::register( 'evolvewp_core_manage_settings', array(
  *         'label'       => 'Manage Settings',
  *         'description' => 'Access the plugin settings page.',
  *         'grant_to'    => array( 'administrator' ),
  *     ) );
  *
  *     // Check a capability.
- *     if ( Capability_Manager::user_can( 'wpseed_manage_settings' ) ) {
+ *     if ( Capability_Manager::user_can( 'evolvewp_core_manage_settings' ) ) {
  *         // show settings page
  *     }
  *
@@ -98,7 +98,7 @@ class Capability_Manager {
 	 * @since  3.1.0
 	 *
 	 * @param  string $capability Capability name. Must be prefixed with the
-	 *                            plugin prefix (e.g. 'wpseed_manage_settings').
+	 *                            plugin prefix (e.g. 'evolvewp_core_manage_settings').
 	 * @param  array  $args {
 	 *     Capability configuration.
 	 *
@@ -140,10 +140,10 @@ class Capability_Manager {
 	}
 
 	/**
-	 * Register the default WPSeed capabilities.
+	 * Register the default EvolveWP Core capabilities.
 	 *
 	 * Called automatically on first use. These are the baseline caps that
-	 * every WPSeed-based plugin starts with. Plugins add their own via
+	 * every EvolveWP Core-based plugin starts with. Plugins add their own via
 	 * register() during init.
 	 *
 	 * @since  3.1.0
@@ -156,45 +156,45 @@ class Capability_Manager {
 		}
 
 		self::register_many( array(
-			'manage_wpseed' => array(
-				'label'       => __( 'Manage WPSeed', 'wpseed' ),
-				'description' => __( 'Full administrative access to the WPSeed plugin.', 'wpseed' ),
+			'manage_evolvewp-core' => array(
+				'label'       => __( 'Manage EvolveWP Core', 'evolvewp-core' ),
+				'description' => __( 'Full administrative access to the EvolveWP Core plugin.', 'evolvewp-core' ),
 				'grant_to'    => array( 'administrator' ),
 				'group'       => 'core',
 			),
-			'code_wpseed' => array(
-				'label'       => __( 'Code WPSeed', 'wpseed' ),
-				'description' => __( 'Access developer-level features and code tools.', 'wpseed' ),
+			'code_evolvewp-core' => array(
+				'label'       => __( 'Code EvolveWP Core', 'evolvewp-core' ),
+				'description' => __( 'Access developer-level features and code tools.', 'evolvewp-core' ),
 				'grant_to'    => array( 'administrator' ),
 				'group'       => 'development',
 			),
-			'wpseed_manage_settings' => array(
-				'label'       => __( 'Manage Settings', 'wpseed' ),
-				'description' => __( 'Access and modify the plugin settings page.', 'wpseed' ),
+			'evolvewp_core_manage_settings' => array(
+				'label'       => __( 'Manage Settings', 'evolvewp-core' ),
+				'description' => __( 'Access and modify the plugin settings page.', 'evolvewp-core' ),
 				'grant_to'    => array( 'administrator' ),
 				'group'       => 'core',
 			),
-			'wpseed_view_development' => array(
-				'label'       => __( 'View Development Tools', 'wpseed' ),
-				'description' => __( 'Access the Development page with architecture, roadmap, and debug tabs.', 'wpseed' ),
+			'evolvewp_core_view_development' => array(
+				'label'       => __( 'View Development Tools', 'evolvewp-core' ),
+				'description' => __( 'Access the Development page with architecture, roadmap, and debug tabs.', 'evolvewp-core' ),
 				'grant_to'    => array( 'administrator' ),
 				'group'       => 'development',
 			),
-			'wpseed_manage_connectors' => array(
-				'label'       => __( 'Manage API Connectors', 'wpseed' ),
-				'description' => __( 'Configure API credentials and test connector connections.', 'wpseed' ),
+			'evolvewp_core_manage_connectors' => array(
+				'label'       => __( 'Manage API Connectors', 'evolvewp-core' ),
+				'description' => __( 'Configure API credentials and test connector connections.', 'evolvewp-core' ),
 				'grant_to'    => array( 'administrator' ),
 				'group'       => 'api',
 			),
-			'wpseed_execute_connectors' => array(
-				'label'       => __( 'Execute Connector Actions', 'wpseed' ),
-				'description' => __( 'Run actions on external APIs via the connector system.', 'wpseed' ),
+			'evolvewp_core_execute_connectors' => array(
+				'label'       => __( 'Execute Connector Actions', 'evolvewp-core' ),
+				'description' => __( 'Run actions on external APIs via the connector system.', 'evolvewp-core' ),
 				'grant_to'    => array( 'administrator' ),
 				'group'       => 'api',
 			),
-			'wpseed_view_logs' => array(
-				'label'       => __( 'View Logs', 'wpseed' ),
-				'description' => __( 'Access API call logs, debug logs, and trace output.', 'wpseed' ),
+			'evolvewp_core_view_logs' => array(
+				'label'       => __( 'View Logs', 'evolvewp-core' ),
+				'description' => __( 'Access API call logs, debug logs, and trace output.', 'evolvewp-core' ),
 				'grant_to'    => array( 'administrator' ),
 				'group'       => 'development',
 			),
@@ -232,7 +232,7 @@ class Capability_Manager {
 		 * @param string    $capability Capability being checked.
 		 * @param int|null  $user_id    User ID being checked (null = current user).
 		 */
-		$override = apply_filters( 'wpseed_user_can', null, $capability, $user_id );
+		$override = apply_filters( 'evolvewp_core_user_can', null, $capability, $user_id );
 
 		if ( null !== $override ) {
 			return (bool) $override;
@@ -282,7 +282,7 @@ class Capability_Manager {
 		 *
 		 * @param array<string, array> $capabilities All registered capabilities.
 		 */
-		do_action( 'wpseed_capabilities_installed', self::$capabilities );
+		do_action( 'evolvewp_core_capabilities_installed', self::$capabilities );
 	}
 
 	/**
@@ -317,7 +317,7 @@ class Capability_Manager {
 		 *
 		 * @param array<string, array> $capabilities All registered capabilities.
 		 */
-		do_action( 'wpseed_capabilities_uninstalled', self::$capabilities );
+		do_action( 'evolvewp_core_capabilities_uninstalled', self::$capabilities );
 	}
 
 	/**

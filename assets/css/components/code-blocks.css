@@ -1,25 +1,25 @@
 /**
- * wpseed - Code Blocks Component Styles
+ * evolvewp-core - Code Blocks Component Styles
  * 
  * Styles for code blocks, syntax highlighting, and code displays.
  * 
  * HTML Structure:
- * <div class="wpseed-code-block">
+ * <div class="evolvewp-core-code-block">
  *   <code>Code content goes here</code>
- *   <button class="wpseed-copy-code">Copy</button>
+ *   <button class="evolvewp-core-copy-code">Copy</button>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Code Block Container */
-.wpseed-code-block {
+.evolvewp-core-code-block {
     background-color: #f5f5f5;
-    border: 1px solid var(--wpseed-color-gray-200);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-sm);
-    margin-bottom: var(--wpseed-spacing-md);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-md);
     position: relative;
     font-family: monospace;
     font-size: 13px;
@@ -27,35 +27,35 @@
 }
 
 /* Code Content */
-.wpseed-code-content {
+.evolvewp-core-code-content {
     white-space: pre-wrap;
     overflow-x: auto;
     max-width: 100%;
 }
 
 /* Copy Code Button */
-.wpseed-copy-code {
+.evolvewp-core-copy-code {
     position: absolute;
-    top: var(--wpseed-spacing-xs);
-    right: var(--wpseed-spacing-xs);
+    top: var(--evolvewp-core-spacing-xs);
+    right: var(--evolvewp-core-spacing-xs);
     background-color: transparent;
     border: none;
-    color: var(--wpseed-color-gray-500);
+    color: var(--evolvewp-core-color-gray-500);
     cursor: pointer;
-    padding: var(--wpseed-spacing-xs);
-    border-radius: var(--wpseed-border-radius-sm);
+    padding: var(--evolvewp-core-spacing-xs);
+    border-radius: var(--evolvewp-core-border-radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: color 0.3s ease;
 }
 
-.wpseed-copy-code:hover {
-    color: var(--wpseed-color-wp-blue);
+.evolvewp-core-copy-code:hover {
+    color: var(--evolvewp-core-color-wp-blue);
 }
 
-.wpseed-code-block:focus-within {
-    box-shadow: 0 0 0 1px var(--wpseed-color-wp-blue);
+.evolvewp-core-code-block:focus-within {
+    box-shadow: 0 0 0 1px var(--evolvewp-core-color-wp-blue);
 }
 
 /* Copy Animation */
@@ -65,55 +65,55 @@
     100% { transform: scale(1); }
 }
 
-.wpseed-copy-code .dashicons-yes {
+.evolvewp-core-copy-code .dashicons-yes {
     animation: copy-success 0.3s ease;
     color: #46b450;
 }
 
 /* Shortcode Display */
-.wpseed-shortcode-code {
+.evolvewp-core-shortcode-code {
     display: inline-block;
     background-color: #f5f5f5;
-    border: 1px solid var(--wpseed-color-gray-200);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-xs) var(--wpseed-spacing-sm);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-xs) var(--evolvewp-core-spacing-sm);
     font-family: monospace;
     position: relative;
-    margin-right: var(--wpseed-spacing-md);
+    margin-right: var(--evolvewp-core-spacing-md);
 }
 
 /* Table display for data */
-.wpseed-data-table {
-    margin-top: var(--wpseed-spacing-xl);
+.evolvewp-core-data-table {
+    margin-top: var(--evolvewp-core-spacing-xl);
     background: #f9f9f9;
-    border: 1px solid var(--wpseed-color-gray-200);
-    padding: var(--wpseed-spacing-lg);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
+    padding: var(--evolvewp-core-spacing-lg);
+    border-radius: var(--evolvewp-core-border-radius);
     overflow-x: auto;
 }
 
-.wpseed-data-table table {
+.evolvewp-core-data-table table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.wpseed-data-table th, 
-.wpseed-data-table td {
+.evolvewp-core-data-table th, 
+.evolvewp-core-data-table td {
     padding: 8px;
     text-align: left;
     border-bottom: 1px solid #ddd;
 }
 
-.wpseed-data-table th {
+.evolvewp-core-data-table th {
     background-color: #f2f2f2;
 }
 
 /* Log file display */
-.wpseed-log-files {
+.evolvewp-core-log-files {
     background: #f9f9f9;
-    border: 1px solid var(--wpseed-color-gray-200);
-    padding: var(--wpseed-spacing-lg);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
+    padding: var(--evolvewp-core-spacing-lg);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
 /* Legacy classes mapping for backward compatibility */

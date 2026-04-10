@@ -1,5 +1,5 @@
 /**
- * wpseed - Grid Layout Styles
+ * evolvewp-core - Grid Layout Styles
  * 
  * Reusable grid systems for layouts.
  * 
@@ -9,33 +9,33 @@
  *   <div class="tp-grid-item">Item 2</div>
  * </div>
  * 
- * @package wpseed/CSS/Layouts
+ * @package evolvewp-core/CSS/Layouts
  * @since 1.0.0
  */
 
-.wpseed-grid {
+.evolvewp-core-grid {
     display: grid !important;
-    grid-gap: var(--wpseed-spacing-lg) !important;
-    margin-bottom: var(--wpseed-spacing-xl) !important;
+    grid-gap: var(--evolvewp-core-spacing-lg) !important;
+    margin-bottom: var(--evolvewp-core-spacing-xl) !important;
 }
 
-.wpseed-grid-2col {
+.evolvewp-core-grid-2col {
     grid-template-columns: repeat(2, 1fr) !important;
 }
 
-.wpseed-grid-3col {
+.evolvewp-core-grid-3col {
     grid-template-columns: repeat(3, 1fr) !important;
 }
 
-.wpseed-grid-4col {
+.evolvewp-core-grid-4col {
     grid-template-columns: repeat(4, 1fr) !important;
 }
 
-.wpseed-grid-item {
+.evolvewp-core-grid-item {
     min-width: 0 !important; /* Fix for text overflow */
 }
 
-.wpseed-grid-auto {
+.evolvewp-core-grid-auto {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
 }
 
@@ -55,14 +55,14 @@
 }
 
 /* Metrics Grid */
-.wpseed-metrics-grid {
+.evolvewp-core-metrics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 15px;
     margin-top: 15px;
 }
 
-.wpseed-metrics-grid.columns-3 {
+.evolvewp-core-metrics-grid.columns-3 {
     grid-template-columns: repeat(3, 1fr);
 }
 
@@ -83,26 +83,26 @@
 }
 
 /* Alert Grid Layout */
-.wpseed-alerts-grid {
+.evolvewp-core-alerts-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--wpseed-spacing-xl);
-    margin-bottom: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
 /* Statistics Grid Layout */
-.wpseed-statistics-grid {
+.evolvewp-core-statistics-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
     margin-bottom: 30px;
 }
 
 /* Charts Grid Layout */
-.wpseed-charts-grid {
+.evolvewp-core-charts-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
     margin-bottom: 30px;
 }
 
@@ -112,7 +112,7 @@
         grid-template-columns: 1fr;
     }
     
-    .wpseed-metrics-grid.columns-3 {
+    .evolvewp-core-metrics-grid.columns-3 {
         grid-template-columns: 1fr;
     }
     

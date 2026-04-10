@@ -1,19 +1,19 @@
 <?php
 /**
- * WPSeed Development Assets Tab (Asset Status Management)
+ * EvolveWP Core Development Assets Tab (Asset Status Management)
  *
- * @package WPSeed\Admin\Development
+ * @package EvolveWP Core\Admin\Development
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Admin_Development_Assets {
+class EvolveWP_Core_Admin_Development_Assets {
 
     public static function output() {
         $asset_manager = self::get_asset_manager();
         if (!$asset_manager) {
-            echo '<div class="notice notice-error"><p>' . esc_html__('Asset manager not available.', 'wpseed') . '</p></div>';
+            echo '<div class="notice notice-error"><p>' . esc_html__('Asset manager not available.', 'evolvewp-core') . '</p></div>';
             return;
         }
 
@@ -22,7 +22,7 @@ class WPSeed_Admin_Development_Assets {
         $js_assets = $all_assets['js'] ?? array();
         $overall_status = self::check_overall_status($css_assets, $js_assets);
         ?>
-        <div class="wpseed-assets-container">
+        <div class="evolvewp-core-assets-container">
             <div class="notice notice-<?php echo $overall_status['class'] === 'status-success' ? 'success' : ($overall_status['class'] === 'status-warning' ? 'warning' : 'error'); ?>">
                 <p>
                     <span class="dashicons <?php echo esc_attr($overall_status['icon']); ?>"></span>
@@ -33,14 +33,14 @@ class WPSeed_Admin_Development_Assets {
                 </p>
             </div>
             
-            <h3><?php esc_html_e('CSS Assets', 'wpseed'); ?></h3>
+            <h3><?php esc_html_e('CSS Assets', 'evolvewp-core'); ?></h3>
             <?php $css_stats = self::get_asset_stats($css_assets); ?>
             <p><strong><?php echo esc_html($css_stats['total']); ?></strong> total | 
                <span style="color:green;"><?php echo esc_html($css_stats['found']); ?> available</span> | 
                <span style="color:red;"><?php echo esc_html($css_stats['missing']); ?> missing</span></p>
             <?php self::render_asset_table($css_assets, 'css'); ?>
             
-            <h3><?php esc_html_e('JavaScript Assets', 'wpseed'); ?></h3>
+            <h3><?php esc_html_e('JavaScript Assets', 'evolvewp-core'); ?></h3>
             <?php $js_stats = self::get_asset_stats($js_assets); ?>
             <p><strong><?php echo esc_html($js_stats['total']); ?></strong> total | 
                <span style="color:green;"><?php echo esc_html($js_stats['found']); ?> available</span> | 
@@ -51,26 +51,26 @@ class WPSeed_Admin_Development_Assets {
     }
 
     private static function get_asset_manager() {
-        global $wpseed_assets;
-        return $wpseed_assets ?? false;
+        global $evolvewp_core_assets;
+        return $evolvewp_core_assets ?? false;
     }
 
     private static function render_asset_table($assets, $type) {
         if (empty($assets) || !is_array($assets)) {
-            echo '<p>' . esc_html__('No assets found.', 'wpseed') . '</p>';
+            echo '<p>' . esc_html__('No assets found.', 'evolvewp-core') . '</p>';
             return;
         }
         ?>
         <table class="wp-list-table widefat fixed striped">
             <thead>
                 <tr>
-                    <th><?php esc_html_e('Name', 'wpseed'); ?></th>
-                    <th><?php esc_html_e('Category', 'wpseed'); ?></th>
-                    <th><?php esc_html_e('Purpose', 'wpseed'); ?></th>
-                    <th><?php esc_html_e('Status', 'wpseed'); ?></th>
-                    <th><?php esc_html_e('Path', 'wpseed'); ?></th>
-                    <th><?php esc_html_e('Pages', 'wpseed'); ?></th>
-                    <th><?php esc_html_e('Dependencies', 'wpseed'); ?></th>
+                    <th><?php esc_html_e('Name', 'evolvewp-core'); ?></th>
+                    <th><?php esc_html_e('Category', 'evolvewp-core'); ?></th>
+                    <th><?php esc_html_e('Purpose', 'evolvewp-core'); ?></th>
+                    <th><?php esc_html_e('Status', 'evolvewp-core'); ?></th>
+                    <th><?php esc_html_e('Path', 'evolvewp-core'); ?></th>
+                    <th><?php esc_html_e('Pages', 'evolvewp-core'); ?></th>
+                    <th><?php esc_html_e('Dependencies', 'evolvewp-core'); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -121,19 +121,19 @@ class WPSeed_Admin_Development_Assets {
 
     private static function check_asset_status($asset, $type) {
         if (!is_array($asset) || empty($asset['path'])) {
-            return array('type' => 'error', 'icon' => 'dashicons-no', 'message' => __('Invalid', 'wpseed'));
+            return array('type' => 'error', 'icon' => 'dashicons-no', 'message' => __('Invalid', 'evolvewp-core'));
         }
         
         if ($asset['path'] === 'external') {
-            return array('type' => 'success', 'icon' => 'dashicons-yes', 'message' => __('External', 'wpseed'));
+            return array('type' => 'success', 'icon' => 'dashicons-yes', 'message' => __('External', 'evolvewp-core'));
         }
         
-        $asset_path = WPSEED_PLUGIN_DIR . 'assets/' . ltrim($asset['path'], '/');
+        $asset_path = EVOLVEWP_CORE_PLUGIN_DIR . 'assets/' . ltrim($asset['path'], '/');
         
         if (file_exists($asset_path)) {
-            return array('type' => 'success', 'icon' => 'dashicons-yes', 'message' => __('Available', 'wpseed'));
+            return array('type' => 'success', 'icon' => 'dashicons-yes', 'message' => __('Available', 'evolvewp-core'));
         } else {
-            return array('type' => 'error', 'icon' => 'dashicons-no', 'message' => __('Missing', 'wpseed'));
+            return array('type' => 'error', 'icon' => 'dashicons-no', 'message' => __('Missing', 'evolvewp-core'));
         }
     }
 
@@ -159,7 +159,7 @@ class WPSeed_Admin_Development_Assets {
                     continue;
                 }
                 
-                $asset_path = WPSEED_PLUGIN_DIR . 'assets/' . ltrim($asset['path'], '/');
+                $asset_path = EVOLVEWP_CORE_PLUGIN_DIR . 'assets/' . ltrim($asset['path'], '/');
                 
                 if (file_exists($asset_path)) {
                     $found++;
@@ -183,28 +183,28 @@ class WPSeed_Admin_Development_Assets {
             return array(
                 'class' => 'status-success',
                 'icon' => 'dashicons-yes',
-                'message' => __('All Assets Available', 'wpseed'),
+                'message' => __('All Assets Available', 'evolvewp-core'),
                 /* translators: %d: Number of assets managed */
-                'details' => sprintf(__('%1$d assets managed', 'wpseed'), $total_assets)
+                'details' => sprintf(__('%1$d assets managed', 'evolvewp-core'), $total_assets)
             );
         } elseif ($total_missing <= 3) {
             return array(
                 'class' => 'status-warning',
                 'icon' => 'dashicons-warning',
-                'message' => __('Some Assets Missing', 'wpseed'),
+                'message' => __('Some Assets Missing', 'evolvewp-core'),
                 /* translators: %1$d: Number of missing assets, %2$d: Total number of assets */
-                'details' => sprintf(__('%1$d of %2$d missing', 'wpseed'), $total_missing, $total_assets)
+                'details' => sprintf(__('%1$d of %2$d missing', 'evolvewp-core'), $total_missing, $total_assets)
             );
         } else {
             return array(
                 'class' => 'status-error',
                 'icon' => 'dashicons-no',
-                'message' => __('Many Assets Missing', 'wpseed'),
+                'message' => __('Many Assets Missing', 'evolvewp-core'),
                 /* translators: %1$d: Number of missing assets, %2$d: Total number of assets */
-                'details' => sprintf(__('%1$d of %2$d missing', 'wpseed'), $total_missing, $total_assets)
+                'details' => sprintf(__('%1$d of %2$d missing', 'evolvewp-core'), $total_missing, $total_assets)
             );
         }
     }
 }
 
-WPSeed_Admin_Development_Assets::output();
+EvolveWP_Core_Admin_Development_Assets::output();

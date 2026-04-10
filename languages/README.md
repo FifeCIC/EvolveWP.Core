@@ -4,27 +4,27 @@ This directory contains translation files for the WPSeed plugin.
 
 ## File Structure
 
-- `wpseed.pot` - Template file containing all translatable strings
-- `wpseed-{locale}.po` - Translation files for specific languages (e.g., `wpseed-es_ES.po` for Spanish)
-- `wpseed-{locale}.mo` - Compiled translation files (generated from .po files)
+- `evolvewp-core.pot` - Template file containing all translatable strings
+- `evolvewp-core-{locale}.po` - Translation files for specific languages (e.g., `evolvewp-core-es_ES.po` for Spanish)
+- `evolvewp-core-{locale}.mo` - Compiled translation files (generated from .po files)
 
 ## Generating Translation Template
 
 To generate/update the POT file with all translatable strings:
 
 ```bash
-wp i18n make-pot . languages/wpseed.pot --domain=wpseed
+wp i18n make-pot . languages/evolvewp-core.pot --domain=wpseed
 ```
 
 Or using the makepot command:
 
 ```bash
-php wp-content/plugins/wpseed/bin/makepot.php
+php wp-content/plugins/evolvewp-core/bin/makepot.php
 ```
 
 ## Creating a New Translation
 
-1. Copy `wpseed.pot` to `wpseed-{locale}.po` (e.g., `wpseed-fr_FR.po` for French)
+1. Copy `evolvewp-core.pot` to `evolvewp-core-{locale}.po` (e.g., `evolvewp-core-fr_FR.po` for French)
 2. Edit the .po file with a translation tool like:
    - [Poedit](https://poedit.net/) (Desktop app)
    - [Loco Translate](https://wordpress.org/plugins/loco-translate/) (WordPress plugin)
@@ -35,9 +35,9 @@ php wp-content/plugins/wpseed/bin/makepot.php
 
 ### Using Poedit (Recommended)
 1. Download from https://poedit.net/
-2. Open `wpseed.pot`
+2. Open `evolvewp-core.pot`
 3. Create new translation from template
-4. Save as `wpseed-{locale}.po`
+4. Save as `evolvewp-core-{locale}.po`
 5. Poedit automatically generates the .mo file
 
 ### Using Loco Translate Plugin
@@ -49,10 +49,10 @@ php wp-content/plugins/wpseed/bin/makepot.php
 ### Using WP-CLI
 ```bash
 # Generate POT file
-wp i18n make-pot . languages/wpseed.pot
+wp i18n make-pot . languages/evolvewp-core.pot
 
 # Create PO file for Spanish
-wp i18n make-po languages/wpseed.pot languages/wpseed-es_ES.po
+wp i18n make-po languages/evolvewp-core.pot languages/evolvewp-core-es_ES.po
 
 # Compile MO file
 wp i18n make-mo languages/

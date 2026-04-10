@@ -1,97 +1,97 @@
 /**
- * wpseed - Lists Component Styles
+ * evolvewp-core - Lists Component Styles
  * 
  * Styles for various list types, including task lists, subtasks, etc.
  * 
  * HTML Structure:
- * <ul class="wpseed-list">
- *   <li class="wpseed-list-item">
- *     <div class="wpseed-list-content">Content here</div>
+ * <ul class="evolvewp-core-list">
+ *   <li class="evolvewp-core-list-item">
+ *     <div class="evolvewp-core-list-content">Content here</div>
  *   </li>
  * </ul>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
-.wpseed-list {
+.evolvewp-core-list {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.wpseed-list-item {
-    padding: var(--wpseed-spacing-md);
-    border-bottom: var(--wpseed-border-standard);
+.evolvewp-core-list-item {
+    padding: var(--evolvewp-core-spacing-md);
+    border-bottom: var(--evolvewp-core-border-standard);
     display: flex;
     align-items: center;
 }
 
-.wpseed-list-item:last-child {
+.evolvewp-core-list-item:last-child {
     border-bottom: none;
 }
 
-.wpseed-list-content {
+.evolvewp-core-list-content {
     flex: 1;
 }
 
 /* Task Lists */
-.wpseed-task-list .wpseed-list-item {
-    padding: var(--wpseed-spacing-md);
+.evolvewp-core-task-list .evolvewp-core-list-item {
+    padding: var(--evolvewp-core-spacing-md);
     transition: background-color 0.2s ease;
 }
 
-.wpseed-task-list .wpseed-list-item:hover {
-    background-color: var(--wpseed-color-gray-50);
+.evolvewp-core-task-list .evolvewp-core-list-item:hover {
+    background-color: var(--evolvewp-core-color-gray-50);
 }
 
-.wpseed-task-list .wpseed-list-content {
+.evolvewp-core-task-list .evolvewp-core-list-content {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-task-title {
-    font-weight: var(--wpseed-font-weight-semibold);
+.evolvewp-core-task-title {
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     flex: 1;
     min-width: 200px;
 }
 
-.wpseed-task-meta {
+.evolvewp-core-task-meta {
     display: flex;
     align-items: center;
-    gap: var(--wpseed-spacing-lg);
+    gap: var(--evolvewp-core-spacing-lg);
     color: #666;
     font-size: 13px;
 }
 
 /* Subtask Lists */
-.wpseed-subtask-list {
-    margin-top: var(--wpseed-spacing-md);
+.evolvewp-core-subtask-list {
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-subtask-list .wpseed-list-item {
-    padding: var(--wpseed-spacing-sm) var(--wpseed-spacing-md);
-    background-color: var(--wpseed-color-gray-50);
-    border-radius: var(--wpseed-border-radius);
-    margin-bottom: var(--wpseed-spacing-xs);
-    border: var(--wpseed-border-standard);
+.evolvewp-core-subtask-list .evolvewp-core-list-item {
+    padding: var(--evolvewp-core-spacing-sm) var(--evolvewp-core-spacing-md);
+    background-color: var(--evolvewp-core-color-gray-50);
+    border-radius: var(--evolvewp-core-border-radius);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
+    border: var(--evolvewp-core-border-standard);
 }
 
-.wpseed-subtask-checkbox {
-    margin-right: var(--wpseed-spacing-md);
+.evolvewp-core-subtask-checkbox {
+    margin-right: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-subtask-title {
+.evolvewp-core-subtask-title {
     flex: 1;
 }
 
-.wpseed-subtask-list .wpseed-list-item.completed {
+.evolvewp-core-subtask-list .evolvewp-core-list-item.completed {
     background-color: #f0f9eb;
 }
 
-.wpseed-subtask-list .wpseed-list-item.completed .wpseed-subtask-title {
+.evolvewp-core-subtask-list .evolvewp-core-list-item.completed .evolvewp-core-subtask-title {
     text-decoration: line-through;
     color: #666;
 }

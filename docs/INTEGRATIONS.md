@@ -32,7 +32,7 @@ WPSeed includes 12 ready-to-use integration examples for popular WordPress plugi
 **Usage:**
 ```php
 if (class_exists('WooCommerce')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/woocommerce-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/woocommerce-example.php';
 }
 ```
 
@@ -55,7 +55,7 @@ if (class_exists('WooCommerce')) {
 **Usage:**
 ```php
 if (function_exists('acf_add_local_field_group')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/acf-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/acf-example.php';
 }
 ```
 
@@ -73,7 +73,7 @@ if (function_exists('acf_add_local_field_group')) {
 **Usage:**
 ```php
 if (did_action('elementor/loaded')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/elementor-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/elementor-example.php';
 }
 ```
 
@@ -96,7 +96,7 @@ if (did_action('elementor/loaded')) {
 **Usage:**
 ```php
 if (function_exists('wpcf7')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/contact-form-7-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/contact-form-7-example.php';
 }
 ```
 
@@ -120,7 +120,7 @@ if (function_exists('wpcf7')) {
 **Usage:**
 ```php
 if (defined('WPSEO_VERSION')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/yoast-seo-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/yoast-seo-example.php';
 }
 ```
 
@@ -145,7 +145,7 @@ if (defined('WPSEO_VERSION')) {
 **Usage:**
 ```php
 if (class_exists('GFForms')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/gravity-forms-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/gravity-forms-example.php';
 }
 ```
 
@@ -169,7 +169,7 @@ if (class_exists('GFForms')) {
 **Usage:**
 ```php
 if (function_exists('buddypress')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/buddypress-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/buddypress-example.php';
 }
 ```
 
@@ -194,7 +194,7 @@ if (function_exists('buddypress')) {
 **Usage:**
 ```php
 if (class_exists('Easy_Digital_Downloads')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/easy-digital-downloads-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/easy-digital-downloads-example.php';
 }
 ```
 
@@ -218,7 +218,7 @@ if (class_exists('Easy_Digital_Downloads')) {
 **Usage:**
 ```php
 if (class_exists('bbPress')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/bbpress-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/bbpress-example.php';
 }
 ```
 
@@ -243,7 +243,7 @@ if (class_exists('bbPress')) {
 **Usage:**
 ```php
 if (defined('LEARNDASH_VERSION')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/learndash-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/learndash-example.php';
 }
 ```
 
@@ -268,7 +268,7 @@ if (defined('LEARNDASH_VERSION')) {
 **Usage:**
 ```php
 if (defined('MEPR_VERSION')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/memberpress-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/memberpress-example.php';
 }
 ```
 
@@ -292,7 +292,7 @@ if (defined('MEPR_VERSION')) {
 **Usage:**
 ```php
 if (function_exists('wpforms')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/wpforms-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/wpforms-example.php';
 }
 ```
 
@@ -329,16 +329,16 @@ $email = sanitize_email($_POST['email']);
 ### 4. Log Important Events
 
 ```php
-do_action('wpseed_integration_event', $data);
+do_action('evolvewp_core_integration_event', $data);
 ```
 
 ### 5. Use Transients for Caching
 
 ```php
-$data = get_transient('wpseed_cache_key');
+$data = get_transient('evolvewp_core_cache_key');
 if (false === $data) {
     $data = expensive_operation();
-    set_transient('wpseed_cache_key', $data, HOUR_IN_SECONDS);
+    set_transient('evolvewp_core_cache_key', $data, HOUR_IN_SECONDS);
 }
 ```
 
@@ -361,7 +361,7 @@ if (!class_exists('YourPlugin')) {
 ### Step 3: Create Integration Class
 
 ```php
-class WPSeed_YourPlugin_Integration {
+class EvolveWP_Core_YourPlugin_Integration {
     public function __construct() {
         add_action('plugin_hook', array($this, 'method'));
     }
@@ -371,14 +371,14 @@ class WPSeed_YourPlugin_Integration {
     }
 }
 
-new WPSeed_YourPlugin_Integration();
+new EvolveWP_Core_YourPlugin_Integration();
 ```
 
 ### Step 4: Include in Main Plugin
 
 ```php
 if (class_exists('YourPlugin')) {
-    include_once WPSEED_PLUGIN_DIR . 'examples/integrations/your-plugin-example.php';
+    include_once EVOLVEWP_CORE_PLUGIN_DIR . 'examples/integrations/your-plugin-example.php';
 }
 ```
 

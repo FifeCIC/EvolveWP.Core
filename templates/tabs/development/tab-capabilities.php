@@ -7,15 +7,15 @@
  * Shows all registered capabilities grouped by group key, with their
  * metadata and which roles currently have each capability.
  *
- * @package  WPSeed
+ * @package  EvolveWP Core
  * @category Admin
  * @since    3.1.0
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$all_caps = \WPSeed\Core\Capability_Manager::get_all();
-$groups   = \WPSeed\Core\Capability_Manager::get_groups();
+$all_caps = \EvolveWP\Core\Core\Capability_Manager::get_all();
+$groups   = \EvolveWP\Core\Core\Capability_Manager::get_groups();
 
 // Build a map of which roles have which caps.
 $wp_roles  = wp_roles();
@@ -29,22 +29,22 @@ foreach ( $wp_roles->role_objects as $role_slug => $role ) {
 }
 ?>
 
-<div class="wpseed-admin-wrap">
+<div class="evolvewp-core-admin-wrap">
 
-	<div class="wpseed-arch-section">
-		<h3><?php esc_html_e( 'Registered Capabilities', 'wpseed' ); ?></h3>
+	<div class="evolvewp-core-arch-section">
+		<h3><?php esc_html_e( 'Registered Capabilities', 'evolvewp-core' ); ?></h3>
 		<p>
 			<?php
 			printf(
 				/* translators: %d: number of capabilities */
-				esc_html__( '%d capabilities registered via the Capability Manager.', 'wpseed' ),
+				esc_html__( '%d capabilities registered via the Capability Manager.', 'evolvewp-core' ),
 				count( $all_caps )
 			);
 			?>
 		</p>
 
 		<?php foreach ( $groups as $group ) :
-			$group_caps = \WPSeed\Core\Capability_Manager::get_by_group( $group );
+			$group_caps = \EvolveWP\Core\Core\Capability_Manager::get_by_group( $group );
 			if ( empty( $group_caps ) ) {
 				continue;
 			}
@@ -54,14 +54,14 @@ foreach ( $wp_roles->role_objects as $role_slug => $role ) {
 				<?php echo esc_html( $group ); ?>
 			</h4>
 
-			<table class="wpseed-table" style="margin-bottom: 20px;">
+			<table class="evolvewp-core-table" style="margin-bottom: 20px;">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Capability', 'wpseed' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Label', 'wpseed' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Description', 'wpseed' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Default Roles', 'wpseed' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Currently Granted To', 'wpseed' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Capability', 'evolvewp-core' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Label', 'evolvewp-core' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Description', 'evolvewp-core' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Default Roles', 'evolvewp-core' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Currently Granted To', 'evolvewp-core' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -74,15 +74,15 @@ foreach ( $wp_roles->role_objects as $role_slug => $role ) {
 						<td class="description"><?php echo esc_html( $cap_meta['description'] ); ?></td>
 						<td>
 							<?php foreach ( $cap_meta['grant_to'] as $role ) : ?>
-								<span class="wpseed-badge"><?php echo esc_html( $role ); ?></span>
+								<span class="evolvewp-core-badge"><?php echo esc_html( $role ); ?></span>
 							<?php endforeach; ?>
 						</td>
 						<td>
 							<?php if ( empty( $granted ) ) : ?>
-								<em class="wpseed-text-muted"><?php esc_html_e( 'None', 'wpseed' ); ?></em>
+								<em class="evolvewp-core-text-muted"><?php esc_html_e( 'None', 'evolvewp-core' ); ?></em>
 							<?php else : ?>
 								<?php foreach ( $granted as $role ) : ?>
-									<span class="wpseed-badge wpseed-status-success"><?php echo esc_html( $role ); ?></span>
+									<span class="evolvewp-core-badge evolvewp-core-status-success"><?php echo esc_html( $role ); ?></span>
 								<?php endforeach; ?>
 							<?php endif; ?>
 						</td>
@@ -93,29 +93,29 @@ foreach ( $wp_roles->role_objects as $role_slug => $role ) {
 		<?php endforeach; ?>
 	</div>
 
-	<div class="wpseed-arch-section" style="margin-top: 20px;">
-		<h3><?php esc_html_e( 'How Capabilities Work', 'wpseed' ); ?></h3>
+	<div class="evolvewp-core-arch-section" style="margin-top: 20px;">
+		<h3><?php esc_html_e( 'How Capabilities Work', 'evolvewp-core' ); ?></h3>
 
-		<div class="wpseed-arch-flow">
-			<div class="wpseed-arch-step">
-				<div class="wpseed-arch-step-number">1</div>
-				<div class="wpseed-arch-step-content">
-					<strong><?php esc_html_e( 'Register', 'wpseed' ); ?></strong>
-					<p><?php esc_html_e( 'Capability_Manager::register() declares a capability with metadata during plugin init.', 'wpseed' ); ?></p>
+		<div class="evolvewp-core-arch-flow">
+			<div class="evolvewp-core-arch-step">
+				<div class="evolvewp-core-arch-step-number">1</div>
+				<div class="evolvewp-core-arch-step-content">
+					<strong><?php esc_html_e( 'Register', 'evolvewp-core' ); ?></strong>
+					<p><?php esc_html_e( 'Capability_Manager::register() declares a capability with metadata during plugin init.', 'evolvewp-core' ); ?></p>
 				</div>
 			</div>
-			<div class="wpseed-arch-step">
-				<div class="wpseed-arch-step-number">2</div>
-				<div class="wpseed-arch-step-content">
-					<strong><?php esc_html_e( 'Install', 'wpseed' ); ?></strong>
-					<p><?php esc_html_e( 'On plugin activation, Install::create_roles() calls Capability_Manager::install() to add caps to WordPress roles.', 'wpseed' ); ?></p>
+			<div class="evolvewp-core-arch-step">
+				<div class="evolvewp-core-arch-step-number">2</div>
+				<div class="evolvewp-core-arch-step-content">
+					<strong><?php esc_html_e( 'Install', 'evolvewp-core' ); ?></strong>
+					<p><?php esc_html_e( 'On plugin activation, Install::create_roles() calls Capability_Manager::install() to add caps to WordPress roles.', 'evolvewp-core' ); ?></p>
 				</div>
 			</div>
-			<div class="wpseed-arch-step">
-				<div class="wpseed-arch-step-number">3</div>
-				<div class="wpseed-arch-step-content">
-					<strong><?php esc_html_e( 'Check', 'wpseed' ); ?></strong>
-					<p><?php esc_html_e( 'wpseed_user_can() checks capabilities at runtime. The wpseed_user_can filter allows EvolveWP Core to override.', 'wpseed' ); ?></p>
+			<div class="evolvewp-core-arch-step">
+				<div class="evolvewp-core-arch-step-number">3</div>
+				<div class="evolvewp-core-arch-step-content">
+					<strong><?php esc_html_e( 'Check', 'evolvewp-core' ); ?></strong>
+					<p><?php esc_html_e( 'evolvewp_core_user_can() checks capabilities at runtime. The evolvewp_core_user_can filter allows EvolveWP Core to override.', 'evolvewp-core' ); ?></p>
 				</div>
 			</div>
 		</div>

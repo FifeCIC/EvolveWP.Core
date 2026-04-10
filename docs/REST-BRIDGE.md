@@ -18,7 +18,7 @@
 │   $this->register_endpoint( '/projects', array(              │
 │       'method'     => 'GET',                                 │
 │       'callback'   => array( $this, 'get_projects' ),        │
-│       'capability' => 'wpseed_manage_settings',              │
+│       'capability' => 'evolvewp_core_manage_settings',              │
 │       'label'      => 'List Projects',                       │
 │   ) );                                                       │
 └──────────────┬──────────────────────────────────────────────┘
@@ -28,7 +28,7 @@
 │                    REST_Bridge                                │
 │                                                              │
 │   Static registry ──────────── get_registered_endpoints()    │
-│   Permission factory ───────── wpseed_user_can() checks      │
+│   Permission factory ───────── evolvewp_core_user_can() checks      │
 │   Connector route generator ── register_connector_routes()   │
 │   Response helpers ─────────── success() / error()           │
 │                                                              │
@@ -56,7 +56,7 @@ class My_Controller extends \WPSeed\API\REST_Controller {
         $this->register_endpoint( '/projects', array(
             'method'      => 'GET',
             'callback'    => array( $this, 'get_projects' ),
-            'capability'  => 'wpseed_manage_settings',
+            'capability'  => 'evolvewp_core_manage_settings',
             'label'       => 'List Projects',
             'description' => 'Returns all projects.',
         ) );
@@ -64,7 +64,7 @@ class My_Controller extends \WPSeed\API\REST_Controller {
         $this->register_endpoint( '/projects', array(
             'method'      => 'POST',
             'callback'    => array( $this, 'create_project' ),
-            'capability'  => 'wpseed_manage_settings',
+            'capability'  => 'evolvewp_core_manage_settings',
             'label'       => 'Create Project',
             'description' => 'Creates a new project.',
             'args'        => array(
@@ -87,11 +87,11 @@ REST_Bridge::register( 'wpseed/v1', '/status', array(
     'method'      => 'GET',
     'callback'    => function() {
         return REST_Bridge::success( array(
-            'version' => WPSEED_VERSION,
+            'version' => EVOLVEWP_CORE_VERSION,
             'php'     => PHP_VERSION,
         ) );
     },
-    'capability'  => 'wpseed_manage_settings',
+    'capability'  => 'evolvewp_core_manage_settings',
     'label'       => 'Plugin Status',
     'description' => 'Returns plugin version and environment info.',
 ) );
@@ -136,15 +136,15 @@ This generates three endpoints:
 
 ```bash
 # Test connection
-curl -X GET https://example.com/wp-json/wpseed/v1/connector/github/test \
+curl -X GET https://example.com/wp-json/evolvewp-core/v1/connector/github/test \
   -H "X-WP-Nonce: {nonce}"
 
 # List capabilities
-curl -X GET https://example.com/wp-json/wpseed/v1/connector/github/capabilities \
+curl -X GET https://example.com/wp-json/evolvewp-core/v1/connector/github/capabilities \
   -H "X-WP-Nonce: {nonce}"
 
 # Execute an action
-curl -X POST https://example.com/wp-json/wpseed/v1/connector/github/create_issue \
+curl -X POST https://example.com/wp-json/evolvewp-core/v1/connector/github/create_issue \
   -H "X-WP-Nonce: {nonce}" \
   -H "Content-Type: application/json" \
   -d '{"repo": "evolvewp/evolvewp-core", "title": "Bug fix", "body": "Details..."}'
@@ -155,7 +155,7 @@ curl -X POST https://example.com/wp-json/wpseed/v1/connector/github/create_issue
 Q calls the REST API via curl, never external APIs directly:
 
 ```
-Q → curl → /wp-json/wpseed/v1/connector/github/create_issue
+Q → curl → /wp-json/evolvewp-core/v1/connector/github/create_issue
          → REST_Bridge → Connector_Interface::execute()
          → Base_API::make_request() → GitHub API
 ```
@@ -197,11 +197,11 @@ if ( is_wp_error( $result ) ) {
 ### List all registered endpoints
 
 ```php
-$all = wpseed_rest_endpoints();
+$all = evolvewp_core_rest_endpoints();
 
 // Filter by source
-$manual    = wpseed_rest_endpoints( 'manual' );
-$connector = wpseed_rest_endpoints( 'connector' );
+$manual    = evolvewp_core_rest_endpoints( 'manual' );
+$connector = evolvewp_core_rest_endpoints( 'connector' );
 ```
 
 Each endpoint entry contains:
@@ -211,7 +211,7 @@ array(
     'namespace'   => 'wpseed/v1',
     'route'       => '/projects',
     'method'      => 'GET',
-    'capability'  => 'wpseed_manage_settings',
+    'capability'  => 'evolvewp_core_manage_settings',
     'label'       => 'List Projects',
     'description' => 'Returns all projects.',
     'source'      => 'manual',  // or 'connector'
@@ -228,23 +228,23 @@ This powers:
 
 ## Hooks
 
-### wpseed_rest_bridge_before_register
+### evolvewp_core_rest_bridge_before_register
 
 Fires before routes are registered with WordPress. Last chance to call
 `REST_Bridge::register()` or `REST_Bridge::register_connector_routes()`.
 
 ```php
-add_action( 'wpseed_rest_bridge_before_register', function() {
+add_action( 'evolvewp_core_rest_bridge_before_register', function() {
     REST_Bridge::register( 'wpseed/v1', '/late-endpoint', array( ... ) );
 } );
 ```
 
-### wpseed_rest_bridge_registered
+### evolvewp_core_rest_bridge_registered
 
 Fires after all routes are registered. Receives the full endpoint metadata array.
 
 ```php
-add_action( 'wpseed_rest_bridge_registered', function( $endpoints ) {
+add_action( 'evolvewp_core_rest_bridge_registered', function( $endpoints ) {
     // Log how many endpoints were registered.
 } );
 ```
@@ -257,7 +257,7 @@ add_action( 'wpseed_rest_bridge_registered', function( $endpoints ) {
 |---|---|
 | `includes/API/REST_Bridge.php` | Registry, connector routing, response helpers |
 | `includes/API/REST_Controller.php` | Base controller with `register_endpoint()` |
-| `functions.php` | `wpseed_rest_endpoints()` global accessor |
+| `functions.php` | `evolvewp_core_rest_endpoints()` global accessor |
 | `includes/Hook_Registry.php` | Documents all REST Bridge hooks |
 
 ---
@@ -268,6 +268,6 @@ After running the WPSeed cloning process:
 
 1. The REST Bridge class is renamed with your plugin's prefix.
 2. The namespace changes (e.g. `wpseed/v1` → `evolvewp-core/v1`).
-3. The `wpseed_rest_endpoints()` function becomes `yourprefix_rest_endpoints()`.
+3. The `evolvewp_core_rest_endpoints()` function becomes `yourprefix_rest_endpoints()`.
 4. Connector route capabilities change to your prefix.
 5. Register your plugin's own endpoints via `register_endpoint()` in controllers.

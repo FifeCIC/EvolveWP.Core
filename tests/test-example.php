@@ -2,16 +2,16 @@
 /**
  * Example Test Case
  *
- * @package WPSeed/Tests
+ * @package EvolveWP Core/Tests
  */
 
-class WPSeed_Test_Example extends WP_UnitTestCase {
+class EvolveWP_Core_Test_Example extends WP_UnitTestCase {
     
     public function test_plugin_activated() {
-        $this->assertTrue(function_exists('WPSeed'));
+        $this->assertTrue(function_exists('EvolveWP Core'));
     }
     
     public function test_version_constant() {
-        $this->assertTrue(defined('WPSEED_VERSION'));
+        $this->assertTrue(defined('EVOLVEWP_CORE_VERSION'));
     }
 }

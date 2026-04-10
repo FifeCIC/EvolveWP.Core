@@ -24,13 +24,13 @@ git clone https://github.com/ryanbayne/wpseed.git
 ```
 
 ### Method 2: Download ZIP
-1. Download the latest release from [GitHub](https://github.com/ryanbayne/wpseed/releases)
+1. Download the latest release from [GitHub](https://github.com/ryanbayne/evolvewp-core/releases)
 2. Extract to `wp-content/plugins/`
-3. Rename folder from `wpseed-main` to `wpseed`
+3. Rename folder from `evolvewp-core-main` to `wpseed`
 
 ### Method 3: WP-CLI
 ```bash
-wp plugin install https://github.com/ryanbayne/wpseed/archive/main.zip --activate
+wp plugin install https://github.com/ryanbayne/evolvewp-core/archive/main.zip --activate
 ```
 
 ---
@@ -64,10 +64,10 @@ mv wpseed my-awesome-plugin
 - **Command Line**: 
   ```bash
   # Linux/Mac
-  find . -type f -name "*.php" -exec sed -i 's/wpseed/myawesomeplugin/g' {} +
+  find . -type f -name "*.php" -exec sed -i 's/evolvewp-core/myawesomeplugin/g' {} +
   
   # Windows (PowerShell)
-  Get-ChildItem -Recurse -Filter *.php | ForEach-Object { (Get-Content $_.FullName) -replace 'wpseed', 'myawesomeplugin' | Set-Content $_.FullName }
+  Get-ChildItem -Recurse -Filter *.php | ForEach-Object { (Get-Content $_.FullName) -replace 'evolvewp-core', 'myawesomeplugin' | Set-Content $_.FullName }
   ```
 
 ### Step 3: Update Plugin Header
@@ -183,7 +183,7 @@ Create `includes/classes/rest-books.php`:
 
 ```php
 <?php
-class MyAwesomePlugin_REST_Books extends WPSeed_REST_Controller {
+class MyAwesomePlugin_REST_Books extends EvolveWP_Core_REST_Controller {
     protected $rest_base = 'books';
     
     public function register_routes() {
@@ -219,7 +219,7 @@ Create `includes/admin/settings/settings-books.php`:
 <?php
 if (!defined('ABSPATH')) exit;
 
-class MyAwesomePlugin_Settings_Books extends WPSeed_Settings_Page {
+class MyAwesomePlugin_Settings_Books extends EvolveWP_Core_Settings_Page {
     
     public function __construct() {
         $this->id = 'books';
@@ -351,8 +351,8 @@ Use: `wp myawesomeplugin books`
 
 **Solution**:
 1. Deactivate and reactivate plugin
-2. Check `wp_options` for `wpseed_db_version`
-3. Manually run: `WPSeed_Install::install()`
+2. Check `wp_options` for `evolvewp_core_db_version`
+3. Manually run: `EvolveWP_Core_Install::install()`
 
 ---
 
@@ -370,9 +370,9 @@ Use: `wp myawesomeplugin books`
 - Create admin tools
 
 ### Get Help
-- [GitHub Issues](https://github.com/ryanbayne/wpseed/issues)
-- [GitHub Discussions](https://github.com/ryanbayne/wpseed/discussions)
-- [Documentation](https://github.com/ryanbayne/wpseed/wiki)
+- [GitHub Issues](https://github.com/ryanbayne/evolvewp-core/issues)
+- [GitHub Discussions](https://github.com/ryanbayne/evolvewp-core/discussions)
+- [Documentation](https://github.com/ryanbayne/evolvewp-core/wiki)
 
 ---
 
@@ -395,23 +395,23 @@ my-awesome-plugin/
 ```
 
 ### Key Classes
-- `WPSeed_Install` - Installation and setup
-- `WPSeed_REST_Controller` - REST API base
-- `WPSeed_Logger` - Logging system
-- `WPSeed_AI_Assistant` - AI integration
-- `WPSeed_Settings_Page` - Settings framework
+- `EvolveWP_Core_Install` - Installation and setup
+- `EvolveWP_Core_REST_Controller` - REST API base
+- `EvolveWP_Core_Logger` - Logging system
+- `EvolveWP_Core_AI_Assistant` - AI integration
+- `EvolveWP_Core_Settings_Page` - Settings framework
 
 ### Key Functions
-- `wpseed_log()` - Log messages
-- `wpseed_get_option()` - Get plugin option
-- `wpseed_help_tip()` - Add tooltip
-- `wpseed_clean()` - Sanitize data
+- `evolvewp_core_log()` - Log messages
+- `evolvewp_core_get_option()` - Get plugin option
+- `evolvewp_core_help_tip()` - Add tooltip
+- `evolvewp_core_clean()` - Sanitize data
 
 ### Hooks
-- `wpseed_loaded` - Plugin loaded
-- `wpseed_init` - Plugin initialized
-- `wpseed_settings_save_{tab}` - Settings saved
-- `wpseed_admin_mainviews` - Add admin views
+- `evolvewp_core_loaded` - Plugin loaded
+- `evolvewp_core_init` - Plugin initialized
+- `evolvewp_core_settings_save_{tab}` - Settings saved
+- `evolvewp_core_admin_mainviews` - Add admin views
 
 ---
 

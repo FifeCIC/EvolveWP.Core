@@ -1,98 +1,98 @@
 /**
- * wpseed - Data Explorer Component Styles
+ * evolvewp-core - Data Explorer Component Styles
  * 
  * Interface elements for exploring and displaying data.
  * 
  * HTML Structure:
- * <div class="wpseed-data-explorer">
- *   <div class="wpseed-data-explorer-controls">...</div>
- *   <div class="wpseed-data-explorer-response">...</div>
+ * <div class="evolvewp-core-data-explorer">
+ *   <div class="evolvewp-core-data-explorer-controls">...</div>
+ *   <div class="evolvewp-core-data-explorer-response">...</div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Data Explorer Content */
-.wpseed-data-explorer-content {
-    padding: var(--wpseed-spacing-lg);
+.evolvewp-core-data-explorer-content {
+    padding: var(--evolvewp-core-spacing-lg);
 }
 
 /* Data Explorer Controls */
-.wpseed-data-explorer-controls {
+.evolvewp-core-data-explorer-controls {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-lg);
-    margin-bottom: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
     align-items: flex-end;
 }
 
-.wpseed-data-explorer-control {
+.evolvewp-core-data-explorer-control {
     flex: 1;
     min-width: 200px;
 }
 
-.wpseed-data-explorer-control label {
+.evolvewp-core-data-explorer-control label {
     display: block;
-    margin-bottom: var(--wpseed-spacing-xs);
-    font-weight: var(--wpseed-font-weight-medium);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
-.wpseed-data-explorer-control select,
-.wpseed-data-explorer-control input {
+.evolvewp-core-data-explorer-control select,
+.evolvewp-core-data-explorer-control input {
     width: 100%;
 }
 
 /* Data Explorer Response */
-.wpseed-data-explorer-response {
+.evolvewp-core-data-explorer-response {
     background: #f8f8f8;
-    border: var(--wpseed-border-standard);
-    padding: var(--wpseed-spacing-lg);
+    border: var(--evolvewp-core-border-standard);
+    padding: var(--evolvewp-core-spacing-lg);
     overflow: auto;
     max-height: 400px;
     white-space: pre-wrap;
     font-family: monospace;
-    margin-top: var(--wpseed-spacing-md);
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
 /* Data Explorer Loading */
-.wpseed-data-explorer-loading {
+.evolvewp-core-data-explorer-loading {
     display: flex;
     align-items: center;
-    margin: var(--wpseed-spacing-md) 0;
+    margin: var(--evolvewp-core-spacing-md) 0;
 }
 
-.wpseed-data-explorer-loading .spinner {
+.evolvewp-core-data-explorer-loading .spinner {
     float: none;
     margin-top: 0;
-    margin-right: var(--wpseed-spacing-md);
+    margin-right: var(--evolvewp-core-spacing-md);
 }
 
 /* Test Results */
-.wpseed-api-test-results {
-    margin-top: var(--wpseed-spacing-md);
+.evolvewp-core-api-test-results {
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-test-result {
-    padding: var(--wpseed-spacing-md);
-    border-radius: var(--wpseed-border-radius);
-    margin-top: var(--wpseed-spacing-md);
+.evolvewp-core-test-result {
+    padding: var(--evolvewp-core-spacing-md);
+    border-radius: var(--evolvewp-core-border-radius);
+    margin-top: var(--evolvewp-core-spacing-md);
     font-size: 13px;
     line-height: 1.5;
 }
 
-.wpseed-test-result.success {
+.evolvewp-core-test-result.success {
     background-color: #f0f9eb;
     border-left: 4px solid #46b450;
 }
 
-.wpseed-test-result.error {
+.evolvewp-core-test-result.error {
     background-color: #fdf2f2;
     border-left: 4px solid #dc3232;
 }
 
-.wpseed-test-result .dashicons {
-    margin-right: var(--wpseed-spacing-xs);
+.evolvewp-core-test-result .dashicons {
+    margin-right: var(--evolvewp-core-spacing-xs);
     vertical-align: middle;
 }
 

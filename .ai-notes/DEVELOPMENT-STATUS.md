@@ -96,8 +96,8 @@
 - ✅ Command registration
 
 ### WordPress Integration
-- ✅ Custom post types (example: wpseed_item)
-- ✅ Custom taxonomies (example: wpseed_category)
+- ✅ Custom post types (example: evolvewp_core_item)
+- ✅ Custom taxonomies (example: evolvewp_core_category)
 - ✅ Custom user roles
 - ✅ Shortcodes system with template loading
 - ✅ Widget system
@@ -253,7 +253,7 @@
 ## 💡 Suggested Next Steps
 
 ### For Immediate Use
-1. **Rename the plugin** - Find/replace "wpseed" with your plugin name
+1. **Rename the plugin** - Find/replace evolvewp-core" with your plugin name
 2. **Customize branding** - Update constants, logos, links
 3. **Remove unused features** - Delete what you don't need
 4. **Add your features** - Build on the solid foundation

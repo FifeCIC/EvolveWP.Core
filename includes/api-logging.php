@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed API Logging
+ * EvolveWP Core API Logging
  *
  * Database-driven logging system for API activity, errors, and usage tracking.
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 2.0.0
  */
 
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_API_Logging {
+class EvolveWP_Core_API_Logging {
     
     /**
      * Check whether the API logging table exists and logging is enabled.
@@ -26,24 +26,24 @@ class WPSeed_API_Logging {
      * @return bool True when logging is enabled and the table exists.
      */
     public static function ready() {
-        $logging_enabled = get_option( 'wpseed_api_logging_enabled', 'yes' );
+        $logging_enabled = get_option( 'evolvewp_core_api_logging_enabled', 'yes' );
 
         if ( $logging_enabled !== 'yes' ) {
             return false;
         }
 
         global $wpdb;
-        $table = $wpdb->prefix . 'wpseed_api_calls';
+        $table = $wpdb->prefix . 'evolvewp_core_api_calls';
 
         // Cache the table-existence result to avoid a direct query on every request.
-        $cache_key    = 'wpseed_api_table_exists_' . $table;
-        $table_exists = wp_cache_get( $cache_key, 'wpseed_api' );
+        $cache_key    = 'evolvewp_core_api_table_exists_' . $table;
+        $table_exists = wp_cache_get( $cache_key, 'evolvewp_core_api' );
 
         if ( false === $table_exists ) {
             // SHOW TABLES on a custom table — no WP API equivalent.
             $table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
             // Cache for one hour; invalidated on plugin activation when the table is created.
-            wp_cache_set( $cache_key, $table_exists, 'wpseed_api', HOUR_IN_SECONDS );
+            wp_cache_set( $cache_key, $table_exists, 'evolvewp_core_api', HOUR_IN_SECONDS );
         }
 
         return (bool) $table_exists;
@@ -88,7 +88,7 @@ class WPSeed_API_Logging {
         );
         
         $result = $wpdb->insert(
-            $wpdb->prefix . 'wpseed_api_calls',
+            $wpdb->prefix . 'evolvewp_core_api_calls',
             $data,
             array('%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s', '%s', '%s')
         );
@@ -108,7 +108,7 @@ class WPSeed_API_Logging {
         
         $existing = $wpdb->get_row(
             $wpdb->prepare(
-                "SELECT * FROM {$wpdb->prefix}wpseed_api_endpoints WHERE service = %s AND endpoint = %s",
+                "SELECT * FROM {$wpdb->prefix}evolvewp_core_api_endpoints WHERE service = %s AND endpoint = %s",
                 $service,
                 $endpoint
             )
@@ -118,7 +118,7 @@ class WPSeed_API_Logging {
         
         if ($existing) {
             $result = $wpdb->update(
-                $wpdb->prefix . 'wpseed_api_endpoints',
+                $wpdb->prefix . 'evolvewp_core_api_endpoints',
                 array(
                     'entryid'    => $entry_id,
                     'lastuse'    => current_time('mysql'),
@@ -133,7 +133,7 @@ class WPSeed_API_Logging {
             return $result ? $existing->endpointid : false;
         } else {
             $result = $wpdb->insert(
-                $wpdb->prefix . 'wpseed_api_endpoints',
+                $wpdb->prefix . 'evolvewp_core_api_endpoints',
                 array(
                     'entryid'    => $entry_id,
                     'service'    => $service,
@@ -177,7 +177,7 @@ class WPSeed_API_Logging {
         
         if ($entry_id) {
             $wpdb->update(
-                $wpdb->prefix . 'wpseed_api_calls',
+                $wpdb->prefix . 'evolvewp_core_api_calls',
                 array('status' => 'error'),
                 array('entryid' => $entry_id),
                 array('%s'),
@@ -186,7 +186,7 @@ class WPSeed_API_Logging {
         }
         
         $result = $wpdb->insert(
-            $wpdb->prefix . 'wpseed_api_errors',
+            $wpdb->prefix . 'evolvewp_core_api_errors',
             array(
                 'entryid'   => $entry_id,
                 'code'      => sanitize_text_field($code),
@@ -213,7 +213,7 @@ class WPSeed_API_Logging {
         global $wpdb;
         
         $result = $wpdb->update(
-            $wpdb->prefix . 'wpseed_api_calls',
+            $wpdb->prefix . 'evolvewp_core_api_calls',
             array(
                 'outcome' => sanitize_text_field($outcome),
                 'status'  => sanitize_text_field($status),
@@ -254,8 +254,8 @@ class WPSeed_API_Logging {
 
         $args = wp_parse_args( $args, $defaults );
 
-        $cache_key = 'wpseed_api_calls_' . md5( serialize( $args ) );
-        $cached    = wp_cache_get( $cache_key, 'wpseed_api' );
+        $cache_key = 'evolvewp_core_api_calls_' . md5( serialize( $args ) );
+        $cached    = wp_cache_get( $cache_key, 'evolvewp_core_api' );
 
         if ( false !== $cached ) {
             return $cached;
@@ -263,7 +263,7 @@ class WPSeed_API_Logging {
 
         // esc_sql() used for table/column identifiers — %i requires WP 6.2+
         // and this plugin targets WP 4.4+.
-        $safe_table = esc_sql( $wpdb->prefix . 'wpseed_api_calls' );
+        $safe_table = esc_sql( $wpdb->prefix . 'evolvewp_core_api_calls' );
 
         $allowed_columns = array( 'entryid', 'service', 'type', 'status', 'function', 'timestamp' );
         $orderby         = in_array( $args['orderby'], $allowed_columns, true ) ? $args['orderby'] : 'timestamp';
@@ -298,7 +298,7 @@ class WPSeed_API_Logging {
 
         $results = $wpdb->get_results( $sql, ARRAY_A );
 
-        wp_cache_set( $cache_key, $results, 'wpseed_api', 60 );
+        wp_cache_set( $cache_key, $results, 'evolvewp_core_api', 60 );
 
         return $results;
     }
@@ -327,15 +327,15 @@ class WPSeed_API_Logging {
 
         $args = wp_parse_args( $args, $defaults );
 
-        $cache_key = 'wpseed_api_count_' . md5( serialize( $args ) );
-        $cached    = wp_cache_get( $cache_key, 'wpseed_api' );
+        $cache_key = 'evolvewp_core_api_count_' . md5( serialize( $args ) );
+        $cached    = wp_cache_get( $cache_key, 'evolvewp_core_api' );
 
         if ( false !== $cached ) {
             return (int) $cached;
         }
 
         // esc_sql() used for table identifier — %i requires WP 6.2+.
-        $safe_table = esc_sql( $wpdb->prefix . 'wpseed_api_calls' );
+        $safe_table = esc_sql( $wpdb->prefix . 'evolvewp_core_api_calls' );
 
         $where  = 'WHERE 1=1';
         $params = array();
@@ -361,7 +361,7 @@ class WPSeed_API_Logging {
             $count = $wpdb->get_var( 'SELECT COUNT(*) FROM `' . $safe_table . '`' );
         }
 
-        wp_cache_set( $cache_key, $count, 'wpseed_api', 60 );
+        wp_cache_set( $cache_key, $count, 'evolvewp_core_api', 60 );
 
         return (int) $count;
     }

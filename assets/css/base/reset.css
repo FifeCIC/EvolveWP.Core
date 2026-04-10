@@ -1,16 +1,16 @@
 /**
- * WPSeed — Scoped CSS Reset
+ * EvolveWP Core — Scoped CSS Reset
  *
- * Normalises rendering ONLY within .wpseed-admin-wrap containers.
+ * Normalises rendering ONLY within .evolvewp-core-admin-wrap containers.
  * A plugin must never apply a global reset — that breaks the WordPress
  * admin menu, toolbar, and every other plugin's UI.
  *
  * The only global rule is box-sizing: border-box, which is safe and
  * already expected by WordPress core since 4.4.
  *
- * @package wpseed/CSS/Base
+ * @package evolvewp-core/CSS/Base
  * @since   1.0.0
- * @since   3.1.0 Scoped to .wpseed-admin-wrap. No longer global.
+ * @since   3.1.0 Scoped to .evolvewp-core-admin-wrap. No longer global.
  */
 
 /* Box sizing — safe to apply globally */
@@ -21,67 +21,67 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────
-   Everything below is scoped to WPSeed's own admin content wrapper.
+   Everything below is scoped to EvolveWP Core's own admin content wrapper.
    WordPress admin chrome (menus, toolbar, notices) is untouched.
    ───────────────────────────────────────────────────────────────────── */
 
-.wpseed-admin-wrap {
+.evolvewp-core-admin-wrap {
   font-size: 13px;
   line-height: 1.4;
-  color: var(--wpseed-color-gray-900);
+  color: var(--evolvewp-core-color-gray-900);
 }
 
-.wpseed-admin-wrap h1,
-.wpseed-admin-wrap h2,
-.wpseed-admin-wrap h3,
-.wpseed-admin-wrap h4,
-.wpseed-admin-wrap h5,
-.wpseed-admin-wrap h6,
-.wpseed-admin-wrap p,
-.wpseed-admin-wrap blockquote,
-.wpseed-admin-wrap pre,
-.wpseed-admin-wrap dl,
-.wpseed-admin-wrap dd,
-.wpseed-admin-wrap ol,
-.wpseed-admin-wrap ul,
-.wpseed-admin-wrap fieldset,
-.wpseed-admin-wrap figure {
+.evolvewp-core-admin-wrap h1,
+.evolvewp-core-admin-wrap h2,
+.evolvewp-core-admin-wrap h3,
+.evolvewp-core-admin-wrap h4,
+.evolvewp-core-admin-wrap h5,
+.evolvewp-core-admin-wrap h6,
+.evolvewp-core-admin-wrap p,
+.evolvewp-core-admin-wrap blockquote,
+.evolvewp-core-admin-wrap pre,
+.evolvewp-core-admin-wrap dl,
+.evolvewp-core-admin-wrap dd,
+.evolvewp-core-admin-wrap ol,
+.evolvewp-core-admin-wrap ul,
+.evolvewp-core-admin-wrap fieldset,
+.evolvewp-core-admin-wrap figure {
   margin: 0;
   padding: 0;
 }
 
-.wpseed-admin-wrap ol,
-.wpseed-admin-wrap ul {
+.evolvewp-core-admin-wrap ol,
+.evolvewp-core-admin-wrap ul {
   list-style: none;
 }
 
-.wpseed-admin-wrap table {
+.evolvewp-core-admin-wrap table {
   border-collapse: collapse;
   border-spacing: 0;
 }
 
-.wpseed-admin-wrap img {
+.evolvewp-core-admin-wrap img {
   max-width: 100%;
   height: auto;
 }
 
-.wpseed-admin-wrap a {
-  color: var(--wpseed-color-wp-blue);
+.evolvewp-core-admin-wrap a {
+  color: var(--evolvewp-core-color-wp-blue);
   text-decoration: none;
 }
 
-.wpseed-admin-wrap a:hover,
-.wpseed-admin-wrap a:focus {
-  color: var(--wpseed-color-primary-dark);
+.evolvewp-core-admin-wrap a:hover,
+.evolvewp-core-admin-wrap a:focus {
+  color: var(--evolvewp-core-color-primary-dark);
   text-decoration: underline;
 }
 
-/* Focus ring for interactive elements within WPSeed content */
-.wpseed-admin-wrap a:focus,
-.wpseed-admin-wrap button:focus,
-.wpseed-admin-wrap input:focus,
-.wpseed-admin-wrap textarea:focus,
-.wpseed-admin-wrap select:focus {
-  outline: var(--wpseed-focus-ring);
-  outline-offset: var(--wpseed-focus-ring-offset);
+/* Focus ring for interactive elements within EvolveWP Core content */
+.evolvewp-core-admin-wrap a:focus,
+.evolvewp-core-admin-wrap button:focus,
+.evolvewp-core-admin-wrap input:focus,
+.evolvewp-core-admin-wrap textarea:focus,
+.evolvewp-core-admin-wrap select:focus {
+  outline: var(--evolvewp-core-focus-ring);
+  outline-offset: var(--evolvewp-core-focus-ring-offset);
 }

@@ -10,9 +10,9 @@ jQuery(document).ready(function($) {
             url: ajaxurl,
             type: 'POST',
             data: {
-                action: 'wpseed_install_plugin',
+                action: 'evolvewp_core_install_plugin',
                 slug: slug,
-                nonce: wpseedEcosystem.nonce
+                nonce: evolvewp-coreEcosystem.nonce
             },
             success: function(response) {
                 if (response.success) {

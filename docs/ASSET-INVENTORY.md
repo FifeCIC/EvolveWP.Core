@@ -17,8 +17,8 @@
 | File | Classification | --tp- refs? | Notes |
 |---|---|---|---|
 | `variables.css` | core | Yes (aliases) | Design tokens. Remove --tp- aliases, trading vars, duplicate swatches |
-| `reset.css` | core | Yes | All --tp- refs need replacing with --wpseed- |
-| `typography.css` | core | Yes | All --tp- refs need replacing with --wpseed- |
+| `reset.css` | core | Yes | All --tp- refs need replacing with --evolvewp-core- |
+| `typography.css` | core | Yes | All --tp- refs need replacing with --evolvewp-core- |
 
 ---
 
@@ -203,8 +203,8 @@
 | `settings-repeater.css` | core | Repeater field styles |
 | `tooltips.css` | core | Root-level tooltip styles (duplicate of components?) |
 | `uninstall-feedback.css` | core | Uninstall feedback modal |
-| `wpseed-setup.css` | core | Setup wizard |
-| `wpseed-setup.scss` | **dead** | SCSS source — no build pipeline |
+| `evolvewp-core-setup.css` | core | Setup wizard |
+| `evolvewp-core-setup.scss` | **dead** | SCSS source — no build pipeline |
 
 ---
 
@@ -214,12 +214,12 @@
 |---|---|---|
 | `js/admin/roadmap.js` | development | Roadmap accordion + localStorage |
 | `js/admin/settings-repeater.js` | core | Repeater field JS |
-| `js/admin/wpseed-enhanced-select.js` | core | Select2 wrapper |
-| `js/admin/wpseed-enhanced-select.min.js` | core | Minified version |
-| `js/admin/wpseed-faq.js` | feature | FAQ accordion |
-| `js/admin/wpseed-faq.min.js` | feature | Minified version |
-| `js/admin/wpseed-setup.js` | core | Setup wizard JS |
-| `js/admin/wpseed-setup.min.js` | core | Minified version |
+| `js/admin/evolvewp-core-enhanced-select.js` | core | Select2 wrapper |
+| `js/admin/evolvewp-core-enhanced-select.min.js` | core | Minified version |
+| `js/admin/evolvewp-core-faq.js` | feature | FAQ accordion |
+| `js/admin/evolvewp-core-faq.min.js` | feature | Minified version |
+| `js/admin/evolvewp-core-setup.js` | core | Setup wizard JS |
+| `js/admin/evolvewp-core-setup.min.js` | core | Minified version |
 | `js/jquery-blockui/jquery.blockUI.js` | core | jQuery BlockUI library |
 | `js/jquery-blockui/jquery.blockUI.min.js` | core | Minified version |
 | `js/select2/select2.js` | core | Select2 library |
@@ -247,9 +247,9 @@
 ## Completed Cleanup (Phase 7)
 
 - **Task 7.1** ✅ — Asset inventory created (this document)
-- **Task 7.2** ✅ — All `--tp-` variable refs replaced with `--wpseed-` (46 CSS files)
-- **Task 7.2** ✅ — All `.tp-` class names replaced with `.wpseed-` (6 CSS, 1 JS, 7 PHP templates)
+- **Task 7.2** ✅ — All `--tp-` variable refs replaced with `--evolvewp-core-` (46 CSS files)
+- **Task 7.2** ✅ — All `.tp-` class names replaced with `.evolvewp-core-` (6 CSS, 1 JS, 7 PHP templates)
 - **Task 7.3** ✅ — `variables.css` cleaned: removed self-referencing aliases, trading vars,
-  duplicate swatches. Added `--wpseed-focus-ring` and `--wpseed-color-accent`.
+  duplicate swatches. Added `--evolvewp-core-focus-ring` and `--evolvewp-core-color-accent`.
 - **Task 7.4** ✅ — 61 TradePress/dead files deleted (55 TradePress CSS, 3 SCSS, 3 layout/template)
 - **144 → 83 CSS files** (42% reduction)

@@ -35,7 +35,7 @@
 ---
 
 ### 2. Missing Database Table ✅ FIXED
-**Error**: `Table 'wp_wpseed_debug_logs' doesn't exist`
+**Error**: `Table 'wp_evolvewp_core_debug_logs' doesn't exist`
 
 **Root Cause**:
 - Enhanced Logger table wasn't created during plugin activation
@@ -45,7 +45,7 @@
 - Added table creation SQL to `includes/classes/install.php`
 - Table structure:
   ```sql
-  CREATE TABLE wp_wpseed_debug_logs (
+  CREATE TABLE wp_evolvewp_core_debug_logs (
       id bigint(20) AUTO_INCREMENT PRIMARY KEY,
       log_type varchar(50),
       message text,
@@ -140,7 +140,7 @@
 2. Verify page loads
 3. Check admin bar for bell icon
 4. Test creating notification via code:
-   WPSeed_Notifications::add_notification(
+   EvolveWP_Core_Notifications::add_notification(
        get_current_user_id(),
        'Test',
        'Testing notification system',

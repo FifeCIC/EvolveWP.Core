@@ -1,10 +1,10 @@
 /**
- * wpseed - Table Component Styles
+ * evolvewp-core - Table Component Styles
  * 
  * Styles for tables and data display.
  * 
  * HTML Structure:
- * <table class="wpseed-table">
+ * <table class="evolvewp-core-table">
  *   <thead>
  *     <tr><th>Header 1</th><th>Header 2</th></tr>
  *   </thead>
@@ -14,314 +14,314 @@
  * </table>
  * 
  * Variants:
- * - wpseed-table-bordered: Adds borders to all cells
- * - wpseed-table-striped: Adds zebra striping to rows
- * - wpseed-table-hover: Highlights rows on hover
- * - wpseed-table-sm: Compact version with less padding
+ * - evolvewp-core-table-bordered: Adds borders to all cells
+ * - evolvewp-core-table-striped: Adds zebra striping to rows
+ * - evolvewp-core-table-hover: Highlights rows on hover
+ * - evolvewp-core-table-sm: Compact version with less padding
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Base table */
-.wpseed-table {
+.evolvewp-core-table {
     width: 100% !important;
     border-collapse: collapse !important;
-    margin-bottom: var(--wpseed-spacing-lg) !important;
-    color: var(--wpseed-color-text) !important;
+    margin-bottom: var(--evolvewp-core-spacing-lg) !important;
+    color: var(--evolvewp-core-color-text) !important;
     vertical-align: top !important;
 }
 
-.wpseed-table th,
-.wpseed-table td {
-    padding: var(--wpseed-spacing-sm) var(--wpseed-spacing-md) !important;
+.evolvewp-core-table th,
+.evolvewp-core-table td {
+    padding: var(--evolvewp-core-spacing-sm) var(--evolvewp-core-spacing-md) !important;
     text-align: left !important;
-    border: var(--wpseed-border-standard) !important;
+    border: var(--evolvewp-core-border-standard) !important;
 }
 
-.wpseed-table th {
-    background-color: var(--wpseed-color-gray-50) !important;
-    font-weight: var(--wpseed-font-weight-semibold) !important;
+.evolvewp-core-table th {
+    background-color: var(--evolvewp-core-color-gray-50) !important;
+    font-weight: var(--evolvewp-core-font-weight-semibold) !important;
 }
 
-.wpseed-table thead {
+.evolvewp-core-table thead {
     vertical-align: bottom !important;
 }
 
-.wpseed-table tbody {
+.evolvewp-core-table tbody {
     vertical-align: inherit !important;
 }
 
-.wpseed-table tr:nth-child(even) {
-    background-color: var(--wpseed-color-gray-100) !important;
+.evolvewp-core-table tr:nth-child(even) {
+    background-color: var(--evolvewp-core-color-gray-100) !important;
 }
 
 /* Responsive wrapper */
-.wpseed-table-responsive {
+.evolvewp-core-table-responsive {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    margin-bottom: var(--wpseed-spacing-lg) !important;
+    margin-bottom: var(--evolvewp-core-spacing-lg) !important;
 }
 
 /* Table variants */
-.wpseed-table-bordered {
-    border: var(--wpseed-border-standard) !important;
+.evolvewp-core-table-bordered {
+    border: var(--evolvewp-core-border-standard) !important;
 }
 
-.wpseed-table-bordered th,
-.wpseed-table-bordered td {
-    border: var(--wpseed-border-standard) !important;
+.evolvewp-core-table-bordered th,
+.evolvewp-core-table-bordered td {
+    border: var(--evolvewp-core-border-standard) !important;
 }
 
-.wpseed-table-striped tbody tr:nth-of-type(odd) {
-    background-color: var(--wpseed-color-gray-100) !important;
+.evolvewp-core-table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--evolvewp-core-color-gray-100) !important;
 }
 
-.wpseed-table-hover tbody tr:hover {
-    background-color: var(--wpseed-color-table-hover-bg) !important;
+.evolvewp-core-table-hover tbody tr:hover {
+    background-color: var(--evolvewp-core-color-table-hover-bg) !important;
 }
 
-.wpseed-table-sm th,
-.wpseed-table-sm td {
-    padding: var(--wpseed-spacing-xs) var(--wpseed-spacing-sm) !important;
+.evolvewp-core-table-sm th,
+.evolvewp-core-table-sm td {
+    padding: var(--evolvewp-core-spacing-xs) var(--evolvewp-core-spacing-sm) !important;
 }
 
 /* Table contextual variants */
-.wpseed-table-primary {
-    background-color: var(--wpseed-color-primary-light) !important;
+.evolvewp-core-table-primary {
+    background-color: var(--evolvewp-core-color-primary-light) !important;
 }
 
-.wpseed-table-secondary {
-    background-color: var(--wpseed-color-secondary-light) !important;
+.evolvewp-core-table-secondary {
+    background-color: var(--evolvewp-core-color-secondary-light) !important;
 }
 
-.wpseed-table-success {
-    background-color: var(--wpseed-color-success-light) !important;
+.evolvewp-core-table-success {
+    background-color: var(--evolvewp-core-color-success-light) !important;
 }
 
-.wpseed-table-warning {
-    background-color: var(--wpseed-color-warning-light) !important;
+.evolvewp-core-table-warning {
+    background-color: var(--evolvewp-core-color-warning-light) !important;
 }
 
-.wpseed-table-danger {
-    background-color: var(--wpseed-color-error-light) !important;
+.evolvewp-core-table-danger {
+    background-color: var(--evolvewp-core-color-error-light) !important;
 }
 
-.wpseed-table-light {
-    background-color: var(--wpseed-color-gray-50) !important;
+.evolvewp-core-table-light {
+    background-color: var(--evolvewp-core-color-gray-50) !important;
 }
 
-.wpseed-table-dark {
-    background-color: var(--wpseed-color-gray-900) !important;
-    color: var(--wpseed-color-white) !important;
+.evolvewp-core-table-dark {
+    background-color: var(--evolvewp-core-color-gray-900) !important;
+    color: var(--evolvewp-core-color-white) !important;
 }
 
 /* Fixed layout tables */
-.wpseed-table-fixed {
+.evolvewp-core-table-fixed {
     table-layout: fixed !important;
 }
 
-.wpseed-table-fixed td, 
-.wpseed-table-fixed th {
+.evolvewp-core-table-fixed td, 
+.evolvewp-core-table-fixed th {
     word-break: break-word !important;
 }
 
 /* Caption */
-.wpseed-table caption {
-    padding: var(--wpseed-spacing-sm) 0 !important;
-    color: var(--wpseed-color-gray-600) !important;
+.evolvewp-core-table caption {
+    padding: var(--evolvewp-core-spacing-sm) 0 !important;
+    color: var(--evolvewp-core-color-gray-600) !important;
     text-align: left !important;
     caption-side: top !important;
 }
 
 /* Table alignment classes */
-.wpseed-table-center {
+.evolvewp-core-table-center {
     margin-left: auto !important;
     margin-right: auto !important;
 }
 
-.wpseed-table-right {
+.evolvewp-core-table-right {
     margin-left: auto !important;
     margin-right: 0 !important;
 }
 
 /* Pagination row */
-.wpseed-table-pagination {
+.evolvewp-core-table-pagination {
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
-    margin-top: var(--wpseed-spacing-md) !important;
+    margin-top: var(--evolvewp-core-spacing-md) !important;
 }
 
-.wpseed-pagination-info {
-    color: var(--wpseed-color-gray-600) !important;
+.evolvewp-core-pagination-info {
+    color: var(--evolvewp-core-color-gray-600) !important;
 }
 
-.wpseed-pagination-controls {
+.evolvewp-core-pagination-controls {
     display: flex !important;
-    gap: var(--wpseed-spacing-sm) !important;
+    gap: var(--evolvewp-core-spacing-sm) !important;
 }
 
 /* Row/cell states */
-.wpseed-table tr.active {
-    background-color: var(--wpseed-color-table-active-bg) !important;
+.evolvewp-core-table tr.active {
+    background-color: var(--evolvewp-core-color-table-active-bg) !important;
 }
 
-.wpseed-table tr.selected td,
-.wpseed-table td.selected {
-    background-color: var(--wpseed-color-highlight-bg) !important;
+.evolvewp-core-table tr.selected td,
+.evolvewp-core-table td.selected {
+    background-color: var(--evolvewp-core-color-highlight-bg) !important;
 }
 
 /* Support for WordPress Gutenberg block tables */
-.wpseed-block-table {
+.evolvewp-core-block-table {
     overflow-x: auto !important;
 }
 
-.wpseed-block-table table {
+.evolvewp-core-block-table table {
     border-collapse: collapse !important;
     width: 100% !important;
 }
 
-.wpseed-block-table thead {
+.evolvewp-core-block-table thead {
     border-bottom: 3px solid !important;
 }
 
-.wpseed-block-table tfoot {
+.evolvewp-core-block-table tfoot {
     border-top: 3px solid !important;
 }
 
-.wpseed-block-table.aligncenter,
-.wpseed-block-table.alignleft,
-.wpseed-block-table.alignright {
+.evolvewp-core-block-table.aligncenter,
+.evolvewp-core-block-table.alignleft,
+.evolvewp-core-block-table.alignright {
     display: table !important;
     width: auto !important;
 }
 
-/* Specific styles for wpseed tables */
-.wpseed-tasks-table th {
-    background-color: var(--wpseed-color-gray-50) !important;
+/* Specific styles for evolvewp-core tables */
+.evolvewp-core-tasks-table th {
+    background-color: var(--evolvewp-core-color-gray-50) !important;
     text-align: left !important;
     padding: 10px !important;
-    border-bottom: var(--wpseed-border-standard) !important;
+    border-bottom: var(--evolvewp-core-border-standard) !important;
 }
 
-.wpseed-tasks-table td {
+.evolvewp-core-tasks-table td {
     padding: 12px 10px !important;
-    border-bottom: 1px solid var(--wpseed-color-gray-200) !important;
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-200) !important;
     vertical-align: top !important;
 }
 
-.wpseed-tasks-table tr:hover {
-    background-color: var(--wpseed-color-gray-100) !important;
+.evolvewp-core-tasks-table tr:hover {
+    background-color: var(--evolvewp-core-color-gray-100) !important;
 }
 
-.wpseed-sortable {
+.evolvewp-core-sortable {
     cursor: pointer !important;
     position: relative !important;
 }
 
-.wpseed-sortable:after {
+.evolvewp-core-sortable:after {
     content: "\25BC" !important; /* Down triangle */
     font-size: 8px !important;
-    color: var(--wpseed-color-gray-500) !important;
-    margin-left: var(--wpseed-spacing-xs) !important;
+    color: var(--evolvewp-core-color-gray-500) !important;
+    margin-left: var(--evolvewp-core-spacing-xs) !important;
     visibility: hidden !important;
 }
 
-.wpseed-sortable:hover:after {
+.evolvewp-core-sortable:hover:after {
     visibility: visible !important;
 }
 
-.wpseed-sortable.wpseed-sorted-asc:after {
+.evolvewp-core-sortable.evolvewp-core-sorted-asc:after {
     content: "\25BC" !important;
     visibility: visible !important;
-    color: var(--wpseed-color-text) !important;
+    color: var(--evolvewp-core-color-text) !important;
 }
 
-.wpseed-sortable.wpseed-sorted-desc:after {
+.evolvewp-core-sortable.evolvewp-core-sorted-desc:after {
     content: "\25B2" !important;
     visibility: visible !important;
-    color: var(--wpseed-color-text) !important;
+    color: var(--evolvewp-core-color-text) !important;
 }
 
 /* Task Table Styles */
-.wpseed-table-container {
-    margin-bottom: var(--wpseed-spacing-xl);
+.evolvewp-core-table-container {
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-table {
+.evolvewp-core-table {
     border-collapse: collapse !important;
     width: 100% !important;
-    margin-top: var(--wpseed-spacing-md) !important;
+    margin-top: var(--evolvewp-core-spacing-md) !important;
 }
 
-.wpseed-table th {
+.evolvewp-core-table th {
     background-color: #f5f5f5 !important;
     text-align: left !important;
-    padding: var(--wpseed-spacing-md) !important;
-    border-bottom: var(--wpseed-border-standard) !important;
+    padding: var(--evolvewp-core-spacing-md) !important;
+    border-bottom: var(--evolvewp-core-border-standard) !important;
 }
 
-.wpseed-table td {
-    padding: 12px var(--wpseed-spacing-md) !important;
+.evolvewp-core-table td {
+    padding: 12px var(--evolvewp-core-spacing-md) !important;
     border-bottom: 1px solid #eee !important;
     vertical-align: top !important;
 }
 
-.wpseed-table tr:hover {
+.evolvewp-core-table tr:hover {
     background-color: #f9f9f9 !important;
 }
 
 /* Sortable columns */
-.wpseed-sortable {
+.evolvewp-core-sortable {
     cursor: pointer !important;
     position: relative !important;
 }
 
-.wpseed-sortable:after {
+.evolvewp-core-sortable:after {
     content: "▼" !important;
     font-size: 8px !important;
     color: #999 !important;
-    margin-left: var(--wpseed-spacing-xs) !important;
+    margin-left: var(--evolvewp-core-spacing-xs) !important;
     visibility: hidden !important;
 }
 
-.wpseed-sortable:hover:after {
+.evolvewp-core-sortable:hover:after {
     visibility: visible !important;
 }
 
-.wpseed-sortable.sorted-asc:after {
+.evolvewp-core-sortable.sorted-asc:after {
     content: "▼" !important;
     visibility: visible !important;
     color: #333 !important;
 }
 
-.wpseed-sortable.sorted-desc:after {
+.evolvewp-core-sortable.sorted-desc:after {
     content: "▲" !important;
     visibility: visible !important;
     color: #333 !important;
 }
 
 /* Directives Table Styles */
-.wpseed-directives-table {
+.evolvewp-core-directives-table {
     margin-top: 20px;
     margin-bottom: 20px;
 }
 
-.wpseed-directives-table th {
+.evolvewp-core-directives-table th {
     font-weight: 600;
 }
 
-.wpseed-directives-actions {
+.evolvewp-core-directives-actions {
     margin-top: 20px;
 }
 
-.wpseed-test-data-table {
+.evolvewp-core-test-data-table {
     margin-bottom: 20px;
 }
 
 /* Legacy class mappings */
-.wpseed-table-container {
+.evolvewp-core-table-container {
     overflow-x: auto;
     margin-bottom: 20px;
 }

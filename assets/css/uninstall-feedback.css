@@ -1,4 +1,4 @@
-.wpseed-modal-overlay {
+.evolvewp-core-modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -8,7 +8,7 @@
     z-index: 100000;
 }
 
-.wpseed-modal-content {
+.evolvewp-core-modal-content {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -21,7 +21,7 @@
     z-index: 100001;
 }
 
-.wpseed-modal-header {
+.evolvewp-core-modal-header {
     padding: 20px;
     border-bottom: 1px solid #ddd;
     display: flex;
@@ -29,12 +29,12 @@
     align-items: center;
 }
 
-.wpseed-modal-header h2 {
+.evolvewp-core-modal-header h2 {
     margin: 0;
     font-size: 18px;
 }
 
-.wpseed-modal-close {
+.evolvewp-core-modal-close {
     background: none;
     border: none;
     font-size: 24px;
@@ -46,17 +46,17 @@
     line-height: 1;
 }
 
-.wpseed-modal-close:hover {
+.evolvewp-core-modal-close:hover {
     color: #000;
 }
 
-.wpseed-modal-body {
+.evolvewp-core-modal-body {
     padding: 20px;
     max-height: 400px;
     overflow-y: auto;
 }
 
-.wpseed-reason {
+.evolvewp-core-reason {
     display: block;
     padding: 10px;
     margin: 5px 0;
@@ -65,19 +65,19 @@
     transition: background 0.2s;
 }
 
-.wpseed-reason:hover {
+.evolvewp-core-reason:hover {
     background: #f5f5f5;
 }
 
-.wpseed-reason input[type="radio"] {
+.evolvewp-core-reason input[type="radio"] {
     margin-right: 10px;
 }
 
-.wpseed-details {
+.evolvewp-core-details {
     margin-top: 15px;
 }
 
-.wpseed-details textarea {
+.evolvewp-core-details textarea {
     width: 100%;
     padding: 10px;
     border: 1px solid #ddd;
@@ -85,29 +85,29 @@
     resize: vertical;
 }
 
-.wpseed-email {
+.evolvewp-core-email {
     margin-top: 15px;
 }
 
-.wpseed-email input[type="email"] {
+.evolvewp-core-email input[type="email"] {
     width: 100%;
     padding: 8px;
     border: 1px solid #ddd;
     border-radius: 3px;
 }
 
-.wpseed-email small {
+.evolvewp-core-email small {
     display: block;
     margin-top: 5px;
     color: #666;
 }
 
-.wpseed-modal-footer {
+.evolvewp-core-modal-footer {
     padding: 15px 20px;
     border-top: 1px solid #ddd;
     text-align: right;
 }
 
-.wpseed-modal-footer .button {
+.evolvewp-core-modal-footer .button {
     margin-left: 10px;
 }

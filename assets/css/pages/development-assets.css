@@ -1,11 +1,11 @@
 /**
- * wpseed - Development Page: Assets Tab Styles
+ * evolvewp-core - Development Page: Assets Tab Styles
  *
- * @package wpseed/CSS/Pages
+ * @package evolvewp-core/CSS/Pages
  * @since 1.0.0
  */
 
-.wpseed-assets-container {
+.evolvewp-core-assets-container {
     margin-top: 20px;
 }
 

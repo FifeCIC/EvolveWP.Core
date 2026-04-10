@@ -6,31 +6,31 @@
 .tooltip-examples {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 .tooltip-item {
-    margin-bottom: var(--wpseed-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 .tooltip-trigger {
     display: inline-flex;
     align-items: center;
     cursor: pointer;
-    color: var(--wpseed-color-primary);
+    color: var(--evolvewp-core-color-primary);
     text-decoration: underline dotted;
 }
 
 .tooltip-warning {
-    color: var(--wpseed-color-warning);
+    color: var(--evolvewp-core-color-warning);
 }
 
 .tooltip-success {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .tooltip-error {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 /* Tooltip positions */
@@ -39,13 +39,13 @@
 }
 
 .positioning-demo {
-    padding: var(--wpseed-spacing-md);
+    padding: var(--evolvewp-core-spacing-md);
 }
 
 .positioning-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--wpseed-spacing-lg);
+    gap: var(--evolvewp-core-spacing-lg);
     max-width: 400px;
     margin: 0 auto;
 }
@@ -60,21 +60,21 @@
 .trading-metrics-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 .metric-card {
-    background: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-sm);
+    background: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-sm);
 }
 
 .metric-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 /* Symbol list for tooltips */
@@ -85,8 +85,8 @@
 .symbol-row {
     display: flex;
     align-items: center;
-    padding: var(--wpseed-spacing-sm);
-    border-bottom: 1px solid var(--wpseed-border-color);
+    padding: var(--evolvewp-core-spacing-sm);
+    border-bottom: 1px solid var(--evolvewp-core-border-color);
 }
 
 .symbol-info {
@@ -96,28 +96,28 @@
 }
 
 .symbol-name {
-    font-weight: var(--wpseed-font-weight-bold);
-    margin-right: var(--wpseed-spacing-sm);
+    font-weight: var(--evolvewp-core-font-weight-bold);
+    margin-right: var(--evolvewp-core-spacing-sm);
 }
 
 .rich-tooltip-trigger {
     cursor: pointer;
-    color: var(--wpseed-color-primary);
+    color: var(--evolvewp-core-color-primary);
 }
 
 .symbol-price {
-    margin-right: var(--wpseed-spacing-md);
-    font-weight: var(--wpseed-font-weight-bold);
+    margin-right: var(--evolvewp-core-spacing-md);
+    font-weight: var(--evolvewp-core-font-weight-bold);
 }
 
 .symbol-price.positive,
 .symbol-change.positive {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .symbol-price.negative,
 .symbol-change.negative {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 /* Rich tooltip templates */
@@ -130,62 +130,62 @@
 .rich-tooltip-content,
 .interactive-tooltip-content,
 .chart-tooltip-content {
-    padding: var(--wpseed-spacing-sm);
+    padding: var(--evolvewp-core-spacing-sm);
 }
 
 .tooltip-header {
-    margin-bottom: var(--wpseed-spacing-sm);
-    border-bottom: 1px solid var(--wpseed-border-color);
-    padding-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
+    border-bottom: 1px solid var(--evolvewp-core-border-color);
+    padding-bottom: var(--evolvewp-core-spacing-xs);
 }
 
 .tooltip-metrics {
-    margin-bottom: var(--wpseed-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 .tooltip-metric {
     display: flex;
     justify-content: space-between;
-    margin-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
 .metric-name {
-    color: var(--wpseed-color-gray-600);
+    color: var(--evolvewp-core-color-gray-600);
 }
 
 .tooltip-footer {
     font-size: 0.8em;
-    color: var(--wpseed-color-gray-500);
-    border-top: 1px solid var(--wpseed-border-color);
-    padding-top: var(--wpseed-spacing-xs);
-    margin-top: var(--wpseed-spacing-sm);
+    color: var(--evolvewp-core-color-gray-500);
+    border-top: 1px solid var(--evolvewp-core-border-color);
+    padding-top: var(--evolvewp-core-spacing-xs);
+    margin-top: var(--evolvewp-core-spacing-sm);
 }
 
 /* Interactive tooltips */
 .interactive-tooltip-examples {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 .interactive-tooltip-trigger {
     display: inline-flex;
     align-items: center;
-    background: var(--wpseed-color-primary);
-    color: var(--wpseed-color-white);
+    background: var(--evolvewp-core-color-primary);
+    color: var(--evolvewp-core-color-white);
     border: none;
-    padding: var(--wpseed-spacing-sm) var(--wpseed-spacing-md);
-    border-radius: var(--wpseed-border-radius);
+    padding: var(--evolvewp-core-spacing-sm) var(--evolvewp-core-spacing-md);
+    border-radius: var(--evolvewp-core-border-radius);
     cursor: pointer;
     font-size: 14px;
-    font-weight: var(--wpseed-font-weight-medium);
+    font-weight: var(--evolvewp-core-font-weight-medium);
     transition: all 0.2s ease;
     text-decoration: none;
     position: relative;
 }
 
 .interactive-tooltip-trigger:hover {
-    background: var(--wpseed-color-primary-dark);
+    background: var(--evolvewp-core-color-primary-dark);
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
@@ -196,48 +196,48 @@
 }
 
 .interactive-tooltip-trigger.warning {
-    background: var(--wpseed-color-warning);
+    background: var(--evolvewp-core-color-warning);
 }
 
 .interactive-tooltip-trigger.warning:hover {
-    background: var(--wpseed-color-warning-dark);
+    background: var(--evolvewp-core-color-warning-dark);
 }
 
 .interactive-tooltip-trigger.success {
-    background: var(--wpseed-color-success);
+    background: var(--evolvewp-core-color-success);
 }
 
 .interactive-tooltip-trigger.success:hover {
-    background: var(--wpseed-color-success-dark);
+    background: var(--evolvewp-core-color-success-dark);
 }
 
 .interactive-tooltip-trigger.error {
-    background: var(--wpseed-color-danger);
+    background: var(--evolvewp-core-color-danger);
 }
 
 .interactive-tooltip-trigger.error:hover {
-    background: var(--wpseed-color-danger-dark);
+    background: var(--evolvewp-core-color-danger-dark);
 }
 
 .tooltip-body {
-    margin-bottom: var(--wpseed-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 .tooltip-actions {
     display: flex;
     justify-content: flex-end;
-    gap: var(--wpseed-spacing-xs);
+    gap: var(--evolvewp-core-spacing-xs);
 }
 
 /* API status list */
 .api-status-list {
-    margin-top: var(--wpseed-spacing-sm);
+    margin-top: var(--evolvewp-core-spacing-sm);
 }
 
 .api-status-item {
     display: flex;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
 .status-connected {
@@ -245,12 +245,12 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: var(--wpseed-color-success);
-    margin-right: var(--wpseed-spacing-xs);
+    background-color: var(--evolvewp-core-color-success);
+    margin-right: var(--evolvewp-core-spacing-xs);
 }
 
 .api-name {
-    margin-right: var(--wpseed-spacing-sm);
+    margin-right: var(--evolvewp-core-spacing-sm);
 }
 
 /* Chart tooltips */
@@ -259,14 +259,14 @@
 }
 
 .mini-chart {
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-sm);
-    background: var(--wpseed-color-white);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-sm);
+    background: var(--evolvewp-core-color-white);
 }
 
 .chart-header {
-    margin-bottom: var(--wpseed-spacing-sm);
+    margin-bottom: var(--evolvewp-core-spacing-sm);
 }
 
 .chart-body {
@@ -293,7 +293,7 @@
 .point-indicator {
     width: 8px;
     height: 8px;
-    background-color: var(--wpseed-color-primary);
+    background-color: var(--evolvewp-core-color-primary);
     border-radius: 50%;
     position: absolute;
     transform: translate(-50%, -50%);
@@ -303,30 +303,30 @@
 .tooltip-time {
     display: inline-block;
     font-size: 12px;
-    color: var(--wpseed-color-text-muted);
-    font-weight: var(--wpseed-font-weight-normal);
-    background: var(--wpseed-color-bg-secondary);
+    color: var(--evolvewp-core-color-text-muted);
+    font-weight: var(--evolvewp-core-font-weight-normal);
+    background: var(--evolvewp-core-color-bg-secondary);
     padding: 2px 6px;
     border-radius: 3px;
-    margin-right: var(--wpseed-spacing-xs);
+    margin-right: var(--evolvewp-core-spacing-xs);
     font-family: 'Courier New', monospace;
     letter-spacing: 0.5px;
 }
 
 .tooltip-time.live {
-    color: var(--wpseed-color-success);
-    background: rgba(var(--wpseed-color-success-rgb), 0.1);
+    color: var(--evolvewp-core-color-success);
+    background: rgba(var(--evolvewp-core-color-success-rgb), 0.1);
     animation: pulse 2s infinite;
 }
 
 .tooltip-time.delayed {
-    color: var(--wpseed-color-warning);
-    background: rgba(var(--wpseed-color-warning-rgb), 0.1);
+    color: var(--evolvewp-core-color-warning);
+    background: rgba(var(--evolvewp-core-color-warning-rgb), 0.1);
 }
 
 .tooltip-time.stale {
-    color: var(--wpseed-color-text-muted);
-    background: var(--wpseed-color-bg-secondary);
+    color: var(--evolvewp-core-color-text-muted);
+    background: var(--evolvewp-core-color-bg-secondary);
     opacity: 0.7;
 }
 
@@ -337,5 +337,5 @@
 
 /* Dynamic tooltip content */
 .price-value, .volume-value {
-    font-weight: var(--wpseed-font-weight-bold);
+    font-weight: var(--evolvewp-core-font-weight-bold);
 }

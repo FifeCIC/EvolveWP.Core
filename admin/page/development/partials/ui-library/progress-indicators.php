@@ -2,44 +2,44 @@
 /**
  * UI Library Progress Indicators Partial
  *
- * @package wpseed/Admin/Views/Partials
+ * @package evolvewp-core/Admin/Views/Partials
  * @version 1.2.0
  */
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Progress Indicators', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Visual indicators to show progress, loading states, and multi-step processes.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Progress Indicators', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Visual indicators to show progress, loading states, and multi-step processes.', 'evolvewp-core'); ?></p>
     
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Basic Progress Bars -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Basic Progress Bars', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Basic Progress Bars', 'evolvewp-core'); ?></h4>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Default Progress (40%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Default Progress (40%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar">
                     <div style="width: 40%;"></div>
                 </div>
             </div>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Success Progress (75%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Success Progress (75%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar progress-success">
                     <div style="width: 75%;"></div>
                 </div>
             </div>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Warning Progress (60%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Warning Progress (60%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar progress-warning">
                     <div style="width: 60%;"></div>
                 </div>
             </div>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Error Progress (25%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Error Progress (25%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar progress-error">
                     <div style="width: 25%;"></div>
                 </div>
@@ -48,24 +48,24 @@ defined('ABSPATH') || exit;
         
         <!-- WordPress Admin Loading Spinners -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Loading Spinners (WordPress Native)', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Loading Spinners (WordPress Native)', 'evolvewp-core'); ?></h4>
             
-            <div class="wpseed-component-showcase">
+            <div class="evolvewp-core-component-showcase">
                 <div class="spinner-example">
-                    <div class="spinner-label"><?php esc_html_e('WordPress Default', 'wpseed'); ?></div>
+                    <div class="spinner-label"><?php esc_html_e('WordPress Default', 'evolvewp-core'); ?></div>
                     <span class="spinner is-active"></span>
                 </div>
                 
                 <div class="spinner-example">
-                    <div class="spinner-label"><?php esc_html_e('With Text', 'wpseed'); ?></div>
+                    <div class="spinner-label"><?php esc_html_e('With Text', 'evolvewp-core'); ?></div>
                     <div class="loading-with-text">
                         <span class="spinner is-active"></span>
-                        <span class="loading-text"><?php esc_html_e('Loading data...', 'wpseed'); ?></span>
+                        <span class="loading-text"><?php esc_html_e('Loading data...', 'evolvewp-core'); ?></span>
                     </div>
                 </div>
                 
                 <div class="spinner-example">
-                    <div class="spinner-label"><?php esc_html_e('Custom Color', 'wpseed'); ?></div>
+                    <div class="spinner-label"><?php esc_html_e('Custom Color', 'evolvewp-core'); ?></div>
                     <span class="spinner is-active" style="filter: hue-rotate(120deg);"></span>
                 </div>
             </div>
@@ -73,33 +73,33 @@ defined('ABSPATH') || exit;
         
         <!-- Step Indicators - Using existing patterns -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Step Indicators', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Step Indicators', 'evolvewp-core'); ?></h4>
             
             <div class="step-progress-container">
                 <div class="step-progress-item completed">
                     <div class="step-progress-marker">
                         <span class="dashicons dashicons-yes"></span>
                     </div>
-                    <div class="step-progress-label"><?php esc_html_e('Account Setup', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('Account Setup', 'evolvewp-core'); ?></div>
                 </div>
                 <div class="step-progress-item active">
                     <div class="step-progress-marker">2</div>
-                    <div class="step-progress-label"><?php esc_html_e('API Connection', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('API Connection', 'evolvewp-core'); ?></div>
                 </div>
                 <div class="step-progress-item">
                     <div class="step-progress-marker">3</div>
-                    <div class="step-progress-label"><?php esc_html_e('Preferences', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('Preferences', 'evolvewp-core'); ?></div>
                 </div>
                 <div class="step-progress-item">
                     <div class="step-progress-marker">4</div>
-                    <div class="step-progress-label"><?php esc_html_e('Confirmation', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('Confirmation', 'evolvewp-core'); ?></div>
                 </div>
             </div>
         </div>
         
         <!-- Progress with Text - Using inline styles for positioning -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Progress with Text', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Progress with Text', 'evolvewp-core'); ?></h4>
             
             <div class="progress-example">
                 <div class="progress-with-text-container">
@@ -113,7 +113,7 @@ defined('ABSPATH') || exit;
             <div class="progress-example">
                 <div class="progress-container-labeled">
                     <div class="progress-header">
-                        <div class="progress-label"><?php esc_html_e('Data Processing', 'wpseed'); ?></div>
+                        <div class="progress-label"><?php esc_html_e('Data Processing', 'evolvewp-core'); ?></div>
                         <div class="progress-value">85%</div>
                     </div>
                     <div class="media-progress-bar progress-success">
@@ -125,37 +125,37 @@ defined('ABSPATH') || exit;
         
         <!-- Infinite Scroll Loader - Using WordPress spinner -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Content Loading States', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Content Loading States', 'evolvewp-core'); ?></h4>
             
             <div class="infinite-scroll-container">
                 <div class="infinite-scroll-items">
                     <div class="infinite-scroll-item">
-                        <h5><?php esc_html_e('Item 1', 'wpseed'); ?></h5>
-                        <p><?php esc_html_e('Example content for the first item in the infinite scroll list.', 'wpseed'); ?></p>
+                        <h5><?php esc_html_e('Item 1', 'evolvewp-core'); ?></h5>
+                        <p><?php esc_html_e('Example content for the first item in the infinite scroll list.', 'evolvewp-core'); ?></p>
                     </div>
                     <div class="infinite-scroll-item">
-                        <h5><?php esc_html_e('Item 2', 'wpseed'); ?></h5>
-                        <p><?php esc_html_e('Example content for the second item in the infinite scroll list.', 'wpseed'); ?></p>
+                        <h5><?php esc_html_e('Item 2', 'evolvewp-core'); ?></h5>
+                        <p><?php esc_html_e('Example content for the second item in the infinite scroll list.', 'evolvewp-core'); ?></p>
                     </div>
                     <div class="infinite-scroll-item">
-                        <h5><?php esc_html_e('Item 3', 'wpseed'); ?></h5>
-                        <p><?php esc_html_e('Example content for the third item in the infinite scroll list.', 'wpseed'); ?></p>
+                        <h5><?php esc_html_e('Item 3', 'evolvewp-core'); ?></h5>
+                        <p><?php esc_html_e('Example content for the third item in the infinite scroll list.', 'evolvewp-core'); ?></p>
                     </div>
                 </div>
                 <div class="infinite-scroll-loader" style="display: none;">
                     <span class="spinner is-active"></span>
-                    <p><?php esc_html_e('Loading more items...', 'wpseed'); ?></p>
+                    <p><?php esc_html_e('Loading more items...', 'evolvewp-core'); ?></p>
                 </div>
                 <button class="tp-button tp-button-secondary infinite-scroll-button">
-                    <?php esc_html_e('Load More', 'wpseed'); ?>
+                    <?php esc_html_e('Load More', 'evolvewp-core'); ?>
                 </button>
             </div>
         </div>
     </div>
 
     <?php
-    // Add interactive demo script — variable prefixed with wpseed_ to satisfy global variable naming standards.
-    $wpseed_progress_script = "
+    // Add interactive demo script — variable prefixed with evolvewp_core_ to satisfy global variable naming standards.
+    $evolvewp_core_progress_script = "
         jQuery(document).ready(function($) {
             // Simulate progress animation for media-progress-bar
             function animateProgress() {
@@ -201,6 +201,6 @@ defined('ABSPATH') || exit;
         });
     ";
     
-    wp_add_inline_script('jquery', $wpseed_progress_script);
+    wp_add_inline_script('jquery', $evolvewp_core_progress_script);
     ?>
 </div>

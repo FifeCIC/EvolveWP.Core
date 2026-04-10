@@ -1,15 +1,15 @@
 <?php
 /**
- * WPSeed Library Manager
+ * EvolveWP Core Library Manager
  * Tracks bundled libraries and checks for updates
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Library_Manager {
+class EvolveWP_Core_Library_Manager {
 
     private static $instance = null;
 
@@ -54,11 +54,11 @@ class WPSeed_Library_Manager {
      * Check for library updates (once per day)
      */
     public function maybe_check_updates() {
-        $last_check = get_transient('wpseed_library_check');
+        $last_check = get_transient('evolvewp_core_library_check');
         
         if (false === $last_check) {
             $this->check_all_updates();
-            set_transient('wpseed_library_check', time(), DAY_IN_SECONDS);
+            set_transient('evolvewp_core_library_check', time(), DAY_IN_SECONDS);
         }
     }
 
@@ -80,13 +80,13 @@ class WPSeed_Library_Manager {
         $latest = $this->get_latest_version($library['github_repo']);
         
         if ($latest && version_compare($latest, $library['version'], '>')) {
-            update_option('wpseed_library_update_' . $id, array(
+            update_option('evolvewp_core_library_update_' . $id, array(
                 'current' => $library['version'],
                 'latest' => $latest,
                 'checked' => current_time('mysql'),
             ));
         } else {
-            delete_option('wpseed_library_update_' . $id);
+            delete_option('evolvewp_core_library_update_' . $id);
         }
     }
 
@@ -98,7 +98,7 @@ class WPSeed_Library_Manager {
         
         $response = wp_remote_get($url, array(
             'timeout' => 10,
-            'headers' => array('User-Agent' => 'WPSeed-Library-Manager'),
+            'headers' => array('User-Agent' => 'EvolveWP Core-Library-Manager'),
         ));
         
         if (is_wp_error($response)) {
@@ -125,10 +125,10 @@ class WPSeed_Library_Manager {
         }
         
         $library = $libraries[$id];
-        $update = get_option('wpseed_library_update_' . $id);
+        $update = get_option('evolvewp_core_library_update_' . $id);
         
         // Check if library exists
-        $path = WPSEED_PLUGIN_DIR_PATH . $library['path'] . '/' . $library['file'];
+        $path = EVOLVEWP_CORE_PLUGIN_DIR_PATH . $library['path'] . '/' . $library['file'];
         $exists = file_exists($path);
         
         if (!$exists) {
@@ -173,7 +173,7 @@ class WPSeed_Library_Manager {
         
         $response = wp_remote_get($url, array(
             'timeout' => 10,
-            'headers' => array('User-Agent' => 'WPSeed-Library-Manager'),
+            'headers' => array('User-Agent' => 'EvolveWP Core-Library-Manager'),
         ));
         
         if (is_wp_error($response)) {
@@ -201,4 +201,4 @@ class WPSeed_Library_Manager {
 }
 
 // Initialize
-WPSeed_Library_Manager::instance();
+EvolveWP_Core_Library_Manager::instance();

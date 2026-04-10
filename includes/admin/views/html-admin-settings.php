@@ -8,33 +8,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ?>
         
-<div class="wrap wpseed">
+<div class="wrap evolvewp-core">
     <h1>
-        <?php esc_html_e( 'WPSeed Settings', 'wpseed' ); ?>
+        <?php esc_html_e( 'EvolveWP Core Settings', 'evolvewp-core' ); ?>
     </h1>
-    <form method="<?php echo esc_attr( apply_filters( 'wpseed_settings_form_method_tab_' . $current_tab, 'post' ) ); ?>" id="mainform" action="" enctype="multipart/form-data">
+    <form method="<?php echo esc_attr( apply_filters( 'evolvewp_core_settings_form_method_tab_' . $current_tab, 'post' ) ); ?>" id="mainform" action="" enctype="multipart/form-data">
         <nav class="nav-tab-wrapper woo-nav-tab-wrapper">
             <?php
                 foreach ( $tabs as $name => $label ) {
-                    echo '<a href="' . esc_url( admin_url( 'options-general.php?page=wpseed-settings&tab=' . $name ) ) . '" class="nav-tab ' . ( $current_tab == $name ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
+                    echo '<a href="' . esc_url( admin_url( 'options-general.php?page=evolvewp-core-settings&tab=' . $name ) ) . '" class="nav-tab ' . ( $current_tab == $name ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
                 }
-                do_action( 'wpseed_settings_tabs' );
+                do_action( 'evolvewp_core_settings_tabs' );
             ?>
         </nav>
         <h1 class="screen-reader-text"><?php echo esc_html( $tabs[ $current_tab ] ); ?></h1>
         <?php
-            do_action( 'wpseed_sections_' . $current_tab );
+            do_action( 'evolvewp_core_sections_' . $current_tab );
 
             self::show_messages();
 
-            do_action( 'wpseed_settings_' . $current_tab );
-            do_action( 'wpseed_settings_tabs_' . $current_tab ); // @deprecated hook
+            do_action( 'evolvewp_core_settings_' . $current_tab );
+            do_action( 'evolvewp_core_settings_tabs_' . $current_tab ); // @deprecated hook
         ?>
         <p class="submit">
             <?php if ( empty( $GLOBALS['hide_save_button'] ) ) : ?>
-                <input name="save" class="button-primary wpseed-save-button" type="submit" value="<?php esc_attr_e( 'Save changes', 'wpseed' ); ?>" />
+                <input name="save" class="button-primary evolvewp-core-save-button" type="submit" value="<?php esc_attr_e( 'Save changes', 'evolvewp-core' ); ?>" />
             <?php endif; ?>
-            <?php wp_nonce_field( 'wpseed-settings' ); ?>
+            <?php wp_nonce_field( 'evolvewp-core-settings' ); ?>
         </p>
     </form>
 </div>

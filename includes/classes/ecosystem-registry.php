@@ -3,7 +3,7 @@
  * Plugin Ecosystem Registry
  * Manages communication between multiple Ryan Bayne plugins
  *
- * @package WPSeed/Ecosystem
+ * @package EvolveWP Core/Ecosystem
  * @version 1.0.0
  */
 
@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Ecosystem_Registry {
+class EvolveWP_Core_Ecosystem_Registry {
     
     private static $instance = null;
     private $registered_plugins = array();
@@ -45,7 +45,7 @@ class WPSeed_Ecosystem_Registry {
         
         $this->registered_plugins[$slug] = wp_parse_args($args, $defaults);
         
-        do_action('wpseed_ecosystem_plugin_registered', $slug, $this->registered_plugins[$slug]);
+        do_action('evolvewp_core_ecosystem_plugin_registered', $slug, $this->registered_plugins[$slug]);
     }
     
     /**
@@ -81,11 +81,11 @@ class WPSeed_Ecosystem_Registry {
      */
     public function detect_ecosystem() {
         // Allow other plugins to register
-        do_action('wpseed_ecosystem_register');
+        do_action('evolvewp_core_ecosystem_register');
         
         // Store ecosystem status
-        update_option('wpseed_ecosystem_mode', $this->is_ecosystem_mode());
-        update_option('wpseed_ecosystem_plugins', $this->registered_plugins);
+        update_option('evolvewp_core_ecosystem_mode', $this->is_ecosystem_mode());
+        update_option('evolvewp_core_ecosystem_plugins', $this->registered_plugins);
     }
     
     /**
@@ -119,7 +119,7 @@ class WPSeed_Ecosystem_Registry {
      */
     public function get_menu_location($default = 'plugin') {
         if ($this->is_ecosystem_mode()) {
-            return get_option('wpseed_ecosystem_menu_location', 'shared');
+            return get_option('evolvewp_core_ecosystem_menu_location', 'shared');
         }
         return $default;
     }
@@ -135,20 +135,20 @@ class WPSeed_Ecosystem_Registry {
 /**
  * Global accessor
  */
-function wpseed_ecosystem() {
-    return WPSeed_Ecosystem_Registry::instance();
+function evolvewp_core_ecosystem() {
+    return EvolveWP_Core_Ecosystem_Registry::instance();
 }
 
 // Initialize
-wpseed_ecosystem();
+evolvewp_core_ecosystem();
 
 // Register this plugin
-add_action('wpseed_ecosystem_register', function() {
-    wpseed_ecosystem()->register_plugin('wpseed', array(
-        'name' => 'WPSeed',
-        'version' => WPSEED_VERSION,
-        'path' => WPSEED_PLUGIN_DIR_PATH,
-        'url' => plugins_url('/', WPSEED_PLUGIN_FILE),
+add_action('evolvewp_core_ecosystem_register', function() {
+    evolvewp_core_ecosystem()->register_plugin('evolvewp-core', array(
+        'name' => 'EvolveWP Core',
+        'version' => EVOLVEWP_CORE_VERSION,
+        'path' => EVOLVEWP_CORE_PLUGIN_DIR_PATH,
+        'url' => plugins_url('/', EVOLVEWP_CORE_PLUGIN_FILE),
         'has_logging' => true,
         'has_cron' => true,
         'has_background_tasks' => true,

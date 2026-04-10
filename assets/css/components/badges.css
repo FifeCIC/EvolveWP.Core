@@ -1,26 +1,26 @@
 /**
- * wpseed - Badge Components
+ * evolvewp-core - Badge Components
  * 
  * Styles for badges, indicators, and small info displays.
  * 
  * HTML Structure:
- * <span class="wpseed-badge wpseed-badge-primary">Badge Text</span>
+ * <span class="evolvewp-core-badge evolvewp-core-badge-primary">Badge Text</span>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Base Badge */
-.wpseed-badge {
+.evolvewp-core-badge {
     display: inline-block;
     padding: 2px 6px;
     border-radius: 3px;
     font-size: 11px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
 /* Time Badges */
-.wpseed-time-badge {
+.evolvewp-core-time-badge {
     display: inline-block;
     padding: 2px 5px;
     border-radius: 3px;
@@ -29,27 +29,27 @@
     margin-right: 5px;
 }
 
-.wpseed-time-badge.bmo {
+.evolvewp-core-time-badge.bmo {
     background-color: #e6f7ff;
     color: #0073aa;
 }
 
-.wpseed-time-badge.amc {
+.evolvewp-core-time-badge.amc {
     background-color: #fef0f0;
     color: #d63638;
 }
 
-.wpseed-time-full {
+.evolvewp-core-time-full {
     font-size: 12px;
     display: none;
 }
 
-.wpseed-time-specific {
-    font-weight: var(--wpseed-font-weight-medium);
+.evolvewp-core-time-specific {
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
 /* Sentiment Badges */
-.wpseed-sentiment-badge {
+.evolvewp-core-sentiment-badge {
     display: inline-block;
     padding: 2px 6px;
     border-radius: 3px;
@@ -57,68 +57,68 @@
     font-weight: bold;
 }
 
-.wpseed-sentiment-pct {
+.evolvewp-core-sentiment-pct {
     display: block;
     font-size: 11px;
     color: #666;
     margin-top: 3px;
 }
 
-.wpseed-sentiment-bullish {
+.evolvewp-core-sentiment-bullish {
     background-color: #e7f5e8;
     color: #2e7d32;
 }
 
-.wpseed-sentiment-bearish {
+.evolvewp-core-sentiment-bearish {
     background-color: #fef0f0;
     color: #d63638;
 }
 
-.wpseed-sentiment-neutral {
+.evolvewp-core-sentiment-neutral {
     background-color: #f0f0f0;
     color: #616161;
 }
 
 /* Sector Badges */
-.wpseed-sector-badge {
+.evolvewp-core-sector-badge {
     display: inline-block;
     padding: 2px 6px;
     border-radius: 3px;
     font-size: 11px;
 }
 
-.wpseed-sector-technology {
+.evolvewp-core-sector-technology {
     background-color: #e6f7ff;
     color: #0073aa;
 }
 
-.wpseed-sector-healthcare {
+.evolvewp-core-sector-healthcare {
     background-color: #e7f5e8;
     color: #2e7d32;
 }
 
-.wpseed-sector-financial {
+.evolvewp-core-sector-financial {
     background-color: #f5f3ff;
     color: #673ab7;
 }
 
-.wpseed-sector-consumer {
+.evolvewp-core-sector-consumer {
     background-color: #fff8e1;
     color: #f57c00;
 }
 
-.wpseed-sector-industrial {
+.evolvewp-core-sector-industrial {
     background-color: #f0f0f0;
     color: #616161;
 }
 
-.wpseed-sector-energy {
+.evolvewp-core-sector-energy {
     background-color: #ffeacc;
     color: #e65100;
 }
 
 /* Report Count Badge */
-.wpseed-report-count {
+.evolvewp-core-report-count {
     margin-left: auto;
     background: #f0f0f0;
     padding: 3px 8px;
@@ -129,7 +129,7 @@
 }
 
 /* Demo Badge */
-.wpseed-demo-badge {
+.evolvewp-core-demo-badge {
     position: absolute;
     top: -10px;
     right: 10px;

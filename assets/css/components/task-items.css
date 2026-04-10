@@ -1,119 +1,119 @@
 /**
- * wpseed - Task Items Component Styles
+ * evolvewp-core - Task Items Component Styles
  * 
  * Styles for task cards, current task display, and task actions.
  * 
  * HTML Structure:
- * <div class="wpseed-task-item">
- *   <div class="wpseed-task-item-header">
- *     <h3 class="wpseed-task-item-title">Task Title</h3>
- *     <span class="wpseed-task-item-badge">Status</span>
+ * <div class="evolvewp-core-task-item">
+ *   <div class="evolvewp-core-task-item-header">
+ *     <h3 class="evolvewp-core-task-item-title">Task Title</h3>
+ *     <span class="evolvewp-core-task-item-badge">Status</span>
  *   </div>
- *   <div class="wpseed-task-item-body">
- *     <div class="wpseed-task-item-meta">...</div>
- *     <div class="wpseed-task-item-description">...</div>
+ *   <div class="evolvewp-core-task-item-body">
+ *     <div class="evolvewp-core-task-item-meta">...</div>
+ *     <div class="evolvewp-core-task-item-description">...</div>
  *   </div>
- *   <div class="wpseed-task-item-actions">...</div>
+ *   <div class="evolvewp-core-task-item-actions">...</div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Task Item Container */
-.wpseed-task-item {
-    background: var(--wpseed-color-white);
-    border: var(--wpseed-border-standard);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-xl);
-    margin-bottom: var(--wpseed-spacing-xl);
-    box-shadow: var(--wpseed-shadow);
+.evolvewp-core-task-item {
+    background: var(--evolvewp-core-color-white);
+    border: var(--evolvewp-core-border-standard);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
+    box-shadow: var(--evolvewp-core-shadow);
 }
 
 /* Task Item Header */
-.wpseed-task-item-header {
+.evolvewp-core-task-item-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-lg);
-    padding-bottom: var(--wpseed-spacing-md);
-    border-bottom: var(--wpseed-border-standard);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
+    padding-bottom: var(--evolvewp-core-spacing-md);
+    border-bottom: var(--evolvewp-core-border-standard);
 }
 
-.wpseed-task-item-title {
+.evolvewp-core-task-item-title {
     margin: 0;
     font-size: 18px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
-.wpseed-task-item-badge {
+.evolvewp-core-task-item-badge {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: var(--wpseed-border-radius-sm);
+    border-radius: var(--evolvewp-core-border-radius-sm);
     font-size: 12px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     text-transform: uppercase;
 }
 
-.wpseed-task-item-badge.in-progress {
+.evolvewp-core-task-item-badge.in-progress {
     background-color: #e9f3fa;
     color: #1e6586;
 }
 
-.wpseed-task-item-badge.completed {
+.evolvewp-core-task-item-badge.completed {
     background-color: #f0f9eb;
     color: #2a6b31;
 }
 
-.wpseed-task-item-badge.pending {
+.evolvewp-core-task-item-badge.pending {
     background-color: #f1f1f1;
     color: #666;
 }
 
-.wpseed-task-item-badge.on-hold {
+.evolvewp-core-task-item-badge.on-hold {
     background-color: #fcf8e3;
     color: #8a6d3b;
 }
 
 /* Task Item Body */
-.wpseed-task-item-body {
-    margin-bottom: var(--wpseed-spacing-lg);
+.evolvewp-core-task-item-body {
+    margin-bottom: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-task-item-meta {
+.evolvewp-core-task-item-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-md);
-    margin-bottom: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-task-item-meta-item {
+.evolvewp-core-task-item-meta-item {
     display: flex;
     flex-direction: column;
 }
 
-.wpseed-task-item-meta-label {
+.evolvewp-core-task-item-meta-label {
     font-size: 12px;
     color: #666;
     margin-bottom: 2px;
 }
 
-.wpseed-task-item-meta-value {
-    font-weight: var(--wpseed-font-weight-medium);
+.evolvewp-core-task-item-meta-value {
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
-.wpseed-task-item-description {
-    margin-top: var(--wpseed-spacing-md);
+.evolvewp-core-task-item-description {
+    margin-top: var(--evolvewp-core-spacing-md);
     line-height: 1.5;
 }
 
 /* Task Item Actions */
-.wpseed-task-item-actions {
+.evolvewp-core-task-item-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-sm);
-    padding-top: var(--wpseed-spacing-md);
-    border-top: var(--wpseed-border-standard);
+    gap: var(--evolvewp-core-spacing-sm);
+    padding-top: var(--evolvewp-core-spacing-md);
+    border-top: var(--evolvewp-core-border-standard);
 }
 
 /* Legacy classes mapping for backward compatibility */

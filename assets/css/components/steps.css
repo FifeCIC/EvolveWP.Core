@@ -1,21 +1,21 @@
 /**
- * wpseed - Steps Component
+ * evolvewp-core - Steps Component
  * 
  * Styles for step indicators used in wizards.
  * 
  * HTML Structure:
- * <ol class="wpseed-steps">
- *   <li class="wpseed-step active">Step 1</li>
- *   <li class="wpseed-step">Step 2</li>
- *   <li class="wpseed-step">Step 3</li>
+ * <ol class="evolvewp-core-steps">
+ *   <li class="evolvewp-core-step active">Step 1</li>
+ *   <li class="evolvewp-core-step">Step 2</li>
+ *   <li class="evolvewp-core-step">Step 3</li>
  * </ol>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Step indicators */
-.wpseed-steps {
+.evolvewp-core-steps {
     padding: 0 0 24px;
     margin: 0;
     list-style: none outside;
@@ -27,7 +27,7 @@
     display: inline-flex;
 }
 
-.wpseed-step {
+.evolvewp-core-step {
     width: 20%;
     float: left;
     padding: 0 0 0.8em;
@@ -38,7 +38,7 @@
     line-height: 1.4em;
 }
 
-.wpseed-step:before {
+.evolvewp-core-step:before {
     content: "";
     border: 4px solid #ccc;
     border-radius: 100%;
@@ -52,21 +52,21 @@
     background: #fff;
 }
 
-.wpseed-step.active {
+.evolvewp-core-step.active {
     border-color: #472F75;
     color: #472F75;
 }
 
-.wpseed-step.active:before {
+.evolvewp-core-step.active:before {
     border-color: #472F75;
 }
 
-.wpseed-step.done {
+.evolvewp-core-step.done {
     border-color: #472F75;
     color: #472F75;
 }
 
-.wpseed-step.done:before {
+.evolvewp-core-step.done:before {
     border-color: #472F75;
     background: #472F75;
 }

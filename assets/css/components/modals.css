@@ -1,23 +1,23 @@
 /**
- * wpseed - Modal Component Styles
+ * evolvewp-core - Modal Component Styles
  * 
  * Styles for modal dialogs and popups.
  * 
  * HTML Structure:
- * <div class="wpseed-modal">
- *   <div class="wpseed-modal-content">
- *     <span class="wpseed-modal-close">×</span>
+ * <div class="evolvewp-core-modal">
+ *   <div class="evolvewp-core-modal-content">
+ *     <span class="evolvewp-core-modal-close">×</span>
  *     <h2>Modal Title</h2>
- *     <div class="wpseed-modal-body">Content</div>
+ *     <div class="evolvewp-core-modal-body">Content</div>
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Basic Modal Styles */
-.wpseed-modal {
+.evolvewp-core-modal {
     display: none;
     position: fixed;
     z-index: 1000;
@@ -29,13 +29,13 @@
     background-color: rgba(0, 0, 0, 0.4);
 }
 
-.wpseed-modal.open {
+.evolvewp-core-modal.open {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
 }
 
-.wpseed-modal-content {
+.evolvewp-core-modal-content {
     position: relative;
     background-color: #fefefe;
     margin: 50px auto;
@@ -48,7 +48,7 @@
     overflow: hidden;
 }
 
-.wpseed-modal-header {
+.evolvewp-core-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -57,73 +57,73 @@
     border-bottom: 1px solid #eee;
 }
 
-.wpseed-modal-header h2 {
+.evolvewp-core-modal-header h2 {
     margin: 0;
     font-size: 18px;
 }
 
-.wpseed-modal-close {
+.evolvewp-core-modal-close {
     color: #aaa;
     font-size: 24px;
     font-weight: bold;
     cursor: pointer;
 }
 
-.wpseed-modal-close:hover {
+.evolvewp-core-modal-close:hover {
     color: #555;
 }
 
-.wpseed-modal-body {
+.evolvewp-core-modal-body {
     padding: 20px;
     max-height: 60vh;
     overflow-y: auto;
 }
 
 /* Modal Footer */
-.wpseed-modal-footer {
+.evolvewp-core-modal-footer {
     padding: 15px 20px;
     background-color: #f8f8f8;
     border-top: 1px solid #eee;
     text-align: right;
 }
 
-.wpseed-modal-footer .wpseed-button {
+.evolvewp-core-modal-footer .evolvewp-core-button {
     margin-left: 10px;
 }
 
 /* Task Detail Modal Content */
-.wpseed-task-detail-header {
+.evolvewp-core-task-detail-header {
     display: flex !important;
     align-items: center !important;
-    gap: var(--wpseed-spacing-md) !important;
-    margin-bottom: var(--wpseed-spacing-lg) !important;
-    padding-bottom: var(--wpseed-spacing-md) !important;
-    border-bottom: 1px solid var(--wpseed-color-gray-300) !important;
+    gap: var(--evolvewp-core-spacing-md) !important;
+    margin-bottom: var(--evolvewp-core-spacing-lg) !important;
+    padding-bottom: var(--evolvewp-core-spacing-md) !important;
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-300) !important;
 }
 
-.wpseed-task-detail-header h2 {
+.evolvewp-core-task-detail-header h2 {
     margin-top: 0 !important;
-    padding-right: var(--wpseed-spacing-xl) !important;
+    padding-right: var(--evolvewp-core-spacing-xl) !important;
 }
 
-.wpseed-task-detail-title {
+.evolvewp-core-task-detail-title {
     flex-grow: 1 !important;
     margin: 0 !important;
 }
 
-.wpseed-task-meta {
+.evolvewp-core-task-meta {
     color: #666 !important;
-    margin-bottom: var(--wpseed-spacing-xl) !important;
+    margin-bottom: var(--evolvewp-core-spacing-xl) !important;
 }
 
-.wpseed-task-detail-meta {
+.evolvewp-core-task-detail-meta {
     display: flex !important;
     gap: 15px !important;
     flex-wrap: wrap !important;
-    margin-bottom: var(--wpseed-spacing-md) !important;
+    margin-bottom: var(--evolvewp-core-spacing-md) !important;
 }
 
-.wpseed-task-detail-meta span {
+.evolvewp-core-task-detail-meta span {
     display: inline-flex !important;
     align-items: center !important;
     padding: 3px 8px !important;
@@ -132,19 +132,19 @@
     background-color: #f0f0f0 !important;
 }
 
-.wpseed-task-detail-meta-item {
+.evolvewp-core-task-detail-meta-item {
     display: flex !important;
     flex-direction: column !important;
 }
 
-.wpseed-task-detail-meta-label {
+.evolvewp-core-task-detail-meta-label {
     font-weight: bold !important;
-    margin-bottom: var(--wpseed-spacing-xs) !important;
+    margin-bottom: var(--evolvewp-core-spacing-xs) !important;
     color: #666 !important;
 }
 
 /* Modal Loading */
-.wpseed-loading-spinner {
+.evolvewp-core-loading-spinner {
     text-align: center;
     padding: 30px;
 }
@@ -190,49 +190,49 @@
 }
 
 /* Task Detail Components */
-.wpseed-task-description {
+.evolvewp-core-task-description {
     margin-bottom: 20px;
 }
 
-.wpseed-task-description h4 {
+.evolvewp-core-task-description h4 {
     margin-bottom: 10px;
     color: #3c434a;
     font-size: 16px;
 }
 
-.wpseed-task-description p {
+.evolvewp-core-task-description p {
     line-height: 1.6;
     color: #646970;
 }
 
-.wpseed-task-attachments {
+.evolvewp-core-task-attachments {
     margin-bottom: 20px;
 }
 
-.wpseed-task-attachments h4 {
+.evolvewp-core-task-attachments h4 {
     margin-bottom: 10px;
     color: #3c434a;
     font-size: 16px;
 }
 
-.wpseed-task-attachments ul {
+.evolvewp-core-task-attachments ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.wpseed-task-attachments li {
+.evolvewp-core-task-attachments li {
     display: flex;
     align-items: center;
     padding: 8px 0;
     border-bottom: 1px solid #f0f0f1;
 }
 
-.wpseed-task-attachments li:last-child {
+.evolvewp-core-task-attachments li:last-child {
     border-bottom: none;
 }
 
-.wpseed-task-attachments .dashicons {
+.evolvewp-core-task-attachments .dashicons {
     margin-right: 8px;
     color: #2271b1;
 }

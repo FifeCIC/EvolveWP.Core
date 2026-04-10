@@ -1,17 +1,17 @@
 /* API Management Tab Styles */
 
 /* Table Styles */
-.wpseed-left-column .tablenav {
+.evolvewp-core-left-column .tablenav {
     margin-bottom: 15px;
 }
 
-.wpseed-left-column .wp-list-table {
+.evolvewp-core-left-column .wp-list-table {
     border: 1px solid #c3c4c7;
     border-radius: 4px;
     overflow: hidden;
 }
 
-.wpseed-compact-table {
+.evolvewp-core-compact-table {
     border: 1px solid #c3c4c7;
     border-top: none;
 }

@@ -5,7 +5,7 @@
 > The Capability Manager provides a standard way to declare permissions with
 > metadata, install them into WordPress roles on activation, and check them
 > at runtime. Every permission check in the plugin goes through one function:
-> `wpseed_user_can()`.
+> `evolvewp_core_user_can()`.
 
 ---
 
@@ -20,7 +20,7 @@ adds three things:
 2. **Lifecycle management** — capabilities are installed into roles on activation
    and removed on uninstall automatically. No manual role manipulation needed.
 
-3. **Override hook** — the `wpseed_user_can` filter lets EvolveWP Core intercept
+3. **Override hook** — the `evolvewp_core_user_can` filter lets EvolveWP Core intercept
    permission checks across all ecosystem plugins for cross-plugin permission
    management, two-person authorisation, and audit logging.
 
@@ -36,9 +36,9 @@ it doesn't add it to WordPress roles until activation.
 ```php
 use WPSeed\Core\Capability_Manager;
 
-Capability_Manager::register( 'wpseed_manage_settings', array(
-    'label'       => __( 'Manage Settings', 'wpseed' ),
-    'description' => __( 'Access and modify the plugin settings page.', 'wpseed' ),
+Capability_Manager::register( 'evolvewp_core_manage_settings', array(
+    'label'       => __( 'Manage Settings', 'evolvewp-core' ),
+    'description' => __( 'Access and modify the plugin settings page.', 'evolvewp-core' ),
     'grant_to'    => array( 'administrator' ),
     'group'       => 'core',
 ) );
@@ -48,17 +48,17 @@ Capability_Manager::register( 'wpseed_manage_settings', array(
 
 ```php
 // Using the global accessor (recommended).
-if ( wpseed_user_can( 'wpseed_manage_settings' ) ) {
+if ( evolvewp_core_user_can( 'evolvewp_core_manage_settings' ) ) {
     // show settings page
 }
 
 // Check for a specific user.
-if ( wpseed_user_can( 'wpseed_view_logs', $user_id ) ) {
+if ( evolvewp_core_user_can( 'evolvewp_core_view_logs', $user_id ) ) {
     // show logs for this user
 }
 
 // Using the class directly.
-if ( Capability_Manager::user_can( 'wpseed_manage_settings' ) ) {
+if ( Capability_Manager::user_can( 'evolvewp_core_manage_settings' ) ) {
     // same thing
 }
 ```
@@ -92,11 +92,11 @@ WPSeed registers these capabilities automatically:
 |---|---|---|---|
 | `manage_wpseed` | core | administrator | Full administrative access (legacy) |
 | `code_wpseed` | development | administrator | Developer-level features (legacy) |
-| `wpseed_manage_settings` | core | administrator | Access the settings page |
-| `wpseed_view_development` | development | administrator | Access development tools |
-| `wpseed_manage_connectors` | api | administrator | Configure API credentials |
-| `wpseed_execute_connectors` | api | administrator | Run connector actions |
-| `wpseed_view_logs` | development | administrator | View logs and debug output |
+| `evolvewp_core_manage_settings` | core | administrator | Access the settings page |
+| `evolvewp_core_view_development` | development | administrator | Access development tools |
+| `evolvewp_core_manage_connectors` | api | administrator | Configure API credentials |
+| `evolvewp_core_execute_connectors` | api | administrator | Run connector actions |
+| `evolvewp_core_view_logs` | development | administrator | View logs and debug output |
 
 When cloning WPSeed to a new plugin, these are renamed with the plugin's prefix
 (e.g. `evolvewp_core_manage_settings`).
@@ -131,7 +131,7 @@ whenever the stored version differs from the package version.
 
 ```php
 $all = Capability_Manager::get_all();
-// Returns: array( 'wpseed_manage_settings' => array( 'label' => ..., ... ), ... )
+// Returns: array( 'evolvewp_core_manage_settings' => array( 'label' => ..., ... ), ... )
 ```
 
 ### Get capabilities by group
@@ -144,7 +144,7 @@ $api_caps = Capability_Manager::get_by_group( 'api' );
 ### Get a single capability's metadata
 
 ```php
-$cap = Capability_Manager::get( 'wpseed_manage_settings' );
+$cap = Capability_Manager::get( 'evolvewp_core_manage_settings' );
 // Returns: array( 'label' => 'Manage Settings', 'description' => ..., ... )
 // Returns null if not registered.
 ```
@@ -160,14 +160,14 @@ $groups = Capability_Manager::get_groups();
 
 ## Filters
 
-### wpseed_user_can
+### evolvewp_core_user_can
 
 Override any capability check. Return a non-null boolean to short-circuit
 the default WordPress check.
 
 ```php
 // Example: grant all capabilities to a specific user.
-add_filter( 'wpseed_user_can', function( $result, $capability, $user_id ) {
+add_filter( 'evolvewp_core_user_can', function( $result, $capability, $user_id ) {
     if ( 42 === $user_id ) {
         return true; // User 42 can do anything.
     }
@@ -184,18 +184,18 @@ This filter is how EvolveWP Core will implement:
 
 ## Actions
 
-### wpseed_capabilities_installed
+### evolvewp_core_capabilities_installed
 
 Fires after capabilities are added to roles during activation.
 
 ```php
-add_action( 'wpseed_capabilities_installed', function( $capabilities ) {
+add_action( 'evolvewp_core_capabilities_installed', function( $capabilities ) {
     // Log which capabilities were installed.
     error_log( 'Installed ' . count( $capabilities ) . ' capabilities.' );
 } );
 ```
 
-### wpseed_capabilities_uninstalled
+### evolvewp_core_capabilities_uninstalled
 
 Fires after capabilities are removed from roles during uninstall.
 
@@ -219,5 +219,5 @@ After running the WPSeed cloning process:
 |---|---|
 | `includes/Core/Capability_Manager.php` | Registration, installation, checking |
 | `includes/Core/Install.php` | Calls install() on activation, uninstall() on removal |
-| `functions.php` | `wpseed_user_can()` global accessor |
+| `functions.php` | `evolvewp_core_user_can()` global accessor |
 | `includes/Hook_Registry.php` | Documents all capability-related hooks |

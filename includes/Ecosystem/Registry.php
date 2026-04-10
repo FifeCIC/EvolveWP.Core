@@ -4,7 +4,7 @@
  *
  * ROLE: ecosystem-bridge
  *
- * Single responsibility: Maintain a registry of active WPSeed-based plugins
+ * Single responsibility: Maintain a registry of active EvolveWP Core-based plugins
  * and provide a shared API for feature detection, menu placement, and
  * resource sharing between ecosystem plugins.
  *
@@ -12,27 +12,27 @@
  *   - WordPress functions: add_action, do_action, update_option, get_option
  *
  * CONSUMED BY:
- *   - functions.php  wpseed_ecosystem() global accessor
- *   - Hook: wpseed_ecosystem_register (plugins call this to register themselves)
+ *   - functions.php  evolvewp_core_ecosystem() global accessor
+ *   - Hook: evolvewp_core_ecosystem_register (plugins call this to register themselves)
  *
  * DATA FLOW:
- *   Input  → wpseed_ecosystem_register action (plugin registration calls)
- *   Output → wpseed_ecosystem_mode option, wpseed_ecosystem_plugins option
+ *   Input  → evolvewp_core_ecosystem_register action (plugin registration calls)
+ *   Output → evolvewp_core_ecosystem_mode option, evolvewp_core_ecosystem_plugins option
  *
- * @package  WPSeed\Ecosystem
+ * @package  EvolveWP\Core\Ecosystem
  * @since    3.0.0
  */
 
-namespace WPSeed\Ecosystem;
+namespace EvolveWP\Core\Ecosystem;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Manages cross-plugin communication and resource sharing for the WPSeed ecosystem.
+ * Manages cross-plugin communication and resource sharing for the EvolveWP Core ecosystem.
  *
- * Single responsibility: Track which WPSeed-based plugins are active and expose
+ * Single responsibility: Track which EvolveWP Core-based plugins are active and expose
  * a shared API so they can coordinate menus, logging, and background tasks.
  * Does NOT handle menu rendering (Menu_Manager) or plugin installation (Installer).
  *
@@ -77,7 +77,7 @@ class Registry {
 	/**
 	 * Register a plugin with the ecosystem.
 	 *
-	 * Called by each WPSeed-based plugin on the `wpseed_ecosystem_register`
+	 * Called by each EvolveWP Core-based plugin on the `evolvewp_core_ecosystem_register`
 	 * action. Once registered, the plugin appears in the ecosystem dashboard,
 	 * its shared resources are merged into unified views, and feature detection
 	 * becomes available via is_registered().
@@ -115,13 +115,13 @@ class Registry {
 
 		$this->registered_plugins[ $slug ] = wp_parse_args( $args, $defaults );
 
-		do_action( 'wpseed_ecosystem_plugin_registered', $slug, $this->registered_plugins[ $slug ] );
+		do_action( 'evolvewp_core_ecosystem_plugin_registered', $slug, $this->registered_plugins[ $slug ] );
 	}
 
 	/**
 	 * Fire the registration action, check versions, and persist ecosystem state.
 	 *
-	 * Called on plugins_loaded priority 5. Fires wpseed_ecosystem_register so
+	 * Called on plugins_loaded priority 5. Fires evolvewp_core_ecosystem_register so
 	 * all plugins can call register_plugin(), checks version compatibility,
 	 * then stores the resulting state in options for use by admin UI.
 	 *
@@ -131,10 +131,10 @@ class Registry {
 	 * @return void
 	 */
 	public function detect_ecosystem() {
-		do_action( 'wpseed_ecosystem_register' );
+		do_action( 'evolvewp_core_ecosystem_register' );
 		$this->check_version_requirements();
-		update_option( 'wpseed_ecosystem_mode', $this->is_ecosystem_mode() );
-		update_option( 'wpseed_ecosystem_plugins', $this->registered_plugins );
+		update_option( 'evolvewp_core_ecosystem_mode', $this->is_ecosystem_mode() );
+		update_option( 'evolvewp_core_ecosystem_plugins', $this->registered_plugins );
 	}
 
 	/**
@@ -231,7 +231,7 @@ class Registry {
 	 */
 	public function get_menu_location( $default = 'plugin' ) {
 		if ( $this->is_ecosystem_mode() ) {
-			return get_option( 'wpseed_ecosystem_menu_location', 'shared' );
+			return get_option( 'evolvewp_core_ecosystem_menu_location', 'shared' );
 		}
 		return $default;
 	}
@@ -293,7 +293,7 @@ class Registry {
 	 * Find the core plugin slug in the registry.
 	 *
 	 * Looks for a plugin whose slug contains 'core'. In the EvolveWP ecosystem
-	 * this will be 'evolvewp-core'. In WPSeed standalone it may not exist.
+	 * this will be 'evolvewp-core'. In EvolveWP Core standalone it may not exist.
 	 *
 	 * @since  3.1.0
 	 *
@@ -311,7 +311,7 @@ class Registry {
 	/**
 	 * Handle a version mismatch between a plugin and Core.
 	 *
-	 * Fires the wpseed_ecosystem_version_mismatch action and queues an
+	 * Fires the evolvewp_core_ecosystem_version_mismatch action and queues an
 	 * admin notice warning the user.
 	 *
 	 * @since  3.1.0
@@ -333,7 +333,7 @@ class Registry {
 		 * @param string $required Required Core version.
 		 * @param string $actual   Installed Core version.
 		 */
-		do_action( 'wpseed_ecosystem_version_mismatch', $slug, $plugin, $required, $actual );
+		do_action( 'evolvewp_core_ecosystem_version_mismatch', $slug, $plugin, $required, $actual );
 
 		$plugin_name = $plugin['name'] ?: $slug;
 
@@ -344,9 +344,9 @@ class Registry {
 				esc_html(
 					sprintf(
 						/* translators: 1: required version, 2: installed version */
-						__( 'requires EvolveWP Core %1$s or later. Installed version: %2$s. Some features may not work correctly.', 'wpseed' ),
+						__( 'requires EvolveWP Core %1$s or later. Installed version: %2$s. Some features may not work correctly.', 'evolvewp-core' ),
 						$required,
-						$actual ?: __( 'not installed', 'wpseed' )
+						$actual ?: __( 'not installed', 'evolvewp-core' )
 					)
 				)
 			);

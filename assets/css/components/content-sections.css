@@ -1,72 +1,72 @@
 /**
- * wpseed - Content Sections Component Styles
+ * evolvewp-core - Content Sections Component Styles
  * 
  * Reusable content section styles for task details, descriptions, notes.
  * 
  * HTML Structure:
- * <div class="wpseed-content-section">
- *   <h3 class="wpseed-section-title">Title</h3>
- *   <div class="wpseed-section-content">Content here</div>
+ * <div class="evolvewp-core-content-section">
+ *   <h3 class="evolvewp-core-section-title">Title</h3>
+ *   <div class="evolvewp-core-section-content">Content here</div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
-.wpseed-content-section {
-    margin-bottom: var(--wpseed-spacing-xl);
+.evolvewp-core-content-section {
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-section-title {
-    font-size: var(--wpseed-font-size);
-    font-weight: var(--wpseed-font-weight-semibold);
-    margin: 0 0 var(--wpseed-spacing-md) 0;
-    padding-bottom: var(--wpseed-spacing-sm);
-    border-bottom: var(--wpseed-border-standard);
+.evolvewp-core-section-title {
+    font-size: var(--evolvewp-core-font-size);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
+    margin: 0 0 var(--evolvewp-core-spacing-md) 0;
+    padding-bottom: var(--evolvewp-core-spacing-sm);
+    border-bottom: var(--evolvewp-core-border-standard);
 }
 
-.wpseed-section-content {
+.evolvewp-core-section-content {
     line-height: 1.5;
 }
 
-.wpseed-section-content p {
+.evolvewp-core-section-content p {
     margin-top: 0;
-    margin-bottom: var(--wpseed-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-section-content p:last-child {
+.evolvewp-core-section-content p:last-child {
     margin-bottom: 0;
 }
 
-.wpseed-section-content ul, 
-.wpseed-section-content ol {
-    margin-left: var(--wpseed-spacing-xl);
-    margin-bottom: var(--wpseed-spacing-md);
+.evolvewp-core-section-content ul, 
+.evolvewp-core-section-content ol {
+    margin-left: var(--evolvewp-core-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-section-content pre {
-    background-color: var(--wpseed-color-gray-50);
-    padding: var(--wpseed-spacing-md);
-    border-radius: var(--wpseed-border-radius);
+.evolvewp-core-section-content pre {
+    background-color: var(--evolvewp-core-color-gray-50);
+    padding: var(--evolvewp-core-spacing-md);
+    border-radius: var(--evolvewp-core-border-radius);
     overflow: auto;
-    margin-bottom: var(--wpseed-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-section-content.empty {
+.evolvewp-core-section-content.empty {
     color: #666;
     font-style: italic;
 }
 
-.wpseed-section-loading {
+.evolvewp-core-section-loading {
     text-align: center;
-    padding: var(--wpseed-spacing-xl);
+    padding: var(--evolvewp-core-spacing-xl);
     color: #666;
 }
 
-.wpseed-section-loading .spinner {
+.evolvewp-core-section-loading .spinner {
     float: none;
     margin-top: 0;
-    margin-bottom: var(--wpseed-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
     visibility: visible;
 }
 

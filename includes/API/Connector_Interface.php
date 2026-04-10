@@ -12,7 +12,7 @@
  *   - Nothing. This is a pure interface with no dependencies.
  *
  * CONSUMED BY:
- *   - WPSeed\API\Base_API (implements this interface)
+ *   - EvolveWP Core\API\Base_API (implements this interface)
  *   - api/api-factory.php (validates instances against this interface)
  *   - api/api-directory.php (calls get_capabilities() for feature discovery)
  *   - Any concrete connector class (GitHub, Discord, payment gateways, etc.)
@@ -21,12 +21,12 @@
  *   Input  → None (interface definition only)
  *   Output → None (interface definition only)
  *
- * @package  WPSeed\API
+ * @package  EvolveWP\Core\API
  * @category API
  * @since    3.1.0
  */
 
-namespace WPSeed\API;
+namespace EvolveWP\Core\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

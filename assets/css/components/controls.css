@@ -1,61 +1,61 @@
 /**
- * wpseed - Controls Component Styles
+ * evolvewp-core - Controls Component Styles
  * 
  * UI controls like filters, pagination, action buttons groups.
  * 
  * HTML Structure:
- * <div class="wpseed-controls">
- *   <div class="wpseed-filter-controls">
+ * <div class="evolvewp-core-controls">
+ *   <div class="evolvewp-core-filter-controls">
  *     <label>Filter By:</label>
  *     <select>...</select>
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Control Groups */
-.wpseed-controls {
+.evolvewp-core-controls {
     display: flex;
     justify-content: space-between;
-    margin-bottom: var(--wpseed-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
     align-items: center;
 }
 
 /* Filter Controls */
-.wpseed-filter-controls {
+.evolvewp-core-filter-controls {
     display: flex;
     align-items: center;
 }
 
-.wpseed-filter-controls label {
-    margin-right: var(--wpseed-spacing-md);
+.evolvewp-core-filter-controls label {
+    margin-right: var(--evolvewp-core-spacing-md);
 }
 
 /* Pagination */
-.wpseed-pagination {
+.evolvewp-core-pagination {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: var(--wpseed-spacing-xl);
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-page-info {
-    margin: 0 var(--wpseed-spacing-lg);
+.evolvewp-core-page-info {
+    margin: 0 var(--evolvewp-core-spacing-lg);
 }
 
 /* Tabs */
-.wpseed-tabs {
-    margin-top: var(--wpseed-spacing-xl);
+.evolvewp-core-tabs {
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-tab-content {
-    padding: var(--wpseed-spacing-xl) 0;
+.evolvewp-core-tab-content {
+    padding: var(--evolvewp-core-spacing-xl) 0;
 }
 
 /* Container with loading state */
-.wpseed-loading-container {
+.evolvewp-core-loading-container {
     position: relative;
     min-height: 200px;
 }
@@ -126,7 +126,7 @@
 }
 
 /* Control Buttons */
-.wpseed-control-button {
+.evolvewp-core-control-button {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -142,46 +142,46 @@
     text-decoration: none;
 }
 
-.wpseed-control-button:hover {
+.evolvewp-core-control-button:hover {
     background: #f6f7f7;
     border-color: #c3c4c7;
     color: #1d2327;
 }
 
-.wpseed-control-button:focus {
+.evolvewp-core-control-button:focus {
     border-color: #2271b1;
     box-shadow: 0 0 0 1px #2271b1;
     outline: none;
 }
 
-.wpseed-control-button.wpseed-control-primary {
+.evolvewp-core-control-button.evolvewp-core-control-primary {
     background: #2271b1;
     border-color: #2271b1;
     color: #fff;
 }
 
-.wpseed-control-button.wpseed-control-primary:hover {
+.evolvewp-core-control-button.evolvewp-core-control-primary:hover {
     background: #135e96;
     border-color: #135e96;
 }
 
-.wpseed-control-button.wpseed-control-danger {
+.evolvewp-core-control-button.evolvewp-core-control-danger {
     background: #d63638;
     border-color: #d63638;
     color: #fff;
 }
 
-.wpseed-control-button.wpseed-control-danger:hover {
+.evolvewp-core-control-button.evolvewp-core-control-danger:hover {
     background: #b32d2e;
     border-color: #b32d2e;
 }
 
-.wpseed-control-button.wpseed-control-small {
+.evolvewp-core-control-button.evolvewp-core-control-small {
     padding: 4px 8px;
     font-size: 12px;
 }
 
-.wpseed-control-button.wpseed-control-toggle {
+.evolvewp-core-control-button.evolvewp-core-control-toggle {
     background: transparent;
     border: none;
     padding: 4px;
@@ -207,7 +207,7 @@
     background: #fff;
 }
 
-.wpseed-toggle-button {
+.evolvewp-core-toggle-button {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -223,15 +223,15 @@
     text-align: center;
 }
 
-.wpseed-toggle-button:last-child {
+.evolvewp-core-toggle-button:last-child {
     border-right: none;
 }
 
-.wpseed-toggle-button:hover {
+.evolvewp-core-toggle-button:hover {
     background: #f6f7f7;
 }
 
-.wpseed-toggle-button.active {
+.evolvewp-core-toggle-button.active {
     background: #2271b1;
     color: #fff;
 }
@@ -262,7 +262,7 @@
 }
 
 /* Action Buttons */
-.wpseed-action-button {
+.evolvewp-core-action-button {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -278,19 +278,19 @@
     text-decoration: none;
 }
 
-.wpseed-action-button:hover {
+.evolvewp-core-action-button:hover {
     background: #135e96;
     border-color: #135e96;
     color: #fff;
 }
 
-.wpseed-action-button.wpseed-action-secondary {
+.evolvewp-core-action-button.evolvewp-core-action-secondary {
     background: #fff;
     border-color: #ddd;
     color: #2c3338;
 }
 
-.wpseed-action-button.wpseed-action-secondary:hover {
+.evolvewp-core-action-button.evolvewp-core-action-secondary:hover {
     background: #f6f7f7;
     border-color: #c3c4c7;
     color: #1d2327;
@@ -302,13 +302,13 @@
     display: inline-block;
 }
 
-.wpseed-action-dropdown {
+.evolvewp-core-action-dropdown {
     background: #fff;
     border-color: #ddd;
     color: #2c3338;
 }
 
-.wpseed-action-dropdown:hover {
+.evolvewp-core-action-dropdown:hover {
     background: #f6f7f7;
     border-color: #c3c4c7;
     color: #1d2327;

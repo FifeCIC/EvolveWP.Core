@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Admin Settings Class
+ * EvolveWP Core Admin Settings Class
  *
  * @author   Ryan Bayne
  * @category Admin
- * @package  WPSeed/Admin
+ * @package  EvolveWP Core/Admin
  * @version  1.0.0
  */
 
@@ -12,12 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! class_exists( 'WPSeed_Admin_Settings' ) ) :
+if ( ! class_exists( 'EvolveWP_Core_Admin_Settings' ) ) :
 
 /**
- * WPSeed_Admin_Settings Class.
+ * EvolveWP_Core_Admin_Settings Class.
  */
-class WPSeed_Admin_Settings {
+class EvolveWP_Core_Admin_Settings {
 
     /**
      * Setting pages.
@@ -57,13 +57,10 @@ class WPSeed_Admin_Settings {
             include_once( 'settings/settings-page.php' );
             include_once( 'settings/class-settings-repeater.php' );
 
-            $settings[] = include( 'settings/settings-example.php' );
             $settings[] = include( 'settings/settings-sections.php' );
-            $settings[] = include( 'settings/settings-github.php' );
-            $settings[] = include( 'settings/settings-repeater-example.php' );
             $settings[] = include( 'settings/settings-tools.php' );
             
-            self::$settings = apply_filters( 'wpseed_get_settings_pages', $settings );
+            self::$settings = apply_filters( 'evolvewp_core_get_settings_pages', $settings );
         }
 
         return self::$settings;
@@ -76,24 +73,24 @@ class WPSeed_Admin_Settings {
      */
     public static function save() {
         // Prefixed to satisfy WordPress global variable naming standards.
-        global $wpseed_current_tab;
+        global $evolvewp_core_current_tab;
 
-        if ( empty( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'wpseed-settings' ) ) {
-            die( esc_html__( 'Action failed. Please refresh the page and retry.', 'wpseed' ) );
+        if ( empty( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'evolvewp-core-settings' ) ) {
+            die( esc_html__( 'Action failed. Please refresh the page and retry.', 'evolvewp-core' ) );
         }
 
         // Trigger actions
-        do_action( 'wpseed_settings_save_' . $wpseed_current_tab );
-        do_action( 'wpseed_update_options_' . $wpseed_current_tab );
-        do_action( 'wpseed_update_options' );
+        do_action( 'evolvewp_core_settings_save_' . $evolvewp_core_current_tab );
+        do_action( 'evolvewp_core_update_options_' . $evolvewp_core_current_tab );
+        do_action( 'evolvewp_core_update_options' );
 
-        self::add_message( __( 'Your settings have been saved.', 'wpseed' ) );
+        self::add_message( __( 'Your settings have been saved.', 'evolvewp-core' ) );
         self::check_download_folder_protection();
              
         // Clear any unwanted data and flush rules
         flush_rewrite_rules();
 
-        do_action( 'wpseed_settings_saved' );
+        do_action( 'evolvewp_core_settings_saved' );
     }
 
     /**
@@ -131,28 +128,28 @@ class WPSeed_Admin_Settings {
     /**
      * Settings page.
      *
-     * Handles the display of the main wpseed settings page in admin.
+     * Handles the display of the main evolvewp-core settings page in admin.
      */
     public static function output() {
         // Both variables prefixed to satisfy WordPress global variable naming standards.
-        global $wpseed_current_section, $wpseed_current_tab;
+        global $evolvewp_core_current_section, $evolvewp_core_current_tab;
 
         $suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
-        do_action( 'wpseed_settings_start' );
+        do_action( 'evolvewp_core_settings_start' );
 
-        wp_enqueue_script( 'wpseed_settings', WPSeed()->plugin_url() . '/assets/js/admin/settings' . $suffix . '.js', array( 'jquery', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'select2' ), WPSeed()->version, true );
+        wp_enqueue_script( 'evolvewp_core_settings', EvolveWPCore()->plugin_url() . '/assets/js/admin/settings' . $suffix . '.js', array( 'jquery', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'select2' ), EvolveWPCore()->version, true );
 
-        wp_localize_script( 'wpseed_settings', 'wpseed_settings_params', array(
-            'i18n_nav_warning' => __( 'The changes you made will be lost if you navigate away from this page.', 'wpseed' )
+        wp_localize_script( 'evolvewp_core_settings', 'evolvewp_core_settings_params', array(
+            'i18n_nav_warning' => __( 'The changes you made will be lost if you navigate away from this page.', 'evolvewp-core' )
         ) );
 
         // Include settings pages
         self::get_settings_pages();
 
         // Get current tab/section — prefixed variable names used here.
-        $wpseed_current_tab     = empty( $_GET['tab'] ) ? self::$defaulttab : sanitize_title( wp_unslash( $_GET['tab'] ) );
-        $wpseed_current_section = empty( $_GET['section'] ) ? '' : sanitize_title( wp_unslash( $_GET['section'] ) );
+        $evolvewp_core_current_tab     = empty( $_GET['tab'] ) ? self::$defaulttab : sanitize_title( wp_unslash( $_GET['tab'] ) );
+        $evolvewp_core_current_section = empty( $_GET['section'] ) ? '' : sanitize_title( wp_unslash( $_GET['section'] ) );
 
         // Save settings if data has been posted
         if ( ! empty( $_POST ) ) {
@@ -160,21 +157,21 @@ class WPSeed_Admin_Settings {
         }
 
         // Add any posted messages
-        if ( ! empty( $_GET['wpseed_error'] ) ) {
-            self::add_error( sanitize_text_field( wp_unslash( $_GET['wpseed_error'] ) ) );
+        if ( ! empty( $_GET['evolvewp_core_error'] ) ) {
+            self::add_error( sanitize_text_field( wp_unslash( $_GET['evolvewp_core_error'] ) ) );
         }
 
-        if ( ! empty( $_GET['wpseed_message'] ) ) {
-            self::add_message( sanitize_text_field( wp_unslash( $_GET['wpseed_message'] ) ) );
+        if ( ! empty( $_GET['evolvewp_core_message'] ) ) {
+            self::add_message( sanitize_text_field( wp_unslash( $_GET['evolvewp_core_message'] ) ) );
         }
 
         // Get tabs for the settings page
-        $tabs = apply_filters( 'wpseed_settings_tabs_array', array() );
+        $tabs = apply_filters( 'evolvewp_core_settings_tabs_array', array() );
 
         // Alias into unprefixed names for the template partial and settings-page.php
         // which inherit these from the calling scope rather than declaring them global.
-        $current_tab     = $wpseed_current_tab;
-        $current_section = $wpseed_current_section;
+        $current_tab     = $evolvewp_core_current_tab;
+        $current_section = $evolvewp_core_current_section;
 
         include 'views/html-admin-settings.php';
     }
@@ -222,7 +219,7 @@ class WPSeed_Admin_Settings {
     /**
      * Output admin fields.
      *
-     * Loops though the wpseed options array and outputs each field.
+     * Loops though the evolvewp-core options array and outputs each field.
      *
      * @param array $options Opens array to output
      */
@@ -282,18 +279,18 @@ class WPSeed_Admin_Settings {
                     }
                     echo '<table class="form-table">'. "\n\n";
                     if ( ! empty( $value['id'] ) ) {
-                        do_action( 'wpseed_settings_' . sanitize_title( $value['id'] ) );
+                        do_action( 'evolvewp_core_settings_' . sanitize_title( $value['id'] ) );
                     }
                     break;
 
                 // Section Ends
                 case 'sectionend':
                     if ( ! empty( $value['id'] ) ) {
-                        do_action( 'wpseed_settings_' . sanitize_title( $value['id'] ) . '_end' );
+                        do_action( 'evolvewp_core_settings_' . sanitize_title( $value['id'] ) . '_end' );
                     }
                     echo '</table>';
                     if ( ! empty( $value['id'] ) ) {
-                        do_action( 'wpseed_settings_' . sanitize_title( $value['id'] ) . '_after' );
+                        do_action( 'evolvewp_core_settings_' . sanitize_title( $value['id'] ) . '_after' );
                     }
                     break;
 
@@ -485,7 +482,7 @@ class WPSeed_Admin_Settings {
 
                 // Default: run an action
                 default:
-                    do_action( 'wpseed_admin_field_' . $value['type'], $value );
+                    do_action( 'evolvewp_core_admin_field_' . $value['type'], $value );
                     break;
             }
         }
@@ -523,7 +520,7 @@ class WPSeed_Admin_Settings {
         if ( $tooltip_html && in_array( $value['type'], array( 'checkbox' ) ) ) {
             $tooltip_html = '<p class="description">' . $tooltip_html . '</p>';
         } elseif ( $tooltip_html ) {
-            $tooltip_html = wpseed_help_tip( $tooltip_html );
+            $tooltip_html = evolvewp_core_help_tip( $tooltip_html );
         }
 
         return array(
@@ -535,7 +532,7 @@ class WPSeed_Admin_Settings {
     /**
      * Save admin fields.
      *
-     * Loops though the wpseed options array and outputs each field.
+     * Loops though the evolvewp-core options array and outputs each field.
      *
      * @param array $options Options array to output
      * @return bool
@@ -580,20 +577,20 @@ class WPSeed_Admin_Settings {
                     if ( is_array( $raw_value ) ) {
                         foreach ( $raw_value as $item ) {
                             if ( is_array( $item ) ) {
-                                $value[] = array_map( 'wpseed_clean', $item );
+                                $value[] = array_map( 'evolvewp_core_clean', $item );
                             }
                         }
                     }
                     break;
                 case 'multiselect' :
                 case 'multi_select_countries' :
-                    $value = array_filter( array_map( 'wpseed_clean', (array) $raw_value ) );
+                    $value = array_filter( array_map( 'evolvewp_core_clean', (array) $raw_value ) );
                     break;
                 case 'image_width' :
                     $value = array();
                     if ( isset( $raw_value['width'] ) ) {
-                        $value['width']  = wpseed_clean( $raw_value['width'] );
-                        $value['height'] = wpseed_clean( $raw_value['height'] );
+                        $value['width']  = evolvewp_core_clean( $raw_value['width'] );
+                        $value['height'] = evolvewp_core_clean( $raw_value['height'] );
                         $value['crop']   = isset( $raw_value['crop'] ) ? 1 : 0;
                     } else {
                         $value['width']  = $option['default']['width'];
@@ -602,7 +599,7 @@ class WPSeed_Admin_Settings {
                     }
                     break;
                 default :
-                    $value = wpseed_clean( $raw_value );
+                    $value = evolvewp_core_clean( $raw_value );
                     break;
             }
 
@@ -610,9 +607,9 @@ class WPSeed_Admin_Settings {
              * Fire an action when a certain 'type' of field is being saved.
              * @deprecated 2.4.0 - doesn't allow manipulation of values!
              */
-            if ( has_action( 'wpseed_update_option_' . sanitize_title( $option['type'] ) ) ) {
-                _deprecated_function( 'The wpseed_update_option_X action', '2.4.0', 'wpseed_admin_settings_sanitize_option filter' );
-                do_action( 'wpseed_update_option_' . sanitize_title( $option['type'] ), $option );
+            if ( has_action( 'evolvewp_core_update_option_' . sanitize_title( $option['type'] ) ) ) {
+                _deprecated_function( 'The evolvewp_core_update_option_X action', '2.4.0', 'evolvewp_core_admin_settings_sanitize_option filter' );
+                do_action( 'evolvewp_core_update_option_' . sanitize_title( $option['type'] ), $option );
                 continue;
             }
 
@@ -620,13 +617,13 @@ class WPSeed_Admin_Settings {
              * Sanitize the value of an option.
              * @since 2.4.0
              */
-            $value = apply_filters( 'wpseed_admin_settings_sanitize_option', $value, $option, $raw_value );
+            $value = apply_filters( 'evolvewp_core_admin_settings_sanitize_option', $value, $option, $raw_value );
 
             /**
              * Sanitize the value of an option by option name.
              * @since 2.4.0
              */
-            $value = apply_filters( "wpseed_admin_settings_sanitize_option_$option_name", $value, $option, $raw_value );
+            $value = apply_filters( "evolvewp_core_admin_settings_sanitize_option_$option_name", $value, $option, $raw_value );
 
             if ( is_null( $value ) ) {
                 continue;
@@ -649,7 +646,7 @@ class WPSeed_Admin_Settings {
              * Fire an action before saved.
              * @deprecated 2.4.0 - doesn't allow manipulation of values!
              */
-            do_action( 'wpseed_update_option', $option );
+            do_action( 'evolvewp_core_update_option', $option );
         }
 
         // Save all options in our array.
@@ -667,8 +664,8 @@ class WPSeed_Admin_Settings {
      */
     public static function check_download_folder_protection() {
         $upload_dir      = wp_upload_dir();
-        $downloads_url   = $upload_dir['basedir'] . '/wpseed_uploads';
-        $download_method = get_option( 'wpseed_file_download_method' );
+        $downloads_url   = $upload_dir['basedir'] . '/evolvewp_core_uploads';
+        $download_method = get_option( 'evolvewp_core_file_download_method' );
 
         if ( 'redirect' == $download_method ) {
 

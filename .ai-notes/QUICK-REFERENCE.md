@@ -10,7 +10,7 @@
 
 ### Rename Plugin (Find & Replace)
 ```
-"wpseed" → "yourplugin"
+evolvewp-core" → "yourplugin"
 "WPSeed" → "YourPlugin"
 "WPSEED" → "YOURPLUGIN"
 "Plugin Seed" → "Your Plugin Name"
@@ -22,7 +22,7 @@
 
 ### Schedule Single Task
 ```php
-WPSeed_Task_Scheduler::schedule_single(
+EvolveWP_Core_Task_Scheduler::schedule_single(
     'my_task_hook',
     array('param1' => 'value'),
     time() + 3600  // Run in 1 hour
@@ -31,7 +31,7 @@ WPSeed_Task_Scheduler::schedule_single(
 
 ### Schedule Recurring Task
 ```php
-WPSeed_Task_Scheduler::schedule_recurring(
+EvolveWP_Core_Task_Scheduler::schedule_recurring(
     'my_recurring_task',
     array('data' => 'value'),
     time(),
@@ -41,7 +41,7 @@ WPSeed_Task_Scheduler::schedule_recurring(
 
 ### Schedule Cron Task
 ```php
-WPSeed_Task_Scheduler::schedule_cron(
+EvolveWP_Core_Task_Scheduler::schedule_cron(
     'my_cron_task',
     array(),
     '0 0 * * *'  // Daily at midnight
@@ -95,7 +95,7 @@ Container::make('post_meta', 'Extra Fields')
 
 ### Add Notification
 ```php
-WPSeed_Notifications::add_notification(
+EvolveWP_Core_Notifications::add_notification(
     get_current_user_id(),
     'Update Available',
     'A new version is available',
@@ -108,17 +108,17 @@ WPSeed_Notifications::add_notification(
 
 ### Get Unread Count
 ```php
-$count = WPSeed_Notifications::get_unread_count(get_current_user_id());
+$count = EvolveWP_Core_Notifications::get_unread_count(get_current_user_id());
 ```
 
 ### Mark as Read
 ```php
-WPSeed_Notifications::mark_as_read($notification_id);
+EvolveWP_Core_Notifications::mark_as_read($notification_id);
 ```
 
 ### Snooze Notification
 ```php
-WPSeed_Notifications::snooze_notification($notification_id, 3600); // 1 hour
+EvolveWP_Core_Notifications::snooze_notification($notification_id, 3600); // 1 hour
 ```
 
 ---
@@ -127,7 +127,7 @@ WPSeed_Notifications::snooze_notification($notification_id, 3600); // 1 hour
 
 ### Log Query
 ```php
-WPSeed_Enhanced_Logger::log_query(
+EvolveWP_Core_Enhanced_Logger::log_query(
     'SELECT * FROM wp_posts',
     0.025,  // execution time
     'get_posts'
@@ -136,7 +136,7 @@ WPSeed_Enhanced_Logger::log_query(
 
 ### Log Hook
 ```php
-WPSeed_Enhanced_Logger::log_hook(
+EvolveWP_Core_Enhanced_Logger::log_hook(
     'init',
     'my_function',
     0.001
@@ -145,7 +145,7 @@ WPSeed_Enhanced_Logger::log_hook(
 
 ### Log HTTP Request
 ```php
-WPSeed_Enhanced_Logger::log_http_request(
+EvolveWP_Core_Enhanced_Logger::log_http_request(
     'https://api.example.com/data',
     'GET',
     200,
@@ -155,7 +155,7 @@ WPSeed_Enhanced_Logger::log_http_request(
 
 ### Log Error
 ```php
-WPSeed_Enhanced_Logger::log_error(
+EvolveWP_Core_Enhanced_Logger::log_error(
     'Warning: Invalid data',
     'warning',  // notice, warning, error
     'my_function'
@@ -164,7 +164,7 @@ WPSeed_Enhanced_Logger::log_error(
 
 ### Get Performance Metrics
 ```php
-$metrics = WPSeed_Enhanced_Logger::get_performance_metrics();
+$metrics = EvolveWP_Core_Enhanced_Logger::get_performance_metrics();
 // Returns: queries, hooks, http_requests, errors, execution_time, memory_usage
 ```
 
@@ -206,7 +206,7 @@ wp_enqueue_script('my-custom-script');
 
 ### Create Endpoint
 ```php
-class My_REST_Controller extends WPSeed_REST_Controller {
+class My_REST_Controller extends EvolveWP_Core_REST_Controller {
     protected $rest_base = 'myendpoint';
     
     public function register_routes() {
@@ -240,7 +240,7 @@ add_action('rest_api_init', function() {
 
 ### Access Endpoint
 ```
-GET /wp-json/wpseed/v1/myendpoint
+GET /wp-json/evolvewp-core/v1/myendpoint
 ```
 
 ---
@@ -283,17 +283,17 @@ wp wpseed generate settings "API Settings"
 
 ### Store Object
 ```php
-WPSeed_Object_Registry::add('my_object', $object);
+EvolveWP_Core_Object_Registry::add('my_object', $object);
 ```
 
 ### Retrieve Object
 ```php
-$obj = WPSeed_Object_Registry::get('my_object');
+$obj = EvolveWP_Core_Object_Registry::get('my_object');
 ```
 
 ### Check if Exists
 ```php
-if (WPSeed_Object_Registry::exists('my_object')) {
+if (EvolveWP_Core_Object_Registry::exists('my_object')) {
     // Object exists
 }
 ```
@@ -304,7 +304,7 @@ if (WPSeed_Object_Registry::exists('my_object')) {
 
 ### Ensure Fresh Data
 ```php
-$data = WPSeed_Data_Freshness_Manager::ensure_freshness(
+$data = EvolveWP_Core_Data_Freshness_Manager::ensure_freshness(
     'my_cache_key',
     'hourly',  // hourly, daily, weekly
     function() {
@@ -316,12 +316,12 @@ $data = WPSeed_Data_Freshness_Manager::ensure_freshness(
 
 ### Check if Fresh
 ```php
-$is_fresh = WPSeed_Data_Freshness_Manager::is_fresh('my_cache_key', 'hourly');
+$is_fresh = EvolveWP_Core_Data_Freshness_Manager::is_fresh('my_cache_key', 'hourly');
 ```
 
 ### Invalidate Cache
 ```php
-WPSeed_Data_Freshness_Manager::invalidate('my_cache_key');
+EvolveWP_Core_Data_Freshness_Manager::invalidate('my_cache_key');
 ```
 
 ---
@@ -330,22 +330,22 @@ WPSeed_Data_Freshness_Manager::invalidate('my_cache_key');
 
 ### Start Flow
 ```php
-WPSeed_Developer_Flow_Logger::start_flow('data_processing');
+EvolveWP_Core_Developer_Flow_Logger::start_flow('data_processing');
 ```
 
 ### Log Decision
 ```php
-WPSeed_Developer_Flow_Logger::log_decision('Check cache', 'HIT');
+EvolveWP_Core_Developer_Flow_Logger::log_decision('Check cache', 'HIT');
 ```
 
 ### End Flow
 ```php
-WPSeed_Developer_Flow_Logger::end_flow('Success');
+EvolveWP_Core_Developer_Flow_Logger::end_flow('Success');
 ```
 
 ### Get Flow Log
 ```php
-$log = WPSeed_Developer_Flow_Logger::get_flow_log('data_processing');
+$log = EvolveWP_Core_Developer_Flow_Logger::get_flow_log('data_processing');
 ```
 
 ---
@@ -357,8 +357,8 @@ $log = WPSeed_Developer_Flow_Logger::get_flow_log('data_processing');
 function my_register_cpt() {
     register_post_type('book', array(
         'labels' => array(
-            'name' => __('Books', 'wpseed'),
-            'singular_name' => __('Book', 'wpseed'),
+            'name' => __('Books', 'evolvewp-core'),
+            'singular_name' => __('Book', 'evolvewp-core'),
         ),
         'public' => true,
         'has_archive' => true,
@@ -379,8 +379,8 @@ add_action('init', 'my_register_cpt');
 function my_register_taxonomy() {
     register_taxonomy('genre', 'book', array(
         'labels' => array(
-            'name' => __('Genres', 'wpseed'),
-            'singular_name' => __('Genre', 'wpseed'),
+            'name' => __('Genres', 'evolvewp-core'),
+            'singular_name' => __('Genre', 'evolvewp-core'),
         ),
         'public' => true,
         'hierarchical' => true,
@@ -463,16 +463,16 @@ echo wp_kses_post($html);
 
 ### Mark Strings for Translation
 ```php
-__('Text', 'wpseed');
-_e('Text', 'wpseed');
-_n('Singular', 'Plural', $count, 'wpseed');
-esc_html__('Text', 'wpseed');
-esc_html_e('Text', 'wpseed');
+__('Text', 'evolvewp-core');
+_e('Text', 'evolvewp-core');
+_n('Singular', 'Plural', $count, 'evolvewp-core');
+esc_html__('Text', 'evolvewp-core');
+esc_html_e('Text', 'evolvewp-core');
 ```
 
 ### Generate POT File
 ```bash
-wp i18n make-pot . languages/wpseed.pot
+wp i18n make-pot . languages/evolvewp-core.pot
 ```
 
 ---
@@ -557,16 +557,16 @@ wpseed/
 ├── examples/              # Code examples
 ├── tests/                 # PHPUnit tests
 ├── loader.php             # Main loader
-└── wpseed.php            # Plugin entry point
+└── evolvewp-core.php            # Plugin entry point
 ```
 
 ---
 
 ## 🔗 Useful Links
 
-- **Development Dashboard**: `wp-admin/admin.php?page=wpseed-development`
-- **Notification Center**: `wp-admin/admin.php?page=wpseed-notifications`
-- **Settings**: `wp-admin/admin.php?page=wpseed-settings`
+- **Development Dashboard**: `wp-admin/admin.php?page=evolvewp-core-development`
+- **Notification Center**: `wp-admin/admin.php?page=evolvewp-core-notifications`
+- **Settings**: `wp-admin/admin.php?page=evolvewp-core-settings`
 - **Documentation**: `/docs/` folder
 - **Examples**: `/examples/` folder
 
@@ -596,11 +596,11 @@ wpseed/
 
 ### Tasks Not Running
 - Verify Action Scheduler is loaded
-- Check task is scheduled: `wp-admin/admin.php?page=wpseed-development&tab=tasks`
+- Check task is scheduled: `wp-admin/admin.php?page=evolvewp-core-development&tab=tasks`
 - Ensure hook is registered with `add_action()`
 
 ### Notifications Not Showing
-- Check database table exists: `wp_wpseed_notifications`
+- Check database table exists: `wp_evolvewp_core_notifications`
 - Verify user ID is correct
 - Check notification bell is loaded in admin bar
 

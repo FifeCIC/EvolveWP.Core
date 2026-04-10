@@ -2,20 +2,20 @@
 /**
  * Architecture View
  * 
- * @package WPSeed
+ * @package EvolveWP Core
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-require_once WPSEED_PLUGIN_DIR . 'includes/classes/architecture-mapper.php';
+require_once EVOLVEWP_CORE_PLUGIN_DIR . 'includes/classes/architecture-mapper.php';
 
 ?>
 
-<div class="wpseed-architecture-view">
+<div class="evolvewp-core-architecture-view">
     <h2>Plugin Architecture</h2>
-    <p>Visual guide to WPSeed structure for developers and AI assistants.</p>
+    <p>Visual guide to EvolveWP Core structure for developers and AI assistants.</p>
     
-    <?php WPSeed_Architecture_Mapper::render_tree(); ?>
+    <?php EvolveWP_Core_Architecture_Mapper::render_tree(); ?>
 </div>

@@ -12,12 +12,12 @@
  * DEPENDS ON:
  *   - WordPress functions: register_rest_route, current_user_can, rest_ensure_response,
  *     is_wp_error, add_action, apply_filters, do_action
- *   - WPSeed\Core\Capability_Manager (for wpseed_user_can checks)
- *   - WPSeed_API_Factory (for connector route generation)
- *   - WPSeed_API_Directory (for connector capability discovery)
+ *   - EvolveWP Core\Core\Capability_Manager (for evolvewp_core_user_can checks)
+ *   - EvolveWP_Core_API_Factory (for connector route generation)
+ *   - EvolveWP_Core_API_Directory (for connector capability discovery)
  *
  * CONSUMED BY:
- *   - WPSeed\API\REST_Controller::register_endpoint() (convenience wrapper)
+ *   - EvolveWP Core\API\REST_Controller::register_endpoint() (convenience wrapper)
  *   - Concrete controller classes (register their endpoints here)
  *   - EvolveWP Core Feature Gate (queries registered endpoints)
  *   - Amazon Q (discovers available actions via get_registered_endpoints)
@@ -27,12 +27,12 @@
  *   Input  → Endpoint definitions via register(), connector IDs via register_connector_routes()
  *   Output → WordPress REST routes registered, endpoint metadata in static registry
  *
- * @package  WPSeed\API
+ * @package  EvolveWP\Core\API
  * @category API
  * @since    3.1.0
  */
 
-namespace WPSeed\API;
+namespace EvolveWP\Core\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -84,7 +84,7 @@ class REST_Bridge {
 	 *
 	 * @since  3.1.0
 	 *
-	 * @param  string $namespace REST namespace (e.g. 'wpseed/v1').
+	 * @param  string $namespace REST namespace (e.g. 'evolvewp-core/v1').
 	 * @param  string $route     Route path (e.g. '/status').
 	 * @param  array  $args {
 	 *     Endpoint configuration.
@@ -92,7 +92,7 @@ class REST_Bridge {
 	 *     @type string   $method      HTTP method: GET, POST, PUT, PATCH, DELETE.
 	 *                                 Supports pipe-separated: 'GET|POST'. Default 'GET'.
 	 *     @type callable $callback    Handler function. Receives WP_REST_Request.
-	 *     @type string   $capability  Capability required. Checked via wpseed_user_can().
+	 *     @type string   $capability  Capability required. Checked via evolvewp_core_user_can().
 	 *                                 Use 'public' for unauthenticated access.
 	 *     @type string   $label       Human-readable endpoint name for documentation.
 	 *     @type string   $description What this endpoint does.
@@ -138,22 +138,22 @@ class REST_Bridge {
 	 *
 	 * @since  3.1.0
 	 *
-	 * @param  string $namespace   REST namespace (e.g. 'wpseed/v1').
+	 * @param  string $namespace   REST namespace (e.g. 'evolvewp-core/v1').
 	 * @param  string $provider_id Connector provider ID (e.g. 'github').
 	 * @param  array  $args {
 	 *     Optional. Override defaults.
 	 *
 	 *     @type string $capability_execute Capability for execute actions.
-	 *                                      Default 'wpseed_execute_connectors'.
+	 *                                      Default 'evolvewp_core_execute_connectors'.
 	 *     @type string $capability_manage  Capability for test/capabilities.
-	 *                                      Default 'wpseed_manage_connectors'.
+	 *                                      Default 'evolvewp_core_manage_connectors'.
 	 * }
 	 * @return void
 	 */
 	public static function register_connector_routes( $namespace, $provider_id, $args = array() ) {
 		$defaults = array(
-			'capability_execute' => 'wpseed_execute_connectors',
-			'capability_manage'  => 'wpseed_manage_connectors',
+			'capability_execute' => 'evolvewp_core_execute_connectors',
+			'capability_manage'  => 'evolvewp_core_manage_connectors',
 		);
 
 		$args = wp_parse_args( $args, $defaults );
@@ -309,7 +309,7 @@ class REST_Bridge {
 		 *
 		 * @since 3.1.0
 		 */
-		do_action( 'wpseed_rest_bridge_before_register' );
+		do_action( 'evolvewp_core_rest_bridge_before_register' );
 
 		foreach ( self::$endpoints as $key => $endpoint ) {
 			if ( null === $endpoint['callback'] ) {
@@ -333,7 +333,7 @@ class REST_Bridge {
 		 *
 		 * @param array $endpoints All registered endpoint metadata.
 		 */
-		do_action( 'wpseed_rest_bridge_registered', self::$endpoints );
+		do_action( 'evolvewp_core_rest_bridge_registered', self::$endpoints );
 	}
 
 	/**
@@ -350,7 +350,7 @@ class REST_Bridge {
 		}
 
 		return static function () use ( $capability ) {
-			return \wpseed_user_can( $capability );
+			return \evolvewp_core_user_can( $capability );
 		};
 	}
 
@@ -370,7 +370,7 @@ class REST_Bridge {
 	 */
 	private static function make_connector_callback( $provider_id, $internal_action ) {
 		return static function ( \WP_REST_Request $request ) use ( $provider_id, $internal_action ) {
-			$connector = \WPSeed_API_Factory::create_from_settings( $provider_id );
+			$connector = \EvolveWP_Core_API_Factory::create_from_settings( $provider_id );
 
 			if ( is_wp_error( $connector ) ) {
 				return REST_Bridge::error( $connector, '', 503 );

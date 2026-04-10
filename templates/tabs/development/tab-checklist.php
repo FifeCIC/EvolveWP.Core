@@ -2,30 +2,30 @@
 /**
  * Developer Checklist View
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Admin_Development_Checklist {
+class EvolveWP_Core_Admin_Development_Checklist {
     
     public static function output() {
-        $checklist_file = WPSEED_PLUGIN_DIR_PATH . 'docs/DEVELOPER-CHECKLIST.md';
+        $checklist_file = EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'docs/DEVELOPER-CHECKLIST.md';
         $checklist = file_exists($checklist_file) ? file_get_contents($checklist_file) : '';
         
         ?>
-        <div class="wpseed-dev-checklist-tab">
+        <div class="evolvewp-core-dev-checklist-tab">
             <?php if ($checklist): ?>
                 <div class="markdown-content">
                     <?php echo wp_kses_post(wpautop($checklist)); ?>
                 </div>
             <?php else: ?>
-                <p><?php esc_html_e('Checklist file not found.', 'wpseed'); ?></p>
+                <p><?php esc_html_e('Checklist file not found.', 'evolvewp-core'); ?></p>
             <?php endif; ?>
         </div>
         
         <style>
-        .wpseed-dev-checklist-tab {
+        .evolvewp-core-dev-checklist-tab {
             background: #fff;
             padding: 20px;
             margin-top: 20px;

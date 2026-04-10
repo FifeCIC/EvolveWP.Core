@@ -4,12 +4,12 @@
  * 
  * Centralized form processing with security
  * 
- * @package WPSeed
+ * @package EvolveWP Core
  */
 
 defined( 'ABSPATH' ) || die;
 
-class WPSeed_Listener {
+class EvolveWP_Core_Listener {
     
     public function __construct() {
         add_action( 'wp_loaded', array( $this, 'process_requests' ) );
@@ -29,7 +29,7 @@ class WPSeed_Listener {
     }
     
     private function process_post_requests() {
-        if ( ! isset( $_POST['wpseed_form_action'] ) ) {
+        if ( ! isset( $_POST['evolvewp_core_form_action'] ) ) {
             return;
         }
         
@@ -37,27 +37,27 @@ class WPSeed_Listener {
             return;
         }
         
-        $action = sanitize_key( $_POST['wpseed_form_action'] );
+        $action = sanitize_key( $_POST['evolvewp_core_form_action'] );
         
         if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), $action ) ) {
-            wp_die( esc_html__( 'Security check failed', 'wpseed' ) );
+            wp_die( esc_html__( 'Security check failed', 'evolvewp-core' ) );
         }
         
-        do_action( 'wpseed_process_form_' . $action );
+        do_action( 'evolvewp_core_process_form_' . $action );
     }
     
     public function display_notices() {
-        $notice = get_transient( 'wpseed_admin_notice' );
+        $notice = get_transient( 'evolvewp_core_admin_notice' );
         
         if ( $notice ) {
             echo '<div class="notice notice-' . esc_attr( $notice['type'] ) . ' is-dismissible"><p>' . 
                  wp_kses_post( $notice['message'] ) . '</p></div>';
-            delete_transient( 'wpseed_admin_notice' );
+            delete_transient( 'evolvewp_core_admin_notice' );
         }
     }
 }
 
 // Initialize only after WordPress is loaded
 add_action('init', function() {
-    new WPSeed_Listener();
+    new EvolveWP_Core_Listener();
 });

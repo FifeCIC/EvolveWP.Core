@@ -1,145 +1,145 @@
 /**
- * wpseed - Alert Component Styles
+ * evolvewp-core - Alert Component Styles
  * 
  * Alert boxes, info panels, and contextual notifications.
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Admin Only Notice */
-.wpseed-admin-only-notice {
+.evolvewp-core-admin-only-notice {
     display: flex;
     align-items: center;
     background-color: #f6f7f7;
     border-left: 4px solid #2271b1;
-    padding: var(--wpseed-spacing-md) 15px;
+    padding: var(--evolvewp-core-spacing-md) 15px;
     margin-bottom: 15px;
     position: relative;
 }
 
-.wpseed-admin-icon {
+.evolvewp-core-admin-icon {
     font-size: 24px;
     margin-right: 15px;
     color: #2271b1;
 }
 
-.wpseed-admin-text h4 {
+.evolvewp-core-admin-text h4 {
     margin: 0 0 5px;
 }
 
-.wpseed-admin-text p {
+.evolvewp-core-admin-text p {
     margin: 0;
 }
 
 /* Demo Mode Indicator */
-.wpseed-demo-indicator {
+.evolvewp-core-demo-indicator {
     display: flex;
     align-items: center;
     background-color: #fff8e5;
     border-left: 4px solid #dba617;
-    padding: var(--wpseed-spacing-md) 15px;
+    padding: var(--evolvewp-core-spacing-md) 15px;
     margin-bottom: 15px;
     position: relative;
 }
 
-.wpseed-demo-icon {
+.evolvewp-core-demo-icon {
     font-size: 24px;
     margin-right: 15px;
     color: #dba617;
 }
 
-.wpseed-demo-text h4 {
+.evolvewp-core-demo-text h4 {
     margin: 0 0 5px;
 }
 
-.wpseed-demo-text p {
+.evolvewp-core-demo-text p {
     margin: 0;
 }
 
 /* Debug Info Panel */
-.wpseed-debug-info-panel {
+.evolvewp-core-debug-info-panel {
     background-color: #f8e3dd;
     border: 1px dashed #d63638;
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-md) 15px;
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-md) 15px;
     margin-bottom: 15px;
     position: relative;
 }
 
-.wpseed-debug-info-panel h4 {
+.evolvewp-core-debug-info-panel h4 {
     color: #d63638;
     margin-top: 0;
-    margin-bottom: var(--wpseed-spacing-md);
-    font-size: var(--wpseed-font-size);
+    margin-bottom: var(--evolvewp-core-spacing-md);
+    font-size: var(--evolvewp-core-font-size);
     display: flex;
     align-items: center;
 }
 
-.wpseed-debug-info-panel h4:before {
+.evolvewp-core-debug-info-panel h4:before {
     content: '\f348';
     font-family: dashicons;
     margin-right: 5px;
     font-size: 18px;
 }
 
-.wpseed-debug-info-content {
-    background-color: var(--wpseed-color-white);
-    padding: var(--wpseed-spacing-md);
+.evolvewp-core-debug-info-content {
+    background-color: var(--evolvewp-core-color-white);
+    padding: var(--evolvewp-core-spacing-md);
     border-radius: 3px;
 }
 
-.wpseed-debug-info-content p {
+.evolvewp-core-debug-info-content p {
     font-family: monospace;
     margin: 5px 0;
     font-size: 13px;
 }
 
-.wpseed-debug-info-content p strong {
+.evolvewp-core-debug-info-content p strong {
     display: inline-block;
     width: 150px;
 }
 
-.wpseed-debug-advanced-section {
+.evolvewp-core-debug-advanced-section {
     margin-top: 15px;
     border-top: 1px solid #e1e1e1;
-    padding-top: var(--wpseed-spacing-md);
+    padding-top: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-toggle-advanced-debug {
+.evolvewp-core-toggle-advanced-debug {
     cursor: pointer;
     color: #2271b1;
-    font-weight: var(--wpseed-font-weight-medium);
-    margin-bottom: var(--wpseed-spacing-md);
+    font-weight: var(--evolvewp-core-font-weight-medium);
+    margin-bottom: var(--evolvewp-core-spacing-md);
     display: flex;
     align-items: center;
 }
 
-.wpseed-toggle-advanced-debug .dashicons {
+.evolvewp-core-toggle-advanced-debug .dashicons {
     margin-right: 5px;
     transition: transform 0.2s ease;
 }
 
-.wpseed-advanced-debug-content {
+.evolvewp-core-advanced-debug-content {
     background-color: #f9f9f9;
-    padding: var(--wpseed-spacing-md);
+    padding: var(--evolvewp-core-spacing-md);
     border-radius: 3px;
     border: 1px solid #e1e1e1;
 }
 
-.wpseed-advanced-debug-content h5 {
-    margin: var(--wpseed-spacing-md) 0 5px;
-    font-size: var(--wpseed-font-size);
-    font-weight: var(--wpseed-font-weight-semibold);
+.evolvewp-core-advanced-debug-content h5 {
+    margin: var(--evolvewp-core-spacing-md) 0 5px;
+    font-size: var(--evolvewp-core-font-size);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     color: #1d2327;
 }
 
-.wpseed-advanced-debug-content h5:first-child {
+.evolvewp-core-advanced-debug-content h5:first-child {
     margin-top: 0;
 }
 
-.wpseed-advanced-debug-content pre {
-    background: var(--wpseed-color-white);
+.evolvewp-core-advanced-debug-content pre {
+    background: var(--evolvewp-core-color-white);
     padding: 8px;
     border: 1px solid #e1e1e1;
     border-radius: 3px;
@@ -148,12 +148,12 @@
     white-space: pre-wrap;
 }
 
-.wpseed-advanced-debug-content ol {
+.evolvewp-core-advanced-debug-content ol {
     margin-left: 20px;
     margin-bottom: 0;
 }
 
-.wpseed-advanced-debug-content ol li {
+.evolvewp-core-advanced-debug-content ol li {
     margin-bottom: 5px;
 }
 

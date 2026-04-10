@@ -1,15 +1,15 @@
 <?php
 /**
- * WPSeed Enhanced Logger
+ * EvolveWP Core Enhanced Logger
  * Query Monitor-style logging and debugging.
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 2.0.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Enhanced_Logger {
+class EvolveWP_Core_Enhanced_Logger {
 
     private static $instance = null;
     private $queries = array();
@@ -27,7 +27,7 @@ class WPSeed_Enhanced_Logger {
     }
 
     private function __construct() {
-        if ( ! WPSeed_Developer_Mode::is_dev_environment() ) {
+        if ( ! EvolveWP_Core_Developer_Mode::is_dev_environment() ) {
             return;
         }
 
@@ -105,8 +105,8 @@ class WPSeed_Enhanced_Logger {
         );
         
         // Use unified logger for query tracking
-        if (class_exists('WPSeed_Unified_Logger')) {
-            WPSeed_Unified_Logger::instance()->trace('DB_QUERY', "{$query_type} query", array(
+        if (class_exists('EvolveWP_Core_Unified_Logger')) {
+            EvolveWP_Core_Unified_Logger::instance()->trace('DB_QUERY', "{$query_type} query", array(
                 'query_hash' => $query_hash,
                 'execution_time' => $wpdb->timer_stop()
             ));
@@ -129,8 +129,8 @@ class WPSeed_Enhanced_Logger {
         $this->hooks[$hook]['count']++;
         
         // Use unified logger for hook tracking (only log frequently called hooks)
-        if (class_exists('WPSeed_Unified_Logger') && $this->hooks[$hook]['count'] % 50 === 0) {
-            WPSeed_Unified_Logger::instance()->trace('HOOK_FREQUENT', "Hook {$hook} called {$this->hooks[$hook]['count']} times");
+        if (class_exists('EvolveWP_Core_Unified_Logger') && $this->hooks[$hook]['count'] % 50 === 0) {
+            EvolveWP_Core_Unified_Logger::instance()->trace('HOOK_FREQUENT', "Hook {$hook} called {$this->hooks[$hook]['count']} times");
         }
         
         return $hook;
@@ -252,16 +252,16 @@ class WPSeed_Enhanced_Logger {
     public function save_logs() {
         global $wpdb;
         
-        $table = $wpdb->prefix . 'wpseed_debug_logs';
+        $table = $wpdb->prefix . 'evolvewp_core_debug_logs';
         
         // SHOW TABLES has no WP API equivalent; use $wpdb->prepare() for the value
         // and cache the result to avoid repeated database hits.
         $safe_table   = esc_sql( $table );
-        $table_exists_cache_key = 'wpseed_logger_table_exists';
-        $table_exists = wp_cache_get( $table_exists_cache_key, 'wpseed_logger' );
+        $table_exists_cache_key = 'evolvewp_core_logger_table_exists';
+        $table_exists = wp_cache_get( $table_exists_cache_key, 'evolvewp_core_logger' );
         if ( false === $table_exists ) {
             $table_exists = ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table );
-            wp_cache_set( $table_exists_cache_key, $table_exists, 'wpseed_logger', 3600 );
+            wp_cache_set( $table_exists_cache_key, $table_exists, 'evolvewp_core_logger', 3600 );
         }
         if ( ! $table_exists ) {
             self::create_table();
@@ -293,7 +293,7 @@ class WPSeed_Enhanced_Logger {
     public static function create_table() {
         global $wpdb;
         
-        $table = $wpdb->prefix . 'wpseed_debug_logs';
+        $table = $wpdb->prefix . 'evolvewp_core_debug_logs';
         $charset = $wpdb->get_charset_collate();
         
         $sql = "CREATE TABLE IF NOT EXISTS $table (
@@ -323,10 +323,10 @@ class WPSeed_Enhanced_Logger {
     public static function get_recent_logs( $limit = 50 ) {
         global $wpdb;
 
-        $table     = $wpdb->prefix . 'wpseed_debug_logs';
+        $table     = $wpdb->prefix . 'evolvewp_core_debug_logs';
         $safe_table = esc_sql( $table );
-        $cache_key = 'wpseed_recent_logs_' . absint( $limit );
-        $cached    = wp_cache_get( $cache_key, 'wpseed_logger' );
+        $cache_key = 'evolvewp_core_recent_logs_' . absint( $limit );
+        $cached    = wp_cache_get( $cache_key, 'evolvewp_core_logger' );
 
         if ( false !== $cached ) {
             return $cached;
@@ -338,7 +338,7 @@ class WPSeed_Enhanced_Logger {
             absint( $limit )
         ) );
 
-        wp_cache_set( $cache_key, $results, 'wpseed_logger', 60 );
+        wp_cache_set( $cache_key, $results, 'evolvewp_core_logger', 60 );
 
         return $results;
     }
@@ -349,7 +349,7 @@ class WPSeed_Enhanced_Logger {
     public static function clear_old_logs( $days = 7 ) {
         global $wpdb;
 
-        $table      = $wpdb->prefix . 'wpseed_debug_logs';
+        $table      = $wpdb->prefix . 'evolvewp_core_debug_logs';
         $safe_table = esc_sql( $table );
 
         // esc_sql() used for table identifier — %i requires WP 6.2+, plugin targets WP 4.4+.
@@ -359,17 +359,17 @@ class WPSeed_Enhanced_Logger {
         ) );
 
         // Invalidate cached logs after deletion.
-        wp_cache_delete( 'wpseed_recent_logs_50', 'wpseed_logger' );
-        wp_cache_delete( 'wpseed_logger_table_exists', 'wpseed_logger' );
+        wp_cache_delete( 'evolvewp_core_recent_logs_50', 'evolvewp_core_logger' );
+        wp_cache_delete( 'evolvewp_core_logger_table_exists', 'evolvewp_core_logger' );
 
         return $result;
     }
 }
 
 // Initialize
-if (WPSeed_Developer_Mode::is_dev_environment()) {
-    WPSeed_Enhanced_Logger::instance();
+if (EvolveWP_Core_Developer_Mode::is_dev_environment()) {
+    EvolveWP_Core_Enhanced_Logger::instance();
 }
 
 // Create table on activation
-register_activation_hook(WPSEED_PLUGIN_FILE, array('WPSeed_Enhanced_Logger', 'create_table'));
+register_activation_hook(EVOLVEWP_CORE_PLUGIN_FILE, array('EvolveWP_Core_Enhanced_Logger', 'create_table'));

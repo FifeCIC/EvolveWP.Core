@@ -19,10 +19,10 @@ WPSeed includes **Carbon Fields** - a modern, developer-friendly WordPress custo
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
-add_action('wpseed_carbon_fields_register', 'my_theme_options');
+add_action('evolvewp_core_carbon_fields_register', 'my_theme_options');
 function my_theme_options() {
     Container::make('theme_options', __('My Settings'))
-        ->set_page_parent('wpseed-settings')
+        ->set_page_parent('evolvewp-core-settings')
         ->add_fields(array(
             Field::make('text', 'site_phone', 'Phone Number'),
             Field::make('textarea', 'site_address', 'Address'),
@@ -33,7 +33,7 @@ function my_theme_options() {
 ### Create Post Meta Box
 
 ```php
-add_action('wpseed_carbon_fields_register', 'my_post_meta');
+add_action('evolvewp_core_carbon_fields_register', 'my_post_meta');
 function my_post_meta() {
     Container::make('post_meta', __('Product Info'))
         ->where('post_type', '=', 'product')
@@ -231,7 +231,7 @@ Field::make('text', 'last_name', 'Last Name')
 
 ```php
 Container::make('theme_options', __('Settings'))
-    ->set_page_parent('wpseed-settings')
+    ->set_page_parent('evolvewp-core-settings')
 ```
 
 ### Post Meta
@@ -260,16 +260,16 @@ Container::make('user_meta', __('User Fields'))
 
 ```php
 // Create options page
-WPSeed_Carbon_Fields::create_options_page('My Settings', 'my-settings', 'wpseed-settings');
+EvolveWP_Core_Carbon_Fields::create_options_page('My Settings', 'my-settings', 'evolvewp-core-settings');
 
 // Create post meta
-WPSeed_Carbon_Fields::create_post_meta('Product Info', array('product'));
+EvolveWP_Core_Carbon_Fields::create_post_meta('Product Info', array('product'));
 
 // Create term meta
-WPSeed_Carbon_Fields::create_term_meta('Category Fields', array('category'));
+EvolveWP_Core_Carbon_Fields::create_term_meta('Category Fields', array('category'));
 
 // Create user meta
-WPSeed_Carbon_Fields::create_user_meta('User Profile');
+EvolveWP_Core_Carbon_Fields::create_user_meta('User Profile');
 ```
 
 ## Common Use Cases
@@ -323,7 +323,7 @@ Container::make('theme_options', __('Social Media'))
 
 ## Best Practices
 
-1. **Use Prefixes**: Always prefix field names (`wpseed_field_name`)
+1. **Use Prefixes**: Always prefix field names (`evolvewp_core_field_name`)
 2. **Organize with Tabs**: Group related fields
 3. **Add Help Text**: Guide users with descriptions
 4. **Use Conditional Logic**: Show/hide fields based on conditions
@@ -367,4 +367,4 @@ For Carbon Fields specific issues:
 - GitHub Issues: https://github.com/htmlburger/carbon-fields/issues
 
 For WPSeed integration issues:
-- GitHub: https://github.com/ryanbayne/wpseed/issues
+- GitHub: https://github.com/ryanbayne/evolvewp-core/issues

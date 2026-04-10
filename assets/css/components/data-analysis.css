@@ -1,10 +1,10 @@
 /**
- * wpseed Data Analysis Components
+ * evolvewp-core Data Analysis Components
  * 
  * Styles for data analysis, indicators, metrics displays, and data visualization elements
  * used in research and UI library views.
  *
- * @package wpseed/Assets/CSS
+ * @package evolvewp-core/Assets/CSS
  * @since 1.0.0
  */
 
@@ -284,7 +284,7 @@
     color: #50575e;
 }
 
-.wpseed-button-small {
+.evolvewp-core-button-small {
     padding: 4px 10px;
     font-size: 12px;
 }
@@ -631,41 +631,41 @@
 /* ==============================
    Data Table Styles
    ============================== */
-.wpseed-data-table-container {
+.evolvewp-core-data-table-container {
     overflow-x: auto;
     margin-bottom: 20px;
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
 }
 
-.wpseed-data-table {
+.evolvewp-core-data-table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.wpseed-data-table th,
-.wpseed-data-table td {
+.evolvewp-core-data-table th,
+.evolvewp-core-data-table td {
     padding: 12px 15px;
     text-align: left;
-    border-bottom: 1px solid var(--wpseed-color-border);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
 }
 
-.wpseed-data-table th {
-    background-color: var(--wpseed-color-background-light);
+.evolvewp-core-data-table th {
+    background-color: var(--evolvewp-core-color-background-light);
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-data-table tr:hover {
-    background-color: var(--wpseed-color-background-hover);
+.evolvewp-core-data-table tr:hover {
+    background-color: var(--evolvewp-core-color-background-hover);
 }
 
-.wpseed-data-table th.sortable {
+.evolvewp-core-data-table th.sortable {
     cursor: pointer;
     position: relative;
 }
 
-.wpseed-data-table th.sortable .sort-icon:after {
+.evolvewp-core-data-table th.sortable .sort-icon:after {
     content: '\f345';
     font-family: dashicons;
     position: absolute;
@@ -673,12 +673,12 @@
     opacity: 0.5;
 }
 
-.wpseed-data-table th.sortable.asc .sort-icon:after {
+.evolvewp-core-data-table th.sortable.asc .sort-icon:after {
     content: '\f347';
     opacity: 1;
 }
 
-.wpseed-data-table th.sortable.desc .sort-icon:after {
+.evolvewp-core-data-table th.sortable.desc .sort-icon:after {
     content: '\f343';
     opacity: 1;
 }
@@ -690,231 +690,231 @@
 
 .symbol-cell .symbol {
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
 .symbol-cell .company {
     font-size: 12px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
-.wpseed-data-table td.positive {
-    color: var(--wpseed-color-success);
+.evolvewp-core-data-table td.positive {
+    color: var(--evolvewp-core-color-success);
     font-weight: 500;
 }
 
-.wpseed-data-table td.negative {
-    color: var(--wpseed-color-error);
+.evolvewp-core-data-table td.negative {
+    color: var(--evolvewp-core-color-error);
     font-weight: 500;
 }
 
 /* Performance Metrics Styles */
-.wpseed-performance-metrics {
+.evolvewp-core-performance-metrics {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
     margin-bottom: 20px;
 }
 
-.wpseed-metric-card {
+.evolvewp-core-metric-card {
     flex: 1;
     min-width: 180px;
     padding: 15px;
-    background-color: var(--wpseed-color-background);
-    border: 1px solid var(--wpseed-color-border);
+    background-color: var(--evolvewp-core-color-background);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.wpseed-metric-header {
+.evolvewp-core-metric-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 10px;
 }
 
-.wpseed-metric-header h5 {
+.evolvewp-core-metric-header h5 {
     margin: 0;
     font-size: 14px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
-.wpseed-metric-info {
-    color: var(--wpseed-color-text-light);
+.evolvewp-core-metric-info {
+    color: var(--evolvewp-core-color-text-light);
     cursor: help;
 }
 
-.wpseed-metric-value {
+.evolvewp-core-metric-value {
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 5px;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-metric-trend {
+.evolvewp-core-metric-trend {
     display: flex;
     align-items: center;
     font-size: 12px;
     font-weight: 500;
 }
 
-.wpseed-metric-trend.positive {
-    color: var(--wpseed-color-success);
+.evolvewp-core-metric-trend.positive {
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-metric-trend.negative {
-    color: var(--wpseed-color-error);
+.evolvewp-core-metric-trend.negative {
+    color: var(--evolvewp-core-color-error);
 }
 
 /* Trade Statistics Styles */
-.wpseed-trade-statistics {
+.evolvewp-core-trade-statistics {
     margin-bottom: 20px;
 }
 
-.wpseed-stats-card {
-    background-color: var(--wpseed-color-background);
-    border: 1px solid var(--wpseed-color-border);
+.evolvewp-core-stats-card {
+    background-color: var(--evolvewp-core-color-background);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.wpseed-stats-header {
+.evolvewp-core-stats-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    border-bottom: 1px solid var(--wpseed-color-border);
-    background-color: var(--wpseed-color-background-light);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
 }
 
-.wpseed-stats-header h5 {
+.evolvewp-core-stats-header h5 {
     margin: 0;
     font-size: 16px;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-stats-body {
+.evolvewp-core-stats-body {
     padding: 15px;
 }
 
-.wpseed-stats-grid {
+.evolvewp-core-stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 15px;
 }
 
-.wpseed-stats-item {
+.evolvewp-core-stats-item {
     display: flex;
     flex-direction: column;
 }
 
-.wpseed-stats-label {
+.evolvewp-core-stats-label {
     font-size: 12px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
     margin-bottom: 5px;
 }
 
-.wpseed-stats-value {
+.evolvewp-core-stats-value {
     font-size: 18px;
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-stats-value.positive {
-    color: var(--wpseed-color-success);
+.evolvewp-core-stats-value.positive {
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-stats-value.negative {
-    color: var(--wpseed-color-error);
+.evolvewp-core-stats-value.negative {
+    color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-stats-footer {
+.evolvewp-core-stats-footer {
     padding: 15px;
-    border-top: 1px solid var(--wpseed-color-border);
+    border-top: 1px solid var(--evolvewp-core-color-border);
 }
 
-.wpseed-win-rate-bar {
+.evolvewp-core-win-rate-bar {
     margin-top: 5px;
 }
 
-.wpseed-win-rate-track {
+.evolvewp-core-win-rate-track {
     height: 20px;
-    background-color: var(--wpseed-color-background-light);
+    background-color: var(--evolvewp-core-color-background-light);
     border-radius: 10px;
     overflow: hidden;
 }
 
-.wpseed-win-rate-fill {
+.evolvewp-core-win-rate-fill {
     height: 100%;
-    background-color: var(--wpseed-color-primary);
+    background-color: var(--evolvewp-core-color-primary);
     border-radius: 10px;
     position: relative;
 }
 
-.wpseed-win-rate-label {
+.evolvewp-core-win-rate-label {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: var(--wpseed-color-background);
+    color: var(--evolvewp-core-color-background);
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
 }
 
 /* Market Scanner Styles */
-.wpseed-market-scanner {
-    background-color: var(--wpseed-color-background);
-    border: 1px solid var(--wpseed-color-border);
+.evolvewp-core-market-scanner {
+    background-color: var(--evolvewp-core-color-background);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     margin-bottom: 20px;
 }
 
-.wpseed-scanner-header {
+.evolvewp-core-scanner-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    border-bottom: 1px solid var(--wpseed-color-border);
-    background-color: var(--wpseed-color-background-light);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
 }
 
-.wpseed-scanner-header h5 {
+.evolvewp-core-scanner-header h5 {
     margin: 0;
     font-size: 16px;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-scanner-controls {
+.evolvewp-core-scanner-controls {
     display: flex;
     gap: 10px;
 }
 
-.wpseed-scanner-body {
+.evolvewp-core-scanner-body {
     padding: 0;
     overflow-x: auto;
 }
 
-.wpseed-scanner-table {
+.evolvewp-core-scanner-table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.wpseed-scanner-table th,
-.wpseed-scanner-table td {
+.evolvewp-core-scanner-table th,
+.evolvewp-core-scanner-table td {
     padding: 12px 15px;
     text-align: left;
-    border-bottom: 1px solid var(--wpseed-color-border);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
 }
 
-.wpseed-scanner-table th {
-    background-color: var(--wpseed-color-background-light);
+.evolvewp-core-scanner-table th {
+    background-color: var(--evolvewp-core-color-background-light);
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-signal {
+.evolvewp-core-signal {
     display: inline-block;
     padding: 4px 8px;
     border-radius: 3px;
@@ -922,209 +922,209 @@
     font-weight: 600;
 }
 
-.wpseed-signal.bullish {
+.evolvewp-core-signal.bullish {
     background-color: rgba(0, 163, 42, 0.1);
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-signal.bearish {
+.evolvewp-core-signal.bearish {
     background-color: rgba(214, 54, 56, 0.1);
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-signal.neutral {
+.evolvewp-core-signal.neutral {
     background-color: rgba(220, 220, 222, 0.5);
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
-.wpseed-strength-bar {
+.evolvewp-core-strength-bar {
     width: 100%;
     height: 8px;
-    background-color: var(--wpseed-color-background-light);
+    background-color: var(--evolvewp-core-color-background-light);
     border-radius: 4px;
     overflow: hidden;
 }
 
-.wpseed-strength-fill {
+.evolvewp-core-strength-fill {
     height: 100%;
     border-radius: 4px;
 }
 
-.wpseed-strength-fill.bullish {
-    background-color: var(--wpseed-color-success);
+.evolvewp-core-strength-fill.bullish {
+    background-color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-strength-fill.bearish {
-    background-color: var(--wpseed-color-error);
+.evolvewp-core-strength-fill.bearish {
+    background-color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-strength-fill.neutral {
-    background-color: var(--wpseed-color-text-light);
+.evolvewp-core-strength-fill.neutral {
+    background-color: var(--evolvewp-core-color-text-light);
 }
 
 /* Technical Analysis Card Styles */
-.wpseed-technical-card {
-    background-color: var(--wpseed-color-background);
-    border: 1px solid var(--wpseed-color-border);
+.evolvewp-core-technical-card {
+    background-color: var(--evolvewp-core-color-background);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     margin-bottom: 20px;
 }
 
-.wpseed-technical-header {
+.evolvewp-core-technical-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    border-bottom: 1px solid var(--wpseed-color-border);
-    background-color: var(--wpseed-color-background-light);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
 }
 
-.wpseed-technical-symbol {
+.evolvewp-core-technical-symbol {
     display: flex;
     flex-direction: column;
 }
 
-.wpseed-technical-symbol h5 {
+.evolvewp-core-technical-symbol h5 {
     margin: 0;
     font-size: 18px;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-technical-symbol span {
+.evolvewp-core-technical-symbol span {
     font-size: 12px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
-.wpseed-technical-price {
+.evolvewp-core-technical-price {
     text-align: right;
 }
 
-.wpseed-price {
+.evolvewp-core-price {
     font-size: 18px;
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-change {
+.evolvewp-core-change {
     font-size: 14px;
     font-weight: 500;
 }
 
-.wpseed-change.positive {
-    color: var(--wpseed-color-success);
+.evolvewp-core-change.positive {
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-change.negative {
-    color: var(--wpseed-color-error);
+.evolvewp-core-change.negative {
+    color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-technical-body {
+.evolvewp-core-technical-body {
     padding: 15px;
 }
 
-.wpseed-technical-section {
+.evolvewp-core-technical-section {
     margin-bottom: 20px;
 }
 
-.wpseed-technical-section h6 {
+.evolvewp-core-technical-section h6 {
     margin: 0 0 10px;
     font-size: 14px;
-    color: var(--wpseed-color-text-light);
-    border-bottom: 1px solid var(--wpseed-color-border);
+    color: var(--evolvewp-core-color-text-light);
+    border-bottom: 1px solid var(--evolvewp-core-color-border);
     padding-bottom: 5px;
 }
 
-.wpseed-technical-data {
+.evolvewp-core-technical-data {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 10px;
 }
 
-.wpseed-technical-item {
+.evolvewp-core-technical-item {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
     padding: 5px 0;
 }
 
-.wpseed-technical-label {
+.evolvewp-core-technical-label {
     font-size: 13px;
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
-.wpseed-technical-value {
+.evolvewp-core-technical-value {
     font-size: 13px;
     font-weight: 500;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-technical-indicator {
+.evolvewp-core-technical-indicator {
     font-size: 12px;
     font-weight: 600;
     text-align: right;
 }
 
-.wpseed-technical-indicator.positive {
-    color: var(--wpseed-color-success);
+.evolvewp-core-technical-indicator.positive {
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-technical-indicator.negative {
-    color: var(--wpseed-color-error);
+.evolvewp-core-technical-indicator.negative {
+    color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-technical-indicator.neutral {
-    color: var(--wpseed-color-text-light);
+.evolvewp-core-technical-indicator.neutral {
+    color: var(--evolvewp-core-color-text-light);
 }
 
-.wpseed-technical-footer {
+.evolvewp-core-technical-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    border-top: 1px solid var(--wpseed-color-border);
-    background-color: var(--wpseed-color-background-light);
+    border-top: 1px solid var(--evolvewp-core-color-border);
+    background-color: var(--evolvewp-core-color-background-light);
 }
 
-.wpseed-technical-summary {
+.evolvewp-core-technical-summary {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.wpseed-summary-label {
+.evolvewp-core-summary-label {
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-summary-rating {
+.evolvewp-core-summary-rating {
     font-weight: 600;
     padding: 4px 8px;
     border-radius: 3px;
 }
 
-.wpseed-summary-rating.bullish {
+.evolvewp-core-summary-rating.bullish {
     background-color: rgba(0, 163, 42, 0.1);
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-summary-rating.bearish {
+.evolvewp-core-summary-rating.bearish {
     background-color: rgba(214, 54, 56, 0.1);
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-summary-rating.neutral {
+.evolvewp-core-summary-rating.neutral {
     background-color: rgba(220, 220, 222, 0.5);
-    color: var(--wpseed-color-text-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
 /* Tooltip Styles */
-.wpseed-tooltip {
+.evolvewp-core-tooltip {
     position: absolute;
     z-index: 1000;
     padding: 8px 12px;
-    background-color: var(--wpseed-color-text);
-    color: var(--wpseed-color-background);
+    background-color: var(--evolvewp-core-color-text);
+    color: var(--evolvewp-core-color-background);
     border-radius: 4px;
     font-size: 12px;
     max-width: 200px;
@@ -1133,27 +1133,27 @@
 
 /* Responsive Styles */
 @media screen and (max-width: 782px) {
-    .wpseed-stats-grid {
+    .evolvewp-core-stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
     
-    .wpseed-technical-data {
+    .evolvewp-core-technical-data {
         grid-template-columns: 1fr;
     }
     
-    .wpseed-performance-metrics {
+    .evolvewp-core-performance-metrics {
         flex-direction: column;
     }
     
-    .wpseed-metric-card {
+    .evolvewp-core-metric-card {
         width: 100%;
     }
     
-    .wpseed-technical-item {
+    .evolvewp-core-technical-item {
         grid-template-columns: 1fr 1fr;
     }
     
-    .wpseed-technical-indicator {
+    .evolvewp-core-technical-indicator {
         grid-column: span 2;
         text-align: left;
         margin-top: 5px;
@@ -1165,7 +1165,7 @@
    ============================== */
 
 /* Grid System */
-.wpseed-grid-3-cols {
+.evolvewp-core-grid-3-cols {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
@@ -1173,13 +1173,13 @@
 }
 
 @media (max-width: 1024px) {
-    .wpseed-grid-3-cols {
+    .evolvewp-core-grid-3-cols {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 600px) {
-    .wpseed-grid-3-cols {
+    .evolvewp-core-grid-3-cols {
         grid-template-columns: 1fr;
     }
 }
@@ -1193,7 +1193,7 @@
 }
 
 /* Table Wrapper */
-.wpseed-table-wrapper {
+.evolvewp-core-table-wrapper {
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 4px;
@@ -1504,8 +1504,8 @@
     align-items: center;
 }
 
-.wpseed-select,
-.wpseed-select-small {
+.evolvewp-core-select,
+.evolvewp-core-select-small {
     padding: 6px 12px;
     border: 1px solid #8c8f94;
     border-radius: 4px;
@@ -1514,7 +1514,7 @@
     font-size: 13px;
 }
 
-.wpseed-select-small {
+.evolvewp-core-select-small {
     padding: 4px 8px;
     font-size: 12px;
 }

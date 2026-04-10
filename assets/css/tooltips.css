@@ -1,5 +1,5 @@
-/* WPSeed Tooltips */
-.wpseed-help-tip {
+/* EvolveWP Core Tooltips */
+.evolvewp-core-help-tip {
     display: inline-block;
     width: 16px;
     height: 16px;
@@ -13,10 +13,10 @@
     margin-left: 4px;
 }
 
-.wpseed-help-tip:before {
+.evolvewp-core-help-tip:before {
     content: "?";
 }
 
-.wpseed-help-tip:hover {
+.evolvewp-core-help-tip:hover {
     background: #333;
 }

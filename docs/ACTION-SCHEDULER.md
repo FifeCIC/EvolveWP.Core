@@ -16,7 +16,7 @@ WPSeed includes **Action Scheduler** - the battle-tested background processing l
 ### Schedule a Single Task
 
 ```php
-$scheduler = WPSeed_Task_Scheduler::instance();
+$scheduler = EvolveWP_Core_Task_Scheduler::instance();
 
 // Run in 1 hour
 $scheduler->schedule_single(
@@ -64,7 +64,7 @@ Schedule a one-time action.
 - `$hook` (string) - Action hook name
 - `$args` (array) - Arguments to pass to the hook
 - `$timestamp` (int) - Unix timestamp when to run (default: now)
-- `$group` (string) - Group name for organization (default: 'wpseed')
+- `$group` (string) - Group name for organization (default: 'evolvewp-core')
 
 **Returns:** (int) Action ID
 
@@ -77,7 +77,7 @@ Schedule a recurring action.
 - `$interval` (int) - Seconds between runs
 - `$args` (array) - Arguments to pass to the hook
 - `$timestamp` (int) - Unix timestamp for first run (default: now)
-- `$group` (string) - Group name (default: 'wpseed')
+- `$group` (string) - Group name (default: 'evolvewp-core')
 
 **Returns:** (int) Action ID
 
@@ -90,7 +90,7 @@ Schedule using cron expression.
 - `$cron_expression` (string) - Cron expression (e.g., '0 3 * * *')
 - `$args` (array) - Arguments to pass to the hook
 - `$timestamp` (int) - Unix timestamp for first run (default: now)
-- `$group` (string) - Group name (default: 'wpseed')
+- `$group` (string) - Group name (default: 'evolvewp-core')
 
 **Returns:** (int) Action ID
 
@@ -173,7 +173,7 @@ $scheduler->schedule_cron(
 add_action('daily_cleanup', function() {
     // Delete old logs
     global $wpdb;
-    $wpdb->query("DELETE FROM {$wpdb->prefix}wpseed_logs WHERE created_at < DATE_SUB(NOW(), INTERVAL 30 DAY)");
+    $wpdb->query("DELETE FROM {$wpdb->prefix}evolvewp_core_logs WHERE created_at < DATE_SUB(NOW(), INTERVAL 30 DAY)");
 });
 ```
 
@@ -194,12 +194,12 @@ add_action('api_sync', function($endpoint) {
 });
 ```
 
-## Migration from WPSeed_Background_Process
+## Migration from EvolveWP_Core_Background_Process
 
 ### Old Way
 
 ```php
-class My_Process extends WPSeed_Background_Process {
+class My_Process extends EvolveWP_Core_Background_Process {
     protected $action = 'my_process';
     
     protected function task($item) {
@@ -216,7 +216,7 @@ $process->save()->dispatch();
 ### New Way
 
 ```php
-$scheduler = WPSeed_Task_Scheduler::instance();
+$scheduler = EvolveWP_Core_Task_Scheduler::instance();
 
 $scheduler->schedule_single(
     'my_process_task',
@@ -251,7 +251,7 @@ Features:
 $scheduler->schedule_single('process_data', $args);
 
 // ✅ Good - specific name
-$scheduler->schedule_single('wpseed_process_user_data', $args);
+$scheduler->schedule_single('evolvewp_core_process_user_data', $args);
 ```
 
 ### 2. Check Before Scheduling
@@ -344,5 +344,5 @@ foreach ($batches as $batch) {
 ## Support
 
 For issues specific to WPSeed's Action Scheduler integration:
-- GitHub Issues: https://github.com/ryanbayne/wpseed/issues
-- Documentation: https://github.com/ryanbayne/wpseed/wiki
+- GitHub Issues: https://github.com/ryanbayne/evolvewp-core/issues
+- Documentation: https://github.com/ryanbayne/evolvewp-core/wiki

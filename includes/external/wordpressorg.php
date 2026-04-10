@@ -1,12 +1,12 @@
 <?php             
 /**
- * WPSeed - WordPress.org API
+ * EvolveWP Core - WordPress.org API
  *
  * Interacts with WordPress.org and fetches plugins data. 
  *
  * @author   Ryan Bayne
  * @category External
- * @package  WPSeed/WordPressAPI
+ * @package  EvolveWP Core/WordPressAPI
  * @since    1.0.0
  */
  
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class WPSeed_Wordpressorgapi {  
+class EvolveWP_Core_Wordpressorgapi {  
 
     /**
     * Query plugin data on WordPress.org
@@ -53,26 +53,26 @@ class WPSeed_Wordpressorgapi {
     */
     public function plugin_properties() {              
         return array(
-            'slug'              => array( 'description' => __( 'The slug of the plug-in to return the data for.', 'wpseed' ) ), 
-            'author'            => array( 'description' => __( '(When the action is query_plugins). The author\'s WordPress username, to retrieve plugins by a particular author.', 'wpseed' ) ),  
-            'version'           => array( 'description' => __( 'Latest plugin version.', 'wpseed' ) ),
-            'author'            => array( 'description' => __( 'Author name and link to profile.', 'wpseed' ) ), 
-            'requires'          => array( 'description' => __( 'The minimum WordPress version required.', 'wpseed' ) ), 
-            'tested'            => array( 'description' => __( 'The latest WordPress version tested.', 'wpseed' ) ), 
-            'compatibility'     => array( 'description' => __( "An array which contains an array for each version of your plug-in. This array stores the number of votes, the number of 'works' votes and this number as a percentage.", 'wpseed' ) ), 
-            'downloaded'        => array( 'description' => __( 'The number of times the plugin has been downloaded.', 'wpseed' ) ), 
-            'rating'            => array( 'description' => __( 'The plugins rating as percentage.', 'wpseed' ) ), 
-            'num_ratings'       => array( 'description' => __( 'Number of times the plugin has been rated.', 'wpseed' ) ),
-            'sections'          => array( 'description' => __( "An array with the HTML for each section on the WordPress plug-in page as values, keys can include 'description', 'installation', 'screenshots', 'changelog' and 'faq'.", 'wpseed' ) ),  
-            'description'       => array( 'description' => __( 'Plugins full description, default false.', 'wpseed' ) ),
-            'short_description' => array( 'description' => __( 'Plugins short description, default false.', 'wpseed' ) ), 
-            'name'              => array( 'description' => __( 'Name of the plugin.', 'wpseed' ) ),
-            'author_profile'    => array( 'description' => __( 'Unsure, please update. Does it return URL to authors profile or an array of the authors details?', 'wpseed' ) ), 
-            'tags'              => array( 'description' => __( 'Unsure.', 'wpseed' ) ),
-            'homepage'          => array( 'description' => __( 'Unsure.', 'wpseed' ) ), 
-            'contributors'      => array( 'description' => __( 'Array of contributors.', 'wpseed' ) ), 
-            'added'             => array( 'description' => __( 'When the plugin was added to the repository.', 'wpseed' ) ),
-            'last_updated'      => array( 'description' => __( 'Unsure, please update. It may be the author stated update or the last time the repository for this plugin was updated.', 'wpseed' ) ),
+            'slug'              => array( 'description' => __( 'The slug of the plug-in to return the data for.', 'evolvewp-core' ) ), 
+            'author'            => array( 'description' => __( '(When the action is query_plugins). The author\'s WordPress username, to retrieve plugins by a particular author.', 'evolvewp-core' ) ),  
+            'version'           => array( 'description' => __( 'Latest plugin version.', 'evolvewp-core' ) ),
+            'author'            => array( 'description' => __( 'Author name and link to profile.', 'evolvewp-core' ) ), 
+            'requires'          => array( 'description' => __( 'The minimum WordPress version required.', 'evolvewp-core' ) ), 
+            'tested'            => array( 'description' => __( 'The latest WordPress version tested.', 'evolvewp-core' ) ), 
+            'compatibility'     => array( 'description' => __( "An array which contains an array for each version of your plug-in. This array stores the number of votes, the number of 'works' votes and this number as a percentage.", 'evolvewp-core' ) ), 
+            'downloaded'        => array( 'description' => __( 'The number of times the plugin has been downloaded.', 'evolvewp-core' ) ), 
+            'rating'            => array( 'description' => __( 'The plugins rating as percentage.', 'evolvewp-core' ) ), 
+            'num_ratings'       => array( 'description' => __( 'Number of times the plugin has been rated.', 'evolvewp-core' ) ),
+            'sections'          => array( 'description' => __( "An array with the HTML for each section on the WordPress plug-in page as values, keys can include 'description', 'installation', 'screenshots', 'changelog' and 'faq'.", 'evolvewp-core' ) ),  
+            'description'       => array( 'description' => __( 'Plugins full description, default false.', 'evolvewp-core' ) ),
+            'short_description' => array( 'description' => __( 'Plugins short description, default false.', 'evolvewp-core' ) ), 
+            'name'              => array( 'description' => __( 'Name of the plugin.', 'evolvewp-core' ) ),
+            'author_profile'    => array( 'description' => __( 'Unsure, please update. Does it return URL to authors profile or an array of the authors details?', 'evolvewp-core' ) ), 
+            'tags'              => array( 'description' => __( 'Unsure.', 'evolvewp-core' ) ),
+            'homepage'          => array( 'description' => __( 'Unsure.', 'evolvewp-core' ) ), 
+            'contributors'      => array( 'description' => __( 'Array of contributors.', 'evolvewp-core' ) ), 
+            'added'             => array( 'description' => __( 'When the plugin was added to the repository.', 'evolvewp-core' ) ),
+            'last_updated'      => array( 'description' => __( 'Unsure, please update. It may be the author stated update or the last time the repository for this plugin was updated.', 'evolvewp-core' ) ),
         );
     }
 
@@ -83,30 +83,30 @@ class WPSeed_Wordpressorgapi {
     */
     public function theme_properties() {            
         return array(
-            'slug'              => array( 'description' => __( 'The slug of the theme to return the data for.', 'wpseed' ) ), 
-            'browse'            => array( 'description' => __( 'Takes the values featured, new or updated.', 'wpseed' ) ), 
-            'author'            => array( 'description' => __( 'The author\'s username, to retrieve themes by a particular author.', 'wpseed' ) ), 
-            'tag'               => array( 'description' => __( 'An array of tags with which to retrieve themes for.', 'wpseed' ) ),  
-            'search'            => array( 'description' => __( 'A search term, with which to search the repository.', 'wpseed' ) ), 
-            'fields'            => array( 'description' => __( 'An array with a true or false value for each key (field). The fields that are included make up the properties of the returned object above.', 'wpseed' ) ),  
-            'version'           => array( 'description' => __( 'Themes latest version.', 'wpseed' ) ), 
-            'author'            => array( 'description' => __( 'Author of the theme.', 'wpseed' ) ),
-            'preview_url'       => array( 'description' => __( 'URL to wp-themes.com hosted preview.', 'wpseed' ) ), 
-            'screenshot_url'    => array( 'description' => __( 'URL to screenshot image.', 'wpseed' ) ), 
-            'screenshot_count'  => array( 'description' => __( 'Number of screenshots the theme has.', 'wpseed' ) ), 
-            'screenshots'       => array( 'description' => __( 'Array of screenshot URLs', 'wpseed' ) ), 
-            'rating'            => array( 'description' => __( 'Themes rating as a percentage.', 'wpseed' ) ),
-            'num_ratings'       => array( 'description' => __( 'Number of times the theme has been rated.', 'wpseed' ) ), 
-            'downloaded'        => array( 'description' => __( 'Number of times the theme has been downloaded.', 'wpseed' ) ), 
-            'sections'          => array( 'description' => __( 'Array of the data from each section on the plugins page.', 'wpseed' ) ),
-            'description'       => array( 'description' => __( 'Description of the theme.', 'wpseed' ) ),
-            'download_link'     => array( 'description' => __( 'Unsure, please update. Is it a HTML link or URL?', 'wpseed' ) ),
-            'name'              => array( 'description' => __( 'Name of the theme.', 'wpseed' ) ),
-            'slug'              => array( 'description' => __( 'The themes slug, may not match themes full name.', 'wpseed' ) ),
-            'tags'              => array( 'description' => __( 'Theme tags as found in readme.txt', 'wpseed' ) ),
-            'homepage'          => array( 'description' => __( 'Themes home page.', 'wpseed' ) ),
-            'contributors'      => array( 'description' => __( 'Array of contributors.', 'wpseed' ) ),
-            'last_updated'      => array( 'description' => __( 'Unsure, please update. Is it the authors stated last update month and year or is it a repository time.', 'wpseed' ) ),
+            'slug'              => array( 'description' => __( 'The slug of the theme to return the data for.', 'evolvewp-core' ) ), 
+            'browse'            => array( 'description' => __( 'Takes the values featured, new or updated.', 'evolvewp-core' ) ), 
+            'author'            => array( 'description' => __( 'The author\'s username, to retrieve themes by a particular author.', 'evolvewp-core' ) ), 
+            'tag'               => array( 'description' => __( 'An array of tags with which to retrieve themes for.', 'evolvewp-core' ) ),  
+            'search'            => array( 'description' => __( 'A search term, with which to search the repository.', 'evolvewp-core' ) ), 
+            'fields'            => array( 'description' => __( 'An array with a true or false value for each key (field). The fields that are included make up the properties of the returned object above.', 'evolvewp-core' ) ),  
+            'version'           => array( 'description' => __( 'Themes latest version.', 'evolvewp-core' ) ), 
+            'author'            => array( 'description' => __( 'Author of the theme.', 'evolvewp-core' ) ),
+            'preview_url'       => array( 'description' => __( 'URL to wp-themes.com hosted preview.', 'evolvewp-core' ) ), 
+            'screenshot_url'    => array( 'description' => __( 'URL to screenshot image.', 'evolvewp-core' ) ), 
+            'screenshot_count'  => array( 'description' => __( 'Number of screenshots the theme has.', 'evolvewp-core' ) ), 
+            'screenshots'       => array( 'description' => __( 'Array of screenshot URLs', 'evolvewp-core' ) ), 
+            'rating'            => array( 'description' => __( 'Themes rating as a percentage.', 'evolvewp-core' ) ),
+            'num_ratings'       => array( 'description' => __( 'Number of times the theme has been rated.', 'evolvewp-core' ) ), 
+            'downloaded'        => array( 'description' => __( 'Number of times the theme has been downloaded.', 'evolvewp-core' ) ), 
+            'sections'          => array( 'description' => __( 'Array of the data from each section on the plugins page.', 'evolvewp-core' ) ),
+            'description'       => array( 'description' => __( 'Description of the theme.', 'evolvewp-core' ) ),
+            'download_link'     => array( 'description' => __( 'Unsure, please update. Is it a HTML link or URL?', 'evolvewp-core' ) ),
+            'name'              => array( 'description' => __( 'Name of the theme.', 'evolvewp-core' ) ),
+            'slug'              => array( 'description' => __( 'The themes slug, may not match themes full name.', 'evolvewp-core' ) ),
+            'tags'              => array( 'description' => __( 'Theme tags as found in readme.txt', 'evolvewp-core' ) ),
+            'homepage'          => array( 'description' => __( 'Themes home page.', 'evolvewp-core' ) ),
+            'contributors'      => array( 'description' => __( 'Array of contributors.', 'evolvewp-core' ) ),
+            'last_updated'      => array( 'description' => __( 'Unsure, please update. Is it the authors stated last update month and year or is it a repository time.', 'evolvewp-core' ) ),
         );
     }
 }

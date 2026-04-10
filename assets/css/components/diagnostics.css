@@ -1,74 +1,74 @@
 /**
- * wpseed - Diagnostics Component Styles
+ * evolvewp-core - Diagnostics Component Styles
  * 
  * UI components for diagnostic tools, testing, and debugging.
  * 
  * HTML Structure:
- * <div class="wpseed-diagnostics-container">
- *   <div class="wpseed-diagnostics-card">
+ * <div class="evolvewp-core-diagnostics-container">
+ *   <div class="evolvewp-core-diagnostics-card">
  *     <h3>Diagnostics Title</h3>
- *     <div class="wpseed-diagnostics-result">
+ *     <div class="evolvewp-core-diagnostics-result">
  *       <!-- Results go here -->
  *     </div>
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Diagnostics Card Grid */
-.wpseed-diagnostics-container {
+.evolvewp-core-diagnostics-container {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-xl);
-    margin-top: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-diagnostics-card {
-    background: var(--wpseed-color-white);
-    border: var(--wpseed-border-standard);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-lg);
+.evolvewp-core-diagnostics-card {
+    background: var(--evolvewp-core-color-white);
+    border: var(--evolvewp-core-border-standard);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-lg);
     width: calc(33.33% - 14px);
     min-width: 300px;
-    box-shadow: var(--wpseed-shadow);
+    box-shadow: var(--evolvewp-core-shadow);
 }
 
-.wpseed-diagnostics-card h3 {
+.evolvewp-core-diagnostics-card h3 {
     margin-top: 0;
-    border-bottom: 1px solid var(--wpseed-color-gray-200);
-    padding-bottom: var(--wpseed-spacing-md);
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-200);
+    padding-bottom: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-diagnostics-result {
-    margin-top: var(--wpseed-spacing-lg);
+.evolvewp-core-diagnostics-result {
+    margin-top: var(--evolvewp-core-spacing-lg);
     background: #f8f9fa;
-    padding: var(--wpseed-spacing-md);
-    border-radius: var(--wpseed-border-radius-sm);
+    padding: var(--evolvewp-core-spacing-md);
+    border-radius: var(--evolvewp-core-border-radius-sm);
     min-height: 60px;
 }
 
 /* Status indicators */
-.wpseed-diagnostics-result .wpseed-success {
+.evolvewp-core-diagnostics-result .evolvewp-core-success {
     color: #46b450;
     font-weight: bold;
 }
 
-.wpseed-diagnostics-result .wpseed-error {
+.evolvewp-core-diagnostics-result .evolvewp-core-error {
     color: #dc3232;
     font-weight: bold;
 }
 
 /* Data display */
-.wpseed-data-results pre, 
-.wpseed-timing-results {
+.evolvewp-core-data-results pre, 
+.evolvewp-core-timing-results {
     background: #f1f1f1;
-    padding: var(--wpseed-spacing-md);
+    padding: var(--evolvewp-core-spacing-md);
     overflow: auto;
     max-height: 150px;
     font-size: 12px;
-    margin-top: var(--wpseed-spacing-md);
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
 /* Event Debugger Styles */
@@ -131,19 +131,19 @@
 }
 
 /* Legacy classes mapping for backward compatibility */
-.wpseed-diagnostics-container { 
+.evolvewp-core-diagnostics-container { 
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-xl);
-    margin-top: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-diagnostics-card { 
-    background: var(--wpseed-color-white);
-    border: var(--wpseed-border-standard);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-lg);
+.evolvewp-core-diagnostics-card { 
+    background: var(--evolvewp-core-color-white);
+    border: var(--evolvewp-core-border-standard);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-lg);
     width: calc(33.33% - 14px);
     min-width: 300px;
-    box-shadow: var(--wpseed-shadow);
+    box-shadow: var(--evolvewp-core-shadow);
 }

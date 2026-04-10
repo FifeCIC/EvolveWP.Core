@@ -1,20 +1,20 @@
 <?php
 /**
- * WPSeed Development - Credits & Contributors
+ * EvolveWP Core Development - Credits & Contributors
  *
- * @package WPSeed/Admin/Development
+ * @package EvolveWP Core/Admin/Development
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
 /**
- * WPSeed_Admin_Development_Credits Class.
+ * EvolveWP_Core_Admin_Development_Credits Class.
  *
  * @since   1.0.0
  * @version 1.2.0
  */
-class WPSeed_Admin_Development_Credits {
+class EvolveWP_Core_Admin_Development_Credits {
     
     // Set to false to use AJAX, true to use URL-based navigation
     const USE_URL_NAVIGATION = false;
@@ -42,38 +42,38 @@ class WPSeed_Admin_Development_Credits {
             ? sanitize_key( wp_unslash( $_GET['contributor'] ) )
             : 'action_scheduler';
         
-        wp_enqueue_style('wpseed-accordion-table', WPSEED_PLUGIN_URL . 'assets/css/accordion-table.css', array(), WPSEED_VERSION);
-        wp_enqueue_script('wpseed-accordion-table', WPSEED_PLUGIN_URL . 'assets/js/accordion-table.js', array('jquery'), WPSEED_VERSION, true);
+        wp_enqueue_style('evolvewp-core-accordion-table', EVOLVEWP_CORE_PLUGIN_URL . 'assets/css/accordion-table.css', array(), EVOLVEWP_CORE_VERSION);
+        wp_enqueue_script('evolvewp-core-accordion-table', EVOLVEWP_CORE_PLUGIN_URL . 'assets/js/accordion-table.js', array('jquery'), EVOLVEWP_CORE_VERSION, true);
         ?>
         
-        <div class="wpseed-credits-container">
-            <div class="wpseed-layout">
+        <div class="evolvewp-core-credits-container">
+            <div class="evolvewp-core-layout">
                 
                 <!-- Left: Contributors Table -->
-                <div class="wpseed-table-container">
+                <div class="evolvewp-core-table-container">
                     
                     <div class="tablenav top">
                         <div class="alignleft actions">
                             <select id="category-filter">
-                                <option value=""><?php esc_html_e('All Categories', 'wpseed'); ?></option>
-                                <option value="library"><?php esc_html_e('Libraries', 'wpseed'); ?></option>
-                                <option value="inspiration"><?php esc_html_e('Inspiration', 'wpseed'); ?></option>
-                                <option value="service"><?php esc_html_e('Services', 'wpseed'); ?></option>
+                                <option value=""><?php esc_html_e('All Categories', 'evolvewp-core'); ?></option>
+                                <option value="library"><?php esc_html_e('Libraries', 'evolvewp-core'); ?></option>
+                                <option value="inspiration"><?php esc_html_e('Inspiration', 'evolvewp-core'); ?></option>
+                                <option value="service"><?php esc_html_e('Services', 'evolvewp-core'); ?></option>
                             </select>
-                            <input type="search" id="contributor-search" placeholder="<?php esc_attr_e('Search...', 'wpseed'); ?>">
+                            <input type="search" id="contributor-search" placeholder="<?php esc_attr_e('Search...', 'evolvewp-core'); ?>">
                         </div>
                     </div>
                     
                     <div class="wp-list-table widefat fixed striped">
                         <div class="table-header" style="display: flex; background: #f1f1f1; padding: 12px 15px; font-weight: 600; border-bottom: 1px solid #c3c4c7;">
-                            <div style="flex: 2;"><?php esc_html_e('Name', 'wpseed'); ?></div>
-                            <div style="flex: 1;"><?php esc_html_e('Type', 'wpseed'); ?></div>
-                            <div style="flex: 1;"><?php esc_html_e('License', 'wpseed'); ?></div>
-                            <div style="flex: 1;"><?php esc_html_e('Status', 'wpseed'); ?></div>
+                            <div style="flex: 2;"><?php esc_html_e('Name', 'evolvewp-core'); ?></div>
+                            <div style="flex: 1;"><?php esc_html_e('Type', 'evolvewp-core'); ?></div>
+                            <div style="flex: 1;"><?php esc_html_e('License', 'evolvewp-core'); ?></div>
+                            <div style="flex: 1;"><?php esc_html_e('Status', 'evolvewp-core'); ?></div>
                         </div>
                     </div>
 
-                    <div class="wpseed-accordion-table">
+                    <div class="evolvewp-core-accordion-table">
                         <?php foreach ($contributors as $id => $contributor): ?>
                             <div class="accordion-row" data-category="<?php echo esc_attr($contributor['category']); ?>" data-contributor-id="<?php echo esc_attr($id); ?>">
                                 <div class="accordion-header">
@@ -101,11 +101,11 @@ class WPSeed_Admin_Development_Credits {
                                 <div class="accordion-content">
                                     <div class="contributor-meta">
                                         <div>
-                                            <strong><?php esc_html_e('Description:', 'wpseed'); ?></strong><br>
+                                            <strong><?php esc_html_e('Description:', 'evolvewp-core'); ?></strong><br>
                                             <?php echo esc_html($contributor['description']); ?>
                                         </div>
                                         <div>
-                                            <strong><?php esc_html_e('Used In:', 'wpseed'); ?></strong><br>
+                                            <strong><?php esc_html_e('Used In:', 'evolvewp-core'); ?></strong><br>
                                             <?php echo esc_html($contributor['used_in']); ?>
                                         </div>
                                     </div>
@@ -113,17 +113,17 @@ class WPSeed_Admin_Development_Credits {
                                     <div class="contributor-actions">
                                         <?php if (self::USE_URL_NAVIGATION): ?>
                                             <a href="<?php echo esc_url(add_query_arg('contributor', $id)); ?>" class="button button-primary">
-                                                <?php esc_html_e('View Details', 'wpseed'); ?>
+                                                <?php esc_html_e('View Details', 'evolvewp-core'); ?>
                                             </a>
                                         <?php endif; ?>
                                         <?php if ($contributor['website']): ?>
                                             <a href="<?php echo esc_url($contributor['website']); ?>" class="button" target="_blank">
-                                                <?php esc_html_e('Visit Website', 'wpseed'); ?>
+                                                <?php esc_html_e('Visit Website', 'evolvewp-core'); ?>
                                             </a>
                                         <?php endif; ?>
                                         <?php if ($contributor['github']): ?>
                                             <a href="<?php echo esc_url($contributor['github']); ?>" class="button" target="_blank">
-                                                <?php esc_html_e('GitHub', 'wpseed'); ?>
+                                                <?php esc_html_e('GitHub', 'evolvewp-core'); ?>
                                             </a>
                                         <?php endif; ?>
                                     </div>
@@ -134,15 +134,15 @@ class WPSeed_Admin_Development_Credits {
                 </div>
                 
                 <!-- Right: Details Sidebar -->
-                <div class="wpseed-sidebar">
-                    <div class="wpseed-details-container">
+                <div class="evolvewp-core-sidebar">
+                    <div class="evolvewp-core-details-container">
                         <?php if (isset($contributors[$selected])): 
                             $contributor = $contributors[$selected];
                         ?>
                             <?php echo wp_kses_post(self::render_contributor_details($contributor)); ?>
                         <?php else: ?>
                             <div class="details-placeholder">
-                                <p><?php esc_html_e('Select a contributor to view details', 'wpseed'); ?></p>
+                                <p><?php esc_html_e('Select a contributor to view details', 'evolvewp-core'); ?></p>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -171,22 +171,22 @@ class WPSeed_Admin_Development_Credits {
                     
                     console.log('Loading contributor:', contributorId);
                     
-                    $('.wpseed-details-container').html('<div class="details-loading"><span class="spinner is-active" style="float:none;"></span></div>');
+                    $('.evolvewp-core-details-container').html('<div class="details-loading"><span class="spinner is-active" style="float:none;"></span></div>');
                     
                     $.post(ajaxurl, {
-                        action: 'wpseed_get_contributor_details',
+                        action: 'evolvewp_core_get_contributor_details',
                         contributor_id: contributorId,
-                        nonce: '<?php echo esc_attr(wp_create_nonce('wpseed_contributor_details')); ?>'
+                        nonce: '<?php echo esc_attr(wp_create_nonce('evolvewp_core_contributor_details')); ?>'
                     }, function(response) {
                         console.log('Response:', response);
                         if (response.success) {
-                            $('.wpseed-details-container').html(response.data.html);
+                            $('.evolvewp-core-details-container').html(response.data.html);
                         } else {
-                            $('.wpseed-details-container').html('<p>Error loading details</p>');
+                            $('.evolvewp-core-details-container').html('<p>Error loading details</p>');
                         }
                     }).fail(function(xhr, status, error) {
                         console.error('AJAX Error:', status, error);
-                        $('.wpseed-details-container').html('<p>Error: ' + error + '</p>');
+                        $('.evolvewp-core-details-container').html('<p>Error: ' + error + '</p>');
                     });
                 });
             }
@@ -210,30 +210,30 @@ class WPSeed_Admin_Development_Credits {
             <?php endif; ?>
             
             <div class="detail-group">
-                <label><?php esc_html_e('Description:', 'wpseed'); ?></label>
+                <label><?php esc_html_e('Description:', 'evolvewp-core'); ?></label>
                 <p><?php echo esc_html($contributor['description']); ?></p>
             </div>
             
             <div class="detail-group">
-                <label><?php esc_html_e('Full Details:', 'wpseed'); ?></label>
+                <label><?php esc_html_e('Full Details:', 'evolvewp-core'); ?></label>
                 <p><?php echo esc_html($contributor['details']); ?></p>
             </div>
             
             <div class="detail-group">
-                <label><?php esc_html_e('Category:', 'wpseed'); ?></label>
+                <label><?php esc_html_e('Category:', 'evolvewp-core'); ?></label>
                 <span class="type-badge type-<?php echo esc_attr($contributor['category']); ?>">
                     <?php echo esc_html(ucfirst($contributor['category'])); ?>
                 </span>
             </div>
             
             <div class="detail-group">
-                <label><?php esc_html_e('License:', 'wpseed'); ?></label>
+                <label><?php esc_html_e('License:', 'evolvewp-core'); ?></label>
                 <span class="license-badge"><?php echo esc_html($contributor['license']); ?></span>
             </div>
             
             <?php if ($contributor['stats']): ?>
                 <div class="detail-group">
-                    <label><?php esc_html_e('Statistics:', 'wpseed'); ?></label>
+                    <label><?php esc_html_e('Statistics:', 'evolvewp-core'); ?></label>
                     <p><?php echo esc_html($contributor['stats']); ?></p>
                 </div>
             <?php endif; ?>
@@ -241,12 +241,12 @@ class WPSeed_Admin_Development_Credits {
             <div class="detail-actions">
                 <?php if ($contributor['website']): ?>
                     <a href="<?php echo esc_url($contributor['website']); ?>" class="button button-primary" target="_blank">
-                        <?php esc_html_e('Visit Website', 'wpseed'); ?>
+                        <?php esc_html_e('Visit Website', 'evolvewp-core'); ?>
                     </a>
                 <?php endif; ?>
                 <?php if ($contributor['github']): ?>
                     <a href="<?php echo esc_url($contributor['github']); ?>" class="button" target="_blank">
-                        <?php esc_html_e('View on GitHub', 'wpseed'); ?>
+                        <?php esc_html_e('View on GitHub', 'evolvewp-core'); ?>
                     </a>
                 <?php endif; ?>
             </div>
@@ -261,7 +261,7 @@ class WPSeed_Admin_Development_Credits {
             wp_send_json_error('No nonce');
         }
         
-        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'wpseed_contributor_details')) {
+        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'evolvewp_core_contributor_details')) {
             wp_send_json_error('Invalid nonce');
         }
         
@@ -331,7 +331,7 @@ class WPSeed_Admin_Development_Credits {
                 'status' => 'reference',
                 'featured' => true,
                 'description' => 'Architecture patterns and best practices by Automattic',
-                'details' => 'Created by Automattic. WPSeed draws inspiration from WooCommerce\'s plugin architecture, including REST API patterns, background processing, and asset management.',
+                'details' => 'Created by Automattic. EvolveWP Core draws inspiration from WooCommerce\'s plugin architecture, including REST API patterns, background processing, and asset management.',
                 'used_in' => 'Overall architecture, coding standards',
                 'website' => 'https://woocommerce.com/',
                 'github' => 'https://github.com/woocommerce/woocommerce',
@@ -345,10 +345,10 @@ class WPSeed_Admin_Development_Credits {
                 'status' => 'integrated',
                 'featured' => true,
                 'description' => 'Version control and collaboration by GitHub, Inc. (Microsoft)',
-                'details' => 'Owned by Microsoft Corporation. GitHub provides version control, issue tracking, and CI/CD integration for WPSeed development.',
+                'details' => 'Owned by Microsoft Corporation. GitHub provides version control, issue tracking, and CI/CD integration for EvolveWP Core development.',
                 'used_in' => 'Version control, documentation sync, CI/CD',
                 'website' => 'https://github.com/',
-                'github' => 'https://github.com/ryanbayne/wpseed',
+                'github' => 'https://github.com/ryanbayne/evolvewp-core',
                 'logo' => '',
                 'stats' => '100M+ developers',
             ),
@@ -356,6 +356,6 @@ class WPSeed_Admin_Development_Credits {
     }
 }
 
-WPSeed_Admin_Development_Credits::init();
+EvolveWP_Core_Admin_Development_Credits::init();
 
-add_action('wp_ajax_wpseed_get_contributor_details', array('WPSeed_Admin_Development_Credits', 'ajax_get_contributor_details'));
+add_action('wp_ajax_evolvewp_core_get_contributor_details', array('EvolveWP_Core_Admin_Development_Credits', 'ajax_get_contributor_details'));

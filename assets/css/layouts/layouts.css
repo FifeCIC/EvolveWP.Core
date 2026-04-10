@@ -2,72 +2,72 @@
  * Component Group Layout
  * Provides consistent spacing and grouping for UI components within a section.
  */
-.wpseed-component-group {
-    margin-bottom: var(--wpseed-spacing-lg);
-    padding: var(--wpseed-spacing-md);
-    border: 1px solid var(--wpseed-border-color);
-    border-radius: var(--wpseed-border-radius);
-    background-color: var(--wpseed-color-white);
+.evolvewp-core-component-group {
+    margin-bottom: var(--evolvewp-core-spacing-lg);
+    padding: var(--evolvewp-core-spacing-md);
+    border: 1px solid var(--evolvewp-core-border-color);
+    border-radius: var(--evolvewp-core-border-radius);
+    background-color: var(--evolvewp-core-color-white);
 }
 
 /**
  * Component Showcase
  * Container for displaying component examples in the UI Library
  */
-.wpseed-component-showcase {
+.evolvewp-core-component-showcase {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-md);
-    padding: var(--wpseed-spacing-sm);
-    margin-top: var(--wpseed-spacing-sm);
-    background-color: var(--wpseed-color-background-light);
-    border-radius: var(--wpseed-border-radius);
+    gap: var(--evolvewp-core-spacing-md);
+    padding: var(--evolvewp-core-spacing-sm);
+    margin-top: var(--evolvewp-core-spacing-sm);
+    background-color: var(--evolvewp-core-color-background-light);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
 /**
  * UI Library Container
  * Main wrapper for the UI Library page
  */
-.wpseed-ui-library {
+.evolvewp-core-ui-library {
     max-width: 1200px;
     margin: 20px auto;
 }
 
-.wpseed-ui-container {
-    margin-top: var(--wpseed-spacing-lg);
+.evolvewp-core-ui-container {
+    margin-top: var(--evolvewp-core-spacing-lg);
 }
 
 /**
  * Grid Layouts
  * Provides consistent grid layouts with different column counts
  */
-.wpseed-grid {
+.evolvewp-core-grid {
     display: grid;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--wpseed-spacing-md);
-}
-
-.wpseed-grid-2-cols {
+.evolvewp-core-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-grid-3-cols {
+.evolvewp-core-grid-2-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--evolvewp-core-spacing-md);
+}
+
+.evolvewp-core-grid-3-cols {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
 /* Responsive adjustments */
 @media screen and (max-width: 782px) {
-    .wpseed-grid-2-cols,
-    .wpseed-grid-3-cols {
+    .evolvewp-core-grid-2-cols,
+    .evolvewp-core-grid-3-cols {
         grid-template-columns: 1fr;
     }
 }

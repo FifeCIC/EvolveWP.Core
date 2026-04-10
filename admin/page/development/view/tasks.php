@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Development Tasks
+ * EvolveWP Core Development Tasks
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  * @version 1.0.0
  */
 
@@ -11,9 +11,9 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * WPSeed_Admin_Development_Tasks Class
+ * EvolveWP_Core_Admin_Development_Tasks Class
  */
-class WPSeed_Admin_Development_Tasks {
+class EvolveWP_Core_Admin_Development_Tasks {
     
     /**
      * Output the tasks view
@@ -26,40 +26,40 @@ class WPSeed_Admin_Development_Tasks {
         ?>
         
         <div class="tab-content" id="tasks">
-            <div class="wpseed-tasks-container">
-                <div class="wpseed-tasks-header">
-                    <p><?php esc_html_e('GitHub issues provide a feedback and reporting system. Users can report bugs, request features, and participate in development.', 'wpseed'); ?></p>
+            <div class="evolvewp-core-tasks-container">
+                <div class="evolvewp-core-tasks-header">
+                    <p><?php esc_html_e('GitHub issues provide a feedback and reporting system. Users can report bugs, request features, and participate in development.', 'evolvewp-core'); ?></p>
                     
-                    <div class="wpseed-tasks-filters">
+                    <div class="evolvewp-core-tasks-filters">
                         <div class="filter-group">
-                            <label for="task-status"><?php esc_html_e('Status:', 'wpseed'); ?></label>
+                            <label for="task-status"><?php esc_html_e('Status:', 'evolvewp-core'); ?></label>
                             <select id="task-status" class="task-filter">
-                                <option value="all"><?php esc_html_e('All', 'wpseed'); ?></option>
-                                <option value="open"><?php esc_html_e('Open', 'wpseed'); ?></option>
-                                <option value="closed"><?php esc_html_e('Closed', 'wpseed'); ?></option>
+                                <option value="all"><?php esc_html_e('All', 'evolvewp-core'); ?></option>
+                                <option value="open"><?php esc_html_e('Open', 'evolvewp-core'); ?></option>
+                                <option value="closed"><?php esc_html_e('Closed', 'evolvewp-core'); ?></option>
                             </select>
                         </div>
                         
                         <div class="filter-group">
-                            <label for="task-search"><?php esc_html_e('Search:', 'wpseed'); ?></label>
-                            <input type="text" id="task-search" class="task-search" placeholder="<?php esc_attr_e('Search tasks...', 'wpseed'); ?>">
+                            <label for="task-search"><?php esc_html_e('Search:', 'evolvewp-core'); ?></label>
+                            <input type="text" id="task-search" class="task-search" placeholder="<?php esc_attr_e('Search tasks...', 'evolvewp-core'); ?>">
                         </div>
                     </div>
                 </div>
                 
-                <table class="wpseed-tasks-table widefat">
+                <table class="evolvewp-core-tasks-table widefat">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Status', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Issue', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Labels', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Updated', 'wpseed'); ?></th>
+                            <th><?php esc_html_e('Status', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Issue', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Labels', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Updated', 'evolvewp-core'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if (empty($tasks)) : ?>
                             <tr>
-                                <td colspan="4"><?php esc_html_e('No GitHub issues found. Configure GitHub settings to sync issues.', 'wpseed'); ?></td>
+                                <td colspan="4"><?php esc_html_e('No GitHub issues found. Configure GitHub settings to sync issues.', 'evolvewp-core'); ?></td>
                             </tr>
                         <?php else : 
                             foreach ($tasks as $task) : 
@@ -97,12 +97,12 @@ class WPSeed_Admin_Development_Tasks {
         </div>
         
         <style>
-        .wpseed-tasks-container { margin: 20px 0; }
-        .wpseed-tasks-header { margin-bottom: 20px; }
-        .wpseed-tasks-filters { display: flex; gap: 15px; margin-top: 15px; }
+        .evolvewp-core-tasks-container { margin: 20px 0; }
+        .evolvewp-core-tasks-header { margin-bottom: 20px; }
+        .evolvewp-core-tasks-filters { display: flex; gap: 15px; margin-top: 15px; }
         .filter-group { display: flex; align-items: center; gap: 8px; }
         .task-filter, .task-search { padding: 5px 10px; }
-        .wpseed-tasks-table { margin-top: 20px; }
+        .evolvewp-core-tasks-table { margin-top: 20px; }
         .task-status-badge { 
             display: inline-block; 
             padding: 4px 10px; 
@@ -127,7 +127,7 @@ class WPSeed_Admin_Development_Tasks {
         jQuery(document).ready(function($) {
             $('#task-status').on('change', function() {
                 var status = $(this).val();
-                $('.wpseed-tasks-table tbody tr').each(function() {
+                $('.evolvewp-core-tasks-table tbody tr').each(function() {
                     if (status === 'all' || $(this).data('status') === status) {
                         $(this).show();
                     } else {
@@ -138,7 +138,7 @@ class WPSeed_Admin_Development_Tasks {
             
             $('#task-search').on('keyup', function() {
                 var search = $(this).val().toLowerCase();
-                $('.wpseed-tasks-table tbody tr').each(function() {
+                $('.evolvewp-core-tasks-table tbody tr').each(function() {
                     var text = $(this).text().toLowerCase();
                     $(this).toggle(text.indexOf(search) > -1);
                 });
@@ -152,19 +152,19 @@ class WPSeed_Admin_Development_Tasks {
      * Get GitHub issues as tasks
      */
     private static function get_github_tasks() {
-        $repo_owner = get_option('wpseed_github_repo_owner', '');
-        $repo_name = get_option('wpseed_github_repo_name', '');
+        $repo_owner = get_option('evolvewp_core_github_repo_owner', '');
+        $repo_name = get_option('evolvewp_core_github_repo_name', '');
         
         if (empty($repo_owner) || empty($repo_name)) {
             return array();
         }
         
-        $token = get_option('wpseed_github_token', '');
+        $token = get_option('evolvewp_core_github_token', '');
         if (empty($token)) {
             return array();
         }
         
-        $cache_key = 'wpseed_github_issues_' . md5($repo_owner . $repo_name);
+        $cache_key = 'evolvewp_core_github_issues_' . md5($repo_owner . $repo_name);
         $cached = get_transient($cache_key);
         
         if ($cached !== false) {

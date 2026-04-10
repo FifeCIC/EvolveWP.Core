@@ -1,27 +1,27 @@
 <?php
 /**
- * WPSeed Development - Performance Monitor
+ * EvolveWP Core Development - Performance Monitor
  *
- * @package WPSeed/Admin/Development
+ * @package EvolveWP Core/Admin/Development
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Admin_Development_Performance {
+class EvolveWP_Core_Admin_Development_Performance {
     
     public static function output() {
         // Handle clear logs
-        if (isset($_POST['clear_logs']) && isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'wpseed_clear_logs')) {
-            WPSeed\Core\Enhanced_Logger::clear_old_logs(0);
-            echo '<div class="notice notice-success"><p>' . esc_html__('Logs cleared successfully.', 'wpseed') . '</p></div>';
+        if (isset($_POST['clear_logs']) && isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'evolvewp_core_clear_logs')) {
+            EvolveWP Core\Core\Enhanced_Logger::clear_old_logs(0);
+            echo '<div class="notice notice-success"><p>' . esc_html__('Logs cleared successfully.', 'evolvewp-core') . '</p></div>';
         }
         
-        $logs = WPSeed\Core\Enhanced_Logger::get_recent_logs(50);
-        $current_metrics = WPSeed\Core\Enhanced_Logger::instance()->get_performance_metrics();
+        $logs = EvolveWP Core\Core\Enhanced_Logger::get_recent_logs(50);
+        $current_metrics = EvolveWP Core\Core\Enhanced_Logger::instance()->get_performance_metrics();
         
         ?>
-        <div class="wpseed-performance-monitor">
+        <div class="evolvewp-core-performance-monitor">
             
             <!-- Current Request Metrics -->
             <div class="performance-cards" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px;">
@@ -30,45 +30,45 @@ class WPSeed_Admin_Development_Performance {
                     <div style="font-size: 32px; font-weight: bold; color: #2271b1;">
                         <?php echo number_format($current_metrics['execution_time'], 3); ?>s
                     </div>
-                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Execution Time', 'wpseed'); ?></div>
+                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Execution Time', 'evolvewp-core'); ?></div>
                 </div>
                 
                 <div class="metric-card" style="background: #fff; padding: 20px; border-left: 4px solid #00a32a; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                     <div style="font-size: 32px; font-weight: bold; color: #00a32a;">
                         <?php echo number_format($current_metrics['memory_usage'] / 1024 / 1024, 2); ?>MB
                     </div>
-                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Memory Used', 'wpseed'); ?></div>
+                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Memory Used', 'evolvewp-core'); ?></div>
                 </div>
                 
                 <div class="metric-card" style="background: #fff; padding: 20px; border-left: 4px solid #f0b849; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                     <div style="font-size: 32px; font-weight: bold; color: #f0b849;">
                         <?php echo number_format($current_metrics['queries']); ?>
                     </div>
-                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('DB Queries', 'wpseed'); ?></div>
+                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('DB Queries', 'evolvewp-core'); ?></div>
                 </div>
                 
                 <div class="metric-card" style="background: #fff; padding: 20px; border-left: 4px solid #d63638; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                     <div style="font-size: 32px; font-weight: bold; color: #d63638;">
                         <?php echo number_format($current_metrics['errors']); ?>
                     </div>
-                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Errors', 'wpseed'); ?></div>
+                    <div style="color: #646970; margin-top: 5px;"><?php esc_html_e('Errors', 'evolvewp-core'); ?></div>
                 </div>
                 
             </div>
             
             <!-- Query Statistics -->
             <?php 
-            $query_stats = WPSeed\Core\Enhanced_Logger::instance()->get_query_stats();
+            $query_stats = EvolveWP Core\Core\Enhanced_Logger::instance()->get_query_stats();
             if (!empty($query_stats['slow_queries'])):
             ?>
             <div class="slow-queries-section" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4; border-radius: 4px; margin-bottom: 20px;">
-                <h3><?php esc_html_e('Slow Queries (>50ms)', 'wpseed'); ?></h3>
+                <h3><?php esc_html_e('Slow Queries (>50ms)', 'evolvewp-core'); ?></h3>
                 <table class="wp-list-table widefat fixed striped">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Query', 'wpseed'); ?></th>
-                            <th style="width: 100px;"><?php esc_html_e('Time', 'wpseed'); ?></th>
-                            <th style="width: 200px;"><?php esc_html_e('Called From', 'wpseed'); ?></th>
+                            <th><?php esc_html_e('Query', 'evolvewp-core'); ?></th>
+                            <th style="width: 100px;"><?php esc_html_e('Time', 'evolvewp-core'); ?></th>
+                            <th style="width: 200px;"><?php esc_html_e('Called From', 'evolvewp-core'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -85,14 +85,14 @@ class WPSeed_Admin_Development_Performance {
             <?php endif; ?>
             
             <!-- Hook Statistics -->
-            <?php $hook_stats = WPSeed\Core\Enhanced_Logger::instance()->get_hook_stats(); ?>
+            <?php $hook_stats = EvolveWP Core\Core\Enhanced_Logger::instance()->get_hook_stats(); ?>
             <div class="hook-stats-section" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4; border-radius: 4px; margin-bottom: 20px;">
-                <h3><?php esc_html_e('Most Called Hooks', 'wpseed'); ?></h3>
+                <h3><?php esc_html_e('Most Called Hooks', 'evolvewp-core'); ?></h3>
                 <table class="wp-list-table widefat fixed striped">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Hook Name', 'wpseed'); ?></th>
-                            <th style="width: 100px;"><?php esc_html_e('Calls', 'wpseed'); ?></th>
+                            <th><?php esc_html_e('Hook Name', 'evolvewp-core'); ?></th>
+                            <th style="width: 100px;"><?php esc_html_e('Calls', 'evolvewp-core'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -109,11 +109,11 @@ class WPSeed_Admin_Development_Performance {
             <!-- Recent Requests Log -->
             <div class="recent-logs-section" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4; border-radius: 4px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                    <h3 style="margin: 0;"><?php esc_html_e('Recent Requests', 'wpseed'); ?></h3>
+                    <h3 style="margin: 0;"><?php esc_html_e('Recent Requests', 'evolvewp-core'); ?></h3>
                     <form method="post">
-                        <?php wp_nonce_field('wpseed_clear_logs'); ?>
+                        <?php wp_nonce_field('evolvewp_core_clear_logs'); ?>
                         <button type="submit" name="clear_logs" class="button">
-                            <?php esc_html_e('Clear Logs', 'wpseed'); ?>
+                            <?php esc_html_e('Clear Logs', 'evolvewp-core'); ?>
                         </button>
                     </form>
                 </div>
@@ -121,20 +121,20 @@ class WPSeed_Admin_Development_Performance {
                 <table class="wp-list-table widefat fixed striped">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Time', 'wpseed'); ?></th>
-                            <th><?php esc_html_e('Request URI', 'wpseed'); ?></th>
-                            <th style="width: 80px;"><?php esc_html_e('Queries', 'wpseed'); ?></th>
-                            <th style="width: 100px;"><?php esc_html_e('Query Time', 'wpseed'); ?></th>
-                            <th style="width: 100px;"><?php esc_html_e('Exec Time', 'wpseed'); ?></th>
-                            <th style="width: 80px;"><?php esc_html_e('Memory', 'wpseed'); ?></th>
-                            <th style="width: 60px;"><?php esc_html_e('Errors', 'wpseed'); ?></th>
+                            <th><?php esc_html_e('Time', 'evolvewp-core'); ?></th>
+                            <th><?php esc_html_e('Request URI', 'evolvewp-core'); ?></th>
+                            <th style="width: 80px;"><?php esc_html_e('Queries', 'evolvewp-core'); ?></th>
+                            <th style="width: 100px;"><?php esc_html_e('Query Time', 'evolvewp-core'); ?></th>
+                            <th style="width: 100px;"><?php esc_html_e('Exec Time', 'evolvewp-core'); ?></th>
+                            <th style="width: 80px;"><?php esc_html_e('Memory', 'evolvewp-core'); ?></th>
+                            <th style="width: 60px;"><?php esc_html_e('Errors', 'evolvewp-core'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if (empty($logs)): ?>
                             <tr>
                                 <td colspan="7" style="text-align: center; color: #666;">
-                                    <?php esc_html_e('No logs available. Logs are only collected in developer mode.', 'wpseed'); ?>
+                                    <?php esc_html_e('No logs available. Logs are only collected in developer mode.', 'evolvewp-core'); ?>
                                 </td>
                             </tr>
                         <?php else: ?>
@@ -161,12 +161,12 @@ class WPSeed_Admin_Development_Performance {
             </div>
             
             <div class="performance-info" style="margin-top: 20px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
-                <h4 style="margin-top: 0;"><?php esc_html_e('About Performance Monitoring', 'wpseed'); ?></h4>
+                <h4 style="margin-top: 0;"><?php esc_html_e('About Performance Monitoring', 'evolvewp-core'); ?></h4>
                 <ul style="margin: 0;">
-                    <li><?php esc_html_e('Performance monitoring only runs in developer mode', 'wpseed'); ?></li>
-                    <li><?php esc_html_e('Logs are automatically cleared after 7 days', 'wpseed'); ?></li>
-                    <li><?php esc_html_e('Slow queries are those taking more than 50ms', 'wpseed'); ?></li>
-                    <li><?php esc_html_e('High query counts may indicate N+1 query problems', 'wpseed'); ?></li>
+                    <li><?php esc_html_e('Performance monitoring only runs in developer mode', 'evolvewp-core'); ?></li>
+                    <li><?php esc_html_e('Logs are automatically cleared after 7 days', 'evolvewp-core'); ?></li>
+                    <li><?php esc_html_e('Slow queries are those taking more than 50ms', 'evolvewp-core'); ?></li>
+                    <li><?php esc_html_e('High query counts may indicate N+1 query problems', 'evolvewp-core'); ?></li>
                 </ul>
             </div>
         </div>

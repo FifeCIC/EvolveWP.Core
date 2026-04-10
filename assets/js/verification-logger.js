@@ -1,12 +1,12 @@
 /**
- * WPSeed Verification JavaScript Logger
+ * EvolveWP Core Verification JavaScript Logger
  * Enhanced logging for verification process debugging
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 1.0.0
  */
 
-window.WPSeedVerificationLogger = {
+window.EvolveWP CoreVerificationLogger = {
     
     context: 'verification',
     stepCounts: {},
@@ -18,7 +18,7 @@ window.WPSeedVerificationLogger = {
     init: function() {
         this.startTime = performance.now();
         this.stepCounts = {};
-        console.log('WPSeed_Verification: Logging initialized');
+        console.log('EvolveWP_Core_Verification: Logging initialized');
     },
     
     /**
@@ -44,14 +44,14 @@ window.WPSeedVerificationLogger = {
         
         // Log with appropriate level
         if (dataLoss) {
-            console.error(`WPSeed_Verification: DATA LOSS in ${stepName}: ${inputCount} → ${outputCount} (lost ${lossAmount})`, logData);
+            console.error(`EvolveWP_Core_Verification: DATA LOSS in ${stepName}: ${inputCount} → ${outputCount} (lost ${lossAmount})`, logData);
         } else {
-            console.log(`WPSeed_Verification: ${stepName}: ${inputCount} → ${outputCount} (+${elapsed}ms)`, logData);
+            console.log(`EvolveWP_Core_Verification: ${stepName}: ${inputCount} → ${outputCount} (+${elapsed}ms)`, logData);
         }
         
         // Use unified logger if available
-        if (window.WPSeedLogger) {
-            window.WPSeedLogger.trace('VERIFICATION_STEP', `${stepName}: ${inputCount} → ${outputCount}`, logData);
+        if (window.EvolveWP CoreLogger) {
+            window.EvolveWP CoreLogger.trace('VERIFICATION_STEP', `${stepName}: ${inputCount} → ${outputCount}`, logData);
         }
     },
     
@@ -63,14 +63,14 @@ window.WPSeedVerificationLogger = {
         
         if (!this.stepCounts[loopKey]) {
             this.stepCounts[loopKey] = 0;
-            console.log(`WPSeed_Verification: Starting file loop: ${loopId}`);
+            console.log(`EvolveWP_Core_Verification: Starting file loop: ${loopId}`);
         }
         
         this.stepCounts[loopKey]++;
         
         // Log every 10th file or if forced
         if (this.stepCounts[loopKey] % 10 === 0 || details.forceLog) {
-            console.log(`WPSeed_Verification: File ${this.stepCounts[loopKey]}: ${fileName} → ${resultCount} results`, {
+            console.log(`EvolveWP_Core_Verification: File ${this.stepCounts[loopKey]}: ${fileName} → ${resultCount} results`, {
                 loopId: loopId,
                 fileName: fileName,
                 resultCount: resultCount,
@@ -80,8 +80,8 @@ window.WPSeedVerificationLogger = {
         }
         
         // Use unified logger
-        if (window.WPSeedLogger) {
-            window.WPSeedLogger.loopTrace(loopId, {
+        if (window.EvolveWP CoreLogger) {
+            window.EvolveWP CoreLogger.loopTrace(loopId, {
                 fileName: fileName,
                 resultCount: resultCount,
                 ...details
@@ -99,12 +99,12 @@ window.WPSeedVerificationLogger = {
             payloadSize: payloadSize
         };
         
-        console.log(`WPSeed_Verification: AJAX_PREP - ${operation}: ${dataCount} items` + 
+        console.log(`EvolveWP_Core_Verification: AJAX_PREP - ${operation}: ${dataCount} items` + 
                    (payloadSize ? ` (${payloadSize} bytes)` : ''), details);
         
         // Use unified logger
-        if (window.WPSeedLogger) {
-            window.WPSeedLogger.trace('AJAX_PREP', `${operation}: ${dataCount} items`, details);
+        if (window.EvolveWP CoreLogger) {
+            window.EvolveWP CoreLogger.trace('AJAX_PREP', `${operation}: ${dataCount} items`, details);
         }
     },
     
@@ -150,7 +150,7 @@ window.WPSeedVerificationLogger = {
             changeRate: ((changedFiles / totalFiles) * 100).toFixed(1) + '%'
         };
         
-        console.log(`WPSeed_Verification: HASH_FILTER - ${totalFiles} files, ${changedFiles} changed, ${skippedFiles} skipped`, hashData);
+        console.log(`EvolveWP_Core_Verification: HASH_FILTER - ${totalFiles} files, ${changedFiles} changed, ${skippedFiles} skipped`, hashData);
         
         this.logStep('HASH_FILTER', totalFiles, changedFiles, hashData);
     },
@@ -167,9 +167,9 @@ window.WPSeedVerificationLogger = {
         };
         
         if (serializedSize) {
-            console.log(`WPSeed_Verification: TRANSMISSION - ${operation}: ${originalCount} → ${transmittedCount} (${serializedSize} bytes)`, transmissionData);
+            console.log(`EvolveWP_Core_Verification: TRANSMISSION - ${operation}: ${originalCount} → ${transmittedCount} (${serializedSize} bytes)`, transmissionData);
         } else {
-            console.log(`WPSeed_Verification: TRANSMISSION - ${operation}: ${originalCount} → ${transmittedCount}`, transmissionData);
+            console.log(`EvolveWP_Core_Verification: TRANSMISSION - ${operation}: ${originalCount} → ${transmittedCount}`, transmissionData);
         }
         
         this.logStep(`TRANSMISSION_${operation}`, originalCount, transmittedCount, transmissionData);
@@ -185,7 +185,7 @@ window.WPSeedVerificationLogger = {
             duration: (performance.now() - this.startTime).toFixed(2) + 'ms'
         };
         
-        console.log('WPSeed_Verification: SUMMARY', summary);
+        console.log('EvolveWP_Core_Verification: SUMMARY', summary);
         return summary;
     },
     
@@ -194,16 +194,16 @@ window.WPSeedVerificationLogger = {
      */
     end: function() {
         const summary = this.getSummary();
-        console.log(`WPSeed_Verification: Completed in ${summary.duration} with ${summary.totalSteps} steps`);
+        console.log(`EvolveWP_Core_Verification: Completed in ${summary.duration} with ${summary.totalSteps} steps`);
         
         // Use unified logger
-        if (window.WPSeedLogger) {
-            window.WPSeedLogger.endContext(summary);
+        if (window.EvolveWP CoreLogger) {
+            window.EvolveWP CoreLogger.endContext(summary);
         }
     }
 };
 
 // Auto-initialize if in verification context
 if (typeof wpVerificationContext !== 'undefined' && wpVerificationContext) {
-    WPSeedVerificationLogger.init();
+    EvolveWP CoreVerificationLogger.init();
 }

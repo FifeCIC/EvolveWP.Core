@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Architecture Mapper
+ * EvolveWP Core Architecture Mapper
  * 
  * Visual guide to plugin structure for developers and AI
  * 
- * @package WPSeed/Development
+ * @package EvolveWP Core/Development
  * @version 1.0.0
  */
 
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Architecture_Mapper {
+class EvolveWP_Core_Architecture_Mapper {
     
     public static function get_architecture_map() {
         return array(
@@ -27,7 +27,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Centralized asset loading with metadata tracking',
                         'children' => array(
                             'asset_manager' => array(
-                                'name' => 'WPSeed_Asset_Manager',
+                                'name' => 'EvolveWP_Core_Asset_Manager',
                                 'type' => 'class',
                                 'file' => 'includes/classes/asset-manager.php',
                                 'methods' => array('enqueue_assets', 'get_all_assets', 'asset_exists', 'get_missing_assets'),
@@ -55,14 +55,14 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Multi-provider AI assistant with usage tracking',
                         'children' => array(
                             'ai_assistant' => array(
-                                'name' => 'WPSeed_AI_Assistant',
+                                'name' => 'EvolveWP_Core_AI_Assistant',
                                 'type' => 'class',
                                 'file' => 'includes/ai-system/ai-assistant.php',
                                 'methods' => array('process_request', 'get_conversation_history'),
                                 'purpose' => 'Main AI interface for code generation and debugging'
                             ),
                             'provider_factory' => array(
-                                'name' => 'WPSeed_AI_Provider_Factory',
+                                'name' => 'EvolveWP_Core_AI_Provider_Factory',
                                 'type' => 'factory',
                                 'file' => 'includes/ai-system/ai-provider-factory.php',
                                 'methods' => array('create_provider'),
@@ -70,11 +70,11 @@ class WPSeed_Architecture_Mapper {
                                 'supported_providers' => array('amazonq', 'gemini')
                             ),
                             'usage_tracker' => array(
-                                'name' => 'WPSeed_AI_Usage_Tracker',
+                                'name' => 'EvolveWP_Core_AI_Usage_Tracker',
                                 'type' => 'class',
                                 'file' => 'includes/ai-system/ai-usage-tracker.php',
                                 'methods' => array('track_request', 'get_usage_stats'),
-                                'tables' => array('wpseed_ai_usage'),
+                                'tables' => array('evolvewp_core_ai_usage'),
                                 'purpose' => 'Tracks AI API usage and costs'
                             )
                         )
@@ -86,7 +86,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Generic API client architecture',
                         'children' => array(
                             'base_api' => array(
-                                'name' => 'WPSeed_Base_API',
+                                'name' => 'EvolveWP_Core_Base_API',
                                 'type' => 'class',
                                 'file' => 'api/base-api.php',
                                 'methods' => array('make_request', 'get', 'post', 'handle_response'),
@@ -94,17 +94,17 @@ class WPSeed_Architecture_Mapper {
                                 'purpose' => 'Base class for all API clients with error handling'
                             ),
                             'api_factory' => array(
-                                'name' => 'WPSeed_API_Factory',
+                                'name' => 'EvolveWP_Core_API_Factory',
                                 'type' => 'factory',
                                 'file' => 'api/api-factory.php',
                                 'methods' => array('create'),
-                                'usage_pattern' => '$api = WPSeed_API_Factory::create("provider_name", $args);'
+                                'usage_pattern' => '$api = EvolveWP_Core_API_Factory::create("provider_name", $args);'
                             ),
                             'api_logging' => array(
                                 'name' => 'API Logging',
                                 'type' => 'component',
                                 'file' => 'includes/api-logging.php',
-                                'tables' => array('wpseed_api_calls', 'wpseed_api_errors'),
+                                'tables' => array('evolvewp_core_api_calls', 'evolvewp_core_api_errors'),
                                 'purpose' => 'Logs all API requests and responses'
                             )
                         )
@@ -116,20 +116,20 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Secure REST API endpoints',
                         'children' => array(
                             'rest_controller' => array(
-                                'name' => 'WPSeed_REST_Controller',
+                                'name' => 'EvolveWP_Core_REST_Controller',
                                 'type' => 'class',
                                 'file' => 'includes/classes/rest-controller.php',
                                 'methods' => array('register_routes', 'get_items_permissions_check'),
                                 'usage_pattern' => 'Extend for custom endpoints - secure by default',
-                                'namespace' => 'wpseed/v1',
+                                'namespace' => 'evolvewp-core/v1',
                                 'security' => 'Requires manage_options capability by default'
                             ),
                             'rest_example' => array(
-                                'name' => 'WPSeed_REST_Example_Controller',
+                                'name' => 'EvolveWP_Core_REST_Example_Controller',
                                 'type' => 'class',
                                 'file' => 'includes/classes/rest-example.php',
-                                'extends' => 'WPSeed_REST_Controller',
-                                'endpoint' => '/wp-json/wpseed/v1/example'
+                                'extends' => 'EvolveWP_Core_REST_Controller',
+                                'endpoint' => '/wp-json/evolvewp-core/v1/example'
                             )
                         )
                     ),
@@ -140,21 +140,21 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Inter-plugin communication and shared resources',
                         'children' => array(
                             'ecosystem_registry' => array(
-                                'name' => 'WPSeed_Ecosystem_Registry',
+                                'name' => 'EvolveWP_Core_Ecosystem_Registry',
                                 'type' => 'class',
                                 'file' => 'includes/classes/ecosystem-registry.php',
                                 'methods' => array('register_plugin', 'get_plugins', 'is_ecosystem_mode'),
                                 'purpose' => 'Detects and manages multiple Ryan Bayne plugins'
                             ),
                             'menu_manager' => array(
-                                'name' => 'WPSeed_Ecosystem_Menu_Manager',
+                                'name' => 'EvolveWP_Core_Ecosystem_Menu_Manager',
                                 'type' => 'class',
                                 'file' => 'includes/classes/ecosystem-menu-manager.php',
                                 'purpose' => 'Dynamic menu placement - single plugin vs ecosystem mode',
                                 'behavior' => 'Moves shared views to Tools/Settings when 2+ plugins detected'
                             ),
                             'installer' => array(
-                                'name' => 'WPSeed_Ecosystem_Installer',
+                                'name' => 'EvolveWP_Core_Ecosystem_Installer',
                                 'type' => 'class',
                                 'file' => 'includes/classes/ecosystem-installer.php',
                                 'purpose' => 'One-click installation of related plugins'
@@ -171,13 +171,13 @@ class WPSeed_Architecture_Mapper {
                                 'name' => 'File Logging',
                                 'type' => 'component',
                                 'file' => 'includes/logging-helper.php',
-                                'functions' => array('wpseed_log', 'wpseed_log_error'),
-                                'log_location' => 'wp-content/uploads/wpseed-logs/'
+                                'functions' => array('evolvewp_core_log', 'evolvewp_core_log_error'),
+                                'log_location' => 'wp-content/uploads/evolvewp-core-logs/'
                             ),
                             'database_logging' => array(
                                 'name' => 'Database Logging',
                                 'type' => 'component',
-                                'tables' => array('wpseed_logs'),
+                                'tables' => array('evolvewp_core_logs'),
                                 'purpose' => 'Persistent logging with filtering and search'
                             )
                         )
@@ -189,14 +189,14 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Queue system for long-running tasks',
                         'children' => array(
                             'async_request' => array(
-                                'name' => 'WPSeed_Async_Request',
+                                'name' => 'EvolveWP_Core_Async_Request',
                                 'type' => 'class',
                                 'file' => 'includes/classes/async-request.php',
                                 'methods' => array('dispatch', 'handle'),
                                 'purpose' => 'Base class for async operations'
                             ),
                             'background_process' => array(
-                                'name' => 'WPSeed_Background_Process',
+                                'name' => 'EvolveWP_Core_Background_Process',
                                 'type' => 'class',
                                 'file' => 'includes/classes/background-process.php',
                                 'methods' => array('push_to_queue', 'save', 'dispatch', 'task'),
@@ -212,11 +212,11 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Global object access without globals',
                         'children' => array(
                             'registry' => array(
-                                'name' => 'WPSeed_Object_Registry',
+                                'name' => 'EvolveWP_Core_Object_Registry',
                                 'type' => 'class',
                                 'file' => 'includes/classes/object-registry.php',
                                 'methods' => array('add', 'get', 'update_var', 'remove', 'exists'),
-                                'usage_pattern' => 'WPSeed_Object_Registry::add("key", $object);',
+                                'usage_pattern' => 'EvolveWP_Core_Object_Registry::add("key", $object);',
                                 'purpose' => 'Store and retrieve objects globally'
                             )
                         )
@@ -228,7 +228,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Cache validation and auto-refresh',
                         'children' => array(
                             'freshness_manager' => array(
-                                'name' => 'WPSeed_Data_Freshness_Manager',
+                                'name' => 'EvolveWP_Core_Data_Freshness_Manager',
                                 'type' => 'class',
                                 'file' => 'includes/classes/data-freshness-manager.php',
                                 'methods' => array('validate_freshness', 'ensure_freshness', 'set_fresh_data'),
@@ -244,7 +244,7 @@ class WPSeed_Architecture_Mapper {
                         'description' => 'Detailed decision tracking for debugging',
                         'children' => array(
                             'flow_logger' => array(
-                                'name' => 'WPSeed_Developer_Flow_Logger',
+                                'name' => 'EvolveWP_Core_Developer_Flow_Logger',
                                 'type' => 'class',
                                 'file' => 'includes/classes/developer-flow-logger.php',
                                 'methods' => array('start_flow', 'log_decision', 'log_action', 'log_cache', 'end_flow'),
@@ -263,7 +263,7 @@ class WPSeed_Architecture_Mapper {
                         'name' => 'Development Page',
                         'type' => 'page',
                         'file' => 'admin/page/development/development-tabs.php',
-                        'menu_slug' => 'wpseed-development',
+                        'menu_slug' => 'evolvewp-core-development',
                         'children' => array(
                             'assets_tab' => array(
                                 'name' => 'Assets Tab',
@@ -331,7 +331,7 @@ class WPSeed_Architecture_Mapper {
                         'name' => 'Settings Page',
                         'type' => 'page',
                         'file' => 'includes/admin/settings/',
-                        'menu_slug' => 'wpseed-settings',
+                        'menu_slug' => 'evolvewp-core-settings',
                         'children' => array(
                             'general_tab' => array(
                                 'name' => 'General Tab',
@@ -349,7 +349,7 @@ class WPSeed_Architecture_Mapper {
                         'name' => 'GitHub Sync',
                         'type' => 'page',
                         'file' => 'includes/classes/github-sync.php',
-                        'menu_slug' => 'wpseed-github-sync',
+                        'menu_slug' => 'evolvewp-core-github-sync',
                         'purpose' => 'Sync documentation to GitHub repository',
                         'developer_only' => true
                     ),
@@ -357,9 +357,9 @@ class WPSeed_Architecture_Mapper {
                         'name' => 'Learning Centre',
                         'type' => 'page',
                         'file' => 'includes/classes/education.php',
-                        'menu_slug' => 'wpseed-learning',
+                        'menu_slug' => 'evolvewp-core-learning',
                         'purpose' => 'Database-driven lessons with REST API export',
-                        'tables' => array('wpseed_lessons')
+                        'tables' => array('evolvewp_core_lessons')
                     )
                 )
             ),
@@ -371,28 +371,28 @@ class WPSeed_Architecture_Mapper {
                         'name' => 'Custom Post Types',
                         'type' => 'feature',
                         'file' => 'includes/classes/install.php',
-                        'example' => 'wpseed_example_cpt',
+                        'example' => 'evolvewp_core_example_cpt',
                         'purpose' => 'Example CPT implementation'
                     ),
                     'taxonomies' => array(
                         'name' => 'Taxonomies',
                         'type' => 'feature',
                         'file' => 'includes/classes/install.php',
-                        'example' => 'wpseed_example_taxonomy',
+                        'example' => 'evolvewp_core_example_taxonomy',
                         'purpose' => 'Example taxonomy implementation'
                     ),
                     'shortcodes' => array(
                         'name' => 'Shortcodes',
                         'type' => 'feature',
                         'file' => 'shortcodes/shortcodes.php',
-                        'example' => '[wpseed_example]',
+                        'example' => '[evolvewp_core_example]',
                         'purpose' => 'Template-based shortcode system'
                     ),
                     'user_roles' => array(
                         'name' => 'User Roles',
                         'type' => 'feature',
                         'file' => 'includes/classes/install.php',
-                        'example' => 'wpseed_custom_role',
+                        'example' => 'evolvewp_core_custom_role',
                         'purpose' => 'Custom role and capability management'
                     )
                 )
@@ -405,7 +405,7 @@ class WPSeed_Architecture_Mapper {
                         'name' => 'WP-CLI Commands',
                         'type' => 'tool',
                         'file' => 'includes/classes/cli-commands.php',
-                        'commands' => array('wp wpseed info', 'wp wpseed cache clear'),
+                        'commands' => array('wp evolvewp-core info', 'wp evolvewp-core cache clear'),
                         'usage_pattern' => 'Run from command line for plugin management'
                     ),
                     'developer_mode' => array(
@@ -413,14 +413,14 @@ class WPSeed_Architecture_Mapper {
                         'type' => 'tool',
                         'file' => 'includes/classes/developer-mode.php',
                         'purpose' => 'Detects localhost/dev environments to show dev-only features',
-                        'detection' => 'Checks for localhost, custom domains, or WPSEED_DEV_MODE constant'
+                        'detection' => 'Checks for localhost, custom domains, or EVOLVEWP_CORE_DEV_MODE constant'
                     ),
                     'uninstall_feedback' => array(
                         'name' => 'Uninstall Feedback',
                         'type' => 'tool',
                         'file' => 'includes/classes/uninstall-feedback.php',
                         'purpose' => 'Collects user feedback on plugin deactivation',
-                        'tables' => array('wpseed_uninstall_feedback')
+                        'tables' => array('evolvewp_core_uninstall_feedback')
                     ),
                     'dependencies_checker' => array(
                         'name' => 'Dependencies Checker',
@@ -459,7 +459,7 @@ class WPSeed_Architecture_Mapper {
     
     public static function render_tree() {
         $map = self::get_architecture_map();
-        echo '<div class="wpseed-architecture-tree">';
+        echo '<div class="evolvewp-core-architecture-tree">';
         echo '<style>' . esc_html( self::get_tree_styles() ) . '</style>';
         echo wp_kses_post( self::render_tree_node($map, 0) );
         echo '</div>';
@@ -541,7 +541,7 @@ class WPSeed_Architecture_Mapper {
     
     private static function get_tree_styles() {
         return "
-        .wpseed-architecture-tree {
+        .evolvewp-core-architecture-tree {
             font-family: 'Courier New', monospace;
             background: #f9f9f9;
             border: 1px solid #ddd;

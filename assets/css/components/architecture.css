@@ -2,25 +2,25 @@
  * Architecture tab component styles.
  *
  * Three reusable UI patterns:
- * 1. Data storage display (.wpseed-arch-json-*)
+ * 1. Data storage display (.evolvewp-core-arch-json-*)
  * 2. Key functions table (standard wp-list-table)
- * 3. Data flow diagram (.wpseed-arch-flow-*, .wpseed-arch-data-flow)
+ * 3. Data flow diagram (.evolvewp-core-arch-flow-*, .evolvewp-core-arch-data-flow)
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @since   3.0.0
  */
 
 /* Intro */
-.wpseed-arch-intro {
+.evolvewp-core-arch-intro {
     margin-bottom: 20px;
 }
 
-.wpseed-arch-intro p {
+.evolvewp-core-arch-intro p {
     color: #646970;
 }
 
 /* Two-column grid */
-.wpseed-arch-grid {
+.evolvewp-core-arch-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
@@ -28,26 +28,26 @@
 }
 
 @media (max-width: 960px) {
-    .wpseed-arch-grid {
+    .evolvewp-core-arch-grid {
         grid-template-columns: 1fr;
     }
 }
 
 /* Panel */
-.wpseed-arch-panel {
+.evolvewp-core-arch-panel {
     background: #fff;
     border: 1px solid #c3c4c7;
     border-radius: 4px;
     padding: 18px;
 }
 
-.wpseed-arch-panel h3 {
+.evolvewp-core-arch-panel h3 {
     margin: 0 0 14px;
     font-size: 14px;
 }
 
 /* Step blocks (used in namespace map and process flow) */
-.wpseed-arch-step {
+.evolvewp-core-arch-step {
     background: #f6f7f7;
     border: 1px solid #e0e0e0;
     border-left: 3px solid #2271b1;
@@ -57,11 +57,11 @@
     font-size: 13px;
 }
 
-.wpseed-arch-step strong {
+.evolvewp-core-arch-step strong {
     color: #1d2327;
 }
 
-.wpseed-arch-step code {
+.evolvewp-core-arch-step code {
     font-size: 12px;
     background: #e8e8e8;
     padding: 1px 5px;
@@ -69,7 +69,7 @@
 }
 
 /* JSON / Data storage panel */
-.wpseed-arch-json-panel {
+.evolvewp-core-arch-json-panel {
     background: #fff;
     border: 1px solid #c3c4c7;
     border-radius: 4px;
@@ -77,31 +77,31 @@
     margin-bottom: 20px;
 }
 
-.wpseed-arch-json-panel h3 {
+.evolvewp-core-arch-json-panel h3 {
     margin: 0 0 14px;
     font-size: 14px;
 }
 
-.wpseed-arch-json-files {
+.evolvewp-core-arch-json-files {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 14px;
 }
 
-.wpseed-arch-json-file {
+.evolvewp-core-arch-json-file {
     border: 1px solid #e0e0e0;
     border-radius: 4px;
     padding: 14px;
     background: #fafafa;
 }
 
-.wpseed-arch-json-file h5 {
+.evolvewp-core-arch-json-file h5 {
     margin: 0 0 10px;
     font-size: 13px;
     color: #1d2327;
 }
 
-.wpseed-arch-json-file h5 code {
+.evolvewp-core-arch-json-file h5 code {
     background: #2271b1;
     color: #fff;
     padding: 2px 6px;
@@ -109,12 +109,12 @@
     font-size: 12px;
 }
 
-.wpseed-arch-json-content {
+.evolvewp-core-arch-json-content {
     font-size: 13px;
     line-height: 1.6;
 }
 
-.wpseed-arch-json-content pre {
+.evolvewp-core-arch-json-content pre {
     background: #1d2327;
     color: #e0e0e0;
     padding: 12px;
@@ -125,11 +125,11 @@
 }
 
 /* Data flow diagram */
-.wpseed-arch-data-flow {
+.evolvewp-core-arch-data-flow {
     max-width: 600px;
 }
 
-.wpseed-arch-flow-step {
+.evolvewp-core-arch-flow-step {
     display: flex;
     align-items: flex-start;
     gap: 14px;
@@ -139,13 +139,13 @@
     padding: 12px 16px;
 }
 
-.wpseed-arch-flow-step.wpseed-arch-flow-decision {
+.evolvewp-core-arch-flow-step.evolvewp-core-arch-flow-decision {
     border-color: #dba617;
     border-width: 2px;
     background: #fef8ee;
 }
 
-.wpseed-arch-flow-number {
+.evolvewp-core-arch-flow-number {
     flex-shrink: 0;
     width: 28px;
     height: 28px;
@@ -159,20 +159,20 @@
     font-weight: 700;
 }
 
-.wpseed-arch-flow-decision .wpseed-arch-flow-number {
+.evolvewp-core-arch-flow-decision .evolvewp-core-arch-flow-number {
     background: #dba617;
 }
 
-.wpseed-arch-flow-content {
+.evolvewp-core-arch-flow-content {
     font-size: 13px;
     line-height: 1.5;
 }
 
-.wpseed-arch-flow-content strong {
+.evolvewp-core-arch-flow-content strong {
     color: #1d2327;
 }
 
-.wpseed-arch-flow-arrow {
+.evolvewp-core-arch-flow-arrow {
     text-align: center;
     font-size: 18px;
     color: #646970;

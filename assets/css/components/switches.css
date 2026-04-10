@@ -1,26 +1,26 @@
 /**
- * wpseed - Switch Components
+ * evolvewp-core - Switch Components
  * 
  * Styles for toggle switches and checkbox replacements.
  *
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Base switch styles */
-.wpseed-switch {
+.evolvewp-core-switch {
   width: 60px;
   height: 30px;
   position: relative;
   display: inline-block;
 }
 
-.wpseed-switch input[type="checkbox"] {
+.evolvewp-core-switch input[type="checkbox"] {
   visibility: hidden;
   display: none;
 }
 
-.wpseed-switch .slider {
+.evolvewp-core-switch .slider {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -34,7 +34,7 @@
   transition: 0.2s;
 }
 
-.wpseed-switch .slider:before {
+.evolvewp-core-switch .slider:before {
   position: absolute;
   content: "";
   width: 100%;
@@ -45,32 +45,32 @@
   transition: 0.2s;
 }
 
-.wpseed-switch input:checked + .slider:before {
+.evolvewp-core-switch input:checked + .slider:before {
   transform: translateX(4px);
   background-color: #4CAF50;
 }
 
-.wpseed-switch input:checked + .slider {
+.evolvewp-core-switch input:checked + .slider {
   box-shadow: 0 0 0 2px #4CAF50, 0 0 8px #4CAF50;
 }
 
 /* Enhanced switch with label layout */
-.wpseed-switch-with-info {
+.evolvewp-core-switch-with-info {
   display: flex;
   align-items: flex-start;
   margin-bottom: 20px;
 }
 
-.wpseed-switch-content {
+.evolvewp-core-switch-content {
   margin-left: 15px;
 }
 
-.wpseed-switch-title {
+.evolvewp-core-switch-title {
   font-weight: 600;
   margin-bottom: 5px;
 }
 
-.wpseed-switch-description {
+.evolvewp-core-switch-description {
   color: #666;
   margin-top: 3px;
   font-size: 13px;

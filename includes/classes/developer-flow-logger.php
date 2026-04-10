@@ -4,18 +4,18 @@
  * 
  * Detailed decision tracking for debugging
  * 
- * @package WPSeed
+ * @package EvolveWP Core
  */
 
 defined( 'ABSPATH' ) || die;
 
-class WPSeed_Developer_Flow_Logger {
+class EvolveWP_Core_Developer_Flow_Logger {
     
     private static $flow_steps = array();
     private static $current_context = '';
     
     public static function start_flow( $context, $description = '' ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! evolvewp_core_is_developer_mode() ) {
             return;
         }
         
@@ -25,7 +25,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function log_decision( $decision, $result, $reason = '', $data = array() ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! evolvewp_core_is_developer_mode() ) {
             return;
         }
         
@@ -37,7 +37,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function log_action( $action, $details = '', $data = array() ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! evolvewp_core_is_developer_mode() ) {
             return;
         }
         
@@ -45,7 +45,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function log_cache( $operation, $key, $result, $data = array() ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! evolvewp_core_is_developer_mode() ) {
             return;
         }
         
@@ -57,7 +57,7 @@ class WPSeed_Developer_Flow_Logger {
     }
     
     public static function end_flow( $final_result = '', $error = null ) {
-        if ( ! wpseed_is_developer_mode() ) {
+        if ( ! evolvewp_core_is_developer_mode() ) {
             return;
         }
         
@@ -88,7 +88,7 @@ class WPSeed_Developer_Flow_Logger {
         $start_time = self::$flow_steps[0]['timestamp'];
         $duration = ( end( self::$flow_steps )['timestamp'] - $start_time ) * 1000;
         
-        echo '<div class="wpseed-flow-log">';
+        echo '<div class="evolvewp-core-flow-log">';
         echo '<h3>🔍 Flow: ' . esc_html( self::$current_context ) . '</h3>';
         echo '<p>Steps: ' . count( self::$flow_steps ) . ' | Duration: ' . number_format( $duration, 2 ) . 'ms</p>';
         
@@ -105,7 +105,7 @@ class WPSeed_Developer_Flow_Logger {
         
         echo '</div>';
         echo '<style>
-        .wpseed-flow-log { margin: 20px 0; padding: 15px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px; font-family: monospace; font-size: 12px; }
+        .evolvewp-core-flow-log { margin: 20px 0; padding: 15px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px; font-family: monospace; font-size: 12px; }
         .flow-step { margin: 10px 0; padding: 8px; background: white; border-left: 4px solid #007bff; }
         .flow-step pre { margin: 5px 0; padding: 5px; background: #f8f9fa; }
         </style>';

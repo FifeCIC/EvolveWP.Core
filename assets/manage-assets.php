@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Asset Management
+ * EvolveWP Core Asset Management
  * 
  * Central library for managing asset paths and metadata
  * 
- * @package WPSeed/Assets
+ * @package EvolveWP Core/Assets
  * @version 1.0.0
  */
 
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Asset_Manager {
+class EvolveWP_Core_Asset_Manager {
     
     private $assets_dir;
     public $assets_url;
@@ -142,8 +142,8 @@ class WPSeed_Asset_Manager {
             'time' => current_time('mysql')
         );
         
-        if (get_option('wpseed_log_missing_assets', 'yes') === 'yes') {
-            WPSeed_Logging_Helper::log_error(
+        if (get_option('evolvewp_core_log_missing_assets', 'yes') === 'yes') {
+            EvolveWP_Core_Logging_Helper::log_error(
                 'missing_asset',
                 sprintf('Asset not found: %s (%s) at %s', $name, $type, $path)
             );
@@ -159,17 +159,17 @@ class WPSeed_Asset_Manager {
     }
 }
 
-global $wpseed_assets;
-if (!isset($wpseed_assets)) {
-    $wpseed_assets = new WPSeed_Asset_Manager();
+global $evolvewp_core_assets;
+if (!isset($evolvewp_core_assets)) {
+    $evolvewp_core_assets = new EvolveWP_Core_Asset_Manager();
 }
 
-function wpseed_get_asset($type, $name) {
-    global $wpseed_assets;
-    return $wpseed_assets->get_asset_path($type, $name);
+function evolvewp_core_get_asset($type, $name) {
+    global $evolvewp_core_assets;
+    return $evolvewp_core_assets->get_asset_path($type, $name);
 }
 
-function wpseed_get_asset_url($type, $name) {
-    global $wpseed_assets;
-    return $wpseed_assets->get_asset_url($type, $name);
+function evolvewp_core_get_asset_url($type, $name) {
+    global $evolvewp_core_assets;
+    return $evolvewp_core_assets->get_asset_url($type, $name);
 }

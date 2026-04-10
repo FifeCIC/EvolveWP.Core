@@ -18,24 +18,24 @@ The WPSeed repeater field allows you to create dynamic, repeatable field groups 
 
 ```php
 array(
-    'title'           => __( 'Social Media Links', 'wpseed' ),
-    'desc'            => __( 'Add your social media profiles.', 'wpseed' ),
-    'id'              => 'wpseed_social_links',
+    'title'           => __( 'Social Media Links', 'evolvewp-core' ),
+    'desc'            => __( 'Add your social media profiles.', 'evolvewp-core' ),
+    'id'              => 'evolvewp_core_social_links',
     'type'            => 'repeater',
-    'item_title'      => __( 'Social Link', 'wpseed' ),
-    'add_button_text' => __( 'Add Social Link', 'wpseed' ),
+    'item_title'      => __( 'Social Link', 'evolvewp-core' ),
+    'add_button_text' => __( 'Add Social Link', 'evolvewp-core' ),
     'fields'          => array(
         array(
             'id'          => 'platform',
-            'label'       => __( 'Platform', 'wpseed' ),
+            'label'       => __( 'Platform', 'evolvewp-core' ),
             'type'        => 'text',
-            'placeholder' => __( 'e.g., Facebook', 'wpseed' ),
+            'placeholder' => __( 'e.g., Facebook', 'evolvewp-core' ),
         ),
         array(
             'id'          => 'url',
-            'label'       => __( 'Profile URL', 'wpseed' ),
+            'label'       => __( 'Profile URL', 'evolvewp-core' ),
             'type'        => 'url',
-            'placeholder' => __( 'https://...', 'wpseed' ),
+            'placeholder' => __( 'https://...', 'evolvewp-core' ),
         ),
     ),
 )
@@ -45,38 +45,38 @@ array(
 
 ```php
 array(
-    'title'           => __( 'API Credentials', 'wpseed' ),
-    'desc'            => __( 'Add multiple API credentials.', 'wpseed' ),
-    'id'              => 'wpseed_api_credentials',
+    'title'           => __( 'API Credentials', 'evolvewp-core' ),
+    'desc'            => __( 'Add multiple API credentials.', 'evolvewp-core' ),
+    'id'              => 'evolvewp_core_api_credentials',
     'type'            => 'repeater',
-    'item_title'      => __( 'API Credential', 'wpseed' ),
-    'add_button_text' => __( 'Add API Credential', 'wpseed' ),
+    'item_title'      => __( 'API Credential', 'evolvewp-core' ),
+    'add_button_text' => __( 'Add API Credential', 'evolvewp-core' ),
     'fields'          => array(
         array(
             'id'          => 'service_name',
-            'label'       => __( 'Service Name', 'wpseed' ),
+            'label'       => __( 'Service Name', 'evolvewp-core' ),
             'type'        => 'text',
-            'placeholder' => __( 'e.g., Stripe', 'wpseed' ),
+            'placeholder' => __( 'e.g., Stripe', 'evolvewp-core' ),
         ),
         array(
             'id'          => 'api_key',
-            'label'       => __( 'API Key', 'wpseed' ),
+            'label'       => __( 'API Key', 'evolvewp-core' ),
             'type'        => 'text',
         ),
         array(
             'id'      => 'environment',
-            'label'   => __( 'Environment', 'wpseed' ),
+            'label'   => __( 'Environment', 'evolvewp-core' ),
             'type'    => 'select',
             'options' => array(
-                'sandbox'    => __( 'Sandbox', 'wpseed' ),
-                'production' => __( 'Production', 'wpseed' ),
+                'sandbox'    => __( 'Sandbox', 'evolvewp-core' ),
+                'production' => __( 'Production', 'evolvewp-core' ),
             ),
             'default' => 'sandbox',
         ),
         array(
             'id'          => 'enabled',
             'type'        => 'checkbox',
-            'description' => __( 'Enable this credential', 'wpseed' ),
+            'description' => __( 'Enable this credential', 'evolvewp-core' ),
             'default'     => 1,
         ),
     ),
@@ -128,7 +128,7 @@ array(
 ### Get All Items
 
 ```php
-$items = get_option( 'wpseed_social_links', array() );
+$items = get_option( 'evolvewp_core_social_links', array() );
 
 foreach ( $items as $item ) {
     echo $item['platform'] . ': ' . $item['url'];
@@ -138,13 +138,13 @@ foreach ( $items as $item ) {
 ### Using WPSeed Settings API
 
 ```php
-$items = WPSeed_Admin_Settings::get_option( 'wpseed_social_links', array() );
+$items = EvolveWP_Core_Admin_Settings::get_option( 'evolvewp_core_social_links', array() );
 ```
 
 ### Check if Items Exist
 
 ```php
-$items = get_option( 'wpseed_social_links', array() );
+$items = get_option( 'evolvewp_core_social_links', array() );
 
 if ( ! empty( $items ) ) {
     // Process items
@@ -199,11 +199,11 @@ Define URL redirect rules.
 The repeater field comes with default styling that matches WordPress admin design. You can customize the appearance by overriding CSS:
 
 ```css
-.wpseed-repeater-item {
+.evolvewp-core-repeater-item {
     /* Custom item styling */
 }
 
-.wpseed-repeater-item-header {
+.evolvewp-core-repeater-item-header {
     /* Custom header styling */
 }
 ```
@@ -213,11 +213,11 @@ The repeater field comes with default styling that matches WordPress admin desig
 The repeater field triggers custom events you can hook into:
 
 ```javascript
-jQuery(document).on('wpseed_repeater_item_added', function(e, $item) {
+jQuery(document).on('evolvewp_core_repeater_item_added', function(e, $item) {
     // Item was added
 });
 
-jQuery(document).on('wpseed_repeater_item_removed', function(e, $item) {
+jQuery(document).on('evolvewp_core_repeater_item_removed', function(e, $item) {
     // Item was removed
 });
 ```
@@ -264,5 +264,5 @@ If migrating from ACF or CMB2 repeater fields, you'll need to transform the data
 ## Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/ryanbayne/wpseed/issues
-- Documentation: https://github.com/ryanbayne/wpseed/docs
+- GitHub Issues: https://github.com/ryanbayne/evolvewp-core/issues
+- Documentation: https://github.com/ryanbayne/evolvewp-core/docs

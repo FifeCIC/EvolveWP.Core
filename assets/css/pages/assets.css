@@ -1,12 +1,12 @@
 /**
- * wpseed - Development Assets Tab Styles
+ * evolvewp-core - Development Assets Tab Styles
  * 
- * @package wpseed/CSS/Pages
+ * @package evolvewp-core/CSS/Pages
  * @since 1.0.0
  * @created 2024-12-20
  */
 
-.wpseed-assets-container {
+.evolvewp-core-assets-container {
     max-width: 1200px;
 }
 

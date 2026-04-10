@@ -1,15 +1,15 @@
 /**
- * WPSeed — Help Tooltips
+ * EvolveWP Core — Help Tooltips
  *
  * Initialises hover tooltips for elements with data-tooltip attributes.
  * Used on development pages for contextual help.
  *
  * Usage in PHP templates:
- *   <span class="wpseed-help-tip" data-tooltip="Explanation text">
+ *   <span class="evolvewp-core-help-tip" data-tooltip="Explanation text">
  *       <span class="dashicons dashicons-editor-help"></span>
  *   </span>
  *
- * @package wpseed/JS/Admin
+ * @package evolvewp-core/JS/Admin
  * @since   3.1.0
  */
 
@@ -30,7 +30,7 @@
 		}
 
 		var tooltip = document.createElement( 'div' );
-		tooltip.className = 'wpseed-help-tooltip wpseed-help-tooltip--top';
+		tooltip.className = 'evolvewp-core-help-tooltip evolvewp-core-help-tooltip--top';
 		tooltip.textContent = text;
 		document.body.appendChild( tooltip );
 
@@ -46,7 +46,7 @@
 		// If tooltip would go above viewport, show below instead.
 		if ( top < scrollTop ) {
 			top = rect.bottom + scrollTop + 10;
-			tooltip.className = 'wpseed-help-tooltip wpseed-help-tooltip--bottom';
+			tooltip.className = 'evolvewp-core-help-tooltip evolvewp-core-help-tooltip--bottom';
 		}
 
 		// Keep within horizontal bounds.
@@ -62,7 +62,7 @@
 
 		// Trigger reflow then add visible class for fade-in.
 		tooltip.offsetHeight; // eslint-disable-line no-unused-expressions
-		tooltip.classList.add( 'wpseed-visible' );
+		tooltip.classList.add( 'evolvewp-core-visible' );
 
 		activeTooltip = tooltip;
 	}
@@ -81,7 +81,7 @@
 	 * Initialise all help tip triggers.
 	 */
 	function init() {
-		var triggers = document.querySelectorAll( '.wpseed-help-tip, [data-tooltip]' );
+		var triggers = document.querySelectorAll( '.evolvewp-core-help-tip, [data-tooltip]' );
 
 		triggers.forEach( function( trigger ) {
 			trigger.addEventListener( 'mouseenter', function() {

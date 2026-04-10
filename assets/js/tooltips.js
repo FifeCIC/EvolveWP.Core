@@ -1,12 +1,12 @@
 /**
- * WPSeed Tooltips
+ * EvolveWP Core Tooltips
  */
 (function($) {
     'use strict';
 
     $(document).ready(function() {
         // Initialize tooltips using WordPress native tooltip
-        $('.wpseed-help-tip').each(function() {
+        $('.evolvewp-core-help-tip').each(function() {
             var $tip = $(this);
             var tipText = $tip.attr('data-tip');
             

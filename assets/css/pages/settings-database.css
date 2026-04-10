@@ -1,11 +1,11 @@
 /**
- * wpseed Database Settings Styles
+ * evolvewp-core Database Settings Styles
  *
- * @package wpseed/Admin/CSS
+ * @package evolvewp-core/Admin/CSS
  * @version 1.0.0
  */
 
-.wpseed-database-summary {
+.evolvewp-core-database-summary {
     margin: 20px 0;
     padding: 15px;
     background-color: #fff;
@@ -13,7 +13,7 @@
     border-radius: 4px;
 }
 
-.wpseed-missing-tables-notice {
+.evolvewp-core-missing-tables-notice {
     margin: 15px 0;
     padding: 15px;
     background-color: #fef8ee;
@@ -21,40 +21,40 @@
     border-radius: 2px;
 }
 
-.wpseed-install-tables-action {
+.evolvewp-core-install-tables-action {
     margin-top: 15px;
 }
 
-.wpseed-install-tables-action .spinner {
+.evolvewp-core-install-tables-action .spinner {
     visibility: hidden;
 }
 
-#wpseed-install-result {
+#evolvewp-core-install-result {
     margin-top: 10px;
     padding: 10px;
     display: none;
 }
 
-#wpseed-install-result.success {
+#evolvewp-core-install-result.success {
     background-color: #f0fff0;
     border-left: 4px solid #46b450;
 }
 
-#wpseed-install-result.error {
+#evolvewp-core-install-result.error {
     background-color: #fff0f0;
     border-left: 4px solid #dc3232;
 }
 
-.wpseed-table-exists {
+.evolvewp-core-table-exists {
     color: #46b450;
     font-weight: bold;
 }
 
-.wpseed-table-missing {
+.evolvewp-core-table-missing {
     color: #dc3232;
     font-weight: bold;
 }
 
-.wpseed-missing-table {
+.evolvewp-core-missing-table {
     background-color: #fff9f9 !important;
 }

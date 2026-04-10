@@ -1,6 +1,6 @@
 <?php
 /**
- * WPSeed - Small Get Functions
+ * EvolveWP Core - Small Get Functions
  *
  * Make the plugins API easier with get functions. Try to avoid functions
  * that need to include files or create objects. The goal is for this file
@@ -8,7 +8,7 @@
  *
  * @author   Ryan Bayne
  * @category Core
- * @package  WPSeed/Core
+ * @package  EvolveWP Core/Core
  * @since    1.0.0
  */
  
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 * 
 * @version 1.1
 */
-function wpseed_get_ip_address() {         
+function evolvewp_core_get_ip_address() {         
     $client  = isset($_SERVER['HTTP_CLIENT_IP']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_CLIENT_IP'])) : '';
     $forward = isset($_SERVER['HTTP_X_FORWARDED_FOR']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR'])) : '';
     $remote  = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
@@ -46,7 +46,7 @@ function wpseed_get_ip_address() {
 /**
 * Count total number of "administrators". 
 */
-function wpseed_get_total_administrators( $partial_admin = false, $return_users = false ) {   
+function evolvewp_core_get_total_administrators( $partial_admin = false, $return_users = false ) {   
     $user_query = new WP_User_Query( array( 'role' => 'administrator' ) );
     return $user_query->total_users;      
 } 

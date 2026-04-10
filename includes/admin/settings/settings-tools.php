@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Tools Settings Page
+ * EvolveWP Core Tools Settings Page
  *
- * @package WPSeed/Admin/Settings
+ * @package EvolveWP Core/Admin/Settings
  * @version 1.2.0
  */
 
@@ -10,19 +10,19 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! class_exists( 'WPSeed_Settings_Tools' ) ) :
+if ( ! class_exists( 'EvolveWP_Core_Settings_Tools' ) ) :
 
 /**
- * WPSeed_Settings_Tools
+ * EvolveWP_Core_Settings_Tools
  */
-class WPSeed_Settings_Tools extends WPSeed_Settings_Page {
+class EvolveWP_Core_Settings_Tools extends EvolveWP_Core_Settings_Page {
 
     /**
      * Constructor
      */
     public function __construct() {
         $this->id    = 'tools';
-        $this->label = __( 'Tools', 'wpseed' );
+        $this->label = __( 'Tools', 'evolvewp-core' );
 
         parent::__construct();
     }
@@ -34,9 +34,9 @@ class WPSeed_Settings_Tools extends WPSeed_Settings_Page {
         $settings = array(
 
             array(
-                'title' => __( 'Plugin Tools', 'wpseed' ),
+                'title' => __( 'Plugin Tools', 'evolvewp-core' ),
                 'type'  => 'title',
-                'desc'  => __( 'Utilities for managing your plugin settings and data.', 'wpseed' ),
+                'desc'  => __( 'Utilities for managing your plugin settings and data.', 'evolvewp-core' ),
                 'id'    => 'tools_section'
             ),
 
@@ -47,7 +47,7 @@ class WPSeed_Settings_Tools extends WPSeed_Settings_Page {
 
         );
 
-        return apply_filters( 'wpseed_tools_settings', $settings );
+        return apply_filters( 'evolvewp_core_tools_settings', $settings );
     }
 
     /**
@@ -55,10 +55,10 @@ class WPSeed_Settings_Tools extends WPSeed_Settings_Page {
      */
     public function output() {
         $settings = $this->get_settings();
-        WPSeed_Admin_Settings::output_fields( $settings );
+        EvolveWP_Core_Admin_Settings::output_fields( $settings );
         
         // Output import/export UI
-        do_action( 'wpseed_settings_export_import' );
+        do_action( 'evolvewp_core_settings_export_import' );
     }
 
     /**
@@ -71,4 +71,4 @@ class WPSeed_Settings_Tools extends WPSeed_Settings_Page {
 
 endif;
 
-return new WPSeed_Settings_Tools();
+return new EvolveWP_Core_Settings_Tools();

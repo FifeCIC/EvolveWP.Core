@@ -1,73 +1,73 @@
 /**
- * wpseed - WordPress Admin Dashboard Styles: wpseed/wp-admin/index.php
+ * evolvewp-core - WordPress Admin Dashboard Styles: evolvewp-core/wp-admin/index.php
  * 
- * @package wpseed/CSS/Pages
+ * @package evolvewp-core/CSS/Pages
  * @since 1.0.0
  */
 
 /* Recent Symbols Widget Styles */
-.wpseed-recent-symbols-widget {
+.evolvewp-core-recent-symbols-widget {
     margin: -12px;
 }
 
-.wpseed-recent-symbol-item {
+.evolvewp-core-recent-symbol-item {
     display: flex;
     padding: 12px;
     border-bottom: 1px solid #eee;
     align-items: center;
 }
 
-.wpseed-recent-symbol-item:last-child {
+.evolvewp-core-recent-symbol-item:last-child {
     border-bottom: none;
 }
 
-.wpseed-symbol-icon {
+.evolvewp-core-symbol-icon {
     margin-right: 12px;
 }
 
-.wpseed-symbol-icon img {
+.evolvewp-core-symbol-icon img {
     border-radius: 4px;
     background: #f0f0f0;
 }
 
-.wpseed-symbol-info {
+.evolvewp-core-symbol-info {
     flex: 1;
 }
 
-.wpseed-symbol-name {
+.evolvewp-core-symbol-name {
     margin: 0 0 2px;
     font-size: 14px;
     font-weight: 600;
 }
 
-.wpseed-company-name {
+.evolvewp-core-company-name {
     margin: 0;
     color: #666;
     font-size: 12px;
 }
 
-.wpseed-symbol-price {
+.evolvewp-core-symbol-price {
     text-align: right;
 }
 
-.wpseed-price-value {
+.evolvewp-core-price-value {
     font-weight: 600;
     font-size: 14px;
 }
 
-.wpseed-price-change {
+.evolvewp-core-price-change {
     font-size: 12px;
 }
 
-.wpseed-price-change.positive {
+.evolvewp-core-price-change.positive {
     color: #0c833f;
 }
 
-.wpseed-price-change.negative {
+.evolvewp-core-price-change.negative {
     color: #dc3232;
 }
 
-.wpseed-widget-footer {
+.evolvewp-core-widget-footer {
     padding: 8px 12px;
     background: #f8f8f8;
     border-top: 1px solid #eee;

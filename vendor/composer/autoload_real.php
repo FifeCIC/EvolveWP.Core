@@ -1,6 +1,6 @@
 <?php
 
-// autoload_real.php — WPSeed PSR-4 bootstrap.
+// autoload_real.php — EvolveWP Core PSR-4 bootstrap.
 //
 // Multiple plugins on the same WordPress install each ship a Composer autoloader.
 // Creating a second ClassLoader instance and registering it causes files already
@@ -8,16 +8,16 @@
 // declarations that must appear before any other statement.
 //
 // The correct approach: find the ClassLoader already registered via spl_autoload,
-// and add WPSeed's PSR-4 prefix to it. If no ClassLoader exists yet (WPSeed is
+// and add EvolveWP Core's PSR-4 prefix to it. If no ClassLoader exists yet (EvolveWP Core is
 // the first plugin to load), create one and register it.
 
-class ComposerAutoloaderInitWPSeed {
+class ComposerAutoloaderInitEvolveWPCore {
 
     /** @var \Composer\Autoload\ClassLoader|null */
     private static $loader = null;
 
     /**
-     * Register the WPSeed\ PSR-4 prefix with the active Composer ClassLoader.
+     * Register the EvolveWP Core\ PSR-4 prefix with the active Composer ClassLoader.
      *
      * @return \Composer\Autoload\ClassLoader
      */

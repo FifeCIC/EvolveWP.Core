@@ -109,7 +109,7 @@ phpcs --standard=WordPress --report=summary /path/to/plugin
 
 ## Before Each Release
 
-1. Update version in `wpseed.php`
+1. Update version in `evolvewp-core.php`
 2. Update version in `readme.txt`
 3. Update `CHANGELOG.md`
 4. Run full test suite

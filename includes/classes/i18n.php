@@ -2,7 +2,7 @@
 /**
  * Internationalization Helper
  *
- * @package WPSeed/i18n
+ * @package EvolveWP Core/i18n
  * @version 1.0.0
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_i18n {
+class EvolveWP_Core_i18n {
     
     public function __construct() {
         add_action('init', array($this, 'load_plugin_textdomain'));
@@ -18,9 +18,9 @@ class WPSeed_i18n {
     
     public function load_plugin_textdomain() {
         load_plugin_textdomain(
-            'wpseed',
+            'evolvewp-core',
             false,
-            dirname(plugin_basename(WPSEED_PLUGIN_FILE)) . '/languages/'
+            dirname(plugin_basename(EVOLVEWP_CORE_PLUGIN_FILE)) . '/languages/'
         );
     }
     
@@ -29,4 +29,4 @@ class WPSeed_i18n {
     }
 }
 
-return new WPSeed_i18n();
+return new EvolveWP_Core_i18n();

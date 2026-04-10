@@ -2,34 +2,34 @@ jQuery(document).ready(function($) {
     var deactivateLink = '';
     
     // Intercept deactivate link click
-    $('tr[data-slug="' + wpseedUninstall.plugin_slug.split('/')[0] + '"] .deactivate a').on('click', function(e) {
+    $('tr[data-slug="' + evolvewpCoreUninstall.plugin_slug.split('/')[0] + '"] .deactivate a').on('click', function(e) {
         e.preventDefault();
         deactivateLink = $(this).attr('href');
-        $('#wpseed-uninstall-feedback-modal').fadeIn(200);
+        $('#evolvewp-core-uninstall-feedback-modal').fadeIn(200);
     });
     
     // Close modal
-    $('.wpseed-modal-close, .wpseed-modal-overlay').on('click', function() {
-        $('#wpseed-uninstall-feedback-modal').fadeOut(200);
+    $('.evolvewp-core-modal-close, .evolvewp-core-modal-overlay').on('click', function() {
+        $('#evolvewp-core-uninstall-feedback-modal').fadeOut(200);
     });
     
     // Show details textarea for certain reasons
     $('input[name="reason"]').on('change', function() {
         var value = $(this).val();
         if (value === 'missing_features' || value === 'not_working' || value === 'other') {
-            $('.wpseed-details').slideDown(200);
+            $('.evolvewp-core-details').slideDown(200);
         } else {
-            $('.wpseed-details').slideUp(200);
+            $('.evolvewp-core-details').slideUp(200);
         }
     });
     
     // Skip and deactivate
-    $('.wpseed-skip').on('click', function() {
+    $('.evolvewp-core-skip').on('click', function() {
         window.location.href = deactivateLink;
     });
     
     // Submit feedback and deactivate
-    $('.wpseed-submit').on('click', function() {
+    $('.evolvewp-core-submit').on('click', function() {
         var $btn = $(this);
         var reason = $('input[name="reason"]:checked').val();
         
@@ -41,11 +41,11 @@ jQuery(document).ready(function($) {
         $btn.prop('disabled', true).text('Submitting...');
         
         $.ajax({
-            url: wpseedUninstall.ajaxurl,
+            url: evolvewpCoreUninstall.ajaxurl,
             type: 'POST',
             data: {
-                action: 'wpseed_uninstall_feedback',
-                nonce: wpseedUninstall.nonce,
+                action: 'evolvewp_core_uninstall_feedback',
+                nonce: evolvewpCoreUninstall.nonce,
                 reason: reason,
                 details: $('textarea[name="details"]').val(),
                 email: $('input[name="email"]').val()

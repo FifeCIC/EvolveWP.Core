@@ -1,11 +1,11 @@
 /**
- * wpseed Settings General Styles
+ * evolvewp-core Settings General Styles
  *
- * @package wpseed/Admin/CSS
+ * @package evolvewp-core/Admin/CSS
  * @version 1.0.0
  */
 
-.wpseed-feature-controls {
+.evolvewp-core-feature-controls {
     margin-top: 15px;
 }
 

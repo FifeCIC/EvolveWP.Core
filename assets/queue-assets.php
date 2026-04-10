@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Asset Queue System
+ * EvolveWP Core Asset Queue System
  * 
  * Centralized asset enqueueing based on page detection
  * 
- * @package WPSeed/Assets
+ * @package EvolveWP Core/Assets
  * @version 1.2.0
  */
 
@@ -12,19 +12,19 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Asset_Queue {
+class EvolveWP_Core_Asset_Queue {
     
     private $asset_manager;
     private $current_page;
     private $current_tab;
     
     public function __construct() {
-        if (!class_exists('WPSeed_Asset_Manager')) {
-            require_once WPSEED_PLUGIN_DIR_PATH . 'assets/manage-assets.php';
+        if (!class_exists('EvolveWP_Core_Asset_Manager')) {
+            require_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'assets/manage-assets.php';
         }
         
-        global $wpseed_assets;
-        $this->asset_manager = $wpseed_assets;
+        global $evolvewp_core_assets;
+        $this->asset_manager = $evolvewp_core_assets;
         
         $this->detect_current_context();
         
@@ -106,17 +106,17 @@ class WPSeed_Asset_Queue {
         // Prefix dependency handles to match registered handle format.
         $deps = array_map( function( $dep ) {
             // Already prefixed or a WordPress core handle — leave as-is.
-            if ( 0 === strpos( $dep, 'wpseed-' ) || 0 === strpos( $dep, 'wp-' ) ) {
+            if ( 0 === strpos( $dep, 'evolvewp-core-' ) || 0 === strpos( $dep, 'wp-' ) ) {
                 return $dep;
             }
-            return 'wpseed-' . $dep;
+            return 'evolvewp-core-' . $dep;
         }, $asset['dependencies'] );
         
         wp_enqueue_style(
-            'wpseed-' . $name,
+            'evolvewp-core-' . $name,
             $url,
             $deps,
-            WPSEED_VERSION,
+            EVOLVEWP_CORE_VERSION,
             'all'
         );
     }
@@ -137,17 +137,17 @@ class WPSeed_Asset_Queue {
 
         // Prefix dependency handles to match registered handle format.
         $deps = array_map( function( $dep ) {
-            if ( 0 === strpos( $dep, 'wpseed-' ) || 0 === strpos( $dep, 'wp-' ) || 'jquery' === $dep ) {
+            if ( 0 === strpos( $dep, 'evolvewp-core-' ) || 0 === strpos( $dep, 'wp-' ) || 'jquery' === $dep ) {
                 return $dep;
             }
-            return 'wpseed-' . $dep;
+            return 'evolvewp-core-' . $dep;
         }, $asset['dependencies'] );
         
         wp_enqueue_script(
-            'wpseed-' . $name,
+            'evolvewp-core-' . $name,
             $url,
             $deps,
-            WPSEED_VERSION,
+            EVOLVEWP_CORE_VERSION,
             true
         );
     }
@@ -167,10 +167,10 @@ class WPSeed_Asset_Queue {
         ?>
         <div class="notice notice-warning is-dismissible">
             <p>
-                <strong>WPSeed:</strong>
+                <strong>EvolveWP Core:</strong>
                 <?php
                 /* translators: %d: Number of missing asset files */
-                echo esc_html(sprintf(_n('%d asset file is missing', '%d asset files are missing', $count, 'wpseed'), $count));
+                echo esc_html(sprintf(_n('%d asset file is missing', '%d asset files are missing', $count, 'evolvewp-core'), $count));
                 ?>
             </p>
             <ul style="list-style: disc; margin-left: 20px;">
@@ -189,17 +189,17 @@ class WPSeed_Asset_Queue {
     }
 }
 
-if (!class_exists('WPSeed_Asset_Queue_Instance')) {
-    class WPSeed_Asset_Queue_Instance {
+if (!class_exists('EvolveWP_Core_Asset_Queue_Instance')) {
+    class EvolveWP_Core_Asset_Queue_Instance {
         private static $instance = null;
         
         public static function get_instance() {
             if (self::$instance === null) {
-                self::$instance = new WPSeed_Asset_Queue();
+                self::$instance = new EvolveWP_Core_Asset_Queue();
             }
             return self::$instance;
         }
     }
     
-    WPSeed_Asset_Queue_Instance::get_instance();
+    EvolveWP_Core_Asset_Queue_Instance::get_instance();
 }

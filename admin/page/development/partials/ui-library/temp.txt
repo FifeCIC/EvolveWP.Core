@@ -8,102 +8,102 @@
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Button Components', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Standard button variations for consistent UI interactions.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Button Components', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Standard button variations for consistent UI interactions.', 'evolvewp-core'); ?></p>
 
     <!-- Primary Buttons -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Primary Buttons', 'wpseed'); ?></h4>
-        <div class="wpseed-component-showcase">
-            <button class="button button-primary"><?php esc_html_e('Primary Button', 'wpseed'); ?></button>
-            <button class="button button-primary" disabled><?php esc_html_e('Disabled Primary', 'wpseed'); ?></button>
-            <button class="button button-primary button-large"><?php esc_html_e('Large Primary', 'wpseed'); ?></button>
-            <button class="button button-primary button-small"><?php esc_html_e('Small Primary', 'wpseed'); ?></button>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Primary Buttons', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-component-showcase">
+            <button class="button button-primary"><?php esc_html_e('Primary Button', 'evolvewp-core'); ?></button>
+            <button class="button button-primary" disabled><?php esc_html_e('Disabled Primary', 'evolvewp-core'); ?></button>
+            <button class="button button-primary button-large"><?php esc_html_e('Large Primary', 'evolvewp-core'); ?></button>
+            <button class="button button-primary button-small"><?php esc_html_e('Small Primary', 'evolvewp-core'); ?></button>
         </div>
     </div>
 
     <!-- Secondary Buttons -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Secondary Buttons', 'wpseed'); ?></h4>
-        <div class="wpseed-component-showcase">
-            <button class="button button-secondary"><?php esc_html_e('Secondary Button', 'wpseed'); ?></button>
-            <button class="button button-secondary" disabled><?php esc_html_e('Disabled Secondary', 'wpseed'); ?></button>
-            <button class="button button-secondary button-large"><?php esc_html_e('Large Secondary', 'wpseed'); ?></button>
-            <button class="button button-secondary button-small"><?php esc_html_e('Small Secondary', 'wpseed'); ?></button>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Secondary Buttons', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-component-showcase">
+            <button class="button button-secondary"><?php esc_html_e('Secondary Button', 'evolvewp-core'); ?></button>
+            <button class="button button-secondary" disabled><?php esc_html_e('Disabled Secondary', 'evolvewp-core'); ?></button>
+            <button class="button button-secondary button-large"><?php esc_html_e('Large Secondary', 'evolvewp-core'); ?></button>
+            <button class="button button-secondary button-small"><?php esc_html_e('Small Secondary', 'evolvewp-core'); ?></button>
         </div>
     </div>
 
     <!-- Icon Buttons -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Icon Buttons', 'wpseed'); ?></h4>
-        <div class="wpseed-component-showcase">
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Icon Buttons', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-component-showcase">
             <button class="button button-primary">
                 <span class="dashicons dashicons-plus-alt"></span>
-                <?php esc_html_e('Add New', 'wpseed'); ?>
+                <?php esc_html_e('Add New', 'evolvewp-core'); ?>
             </button>
             <button class="button button-secondary">
                 <span class="dashicons dashicons-edit"></span>
-                <?php esc_html_e('Edit', 'wpseed'); ?>
+                <?php esc_html_e('Edit', 'evolvewp-core'); ?>
             </button>
             <button class="button button-secondary">
                 <span class="dashicons dashicons-trash"></span>
-                <?php esc_html_e('Delete', 'wpseed'); ?>
+                <?php esc_html_e('Delete', 'evolvewp-core'); ?>
             </button>
             <button class="button button-secondary">
                 <span class="dashicons dashicons-download"></span>
-                <?php esc_html_e('Download', 'wpseed'); ?>
+                <?php esc_html_e('Download', 'evolvewp-core'); ?>
             </button>
         </div>
     </div>
 
     <!-- Link Buttons -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Link Buttons', 'wpseed'); ?></h4>
-        <div class="wpseed-component-showcase">
-            <button class="button-link"><?php esc_html_e('Link Button', 'wpseed'); ?></button>
-            <button class="button-link-delete"><?php esc_html_e('Delete Link', 'wpseed'); ?></button>
-            <button class="button-link" disabled><?php esc_html_e('Disabled Link', 'wpseed'); ?></button>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Link Buttons', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-component-showcase">
+            <button class="button-link"><?php esc_html_e('Link Button', 'evolvewp-core'); ?></button>
+            <button class="button-link-delete"><?php esc_html_e('Delete Link', 'evolvewp-core'); ?></button>
+            <button class="button-link" disabled><?php esc_html_e('Disabled Link', 'evolvewp-core'); ?></button>
         </div>
     </div>
 
     <!-- Button Groups -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Button Groups', 'wpseed'); ?></h4>
-        <div class="wpseed-component-showcase">
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Button Groups', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-component-showcase">
             <div class="button-group">
-                <button class="button button-secondary"><?php esc_html_e('Left', 'wpseed'); ?></button>
-                <button class="button button-secondary"><?php esc_html_e('Center', 'wpseed'); ?></button>
-                <button class="button button-secondary"><?php esc_html_e('Right', 'wpseed'); ?></button>
+                <button class="button button-secondary"><?php esc_html_e('Left', 'evolvewp-core'); ?></button>
+                <button class="button button-secondary"><?php esc_html_e('Center', 'evolvewp-core'); ?></button>
+                <button class="button button-secondary"><?php esc_html_e('Right', 'evolvewp-core'); ?></button>
             </div>
         </div>
     </div>
 
     <!-- API Status Buttons -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('API Status Buttons', 'wpseed'); ?></h4>
-        <div class="wpseed-component-showcase">
-            <button class="button"><?php esc_html_e('Call Test', 'wpseed'); ?></button>
-            <button class="button"><?php esc_html_e('Query Test', 'wpseed'); ?></button>
-            <button class="button"><?php esc_html_e('Status Details', 'wpseed'); ?></button>
-            <button class="button"><?php esc_html_e('Switch to Paper', 'wpseed'); ?></button>
-            <button class="button"><?php esc_html_e('Switch to Live', 'wpseed'); ?></button>
-            <button class="button"><?php esc_html_e('Enable', 'wpseed'); ?></button>
-            <button class="button"><?php esc_html_e('Disable', 'wpseed'); ?></button>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('API Status Buttons', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-component-showcase">
+            <button class="button"><?php esc_html_e('Call Test', 'evolvewp-core'); ?></button>
+            <button class="button"><?php esc_html_e('Query Test', 'evolvewp-core'); ?></button>
+            <button class="button"><?php esc_html_e('Status Details', 'evolvewp-core'); ?></button>
+            <button class="button"><?php esc_html_e('Switch to Paper', 'evolvewp-core'); ?></button>
+            <button class="button"><?php esc_html_e('Switch to Live', 'evolvewp-core'); ?></button>
+            <button class="button"><?php esc_html_e('Enable', 'evolvewp-core'); ?></button>
+            <button class="button"><?php esc_html_e('Disable', 'evolvewp-core'); ?></button>
         </div>
     </div>
 
     <!-- Status Badge Buttons -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Status Badge Buttons', 'wpseed'); ?></h4>
-        <div class="wpseed-component-showcase">
-            <span class="status-badge status-active"><?php esc_html_e('Operational', 'wpseed'); ?></span>
-            <span class="status-badge status-inactive"><?php esc_html_e('Disabled', 'wpseed'); ?></span>
-            <span class="type-badge type-data"><?php esc_html_e('Data Only', 'wpseed'); ?></span>
-            <span class="type-badge type-trading"><?php esc_html_e('Trading', 'wpseed'); ?></span>
-            <span class="mode-badge mode-live"><?php esc_html_e('Live', 'wpseed'); ?></span>
-            <span class="mode-badge mode-paper"><?php esc_html_e('Paper', 'wpseed'); ?></span>
-            <span class="rate-limit-badge rate-normal"><?php esc_html_e('Normal', 'wpseed'); ?></span>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Status Badge Buttons', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-component-showcase">
+            <span class="status-badge status-active"><?php esc_html_e('Operational', 'evolvewp-core'); ?></span>
+            <span class="status-badge status-inactive"><?php esc_html_e('Disabled', 'evolvewp-core'); ?></span>
+            <span class="type-badge type-data"><?php esc_html_e('Data Only', 'evolvewp-core'); ?></span>
+            <span class="type-badge type-trading"><?php esc_html_e('Trading', 'evolvewp-core'); ?></span>
+            <span class="mode-badge mode-live"><?php esc_html_e('Live', 'evolvewp-core'); ?></span>
+            <span class="mode-badge mode-paper"><?php esc_html_e('Paper', 'evolvewp-core'); ?></span>
+            <span class="rate-limit-badge rate-normal"><?php esc_html_e('Normal', 'evolvewp-core'); ?></span>
         </div>
     </div>
 </div>
@@ -117,119 +117,119 @@ defined('ABSPATH') || exit;
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Color Palette', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('The wpseed color system uses CSS custom properties for consistent theming.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Color Palette', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('The wpseed color system uses CSS custom properties for consistent theming.', 'evolvewp-core'); ?></p>
 
     <!-- Primary Colors -->
-    <div class="wpseed-color-group">
-        <h4><?php esc_html_e('Primary Colors', 'wpseed'); ?></h4>
-        <div class="wpseed-color-grid">
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Primary', '#2271b1', '--wpseed-color-primary')">
-                <div class="wpseed-color-swatch wpseed-color-primary"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Primary</span>
-                    <span class="wpseed-color-value">#2271b1</span>
+    <div class="evolvewp-core-color-group">
+        <h4><?php esc_html_e('Primary Colors', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-color-grid">
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Primary', '#2271b1', '--evolvewp-core-color-primary')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-primary"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Primary</span>
+                    <span class="evolvewp-core-color-value">#2271b1</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Primary Dark', '#135e96', '--wpseed-color-primary-dark')">
-                <div class="wpseed-color-swatch wpseed-color-primary-dark"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Primary Dark</span>
-                    <span class="wpseed-color-value">#135e96</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Primary Dark', '#135e96', '--evolvewp-core-color-primary-dark')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-primary-dark"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Primary Dark</span>
+                    <span class="evolvewp-core-color-value">#135e96</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Primary Light', '#72aee6', '--wpseed-color-primary-light')">
-                <div class="wpseed-color-swatch wpseed-color-primary-light"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Primary Light</span>
-                    <span class="wpseed-color-value">#72aee6</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Primary Light', '#72aee6', '--evolvewp-core-color-primary-light')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-primary-light"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Primary Light</span>
+                    <span class="evolvewp-core-color-value">#72aee6</span>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Status Colors -->
-    <div class="wpseed-color-group">
-        <h4><?php esc_html_e('Status Colors', 'wpseed'); ?></h4>
-        <div class="wpseed-color-grid">
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Success', '#00a32a', '--wpseed-color-success')">
-                <div class="wpseed-color-swatch wpseed-color-success"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Success</span>
-                    <span class="wpseed-color-value">#00a32a</span>
+    <div class="evolvewp-core-color-group">
+        <h4><?php esc_html_e('Status Colors', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-color-grid">
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Success', '#00a32a', '--evolvewp-core-color-success')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-success"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Success</span>
+                    <span class="evolvewp-core-color-value">#00a32a</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Warning', '#dba617', '--wpseed-color-warning')">
-                <div class="wpseed-color-swatch wpseed-color-warning"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Warning</span>
-                    <span class="wpseed-color-value">#dba617</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Warning', '#dba617', '--evolvewp-core-color-warning')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-warning"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Warning</span>
+                    <span class="evolvewp-core-color-value">#dba617</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Error', '#d63638', '--wpseed-color-error')">
-                <div class="wpseed-color-swatch wpseed-color-error"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Error</span>
-                    <span class="wpseed-color-value">#d63638</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Error', '#d63638', '--evolvewp-core-color-error')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-error"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Error</span>
+                    <span class="evolvewp-core-color-value">#d63638</span>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Neutral Colors -->
-    <div class="wpseed-color-group">
-        <h4><?php esc_html_e('Neutral Colors', 'wpseed'); ?></h4>
-        <div class="wpseed-color-grid">
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'White', '#ffffff', '--wpseed-color-white')">
-                <div class="wpseed-color-swatch wpseed-color-white"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">White</span>
-                    <span class="wpseed-color-value">#ffffff</span>
+    <div class="evolvewp-core-color-group">
+        <h4><?php esc_html_e('Neutral Colors', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-color-grid">
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'White', '#ffffff', '--evolvewp-core-color-white')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-white"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">White</span>
+                    <span class="evolvewp-core-color-value">#ffffff</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Gray 100', '#f0f0f1', '--wpseed-color-gray-100')">
-                <div class="wpseed-color-swatch wpseed-color-gray-100"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Gray 100</span>
-                    <span class="wpseed-color-value">#f0f0f1</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Gray 100', '#f0f0f1', '--evolvewp-core-color-gray-100')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-gray-100"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Gray 100</span>
+                    <span class="evolvewp-core-color-value">#f0f0f1</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Gray 300', '#dcdcde', '--wpseed-color-gray-300')">
-                <div class="wpseed-color-swatch wpseed-color-gray-300"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Gray 300</span>
-                    <span class="wpseed-color-value">#dcdcde</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Gray 300', '#dcdcde', '--evolvewp-core-color-gray-300')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-gray-300"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Gray 300</span>
+                    <span class="evolvewp-core-color-value">#dcdcde</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Gray 500', '#a7aaad', '--wpseed-color-gray-500')">
-                <div class="wpseed-color-swatch wpseed-color-gray-500"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Gray 500</span>
-                    <span class="wpseed-color-value">#a7aaad</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Gray 500', '#a7aaad', '--evolvewp-core-color-gray-500')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-gray-500"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Gray 500</span>
+                    <span class="evolvewp-core-color-value">#a7aaad</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Gray 700', '#646970', '--wpseed-color-gray-700')">
-                <div class="wpseed-color-swatch wpseed-color-gray-700"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Gray 700</span>
-                    <span class="wpseed-color-value">#646970</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Gray 700', '#646970', '--evolvewp-core-color-gray-700')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-gray-700"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Gray 700</span>
+                    <span class="evolvewp-core-color-value">#646970</span>
                 </div>
             </div>
-            <div class="wpseed-color-item" onclick="wpseedUILibrary.showColorInfo(this, 'Gray 900', '#1d2327', '--wpseed-color-gray-900')">
-                <div class="wpseed-color-swatch wpseed-color-gray-900"></div>
-                <div class="wpseed-color-info">
-                    <span class="wpseed-color-name">Gray 900</span>
-                    <span class="wpseed-color-value">#1d2327</span>
+            <div class="evolvewp-core-color-item" onclick=evolvewp-coreUILibrary.showColorInfo(this, 'Gray 900', '#1d2327', '--evolvewp-core-color-gray-900')">
+                <div class="evolvewp-core-color-swatch evolvewp-core-color-gray-900"></div>
+                <div class="evolvewp-core-color-info">
+                    <span class="evolvewp-core-color-name">Gray 900</span>
+                    <span class="evolvewp-core-color-value">#1d2327</span>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Color Information Display -->
-    <div id="wpseed-color-info-display" class="wpseed-color-info-panel" style="display: none;">
-        <h4><?php esc_html_e('Color Information', 'wpseed'); ?></h4>
-        <div id="wpseed-color-details"></div>
+    <div id="evolvewp-core-color-info-display" class="evolvewp-core-color-info-panel" style="display: none;">
+        <h4><?php esc_html_e('Color Information', 'evolvewp-core'); ?></h4>
+        <div id="evolvewp-core-color-details"></div>
     </div>
 </div>
 <?php
@@ -242,107 +242,107 @@ defined('ABSPATH') || exit;
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Form Components', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Standard form elements and input controls for consistent user input handling.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Form Components', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Standard form elements and input controls for consistent user input handling.', 'evolvewp-core'); ?></p>
 
     <!-- Text Inputs -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Text Inputs', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-text-input"><?php esc_html_e('Text Input', 'wpseed'); ?></label>
-                <input type="text" id="demo-text-input" class="wpseed-form-input" placeholder="<?php esc_attr_e('Enter text...', 'wpseed'); ?>">
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Text Inputs', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-text-input"><?php esc_html_e('Text Input', 'evolvewp-core'); ?></label>
+                <input type="text" id="demo-text-input" class="evolvewp-core-form-input" placeholder="<?php esc_attr_e('Enter text...', 'evolvewp-core'); ?>">
             </div>
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-email-input"><?php esc_html_e('Email Input', 'wpseed'); ?></label>
-                <input type="email" id="demo-email-input" class="wpseed-form-input" placeholder="<?php esc_attr_e('user@example.com', 'wpseed'); ?>">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-email-input"><?php esc_html_e('Email Input', 'evolvewp-core'); ?></label>
+                <input type="email" id="demo-email-input" class="evolvewp-core-form-input" placeholder="<?php esc_attr_e('user@example.com', 'evolvewp-core'); ?>">
             </div>
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-password-input"><?php esc_html_e('Password Input', 'wpseed'); ?></label>
-                <input type="password" id="demo-password-input" class="wpseed-form-input" placeholder="<?php esc_attr_e('Enter password...', 'wpseed'); ?>">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-password-input"><?php esc_html_e('Password Input', 'evolvewp-core'); ?></label>
+                <input type="password" id="demo-password-input" class="evolvewp-core-form-input" placeholder="<?php esc_attr_e('Enter password...', 'evolvewp-core'); ?>">
             </div>
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-number-input"><?php esc_html_e('Number Input', 'wpseed'); ?></label>
-                <input type="number" id="demo-number-input" class="wpseed-form-input wpseed-form-input-number" min="0" max="100" value="50">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-number-input"><?php esc_html_e('Number Input', 'evolvewp-core'); ?></label>
+                <input type="number" id="demo-number-input" class="evolvewp-core-form-input evolvewp-core-form-input-number" min="0" max="100" value="50">
             </div>
         </div>
     </div>
 
     <!-- Textarea -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Textarea', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-textarea"><?php esc_html_e('Description', 'wpseed'); ?></label>
-                <textarea id="demo-textarea" class="wpseed-form-textarea" rows="4" placeholder="<?php esc_attr_e('Enter detailed description...', 'wpseed'); ?>"></textarea>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Textarea', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-textarea"><?php esc_html_e('Description', 'evolvewp-core'); ?></label>
+                <textarea id="demo-textarea" class="evolvewp-core-form-textarea" rows="4" placeholder="<?php esc_attr_e('Enter detailed description...', 'evolvewp-core'); ?>"></textarea>
             </div>
         </div>
     </div>
 
     <!-- Select Dropdowns -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Select Dropdowns', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-select"><?php esc_html_e('Single Select', 'wpseed'); ?></label>
-                <select id="demo-select" class="wpseed-form-select">
-                    <option value=""><?php esc_html_e('Choose option...', 'wpseed'); ?></option>
-                    <option value="option1"><?php esc_html_e('Option 1', 'wpseed'); ?></option>
-                    <option value="option2"><?php esc_html_e('Option 2', 'wpseed'); ?></option>
-                    <option value="option3"><?php esc_html_e('Option 3', 'wpseed'); ?></option>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Select Dropdowns', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-select"><?php esc_html_e('Single Select', 'evolvewp-core'); ?></label>
+                <select id="demo-select" class="evolvewp-core-form-select">
+                    <option value=""><?php esc_html_e('Choose option...', 'evolvewp-core'); ?></option>
+                    <option value="option1"><?php esc_html_e('Option 1', 'evolvewp-core'); ?></option>
+                    <option value="option2"><?php esc_html_e('Option 2', 'evolvewp-core'); ?></option>
+                    <option value="option3"><?php esc_html_e('Option 3', 'evolvewp-core'); ?></option>
                 </select>
             </div>
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-multiselect"><?php esc_html_e('Multi Select', 'wpseed'); ?></label>
-                <select id="demo-multiselect" class="wpseed-form-select wpseed-form-select-multiple" multiple size="4">
-                    <option value="apple"><?php esc_html_e('Apple', 'wpseed'); ?></option>
-                    <option value="banana" selected><?php esc_html_e('Banana', 'wpseed'); ?></option>
-                    <option value="cherry"><?php esc_html_e('Cherry', 'wpseed'); ?></option>
-                    <option value="date" selected><?php esc_html_e('Date', 'wpseed'); ?></option>
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-multiselect"><?php esc_html_e('Multi Select', 'evolvewp-core'); ?></label>
+                <select id="demo-multiselect" class="evolvewp-core-form-select evolvewp-core-form-select-multiple" multiple size="4">
+                    <option value="apple"><?php esc_html_e('Apple', 'evolvewp-core'); ?></option>
+                    <option value="banana" selected><?php esc_html_e('Banana', 'evolvewp-core'); ?></option>
+                    <option value="cherry"><?php esc_html_e('Cherry', 'evolvewp-core'); ?></option>
+                    <option value="date" selected><?php esc_html_e('Date', 'evolvewp-core'); ?></option>
                 </select>
             </div>
         </div>
     </div>
 
     <!-- Checkbox and Radio Groups -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Checkbox and Radio Groups', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <div class="wpseed-form-row">
-                <fieldset class="wpseed-form-fieldset">
-                    <legend class="wpseed-form-legend"><?php esc_html_e('Checkbox Group', 'wpseed'); ?></legend>
-                    <div class="wpseed-form-checkbox-group">
-                        <label class="wpseed-form-checkbox-label">
-                            <input type="checkbox" name="demo-checkbox[]" value="option1" checked class="wpseed-form-checkbox">
-                            <span class="wpseed-form-checkbox-text"><?php esc_html_e('Option 1', 'wpseed'); ?></span>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Checkbox and Radio Groups', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <div class="evolvewp-core-form-row">
+                <fieldset class="evolvewp-core-form-fieldset">
+                    <legend class="evolvewp-core-form-legend"><?php esc_html_e('Checkbox Group', 'evolvewp-core'); ?></legend>
+                    <div class="evolvewp-core-form-checkbox-group">
+                        <label class="evolvewp-core-form-checkbox-label">
+                            <input type="checkbox" name="demo-checkbox[]" value="option1" checked class="evolvewp-core-form-checkbox">
+                            <span class="evolvewp-core-form-checkbox-text"><?php esc_html_e('Option 1', 'evolvewp-core'); ?></span>
                         </label>
-                        <label class="wpseed-form-checkbox-label">
-                            <input type="checkbox" name="demo-checkbox[]" value="option2" class="wpseed-form-checkbox">
-                            <span class="wpseed-form-checkbox-text"><?php esc_html_e('Option 2', 'wpseed'); ?></span>
+                        <label class="evolvewp-core-form-checkbox-label">
+                            <input type="checkbox" name="demo-checkbox[]" value="option2" class="evolvewp-core-form-checkbox">
+                            <span class="evolvewp-core-form-checkbox-text"><?php esc_html_e('Option 2', 'evolvewp-core'); ?></span>
                         </label>
-                        <label class="wpseed-form-checkbox-label">
-                            <input type="checkbox" name="demo-checkbox[]" value="option3" checked class="wpseed-form-checkbox">
-                            <span class="wpseed-form-checkbox-text"><?php esc_html_e('Option 3', 'wpseed'); ?></span>
+                        <label class="evolvewp-core-form-checkbox-label">
+                            <input type="checkbox" name="demo-checkbox[]" value="option3" checked class="evolvewp-core-form-checkbox">
+                            <span class="evolvewp-core-form-checkbox-text"><?php esc_html_e('Option 3', 'evolvewp-core'); ?></span>
                         </label>
                     </div>
                 </fieldset>
             </div>
-            <div class="wpseed-form-row">
-                <fieldset class="wpseed-form-fieldset">
-                    <legend class="wpseed-form-legend"><?php esc_html_e('Radio Group', 'wpseed'); ?></legend>
-                    <div class="wpseed-form-radio-group">
-                        <label class="wpseed-form-radio-label">
-                            <input type="radio" name="demo-radio" value="small" checked class="wpseed-form-radio">
-                            <span class="wpseed-form-radio-text"><?php esc_html_e('Small', 'wpseed'); ?></span>
+            <div class="evolvewp-core-form-row">
+                <fieldset class="evolvewp-core-form-fieldset">
+                    <legend class="evolvewp-core-form-legend"><?php esc_html_e('Radio Group', 'evolvewp-core'); ?></legend>
+                    <div class="evolvewp-core-form-radio-group">
+                        <label class="evolvewp-core-form-radio-label">
+                            <input type="radio" name="demo-radio" value="small" checked class="evolvewp-core-form-radio">
+                            <span class="evolvewp-core-form-radio-text"><?php esc_html_e('Small', 'evolvewp-core'); ?></span>
                         </label>
-                        <label class="wpseed-form-radio-label">
-                            <input type="radio" name="demo-radio" value="medium" class="wpseed-form-radio">
-                            <span class="wpseed-form-radio-text"><?php esc_html_e('Medium', 'wpseed'); ?></span>
+                        <label class="evolvewp-core-form-radio-label">
+                            <input type="radio" name="demo-radio" value="medium" class="evolvewp-core-form-radio">
+                            <span class="evolvewp-core-form-radio-text"><?php esc_html_e('Medium', 'evolvewp-core'); ?></span>
                         </label>
-                        <label class="wpseed-form-radio-label">
-                            <input type="radio" name="demo-radio" value="large" class="wpseed-form-radio">
-                            <span class="wpseed-form-radio-text"><?php esc_html_e('Large', 'wpseed'); ?></span>
+                        <label class="evolvewp-core-form-radio-label">
+                            <input type="radio" name="demo-radio" value="large" class="evolvewp-core-form-radio">
+                            <span class="evolvewp-core-form-radio-text"><?php esc_html_e('Large', 'evolvewp-core'); ?></span>
                         </label>
                     </div>
                 </fieldset>
@@ -351,90 +351,90 @@ defined('ABSPATH') || exit;
     </div>
 
     <!-- Form Validation States -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Validation States', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-success-input"><?php esc_html_e('Success State', 'wpseed'); ?></label>
-                <input type="text" id="demo-success-input" class="wpseed-form-input wpseed-form-input-success" value="<?php esc_attr_e('Valid input', 'wpseed'); ?>">
-                <div class="wpseed-form-feedback wpseed-form-feedback-success">
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Validation States', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-success-input"><?php esc_html_e('Success State', 'evolvewp-core'); ?></label>
+                <input type="text" id="demo-success-input" class="evolvewp-core-form-input evolvewp-core-form-input-success" value="<?php esc_attr_e('Valid input', 'evolvewp-core'); ?>">
+                <div class="evolvewp-core-form-feedback evolvewp-core-form-feedback-success">
                     <span class="dashicons dashicons-yes-alt"></span>
-                    <?php esc_html_e('This field is valid', 'wpseed'); ?>
+                    <?php esc_html_e('This field is valid', 'evolvewp-core'); ?>
                 </div>
             </div>
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-error-input"><?php esc_html_e('Error State', 'wpseed'); ?></label>
-                <input type="text" id="demo-error-input" class="wpseed-form-input wpseed-form-input-error" value="<?php esc_attr_e('Invalid input', 'wpseed'); ?>">
-                <div class="wpseed-form-feedback wpseed-form-feedback-error">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-error-input"><?php esc_html_e('Error State', 'evolvewp-core'); ?></label>
+                <input type="text" id="demo-error-input" class="evolvewp-core-form-input evolvewp-core-form-input-error" value="<?php esc_attr_e('Invalid input', 'evolvewp-core'); ?>">
+                <div class="evolvewp-core-form-feedback evolvewp-core-form-feedback-error">
                     <span class="dashicons dashicons-dismiss"></span>
-                    <?php esc_html_e('This field has an error', 'wpseed'); ?>
+                    <?php esc_html_e('This field has an error', 'evolvewp-core'); ?>
                 </div>
             </div>
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-warning-input"><?php esc_html_e('Warning State', 'wpseed'); ?></label>
-                <input type="text" id="demo-warning-input" class="wpseed-form-input wpseed-form-input-warning" value="<?php esc_attr_e('Warning input', 'wpseed'); ?>">
-                <div class="wpseed-form-feedback wpseed-form-feedback-warning">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-warning-input"><?php esc_html_e('Warning State', 'evolvewp-core'); ?></label>
+                <input type="text" id="demo-warning-input" class="evolvewp-core-form-input evolvewp-core-form-input-warning" value="<?php esc_attr_e('Warning input', 'evolvewp-core'); ?>">
+                <div class="evolvewp-core-form-feedback evolvewp-core-form-feedback-warning">
                     <span class="dashicons dashicons-warning"></span>
-                    <?php esc_html_e('This field has a warning', 'wpseed'); ?>
+                    <?php esc_html_e('This field has a warning', 'evolvewp-core'); ?>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Search Input -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Search Input', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-search-input"><?php esc_html_e('Search', 'wpseed'); ?></label>
-                <div class="wpseed-search-wrapper">
-                    <input type="search" id="demo-search-input" class="wpseed-form-input wpseed-search-input" placeholder="<?php esc_attr_e('Search...', 'wpseed'); ?>">
-                    <span class="wpseed-search-icon dashicons dashicons-search"></span>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Search Input', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-search-input"><?php esc_html_e('Search', 'evolvewp-core'); ?></label>
+                <div class="evolvewp-core-search-wrapper">
+                    <input type="search" id="demo-search-input" class="evolvewp-core-form-input evolvewp-core-search-input" placeholder="<?php esc_attr_e('Search...', 'evolvewp-core'); ?>">
+                    <span class="evolvewp-core-search-icon dashicons dashicons-search"></span>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- File Upload -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('File Upload', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <div class="wpseed-form-row">
-                <label class="wpseed-form-label" for="demo-file-input"><?php esc_html_e('File Upload', 'wpseed'); ?></label>
-                <input type="file" id="demo-file-input" class="wpseed-form-file">
-                <p class="wpseed-form-description"><?php esc_html_e('Choose a file to upload (max 2MB)', 'wpseed'); ?></p>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('File Upload', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <div class="evolvewp-core-form-row">
+                <label class="evolvewp-core-form-label" for="demo-file-input"><?php esc_html_e('File Upload', 'evolvewp-core'); ?></label>
+                <input type="file" id="demo-file-input" class="evolvewp-core-form-file">
+                <p class="evolvewp-core-form-description"><?php esc_html_e('Choose a file to upload (max 2MB)', 'evolvewp-core'); ?></p>
             </div>
         </div>
     </div>
 
     <!-- Form Layouts -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Form Layouts', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Form Layouts', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
             <!-- Horizontal Layout -->
-            <div class="wpseed-form-layout wpseed-form-layout-horizontal">
-                <h5><?php esc_html_e('Horizontal Layout', 'wpseed'); ?></h5>
-                <div class="wpseed-form-row wpseed-form-row-horizontal">
-                    <label class="wpseed-form-label wpseed-form-label-horizontal" for="demo-horizontal-1"><?php esc_html_e('First Name:', 'wpseed'); ?></label>
-                    <input type="text" id="demo-horizontal-1" class="wpseed-form-input">
+            <div class="evolvewp-core-form-layout evolvewp-core-form-layout-horizontal">
+                <h5><?php esc_html_e('Horizontal Layout', 'evolvewp-core'); ?></h5>
+                <div class="evolvewp-core-form-row evolvewp-core-form-row-horizontal">
+                    <label class="evolvewp-core-form-label evolvewp-core-form-label-horizontal" for="demo-horizontal-1"><?php esc_html_e('First Name:', 'evolvewp-core'); ?></label>
+                    <input type="text" id="demo-horizontal-1" class="evolvewp-core-form-input">
                 </div>
-                <div class="wpseed-form-row wpseed-form-row-horizontal">
-                    <label class="wpseed-form-label wpseed-form-label-horizontal" for="demo-horizontal-2"><?php esc_html_e('Last Name:', 'wpseed'); ?></label>
-                    <input type="text" id="demo-horizontal-2" class="wpseed-form-input">
+                <div class="evolvewp-core-form-row evolvewp-core-form-row-horizontal">
+                    <label class="evolvewp-core-form-label evolvewp-core-form-label-horizontal" for="demo-horizontal-2"><?php esc_html_e('Last Name:', 'evolvewp-core'); ?></label>
+                    <input type="text" id="demo-horizontal-2" class="evolvewp-core-form-input">
                 </div>
             </div>
 
             <!-- Inline Layout -->
-            <div class="wpseed-form-layout wpseed-form-layout-inline">
-                <h5><?php esc_html_e('Inline Layout', 'wpseed'); ?></h5>
-                <div class="wpseed-form-row wpseed-form-row-inline">
-                    <label class="wpseed-form-label wpseed-form-label-inline" for="demo-inline-1"><?php esc_html_e('City:', 'wpseed'); ?></label>
-                    <input type="text" id="demo-inline-1" class="wpseed-form-input wpseed-form-input-inline">
-                    <label class="wpseed-form-label wpseed-form-label-inline" for="demo-inline-2"><?php esc_html_e('State:', 'wpseed'); ?></label>
-                    <select id="demo-inline-2" class="wpseed-form-select wpseed-form-select-inline">
-                        <option value=""><?php esc_html_e('Select...', 'wpseed'); ?></option>
-                        <option value="ca"><?php esc_html_e('California', 'wpseed'); ?></option>
-                        <option value="ny"><?php esc_html_e('New York', 'wpseed'); ?></option>
+            <div class="evolvewp-core-form-layout evolvewp-core-form-layout-inline">
+                <h5><?php esc_html_e('Inline Layout', 'evolvewp-core'); ?></h5>
+                <div class="evolvewp-core-form-row evolvewp-core-form-row-inline">
+                    <label class="evolvewp-core-form-label evolvewp-core-form-label-inline" for="demo-inline-1"><?php esc_html_e('City:', 'evolvewp-core'); ?></label>
+                    <input type="text" id="demo-inline-1" class="evolvewp-core-form-input evolvewp-core-form-input-inline">
+                    <label class="evolvewp-core-form-label evolvewp-core-form-label-inline" for="demo-inline-2"><?php esc_html_e('State:', 'evolvewp-core'); ?></label>
+                    <select id="demo-inline-2" class="evolvewp-core-form-select evolvewp-core-form-select-inline">
+                        <option value=""><?php esc_html_e('Select...', 'evolvewp-core'); ?></option>
+                        <option value="ca"><?php esc_html_e('California', 'evolvewp-core'); ?></option>
+                        <option value="ny"><?php esc_html_e('New York', 'evolvewp-core'); ?></option>
                     </select>
                 </div>
             </div>
@@ -442,98 +442,98 @@ defined('ABSPATH') || exit;
     </div>
 
     <!-- Simple Contact Form -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Simple Contact Form', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <form method="post" action="" class="wpseed-demo-form">
-                <?php wp_nonce_field('wpseed_ui_contact_form'); ?>
-                <input type="hidden" name="wpseed_form_action" value="contact_form">
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Simple Contact Form', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <form method="post" action="" class="evolvewp-core-demo-form">
+                <?php wp_nonce_field('evolvewp_core_ui_contact_form'); ?>
+                <input type="hidden" name="evolvewp_core_form_action" value="contact_form">
                 
-                <div class="wpseed-form-row">
-                    <label class="wpseed-form-label" for="contact-name"><?php esc_html_e('Name *', 'wpseed'); ?></label>
-                    <input type="text" id="contact-name" name="contact_name" class="wpseed-form-input" required>
+                <div class="evolvewp-core-form-row">
+                    <label class="evolvewp-core-form-label" for="contact-name"><?php esc_html_e('Name *', 'evolvewp-core'); ?></label>
+                    <input type="text" id="contact-name" name="contact_name" class="evolvewp-core-form-input" required>
                 </div>
-                <div class="wpseed-form-row">
-                    <label class="wpseed-form-label" for="contact-email"><?php esc_html_e('Email *', 'wpseed'); ?></label>
-                    <input type="email" id="contact-email" name="contact_email" class="wpseed-form-input" required>
+                <div class="evolvewp-core-form-row">
+                    <label class="evolvewp-core-form-label" for="contact-email"><?php esc_html_e('Email *', 'evolvewp-core'); ?></label>
+                    <input type="email" id="contact-email" name="contact_email" class="evolvewp-core-form-input" required>
                 </div>
-                <div class="wpseed-form-row">
-                    <label class="wpseed-form-label" for="contact-message"><?php esc_html_e('Message *', 'wpseed'); ?></label>
-                    <textarea id="contact-message" name="contact_message" class="wpseed-form-textarea" rows="4" required></textarea>
+                <div class="evolvewp-core-form-row">
+                    <label class="evolvewp-core-form-label" for="contact-message"><?php esc_html_e('Message *', 'evolvewp-core'); ?></label>
+                    <textarea id="contact-message" name="contact_message" class="evolvewp-core-form-textarea" rows="4" required></textarea>
                 </div>
-                <div class="wpseed-form-actions">
-                    <button type="submit" class="tp-button tp-button-primary"><?php esc_html_e('Send Message', 'wpseed'); ?></button>
+                <div class="evolvewp-core-form-actions">
+                    <button type="submit" class="tp-button tp-button-primary"><?php esc_html_e('Send Message', 'evolvewp-core'); ?></button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Trading Settings Form -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Trading Settings Form', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <form method="post" action="" class="wpseed-demo-form">
-                <?php wp_nonce_field('wpseed_ui_trading_settings'); ?>
-                <input type="hidden" name="wpseed_form_action" value="trading_settings">
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Trading Settings Form', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <form method="post" action="" class="evolvewp-core-demo-form">
+                <?php wp_nonce_field('evolvewp_core_ui_trading_settings'); ?>
+                <input type="hidden" name="evolvewp_core_form_action" value="trading_settings">
                 
-                <div class="wpseed-form-row">
-                    <label class="wpseed-form-label" for="risk-level"><?php esc_html_e('Risk Level', 'wpseed'); ?></label>
-                    <select id="risk-level" name="risk_level" class="wpseed-form-select">
-                        <option value="low"><?php esc_html_e('Low Risk', 'wpseed'); ?></option>
-                        <option value="medium" selected><?php esc_html_e('Medium Risk', 'wpseed'); ?></option>
-                        <option value="high"><?php esc_html_e('High Risk', 'wpseed'); ?></option>
+                <div class="evolvewp-core-form-row">
+                    <label class="evolvewp-core-form-label" for="risk-level"><?php esc_html_e('Risk Level', 'evolvewp-core'); ?></label>
+                    <select id="risk-level" name="risk_level" class="evolvewp-core-form-select">
+                        <option value="low"><?php esc_html_e('Low Risk', 'evolvewp-core'); ?></option>
+                        <option value="medium" selected><?php esc_html_e('Medium Risk', 'evolvewp-core'); ?></option>
+                        <option value="high"><?php esc_html_e('High Risk', 'evolvewp-core'); ?></option>
                     </select>
                 </div>
-                <div class="wpseed-form-row">
-                    <label class="wpseed-form-label" for="max-investment"><?php esc_html_e('Max Investment ($)', 'wpseed'); ?></label>
-                    <input type="number" id="max-investment" name="max_investment" class="wpseed-form-input" min="100" max="100000" value="5000">
+                <div class="evolvewp-core-form-row">
+                    <label class="evolvewp-core-form-label" for="max-investment"><?php esc_html_e('Max Investment ($)', 'evolvewp-core'); ?></label>
+                    <input type="number" id="max-investment" name="max_investment" class="evolvewp-core-form-input" min="100" max="100000" value="5000">
                 </div>
-                <div class="wpseed-form-row">
-                    <fieldset class="wpseed-form-fieldset">
-                        <legend class="wpseed-form-legend"><?php esc_html_e('Trading Preferences', 'wpseed'); ?></legend>
-                        <div class="wpseed-form-checkbox-group">
-                            <label class="wpseed-form-checkbox-label">
-                                <input type="checkbox" name="preferences[]" value="day_trading" class="wpseed-form-checkbox">
-                                <span class="wpseed-form-checkbox-text"><?php esc_html_e('Day Trading', 'wpseed'); ?></span>
+                <div class="evolvewp-core-form-row">
+                    <fieldset class="evolvewp-core-form-fieldset">
+                        <legend class="evolvewp-core-form-legend"><?php esc_html_e('Trading Preferences', 'evolvewp-core'); ?></legend>
+                        <div class="evolvewp-core-form-checkbox-group">
+                            <label class="evolvewp-core-form-checkbox-label">
+                                <input type="checkbox" name="preferences[]" value="day_trading" class="evolvewp-core-form-checkbox">
+                                <span class="evolvewp-core-form-checkbox-text"><?php esc_html_e('Day Trading', 'evolvewp-core'); ?></span>
                             </label>
-                            <label class="wpseed-form-checkbox-label">
-                                <input type="checkbox" name="preferences[]" value="swing_trading" class="wpseed-form-checkbox" checked>
-                                <span class="wpseed-form-checkbox-text"><?php esc_html_e('Swing Trading', 'wpseed'); ?></span>
+                            <label class="evolvewp-core-form-checkbox-label">
+                                <input type="checkbox" name="preferences[]" value="swing_trading" class="evolvewp-core-form-checkbox" checked>
+                                <span class="evolvewp-core-form-checkbox-text"><?php esc_html_e('Swing Trading', 'evolvewp-core'); ?></span>
                             </label>
-                            <label class="wpseed-form-checkbox-label">
-                                <input type="checkbox" name="preferences[]" value="long_term" class="wpseed-form-checkbox">
-                                <span class="wpseed-form-checkbox-text"><?php esc_html_e('Long-term Investment', 'wpseed'); ?></span>
+                            <label class="evolvewp-core-form-checkbox-label">
+                                <input type="checkbox" name="preferences[]" value="long_term" class="evolvewp-core-form-checkbox">
+                                <span class="evolvewp-core-form-checkbox-text"><?php esc_html_e('Long-term Investment', 'evolvewp-core'); ?></span>
                             </label>
                         </div>
                     </fieldset>
                 </div>
-                <div class="wpseed-form-actions">
-                    <button type="submit" class="tp-button tp-button-primary"><?php esc_html_e('Save Settings', 'wpseed'); ?></button>
-                    <button type="reset" class="tp-button tp-button-secondary"><?php esc_html_e('Reset', 'wpseed'); ?></button>
+                <div class="evolvewp-core-form-actions">
+                    <button type="submit" class="tp-button tp-button-primary"><?php esc_html_e('Save Settings', 'evolvewp-core'); ?></button>
+                    <button type="reset" class="tp-button tp-button-secondary"><?php esc_html_e('Reset', 'evolvewp-core'); ?></button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Ajax Validation Form -->
-    <div class="wpseed-component-group">
-        <h4><?php esc_html_e('Ajax Validation Form', 'wpseed'); ?></h4>
-        <div class="wpseed-form-showcase">
-            <form id="ajax-validation-form" class="wpseed-demo-form">
-                <?php wp_nonce_field('wpseed_ui_ajax_validation', 'ajax_nonce'); ?>
+    <div class="evolvewp-core-component-group">
+        <h4><?php esc_html_e('Ajax Validation Form', 'evolvewp-core'); ?></h4>
+        <div class="evolvewp-core-form-showcase">
+            <form id="ajax-validation-form" class="evolvewp-core-demo-form">
+                <?php wp_nonce_field('evolvewp_core_ui_ajax_validation', 'ajax_nonce'); ?>
                 
-                <div class="wpseed-form-row">
-                    <label class="wpseed-form-label" for="username"><?php esc_html_e('Username *', 'wpseed'); ?></label>
-                    <input type="text" id="username" name="username" class="wpseed-form-input" required>
-                    <div id="username-feedback" class="wpseed-form-feedback" style="display:none;"></div>
+                <div class="evolvewp-core-form-row">
+                    <label class="evolvewp-core-form-label" for="username"><?php esc_html_e('Username *', 'evolvewp-core'); ?></label>
+                    <input type="text" id="username" name="username" class="evolvewp-core-form-input" required>
+                    <div id="username-feedback" class="evolvewp-core-form-feedback" style="display:none;"></div>
                 </div>
-                <div class="wpseed-form-row">
-                    <label class="wpseed-form-label" for="symbol-check"><?php esc_html_e('Stock Symbol *', 'wpseed'); ?></label>
-                    <input type="text" id="symbol-check" name="symbol" class="wpseed-form-input" placeholder="AAPL" required>
-                    <div id="symbol-feedback" class="wpseed-form-feedback" style="display:none;"></div>
+                <div class="evolvewp-core-form-row">
+                    <label class="evolvewp-core-form-label" for="symbol-check"><?php esc_html_e('Stock Symbol *', 'evolvewp-core'); ?></label>
+                    <input type="text" id="symbol-check" name="symbol" class="evolvewp-core-form-input" placeholder="AAPL" required>
+                    <div id="symbol-feedback" class="evolvewp-core-form-feedback" style="display:none;"></div>
                 </div>
-                <div class="wpseed-form-actions">
-                    <button type="submit" class="tp-button tp-button-primary" id="ajax-submit-btn"><?php esc_html_e('Validate & Submit', 'wpseed'); ?></button>
+                <div class="evolvewp-core-form-actions">
+                    <button type="submit" class="tp-button tp-button-primary" id="ajax-submit-btn"><?php esc_html_e('Validate & Submit', 'evolvewp-core'); ?></button>
                 </div>
             </form>
         </div>
@@ -550,7 +550,7 @@ defined('ABSPATH') || exit;
                 url: ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'wpseed_validate_username',
+                    action: 'evolvewp_core_validate_username',
                     username: username,
                     nonce: $('#ajax_nonce').val()
                 },
@@ -559,17 +559,17 @@ defined('ABSPATH') || exit;
                     feedback.show();
                     
                     if (response.success) {
-                        feedback.removeClass('wpseed-form-feedback-error')
-                               .addClass('wpseed-form-feedback-success')
+                        feedback.removeClass('evolvewp-core-form-feedback-error')
+                               .addClass('evolvewp-core-form-feedback-success')
                                .html('<span class="dashicons dashicons-yes-alt"></span>' + response.data.message);
-                        $('#username').removeClass('wpseed-form-input-error')
-                                     .addClass('wpseed-form-input-success');
+                        $('#username').removeClass('evolvewp-core-form-input-error')
+                                     .addClass('evolvewp-core-form-input-success');
                     } else {
-                        feedback.removeClass('wpseed-form-feedback-success')
-                               .addClass('wpseed-form-feedback-error')
+                        feedback.removeClass('evolvewp-core-form-feedback-success')
+                               .addClass('evolvewp-core-form-feedback-error')
                                .html('<span class="dashicons dashicons-dismiss"></span>' + response.data.message);
-                        $('#username').removeClass('wpseed-form-input-success')
-                                     .addClass('wpseed-form-input-error');
+                        $('#username').removeClass('evolvewp-core-form-input-success')
+                                     .addClass('evolvewp-core-form-input-error');
                     }
                 }
             });
@@ -584,7 +584,7 @@ defined('ABSPATH') || exit;
                 url: ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'wpseed_validate_symbol',
+                    action: 'evolvewp_core_validate_symbol',
                     symbol: symbol,
                     nonce: $('#ajax_nonce').val()
                 },
@@ -593,17 +593,17 @@ defined('ABSPATH') || exit;
                     feedback.show();
                     
                     if (response.success) {
-                        feedback.removeClass('wpseed-form-feedback-error')
-                               .addClass('wpseed-form-feedback-success')
+                        feedback.removeClass('evolvewp-core-form-feedback-error')
+                               .addClass('evolvewp-core-form-feedback-success')
                                .html('<span class="dashicons dashicons-yes-alt"></span>' + response.data.message);
-                        $('#symbol-check').removeClass('wpseed-form-input-error')
-                                         .addClass('wpseed-form-input-success');
+                        $('#symbol-check').removeClass('evolvewp-core-form-input-error')
+                                         .addClass('evolvewp-core-form-input-success');
                     } else {
-                        feedback.removeClass('wpseed-form-feedback-success')
-                               .addClass('wpseed-form-feedback-error')
+                        feedback.removeClass('evolvewp-core-form-feedback-success')
+                               .addClass('evolvewp-core-form-feedback-error')
                                .html('<span class="dashicons dashicons-dismiss"></span>' + response.data.message);
-                        $('#symbol-check').removeClass('wpseed-form-input-success')
-                                         .addClass('wpseed-form-input-error');
+                        $('#symbol-check').removeClass('evolvewp-core-form-input-success')
+                                         .addClass('evolvewp-core-form-input-error');
                     }
                 }
             });
@@ -617,7 +617,7 @@ defined('ABSPATH') || exit;
                 url: ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'wpseed_submit_ajax_form',
+                    action: 'evolvewp_core_submit_ajax_form',
                     username: $('#username').val(),
                     symbol: $('#symbol-check').val(),
                     nonce: $('#ajax_nonce').val()
@@ -644,37 +644,37 @@ defined('ABSPATH') || exit;
 defined('ABSPATH') || exit;
 
 $ui_sections = array(
-    'color-palette' => __('Color Palette', 'wpseed'),
-    'button-components' => __('Button Components', 'wpseed'),
-    'form-components' => __('Form Components', 'wpseed'),
-    'notice-components' => __('Notice Components', 'wpseed'),
-    'status-indicators' => __('Status Indicators', 'wpseed'),
-    'progress-indicators' => __('Progress Indicators', 'wpseed'),
-    'tooltips' => __('Tooltips', 'wpseed')
+    'color-palette' => __('Color Palette', 'evolvewp-core'),
+    'button-components' => __('Button Components', 'evolvewp-core'),
+    'form-components' => __('Form Components', 'evolvewp-core'),
+    'notice-components' => __('Notice Components', 'evolvewp-core'),
+    'status-indicators' => __('Status Indicators', 'evolvewp-core'),
+    'progress-indicators' => __('Progress Indicators', 'evolvewp-core'),
+    'tooltips' => __('Tooltips', 'evolvewp-core')
 );
 ?>
 
-<div class="wrap wpseed-ui-library">
-    <h1><?php esc_html_e('WPSeed UI Library', 'wpseed'); ?></h1>
-    <p class="description"><?php esc_html_e('Comprehensive showcase of WPSeed UI components, styles, and interactive elements.', 'wpseed'); ?></p>
+<div class="wrap evolvewp-core-ui-library">
+    <h1><?php esc_html_e('WPSeed UI Library', 'evolvewp-core'); ?></h1>
+    <p class="description"><?php esc_html_e('Comprehensive showcase of WPSeed UI components, styles, and interactive elements.', 'evolvewp-core'); ?></p>
     
     <!-- Section Visibility Controls -->
-    <div class="wpseed-ui-section-controls">
-        <div class="wpseed-card">
-            <div class="wpseed-card-header">
-                <h3><?php esc_html_e('Section Visibility Controls', 'wpseed'); ?></h3>
+    <div class="evolvewp-core-ui-section-controls">
+        <div class="evolvewp-core-card">
+            <div class="evolvewp-core-card-header">
+                <h3><?php esc_html_e('Section Visibility Controls', 'evolvewp-core'); ?></h3>
                 <div class="control-actions">
                     <button type="button" class="button button-secondary" id="show-all-sections">
-                        <?php esc_html_e('Show All', 'wpseed'); ?>
+                        <?php esc_html_e('Show All', 'evolvewp-core'); ?>
                     </button>
                     <button type="button" class="button button-secondary" id="hide-all-sections">
-                        <?php esc_html_e('Hide All', 'wpseed'); ?>
+                        <?php esc_html_e('Hide All', 'evolvewp-core'); ?>
                     </button>
                 </div>
             </div>
-            <div class="wpseed-card-body">
+            <div class="evolvewp-core-card-body">
                 <p class="description">
-                    <?php esc_html_e('Use these controls to show/hide specific sections while working on styles.', 'wpseed'); ?>
+                    <?php esc_html_e('Use these controls to show/hide specific sections while working on styles.', 'evolvewp-core'); ?>
                 </p>
                 <div class="section-toggles">
                     <?php foreach ($ui_sections as $section_id => $section_name) : ?>
@@ -703,7 +703,7 @@ $ui_sections = array(
         'tooltips.php'
     );
     
-    $partials_dir = WPSEED_PLUGIN_DIR_PATH . 'admin/page/development/partials/ui-library/';
+    $partials_dir = EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'admin/page/development/partials/ui-library/';
     
     foreach ($sections as $section) {
         $section_id = str_replace('.php', '', $section);
@@ -716,9 +716,9 @@ $ui_sections = array(
         } else {
             $section_name = str_replace(array('-', '.php'), array(' ', ''), $section);
             $section_name = ucwords($section_name);
-            echo '<div class="wpseed-ui-section">';
+            echo '<div class="evolvewp-core-ui-section">';
             echo '<h3>' . esc_html($section_name) . '</h3>';
-            echo '<p>' . sprintf(esc_html__('Section "%s" is not yet available.', 'wpseed'), esc_html($section_name)) . '</p>';
+            echo '<p>' . sprintf(esc_html__('Section "%s" is not yet available.', 'evolvewp-core'), esc_html($section_name)) . '</p>';
             echo '</div>';
         }
         
@@ -728,16 +728,16 @@ $ui_sections = array(
 </div>
 
 <style>
-.wpseed-ui-section-controls { margin: 20px 0; }
-.wpseed-card { background: #fff; border: 1px solid #ccd0d4; box-shadow: 0 1px 1px rgba(0,0,0,.04); }
-.wpseed-card-header { padding: 15px 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
-.wpseed-card-header h3 { margin: 0; }
-.wpseed-card-body { padding: 20px; }
+.evolvewp-core-ui-section-controls { margin: 20px 0; }
+.evolvewp-core-card { background: #fff; border: 1px solid #ccd0d4; box-shadow: 0 1px 1px rgba(0,0,0,.04); }
+.evolvewp-core-card-header { padding: 15px 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+.evolvewp-core-card-header h3 { margin: 0; }
+.evolvewp-core-card-body { padding: 20px; }
 .section-toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .section-toggle { display: flex; align-items: center; gap: 8px; }
 .ui-library-section { margin-bottom: 30px; }
-.wpseed-ui-section { padding: 20px; background: #fff; border: 1px solid #ccd0d4; }
-.wpseed-ui-section h3 { margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+.evolvewp-core-ui-section { padding: 20px; background: #fff; border: 1px solid #ccd0d4; }
+.evolvewp-core-ui-section h3 { margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
 </style>
 
 <script>
@@ -773,20 +773,20 @@ jQuery(document).ready(function($) {
 defined('ABSPATH') || exit;
 ?>
 
-<div class="wpseed-ui-section" data-section="notice-components">
-    <div class="wpseed-card">
-        <div class="wpseed-card-header">
-            <h3><?php esc_html_e('Notice Components', 'wpseed'); ?></h3>
+<div class="evolvewp-core-ui-section" data-section="notice-components">
+    <div class="evolvewp-core-card">
+        <div class="evolvewp-core-card-header">
+            <h3><?php esc_html_e('Notice Components', 'evolvewp-core'); ?></h3>
         </div>
         
-        <div class="wpseed-card-body">
+        <div class="evolvewp-core-card-body">
             
             <!-- WordPress Standard Notices -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('WordPress Standard Notices', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('WordPress Standard Notices', 'evolvewp-core'); ?></h5>
             
-                <?php wpseed_Admin_Notices::warning('API Limit', 'You have used 80% of your monthly API quota.', true); ?>
-                <?php wpseed_Admin_Notices::error('Connection Error', 'Unable to connect to trading platform API.', true); ?>
+                <?php evolvewp_core_Admin_Notices::warning('API Limit', 'You have used 80% of your monthly API quota.', true); ?>
+                <?php evolvewp_core_Admin_Notices::error('Connection Error', 'Unable to connect to trading platform API.', true); ?>
                 
                 <div class="notice notice-success">
                     <p><strong>Portfolio Updated:</strong> Added 50 shares of AAPL to your portfolio.</p>
@@ -795,40 +795,40 @@ defined('ABSPATH') || exit;
 
             <!-- Demo Mode Indicators -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Demo Mode Indicators', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('Demo Mode Indicators', 'evolvewp-core'); ?></h5>
                 
-                <?php wpseed_Admin_Notices::simple_demo_indicator(); ?>
+                <?php evolvewp_core_Admin_Notices::simple_demo_indicator(); ?>
                 
-                <?php wpseed_Admin_Notices::simple_demo_indicator(
+                <?php evolvewp_core_Admin_Notices::simple_demo_indicator(
                     'Feature Testing Mode', 
                     'This feature is in beta testing with limited functionality.',
                     array('Real-time data may be delayed', 'Some features are disabled')
                 ); ?>
                 
-                <?php wpseed_Admin_Notices::development_progress_notice(
+                <?php evolvewp_core_Admin_Notices::development_progress_notice(
                     'Advanced Charting',
                     array('Basic charts implemented', 'Technical indicators in progress', 'Custom timeframes coming soon')
                 ); ?>
                 
-                <?php wpseed_Admin_Notices::demo_mode_indicator(); ?>
+                <?php evolvewp_core_Admin_Notices::demo_mode_indicator(); ?>
             </section>
 
             <!-- Custom Notice Boxes -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Custom Notice Boxes', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('Custom Notice Boxes', 'evolvewp-core'); ?></h5>
                 
-                <div class="wpseed-notice-wrapper">
+                <div class="evolvewp-core-notice-wrapper">
                     <?php 
-                    $notices = new wpseed_Admin_Notices();
+                    $notices = new evolvewp_core_Admin_Notices();
                     echo $notices->info_area('Trading Tip', 'Diversification reduces risk. Consider spreading investments across different sectors.');
                     ?>
                 </div>
                 
-                <div class="wpseed-notice-wrapper">
+                <div class="evolvewp-core-notice-wrapper">
                     <?php 
                     $notices->progress_box(
-                        __( 'Sync Progress', 'wpseed' ),
-                        __( 'Synchronizing portfolio data', 'wpseed' ),
+                        __( 'Sync Progress', 'evolvewp-core' ),
+                        __( 'Synchronizing portfolio data', 'evolvewp-core' ),
                         array('Positions' => 85, 'Orders' => 60, 'History' => 30)
                     );
                     ?>
@@ -837,11 +837,11 @@ defined('ABSPATH') || exit;
 
             <!-- Notice Files from /notices folder -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('System Notices', 'wpseed'); ?></h5>
-                <p><?php __('You will find this notice at the top of the page.', 'wpseed'); ?></p>
+                <h5><?php esc_html_e('System Notices', 'evolvewp-core'); ?></h5>
+                <p><?php __('You will find this notice at the top of the page.', 'evolvewp-core'); ?></p>
                 
                 <!-- Custom Notice -->
-                <div id="message" class="updated wpseed-message">
+                <div id="message" class="updated evolvewp-core-message">
                     <p><strong>API Connected:</strong> Successfully connected to Alpha Vantage API. Real-time data is now available.</p>
                 </div>
                 
@@ -849,8 +849,8 @@ defined('ABSPATH') || exit;
 
             <!-- Inline Alert Patterns -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Inline Alert Patterns', 'wpseed'); ?></h5>
-                <p><?php __('You will find this notice at the top of the page.', 'wpseed'); ?></p>
+                <h5><?php esc_html_e('Inline Alert Patterns', 'evolvewp-core'); ?></h5>
+                <p><?php __('You will find this notice at the top of the page.', 'evolvewp-core'); ?></p>
                 
                 <div class="notice notice-info">
                     <p><strong>Market Alert:</strong> High volatility detected in <code>TSLA</code>, <code>NVDA</code>. 
@@ -866,7 +866,7 @@ defined('ABSPATH') || exit;
 
             <!-- Status Messages -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Status Messages', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('Status Messages', 'evolvewp-core'); ?></h5>
                 
                 <div class="status-message connecting">
                     <span class="dashicons dashicons-update spin"></span>
@@ -886,8 +886,8 @@ defined('ABSPATH') || exit;
 
             <!-- Compact Guidelines -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Usage Guidelines', 'wpseed'); ?></h5>
-                <div class="wpseed-notice-wrapper">
+                <h5><?php esc_html_e('Usage Guidelines', 'evolvewp-core'); ?></h5>
+                <div class="evolvewp-core-notice-wrapper">
                     <?php echo $notices->info_area('', 
                         '<strong>Best Practices:</strong> Use specific titles • Provide clear actions • Make dismissible when appropriate • Test accessibility'
                     ); ?>
@@ -906,38 +906,38 @@ defined('ABSPATH') || exit;
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Progress Indicators', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Visual indicators to show progress, loading states, and multi-step processes.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Progress Indicators', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Visual indicators to show progress, loading states, and multi-step processes.', 'evolvewp-core'); ?></p>
     
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Basic Progress Bars -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Basic Progress Bars', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Basic Progress Bars', 'evolvewp-core'); ?></h4>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Default Progress (40%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Default Progress (40%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar">
                     <div style="width: 40%;"></div>
                 </div>
             </div>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Success Progress (75%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Success Progress (75%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar progress-success">
                     <div style="width: 75%;"></div>
                 </div>
             </div>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Warning Progress (60%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Warning Progress (60%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar progress-warning">
                     <div style="width: 60%;"></div>
                 </div>
             </div>
             
             <div class="progress-example">
-                <div class="progress-label"><?php esc_html_e('Error Progress (25%)', 'wpseed'); ?></div>
+                <div class="progress-label"><?php esc_html_e('Error Progress (25%)', 'evolvewp-core'); ?></div>
                 <div class="media-progress-bar progress-error">
                     <div style="width: 25%;"></div>
                 </div>
@@ -946,24 +946,24 @@ defined('ABSPATH') || exit;
         
         <!-- WordPress Admin Loading Spinners -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Loading Spinners (WordPress Native)', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Loading Spinners (WordPress Native)', 'evolvewp-core'); ?></h4>
             
-            <div class="wpseed-component-showcase">
+            <div class="evolvewp-core-component-showcase">
                 <div class="spinner-example">
-                    <div class="spinner-label"><?php esc_html_e('WordPress Default', 'wpseed'); ?></div>
+                    <div class="spinner-label"><?php esc_html_e('WordPress Default', 'evolvewp-core'); ?></div>
                     <span class="spinner is-active"></span>
                 </div>
                 
                 <div class="spinner-example">
-                    <div class="spinner-label"><?php esc_html_e('With Text', 'wpseed'); ?></div>
+                    <div class="spinner-label"><?php esc_html_e('With Text', 'evolvewp-core'); ?></div>
                     <div class="loading-with-text">
                         <span class="spinner is-active"></span>
-                        <span class="loading-text"><?php esc_html_e('Loading data...', 'wpseed'); ?></span>
+                        <span class="loading-text"><?php esc_html_e('Loading data...', 'evolvewp-core'); ?></span>
                     </div>
                 </div>
                 
                 <div class="spinner-example">
-                    <div class="spinner-label"><?php esc_html_e('Custom Color', 'wpseed'); ?></div>
+                    <div class="spinner-label"><?php esc_html_e('Custom Color', 'evolvewp-core'); ?></div>
                     <span class="spinner is-active" style="filter: hue-rotate(120deg);"></span>
                 </div>
             </div>
@@ -971,33 +971,33 @@ defined('ABSPATH') || exit;
         
         <!-- Step Indicators - Using existing patterns -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Step Indicators', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Step Indicators', 'evolvewp-core'); ?></h4>
             
             <div class="step-progress-container">
                 <div class="step-progress-item completed">
                     <div class="step-progress-marker">
                         <span class="dashicons dashicons-yes"></span>
                     </div>
-                    <div class="step-progress-label"><?php esc_html_e('Account Setup', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('Account Setup', 'evolvewp-core'); ?></div>
                 </div>
                 <div class="step-progress-item active">
                     <div class="step-progress-marker">2</div>
-                    <div class="step-progress-label"><?php esc_html_e('API Connection', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('API Connection', 'evolvewp-core'); ?></div>
                 </div>
                 <div class="step-progress-item">
                     <div class="step-progress-marker">3</div>
-                    <div class="step-progress-label"><?php esc_html_e('Preferences', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('Preferences', 'evolvewp-core'); ?></div>
                 </div>
                 <div class="step-progress-item">
                     <div class="step-progress-marker">4</div>
-                    <div class="step-progress-label"><?php esc_html_e('Confirmation', 'wpseed'); ?></div>
+                    <div class="step-progress-label"><?php esc_html_e('Confirmation', 'evolvewp-core'); ?></div>
                 </div>
             </div>
         </div>
         
         <!-- Progress with Text - Using inline styles for positioning -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Progress with Text', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Progress with Text', 'evolvewp-core'); ?></h4>
             
             <div class="progress-example">
                 <div class="progress-with-text-container">
@@ -1011,7 +1011,7 @@ defined('ABSPATH') || exit;
             <div class="progress-example">
                 <div class="progress-container-labeled">
                     <div class="progress-header">
-                        <div class="progress-label"><?php esc_html_e('Data Processing', 'wpseed'); ?></div>
+                        <div class="progress-label"><?php esc_html_e('Data Processing', 'evolvewp-core'); ?></div>
                         <div class="progress-value">85%</div>
                     </div>
                     <div class="media-progress-bar progress-success">
@@ -1023,29 +1023,29 @@ defined('ABSPATH') || exit;
         
         <!-- Infinite Scroll Loader - Using WordPress spinner -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Content Loading States', 'wpseed'); ?></h4>
+            <h4><?php esc_html_e('Content Loading States', 'evolvewp-core'); ?></h4>
             
             <div class="infinite-scroll-container">
                 <div class="infinite-scroll-items">
                     <div class="infinite-scroll-item">
-                        <h5><?php esc_html_e('Item 1', 'wpseed'); ?></h5>
-                        <p><?php esc_html_e('Example content for the first item in the infinite scroll list.', 'wpseed'); ?></p>
+                        <h5><?php esc_html_e('Item 1', 'evolvewp-core'); ?></h5>
+                        <p><?php esc_html_e('Example content for the first item in the infinite scroll list.', 'evolvewp-core'); ?></p>
                     </div>
                     <div class="infinite-scroll-item">
-                        <h5><?php esc_html_e('Item 2', 'wpseed'); ?></h5>
-                        <p><?php esc_html_e('Example content for the second item in the infinite scroll list.', 'wpseed'); ?></p>
+                        <h5><?php esc_html_e('Item 2', 'evolvewp-core'); ?></h5>
+                        <p><?php esc_html_e('Example content for the second item in the infinite scroll list.', 'evolvewp-core'); ?></p>
                     </div>
                     <div class="infinite-scroll-item">
-                        <h5><?php esc_html_e('Item 3', 'wpseed'); ?></h5>
-                        <p><?php esc_html_e('Example content for the third item in the infinite scroll list.', 'wpseed'); ?></p>
+                        <h5><?php esc_html_e('Item 3', 'evolvewp-core'); ?></h5>
+                        <p><?php esc_html_e('Example content for the third item in the infinite scroll list.', 'evolvewp-core'); ?></p>
                     </div>
                 </div>
                 <div class="infinite-scroll-loader" style="display: none;">
                     <span class="spinner is-active"></span>
-                    <p><?php esc_html_e('Loading more items...', 'wpseed'); ?></p>
+                    <p><?php esc_html_e('Loading more items...', 'evolvewp-core'); ?></p>
                 </div>
                 <button class="tp-button tp-button-secondary infinite-scroll-button">
-                    <?php esc_html_e('Load More', 'wpseed'); ?>
+                    <?php esc_html_e('Load More', 'evolvewp-core'); ?>
                 </button>
             </div>
         </div>
@@ -1112,39 +1112,39 @@ defined('ABSPATH') || exit;
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Status Indicators', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Visual indicators for trading status, market conditions, and data states using existing wpseed styles.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Status Indicators', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Visual indicators for trading status, market conditions, and data states using existing wpseed styles.', 'evolvewp-core'); ?></p>
     
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Trading Status Badges -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Trading Status Badges', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Trading Status Badges', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="status-example">
-                    <div class="status-label"><?php esc_html_e('Position Status', 'wpseed'); ?></div>
+                    <div class="status-label"><?php esc_html_e('Position Status', 'evolvewp-core'); ?></div>
                     <div class="status-badges-row">
-                        <span class="wpseed-badge wpseed-badge-success"><?php esc_html_e('Open', 'wpseed'); ?></span>
-                        <span class="wpseed-badge wpseed-badge-warning"><?php esc_html_e('Pending', 'wpseed'); ?></span>
-                        <span class="wpseed-badge wpseed-badge-error"><?php esc_html_e('Closed', 'wpseed'); ?></span>
-                        <span class="wpseed-badge wpseed-badge-info"><?php esc_html_e('Monitoring', 'wpseed'); ?></span>
+                        <span class="evolvewp-core-badge evolvewp-core-badge-success"><?php esc_html_e('Open', 'evolvewp-core'); ?></span>
+                        <span class="evolvewp-core-badge evolvewp-core-badge-warning"><?php esc_html_e('Pending', 'evolvewp-core'); ?></span>
+                        <span class="evolvewp-core-badge evolvewp-core-badge-error"><?php esc_html_e('Closed', 'evolvewp-core'); ?></span>
+                        <span class="evolvewp-core-badge evolvewp-core-badge-info"><?php esc_html_e('Monitoring', 'evolvewp-core'); ?></span>
                     </div>
                 </div>
                 
                 <div class="status-example">
-                    <div class="status-label"><?php esc_html_e('Market Status', 'wpseed'); ?></div>
+                    <div class="status-label"><?php esc_html_e('Market Status', 'evolvewp-core'); ?></div>
                     <div class="status-badges-row">
-                        <span class="wpseed-badge wpseed-badge-success">
+                        <span class="evolvewp-core-badge evolvewp-core-badge-success">
                             <span class="dashicons dashicons-yes-alt"></span>
-                            <?php esc_html_e('Market Open', 'wpseed'); ?>
+                            <?php esc_html_e('Market Open', 'evolvewp-core'); ?>
                         </span>
-                        <span class="wpseed-badge wpseed-badge-error">
+                        <span class="evolvewp-core-badge evolvewp-core-badge-error">
                             <span class="dashicons dashicons-dismiss"></span>
-                            <?php esc_html_e('Market Closed', 'wpseed'); ?>
+                            <?php esc_html_e('Market Closed', 'evolvewp-core'); ?>
                         </span>
-                        <span class="wpseed-badge wpseed-badge-warning">
+                        <span class="evolvewp-core-badge evolvewp-core-badge-warning">
                             <span class="dashicons dashicons-clock"></span>
-                            <?php esc_html_e('Pre-Market', 'wpseed'); ?>
+                            <?php esc_html_e('Pre-Market', 'evolvewp-core'); ?>
                         </span>
                     </div>
                 </div>
@@ -1153,36 +1153,36 @@ defined('ABSPATH') || exit;
         
         <!-- Connection Status -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Connection Status', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Connection Status', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="connection-status-grid">
                     <div class="connection-status-item">
                         <div class="connection-status-header">
                             <span class="connection-status-dot connection-status-connected"></span>
-                            <span class="connection-status-label"><?php esc_html_e('Alpha Vantage API', 'wpseed'); ?></span>
+                            <span class="connection-status-label"><?php esc_html_e('Alpha Vantage API', 'evolvewp-core'); ?></span>
                         </div>
                         <div class="connection-status-details">
-                            <small><?php esc_html_e('Connected • 25ms latency', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Connected • 25ms latency', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                     
                     <div class="connection-status-item">
                         <div class="connection-status-header">
                             <span class="connection-status-dot connection-status-warning"></span>
-                            <span class="connection-status-label"><?php esc_html_e('Trading Platform', 'wpseed'); ?></span>
+                            <span class="connection-status-label"><?php esc_html_e('Trading Platform', 'evolvewp-core'); ?></span>
                         </div>
                         <div class="connection-status-details">
-                            <small><?php esc_html_e('Limited • Rate limited', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Limited • Rate limited', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                     
                     <div class="connection-status-item">
                         <div class="connection-status-header">
                             <span class="connection-status-dot connection-status-error"></span>
-                            <span class="connection-status-label"><?php esc_html_e('News Feed', 'wpseed'); ?></span>
+                            <span class="connection-status-label"><?php esc_html_e('News Feed', 'evolvewp-core'); ?></span>
                         </div>
                         <div class="connection-status-details">
-                            <small><?php esc_html_e('Disconnected • Check credentials', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Disconnected • Check credentials', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                 </div>
@@ -1191,12 +1191,12 @@ defined('ABSPATH') || exit;
         
         <!-- Performance Indicators -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Performance Indicators', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Performance Indicators', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="performance-indicators-grid">
                     <div class="performance-card">
                         <div class="performance-value positive">+12.5%</div>
-                        <div class="performance-label"><?php esc_html_e('Portfolio Return', 'wpseed'); ?></div>
+                        <div class="performance-label"><?php esc_html_e('Portfolio Return', 'evolvewp-core'); ?></div>
                         <div class="performance-trend">
                             <span class="dashicons dashicons-arrow-up-alt"></span>
                             <span class="trend-value">+2.3%</span>
@@ -1205,7 +1205,7 @@ defined('ABSPATH') || exit;
                     
                     <div class="performance-card">
                         <div class="performance-value negative">-3.8%</div>
-                        <div class="performance-label"><?php esc_html_e('Daily P&L', 'wpseed'); ?></div>
+                        <div class="performance-label"><?php esc_html_e('Daily P&L', 'evolvewp-core'); ?></div>
                         <div class="performance-trend">
                             <span class="dashicons dashicons-arrow-down-alt"></span>
                             <span class="trend-value">-1.2%</span>
@@ -1214,7 +1214,7 @@ defined('ABSPATH') || exit;
                     
                     <div class="performance-card">
                         <div class="performance-value neutral">$45,230</div>
-                        <div class="performance-label"><?php esc_html_e('Available Balance', 'wpseed'); ?></div>
+                        <div class="performance-label"><?php esc_html_e('Available Balance', 'evolvewp-core'); ?></div>
                         <div class="performance-trend">
                             <span class="dashicons dashicons-minus"></span>
                             <span class="trend-value">0.0%</span>
@@ -1226,18 +1226,18 @@ defined('ABSPATH') || exit;
         
         <!-- Activity Status -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Activity Status', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Activity Status', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="activity-status-list">
                     <div class="activity-status-item">
                         <div class="activity-status-icon">
                             <span class="spinner is-active"></span>
                         </div>
                         <div class="activity-status-content">
-                            <div class="activity-status-title"><?php esc_html_e('Processing Order', 'wpseed'); ?></div>
-                            <div class="activity-status-description"><?php esc_html_e('BUY 100 AAPL @ Market', 'wpseed'); ?></div>
+                            <div class="activity-status-title"><?php esc_html_e('Processing Order', 'evolvewp-core'); ?></div>
+                            <div class="activity-status-description"><?php esc_html_e('BUY 100 AAPL @ Market', 'evolvewp-core'); ?></div>
                         </div>
-                        <div class="activity-status-time"><?php esc_html_e('2m ago', 'wpseed'); ?></div>
+                        <div class="activity-status-time"><?php esc_html_e('2m ago', 'evolvewp-core'); ?></div>
                     </div>
                     
                     <div class="activity-status-item">
@@ -1245,10 +1245,10 @@ defined('ABSPATH') || exit;
                             <span class="dashicons dashicons-yes-alt"></span>
                         </div>
                         <div class="activity-status-content">
-                            <div class="activity-status-title"><?php esc_html_e('Order Filled', 'wpseed'); ?></div>
-                            <div class="activity-status-description"><?php esc_html_e('SELL 50 TSLA @ $245.50', 'wpseed'); ?></div>
+                            <div class="activity-status-title"><?php esc_html_e('Order Filled', 'evolvewp-core'); ?></div>
+                            <div class="activity-status-description"><?php esc_html_e('SELL 50 TSLA @ $245.50', 'evolvewp-core'); ?></div>
                         </div>
-                        <div class="activity-status-time"><?php esc_html_e('5m ago', 'wpseed'); ?></div>
+                        <div class="activity-status-time"><?php esc_html_e('5m ago', 'evolvewp-core'); ?></div>
                     </div>
                     
                     <div class="activity-status-item">
@@ -1256,10 +1256,10 @@ defined('ABSPATH') || exit;
                             <span class="dashicons dashicons-warning"></span>
                         </div>
                         <div class="activity-status-content">
-                            <div class="activity-status-title"><?php esc_html_e('Order Rejected', 'wpseed'); ?></div>
-                            <div class="activity-status-description"><?php esc_html_e('Insufficient buying power', 'wpseed'); ?></div>
+                            <div class="activity-status-title"><?php esc_html_e('Order Rejected', 'evolvewp-core'); ?></div>
+                            <div class="activity-status-description"><?php esc_html_e('Insufficient buying power', 'evolvewp-core'); ?></div>
                         </div>
-                        <div class="activity-status-time"><?php esc_html_e('8m ago', 'wpseed'); ?></div>
+                        <div class="activity-status-time"><?php esc_html_e('8m ago', 'evolvewp-core'); ?></div>
                     </div>
                 </div>
             </div>
@@ -1267,35 +1267,35 @@ defined('ABSPATH') || exit;
         
         <!-- Process Status Indicators -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Process Status Indicators', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Process Status Indicators', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="process-status-examples">
                     <div class="process-status-item">
                         <span class="process-status-dot process-status-running"></span>
-                        <span class="process-status-label"><?php esc_html_e('Running Process', 'wpseed'); ?></span>
+                        <span class="process-status-label"><?php esc_html_e('Running Process', 'evolvewp-core'); ?></span>
                         <span class="process-runtime">00:02:45</span>
                     </div>
                     
                     <div class="process-status-item">
                         <span class="process-status-dot process-status-stopped"></span>
-                        <span class="process-status-label"><?php esc_html_e('Stopped Process', 'wpseed'); ?></span>
+                        <span class="process-status-label"><?php esc_html_e('Stopped Process', 'evolvewp-core'); ?></span>
                         <span class="process-runtime">--:--:--</span>
                     </div>
                     
                     <div class="process-status-item">
                         <span class="process-status-dot process-status-error"></span>
-                        <span class="process-status-label"><?php esc_html_e('Error State', 'wpseed'); ?></span>
+                        <span class="process-status-label"><?php esc_html_e('Error State', 'evolvewp-core'); ?></span>
                         <span class="process-runtime">Failed</span>
                     </div>
                 </div>
                 
                 <div class="component-notes">
-                    <h5><?php esc_html_e('Usage Notes:', 'wpseed'); ?></h5>
+                    <h5><?php esc_html_e('Usage Notes:', 'evolvewp-core'); ?></h5>
                     <ul>
-                        <li><?php esc_html_e('Green dot with pulse animation indicates active/running state', 'wpseed'); ?></li>
-                        <li><?php esc_html_e('Red dot indicates stopped/inactive state', 'wpseed'); ?></li>
-                        <li><?php esc_html_e('Orange dot indicates error or warning state', 'wpseed'); ?></li>
-                        <li><?php esc_html_e('Runtime counter uses monospace font for consistent alignment', 'wpseed'); ?></li>
+                        <li><?php esc_html_e('Green dot with pulse animation indicates active/running state', 'evolvewp-core'); ?></li>
+                        <li><?php esc_html_e('Red dot indicates stopped/inactive state', 'evolvewp-core'); ?></li>
+                        <li><?php esc_html_e('Orange dot indicates error or warning state', 'evolvewp-core'); ?></li>
+                        <li><?php esc_html_e('Runtime counter uses monospace font for consistent alignment', 'evolvewp-core'); ?></li>
                     </ul>
                 </div>
             </div>
@@ -1303,37 +1303,37 @@ defined('ABSPATH') || exit;
         
         <!-- Data Freshness Indicators -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Data Freshness Indicators', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Data Freshness Indicators', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="data-freshness-grid">
                     <div class="data-freshness-item">
                         <div class="data-freshness-header">
-                            <span class="data-freshness-title"><?php esc_html_e('Market Data', 'wpseed'); ?></span>
+                            <span class="data-freshness-title"><?php esc_html_e('Market Data', 'evolvewp-core'); ?></span>
                             <span class="data-freshness-indicator fresh">
                                 <span class="dashicons dashicons-update"></span>
                             </span>
                         </div>
-                        <div class="data-freshness-timestamp"><?php esc_html_e('Last updated: 2 seconds ago', 'wpseed'); ?></div>
+                        <div class="data-freshness-timestamp"><?php esc_html_e('Last updated: 2 seconds ago', 'evolvewp-core'); ?></div>
                     </div>
                     
                     <div class="data-freshness-item">
                         <div class="data-freshness-header">
-                            <span class="data-freshness-title"><?php esc_html_e('Portfolio Values', 'wpseed'); ?></span>
+                            <span class="data-freshness-title"><?php esc_html_e('Portfolio Values', 'evolvewp-core'); ?></span>
                             <span class="data-freshness-indicator stale">
                                 <span class="dashicons dashicons-clock"></span>
                             </span>
                         </div>
-                        <div class="data-freshness-timestamp"><?php esc_html_e('Last updated: 5 minutes ago', 'wpseed'); ?></div>
+                        <div class="data-freshness-timestamp"><?php esc_html_e('Last updated: 5 minutes ago', 'evolvewp-core'); ?></div>
                     </div>
                     
                     <div class="data-freshness-item">
                         <div class="data-freshness-header">
-                            <span class="data-freshness-title"><?php esc_html_e('News Feed', 'wpseed'); ?></span>
+                            <span class="data-freshness-title"><?php esc_html_e('News Feed', 'evolvewp-core'); ?></span>
                             <span class="data-freshness-indicator error">
                                 <span class="dashicons dashicons-dismiss"></span>
                             </span>
                         </div>
-                        <div class="data-freshness-timestamp"><?php esc_html_e('Update failed - check connection', 'wpseed'); ?></div>
+                        <div class="data-freshness-timestamp"><?php esc_html_e('Update failed - check connection', 'evolvewp-core'); ?></div>
                     </div>
                 </div>
             </div>
@@ -1341,17 +1341,17 @@ defined('ABSPATH') || exit;
         
         <!-- Health Check Status -->
         <div class="component-demo">
-            <h4><?php esc_html_e('System Health Status', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('System Health Status', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="health-check-container">
                     <div class="health-check-overall">
                         <div class="health-check-score">
                             <div class="health-score-value">87%</div>
-                            <div class="health-score-label"><?php esc_html_e('System Health', 'wpseed'); ?></div>
+                            <div class="health-score-label"><?php esc_html_e('System Health', 'evolvewp-core'); ?></div>
                         </div>
                         <div class="health-check-status health-good">
                             <span class="dashicons dashicons-yes-alt"></span>
-                            <?php esc_html_e('Good', 'wpseed'); ?>
+                            <?php esc_html_e('Good', 'evolvewp-core'); ?>
                         </div>
                     </div>
                     
@@ -1360,24 +1360,24 @@ defined('ABSPATH') || exit;
                             <span class="health-check-icon health-check-pass">
                                 <span class="dashicons dashicons-yes"></span>
                             </span>
-                            <span class="health-check-label"><?php esc_html_e('API Connections', 'wpseed'); ?></span>
-                            <span class="health-check-value"><?php esc_html_e('3/3 Active', 'wpseed'); ?></span>
+                            <span class="health-check-label"><?php esc_html_e('API Connections', 'evolvewp-core'); ?></span>
+                            <span class="health-check-value"><?php esc_html_e('3/3 Active', 'evolvewp-core'); ?></span>
                         </div>
                         
                         <div class="health-check-item">
                             <span class="health-check-icon health-check-warning">
                                 <span class="dashicons dashicons-warning"></span>
                             </span>
-                            <span class="health-check-label"><?php esc_html_e('Data Sync', 'wpseed'); ?></span>
-                            <span class="health-check-value"><?php esc_html_e('2 minute delay', 'wpseed'); ?></span>
+                            <span class="health-check-label"><?php esc_html_e('Data Sync', 'evolvewp-core'); ?></span>
+                            <span class="health-check-value"><?php esc_html_e('2 minute delay', 'evolvewp-core'); ?></span>
                         </div>
                         
                         <div class="health-check-item">
                             <span class="health-check-icon health-check-pass">
                                 <span class="dashicons dashicons-yes"></span>
                             </span>
-                            <span class="health-check-label"><?php esc_html_e('Database', 'wpseed'); ?></span>
-                            <span class="health-check-value"><?php esc_html_e('Optimal', 'wpseed'); ?></span>
+                            <span class="health-check-label"><?php esc_html_e('Database', 'evolvewp-core'); ?></span>
+                            <span class="health-check-value"><?php esc_html_e('Optimal', 'evolvewp-core'); ?></span>
                         </div>
                     </div>
                 </div>
@@ -1386,18 +1386,18 @@ defined('ABSPATH') || exit;
         
         <!-- Trading Signals Status -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Trading Signals Status', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Trading Signals Status', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="signals-status-grid">
                     <div class="signal-status-card signal-bullish">
                         <div class="signal-status-header">
                             <span class="signal-status-icon">
                                 <span class="dashicons dashicons-arrow-up-alt"></span>
                             </span>
-                            <span class="signal-status-label"><?php esc_html_e('Bullish Signal', 'wpseed'); ?></span>
+                            <span class="signal-status-label"><?php esc_html_e('Bullish Signal', 'evolvewp-core'); ?></span>
                         </div>
                         <div class="signal-status-count">12</div>
-                        <div class="signal-status-description"><?php esc_html_e('Active buy signals', 'wpseed'); ?></div>
+                        <div class="signal-status-description"><?php esc_html_e('Active buy signals', 'evolvewp-core'); ?></div>
                     </div>
                     
                     <div class="signal-status-card signal-bearish">
@@ -1405,10 +1405,10 @@ defined('ABSPATH') || exit;
                             <span class="signal-status-icon">
                                 <span class="dashicons dashicons-arrow-down-alt"></span>
                             </span>
-                            <span class="signal-status-label"><?php esc_html_e('Bearish Signal', 'wpseed'); ?></span>
+                            <span class="signal-status-label"><?php esc_html_e('Bearish Signal', 'evolvewp-core'); ?></span>
                         </div>
                         <div class="signal-status-count">5</div>
-                        <div class="signal-status-description"><?php esc_html_e('Active sell signals', 'wpseed'); ?></div>
+                        <div class="signal-status-description"><?php esc_html_e('Active sell signals', 'evolvewp-core'); ?></div>
                     </div>
                     
                     <div class="signal-status-card signal-neutral">
@@ -1416,10 +1416,10 @@ defined('ABSPATH') || exit;
                             <span class="signal-status-icon">
                                 <span class="dashicons dashicons-minus"></span>
                             </span>
-                            <span class="signal-status-label"><?php esc_html_e('Neutral', 'wpseed'); ?></span>
+                            <span class="signal-status-label"><?php esc_html_e('Neutral', 'evolvewp-core'); ?></span>
                         </div>
                         <div class="signal-status-count">28</div>
-                        <div class="signal-status-description"><?php esc_html_e('Watchlist items', 'wpseed'); ?></div>
+                        <div class="signal-status-description"><?php esc_html_e('Watchlist items', 'evolvewp-core'); ?></div>
                     </div>
                 </div>
             </div>
@@ -1522,7 +1522,7 @@ defined('ABSPATH') || exit;
             setInterval(updateDataFreshness, 2000);
             
             // Click handlers for status badges
-            $('.wpseed-badge').on('click', function() {
+            $('.evolvewp-core-badge').on('click', function() {
                 alert('Status: ' + $(this).text().trim());
             });
             
@@ -1548,40 +1548,40 @@ defined('ABSPATH') || exit;
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('Tooltips', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('Contextual information displays for trading data, technical indicators, and user guidance using existing wpseed styles.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('Tooltips', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('Contextual information displays for trading data, technical indicators, and user guidance using existing wpseed styles.', 'evolvewp-core'); ?></p>
     
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Basic Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Basic Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Basic Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="tooltip-examples">
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('This is a basic tooltip with simple information', 'wpseed'); ?>">
-                            <?php esc_html_e('Hover for basic tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('This is a basic tooltip with simple information', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Hover for basic tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-info"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger tooltip-warning" data-tooltip="<?php esc_attr_e('Warning: High volatility detected in this symbol', 'wpseed'); ?>">
-                            <?php esc_html_e('Warning tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger tooltip-warning" data-tooltip="<?php esc_attr_e('Warning: High volatility detected in this symbol', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Warning tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-warning"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger tooltip-success" data-tooltip="<?php esc_attr_e('Success: Order executed successfully', 'wpseed'); ?>">
-                            <?php esc_html_e('Success tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger tooltip-success" data-tooltip="<?php esc_attr_e('Success: Order executed successfully', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Success tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-yes-alt"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
-                        <span class="tooltip-trigger tooltip-error" data-tooltip="<?php esc_attr_e('Error: Insufficient funds for this trade', 'wpseed'); ?>">
-                            <?php esc_html_e('Error tooltip', 'wpseed'); ?>
+                        <span class="tooltip-trigger tooltip-error" data-tooltip="<?php esc_attr_e('Error: Insufficient funds for this trade', 'evolvewp-core'); ?>">
+                            <?php esc_html_e('Error tooltip', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-dismiss"></span>
                         </span>
                     </div>
@@ -1591,13 +1591,13 @@ defined('ABSPATH') || exit;
         
         <!-- Trading Data Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Trading Data Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Trading Data Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="trading-metrics-grid">
                     <div class="metric-card">
                         <div class="metric-header">
-                            <span class="metric-label"><?php esc_html_e('RSI', 'wpseed'); ?></span>
-                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Relative Strength Index (RSI) measures momentum. Values above 70 suggest overbought conditions, below 30 suggest oversold conditions.', 'wpseed'); ?>">
+                            <span class="metric-label"><?php esc_html_e('RSI', 'evolvewp-core'); ?></span>
+                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Relative Strength Index (RSI) measures momentum. Values above 70 suggest overbought conditions, below 30 suggest oversold conditions.', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-info-outline"></span>
                             </span>
                         </div>
@@ -1606,8 +1606,8 @@ defined('ABSPATH') || exit;
                     
                     <div class="metric-card">
                         <div class="metric-header">
-                            <span class="metric-label"><?php esc_html_e('MACD', 'wpseed'); ?></span>
-                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Moving Average Convergence Divergence (MACD) is a trend-following momentum indicator. Current value shows bullish momentum.', 'wpseed'); ?>">
+                            <span class="metric-label"><?php esc_html_e('MACD', 'evolvewp-core'); ?></span>
+                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Moving Average Convergence Divergence (MACD) is a trend-following momentum indicator. Current value shows bullish momentum.', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-info-outline"></span>
                             </span>
                         </div>
@@ -1616,8 +1616,8 @@ defined('ABSPATH') || exit;
                     
                     <div class="metric-card">
                         <div class="metric-header">
-                            <span class="metric-label"><?php esc_html_e('Beta', 'wpseed'); ?></span>
-                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Beta measures volatility relative to the market. Beta > 1 means more volatile than market, Beta < 1 means less volatile.', 'wpseed'); ?>">
+                            <span class="metric-label"><?php esc_html_e('Beta', 'evolvewp-core'); ?></span>
+                            <span class="tooltip-trigger" data-tooltip="<?php esc_attr_e('Beta measures volatility relative to the market. Beta > 1 means more volatile than market, Beta < 1 means less volatile.', 'evolvewp-core'); ?>">
                                 <span class="dashicons dashicons-info-outline"></span>
                             </span>
                         </div>
@@ -1629,8 +1629,8 @@ defined('ABSPATH') || exit;
         
         <!-- Rich Content Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Rich Content Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Rich Content Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="symbol-list">
                     <div class="symbol-row">
                         <div class="symbol-info">
@@ -1674,20 +1674,20 @@ defined('ABSPATH') || exit;
                         </div>
                         <div class="tooltip-metrics">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$2.85T</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">28.5</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">45.2M</span>
                             </div>
                         </div>
                         <div class="tooltip-footer">
-                            <small><?php esc_html_e('Last updated: 2 minutes ago', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Last updated: 2 minutes ago', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                     
@@ -1697,20 +1697,20 @@ defined('ABSPATH') || exit;
                         </div>
                         <div class="tooltip-metrics">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$780B</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">58.3</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">125.8M</span>
                             </div>
                         </div>
                         <div class="tooltip-footer">
-                            <small><?php esc_html_e('Last updated: 1 minute ago', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Last updated: 1 minute ago', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                     
@@ -1720,20 +1720,20 @@ defined('ABSPATH') || exit;
                         </div>
                         <div class="tooltip-metrics">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Market Cap:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">$2.92T</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('P/E Ratio:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">32.1</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">28.9M</span>
                             </div>
                         </div>
                         <div class="tooltip-footer">
-                            <small><?php esc_html_e('Last updated: 3 minutes ago', 'wpseed'); ?></small>
+                            <small><?php esc_html_e('Last updated: 3 minutes ago', 'evolvewp-core'); ?></small>
                         </div>
                     </div>
                 </div>
@@ -1742,26 +1742,26 @@ defined('ABSPATH') || exit;
         
         <!-- Interactive Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Interactive Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Interactive Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="interactive-tooltip-examples">
                     <div class="tooltip-item">
                         <span class="interactive-tooltip-trigger" data-tooltip-content="strategy-help">
-                            <?php esc_html_e('Strategy Help', 'wpseed'); ?>
+                            <?php esc_html_e('Strategy Help', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-editor-help"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
                         <span class="interactive-tooltip-trigger" data-tooltip-content="risk-settings">
-                            <?php esc_html_e('Risk Settings', 'wpseed'); ?>
+                            <?php esc_html_e('Risk Settings', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-shield"></span>
                         </span>
                     </div>
                     
                     <div class="tooltip-item">
                         <span class="interactive-tooltip-trigger" data-tooltip-content="api-status">
-                            <?php esc_html_e('API Status', 'wpseed'); ?>
+                            <?php esc_html_e('API Status', 'evolvewp-core'); ?>
                             <span class="dashicons dashicons-admin-plugins"></span>
                         </span>
                     </div>
@@ -1771,64 +1771,64 @@ defined('ABSPATH') || exit;
                 <div class="interactive-tooltip-templates" style="display: none;">
                     <div class="interactive-tooltip-content" data-content="strategy-help">
                         <div class="tooltip-header">
-                            <strong><?php esc_html_e('Strategy Configuration', 'wpseed'); ?></strong>
+                            <strong><?php esc_html_e('Strategy Configuration', 'evolvewp-core'); ?></strong>
                         </div>
                         <div class="tooltip-body">
-                            <p><?php esc_html_e('Configure your trading strategy parameters:', 'wpseed'); ?></p>
+                            <p><?php esc_html_e('Configure your trading strategy parameters:', 'evolvewp-core'); ?></p>
                             <ul>
-                                <li><?php esc_html_e('Set entry and exit conditions', 'wpseed'); ?></li>
-                                <li><?php esc_html_e('Define risk management rules', 'wpseed'); ?></li>
-                                <li><?php esc_html_e('Configure position sizing', 'wpseed'); ?></li>
+                                <li><?php esc_html_e('Set entry and exit conditions', 'evolvewp-core'); ?></li>
+                                <li><?php esc_html_e('Define risk management rules', 'evolvewp-core'); ?></li>
+                                <li><?php esc_html_e('Configure position sizing', 'evolvewp-core'); ?></li>
                             </ul>
                         </div>
                         <div class="tooltip-actions">
-                            <button class="tp-button tp-button-small tp-button-primary"><?php esc_html_e('Learn More', 'wpseed'); ?></button>
+                            <button class="tp-button tp-button-small tp-button-primary"><?php esc_html_e('Learn More', 'evolvewp-core'); ?></button>
                         </div>
                     </div>
                     
                     <div class="interactive-tooltip-content" data-content="risk-settings">
                         <div class="tooltip-header">
-                            <strong><?php esc_html_e('Risk Management', 'wpseed'); ?></strong>
+                            <strong><?php esc_html_e('Risk Management', 'evolvewp-core'); ?></strong>
                         </div>
                         <div class="tooltip-body">
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Max Risk per Trade:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Max Risk per Trade:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">2%</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Daily Loss Limit:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Daily Loss Limit:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">5%</span>
                             </div>
                             <div class="tooltip-metric">
-                                <span class="metric-name"><?php esc_html_e('Position Size:', 'wpseed'); ?></span>
+                                <span class="metric-name"><?php esc_html_e('Position Size:', 'evolvewp-core'); ?></span>
                                 <span class="metric-value">Auto</span>
                             </div>
                         </div>
                         <div class="tooltip-actions">
-                            <button class="tp-button tp-button-small tp-button-secondary"><?php esc_html_e('Adjust', 'wpseed'); ?></button>
+                            <button class="tp-button tp-button-small tp-button-secondary"><?php esc_html_e('Adjust', 'evolvewp-core'); ?></button>
                         </div>
                     </div>
                     
                     <div class="interactive-tooltip-content" data-content="api-status">
                         <div class="tooltip-header">
-                            <strong><?php esc_html_e('API Connection Status', 'wpseed'); ?></strong>
+                            <strong><?php esc_html_e('API Connection Status', 'evolvewp-core'); ?></strong>
                         </div>
                         <div class="tooltip-body">
                             <div class="api-status-list">
                                 <div class="api-status-item">
                                     <span class="status-dot status-connected"></span>
-                                    <span class="api-name"><?php esc_html_e('Alpha Vantage', 'wpseed'); ?></span>
-                                    <span class="api-status"><?php esc_html_e('Connected', 'wpseed'); ?></span>
+                                    <span class="api-name"><?php esc_html_e('Alpha Vantage', 'evolvewp-core'); ?></span>
+                                    <span class="api-status"><?php esc_html_e('Connected', 'evolvewp-core'); ?></span>
                                 </div>
                                 <div class="api-status-item">
                                     <span class="status-dot status-warning"></span>
-                                    <span class="api-name"><?php esc_html_e('Trading Platform', 'wpseed'); ?></span>
-                                    <span class="api-status"><?php esc_html_e('Limited', 'wpseed'); ?></span>
+                                    <span class="api-name"><?php esc_html_e('Trading Platform', 'evolvewp-core'); ?></span>
+                                    <span class="api-status"><?php esc_html_e('Limited', 'evolvewp-core'); ?></span>
                                 </div>
                             </div>
                         </div>
                         <div class="tooltip-actions">
-                            <button class="tp-button tp-button-small tp-button-primary"><?php esc_html_e('Check Status', 'wpseed'); ?></button>
+                            <button class="tp-button tp-button-small tp-button-primary"><?php esc_html_e('Check Status', 'evolvewp-core'); ?></button>
                         </div>
                     </div>
                 </div>
@@ -1837,28 +1837,28 @@ defined('ABSPATH') || exit;
         
         <!-- Positional Tooltips -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Tooltip Positioning', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Tooltip Positioning', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="positioning-demo">
                     <div class="positioning-grid">
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-top" data-tooltip="<?php esc_attr_e('Tooltip positioned above', 'wpseed'); ?>">
-                                <?php esc_html_e('Top', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-top" data-tooltip="<?php esc_attr_e('Tooltip positioned above', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Top', 'evolvewp-core'); ?>
                             </span>
                         </div>
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-right" data-tooltip="<?php esc_attr_e('Tooltip positioned to the right', 'wpseed'); ?>">
-                                <?php esc_html_e('Right', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-right" data-tooltip="<?php esc_attr_e('Tooltip positioned to the right', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Right', 'evolvewp-core'); ?>
                             </span>
                         </div>
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-bottom" data-tooltip="<?php esc_attr_e('Tooltip positioned below', 'wpseed'); ?>">
-                                <?php esc_html_e('Bottom', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-bottom" data-tooltip="<?php esc_attr_e('Tooltip positioned below', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Bottom', 'evolvewp-core'); ?>
                             </span>
                         </div>
                         <div class="position-item">
-                            <span class="tooltip-trigger tooltip-left" data-tooltip="<?php esc_attr_e('Tooltip positioned to the left', 'wpseed'); ?>">
-                                <?php esc_html_e('Left', 'wpseed'); ?>
+                            <span class="tooltip-trigger tooltip-left" data-tooltip="<?php esc_attr_e('Tooltip positioned to the left', 'evolvewp-core'); ?>">
+                                <?php esc_html_e('Left', 'evolvewp-core'); ?>
                             </span>
                         </div>
                     </div>
@@ -1868,12 +1868,12 @@ defined('ABSPATH') || exit;
         
         <!-- Chart Tooltip Integration -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Chart Data Tooltips', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Chart Data Tooltips', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div class="chart-tooltip-demo">
                     <div class="mini-chart">
                         <div class="chart-header">
-                            <h5><?php esc_html_e('AAPL - 1 Day Chart', 'wpseed'); ?></h5>
+                            <h5><?php esc_html_e('AAPL - 1 Day Chart', 'evolvewp-core'); ?></h5>
                         </div>
                         <div class="chart-body">
                             <div class="chart-points">
@@ -1902,11 +1902,11 @@ defined('ABSPATH') || exit;
                             <div class="tooltip-time"></div>
                             <div class="tooltip-metrics">
                                 <div class="tooltip-metric">
-                                    <span class="metric-name"><?php esc_html_e('Price:', 'wpseed'); ?></span>
+                                    <span class="metric-name"><?php esc_html_e('Price:', 'evolvewp-core'); ?></span>
                                     <span class="metric-value price-value"></span>
                                 </div>
                                 <div class="tooltip-metric">
-                                    <span class="metric-name"><?php esc_html_e('Volume:', 'wpseed'); ?></span>
+                                    <span class="metric-name"><?php esc_html_e('Volume:', 'evolvewp-core'); ?></span>
                                     <span class="metric-value volume-value"></span>
                                 </div>
                             </div>
@@ -1926,7 +1926,7 @@ defined('ABSPATH') || exit;
             // Basic tooltip functionality
             $('.tooltip-trigger').on('mouseenter', function() {
                 var tooltipText = $(this).data('tooltip');
-                var tooltip = $('<div class=\"wpseed-tooltip\">' + tooltipText + '</div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip\">' + tooltipText + '</div>');
                 $('body').append(tooltip);
                 
                 var trigger = $(this);
@@ -1987,7 +1987,7 @@ defined('ABSPATH') || exit;
                 var symbol = $(this).data('symbol');
                 var template = $('.rich-tooltip-content[data-template=\"' + symbol + '\"]').clone();
                 
-                var tooltip = $('<div class=\"wpseed-tooltip wpseed-rich-tooltip\"></div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip evolvewp-core-rich-tooltip\"></div>');
                 tooltip.html(template.html());
                 $('body').append(tooltip);
                 
@@ -2025,9 +2025,9 @@ defined('ABSPATH') || exit;
                 var template = $('.interactive-tooltip-content[data-content=\"' + contentKey + '\"]').clone();
                 
                 // Remove any existing interactive tooltips
-                $('.wpseed-interactive-tooltip').remove();
+                $('.evolvewp-core-interactive-tooltip').remove();
                 
-                var tooltip = $('<div class=\"wpseed-tooltip wpseed-interactive-tooltip\"></div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip evolvewp-core-interactive-tooltip\"></div>');
                 tooltip.html(template.html());
                 $('body').append(tooltip);
                 
@@ -2067,7 +2067,7 @@ defined('ABSPATH') || exit;
                 template.find('.price-value').text('$' + price);
                 template.find('.volume-value').text(volume);
                 
-                var tooltip = $('<div class=\"wpseed-tooltip wpseed-chart-tooltip\"></div>');
+                var tooltip = $('<div class=\"evolvewp-core-tooltip evolvewp-core-chart-tooltip\"></div>');
                 tooltip.html(template.html());
                 $('body').append(tooltip);
                 
@@ -2100,8 +2100,8 @@ defined('ABSPATH') || exit;
             
             // Close interactive tooltips when clicking outside
             $(document).on('click', function(e) {
-                if (!$(e.target).closest('.wpseed-interactive-tooltip, .interactive-tooltip-trigger').length) {
-                    $('.wpseed-interactive-tooltip').fadeOut(200, function() {
+                if (!$(e.target).closest('.evolvewp-core-interactive-tooltip, .interactive-tooltip-trigger').length) {
+                    $('.evolvewp-core-interactive-tooltip').fadeOut(200, function() {
                         $(this).remove();
                     });
                 }

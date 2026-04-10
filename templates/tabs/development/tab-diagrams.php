@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Development Diagrams View
+ * EvolveWP Core Development Diagrams View
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  * @version 1.0.0
  */
 
@@ -10,38 +10,38 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class WPSeed_Admin_Development_Diagrams {
+class EvolveWP_Core_Admin_Development_Diagrams {
     
     public static function output() {
         // Enqueue local Mermaid.js (download from https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js)
-        wp_enqueue_script('mermaid', WPSEED_PLUGIN_URL . 'assets/js/mermaid.min.js', array(), '10.0.0', true);
+        wp_enqueue_script('mermaid', EVOLVEWP_CORE_PLUGIN_URL . 'assets/js/mermaid.min.js', array(), '10.0.0', true);
         ?>
-        <div class="wpseed-diagrams-container">
+        <div class="evolvewp-core-diagrams-container">
             <div class="diagrams-header">
-                <h2><?php esc_html_e('WPSeed System Diagrams', 'wpseed'); ?></h2>
-                <p><?php esc_html_e('Visual diagrams showing plugin architecture, data flow, and system processes.', 'wpseed'); ?></p>
+                <h2><?php esc_html_e('EvolveWP Core System Diagrams', 'evolvewp-core'); ?></h2>
+                <p><?php esc_html_e('Visual diagrams showing plugin architecture, data flow, and system processes.', 'evolvewp-core'); ?></p>
             </div>
             
             <div class="diagram-controls">
                 <select id="diagram-selector" class="regular-text">
                     <optgroup label="Architecture">
-                        <option value="plugin-structure"><?php esc_html_e('Plugin Structure', 'wpseed'); ?></option>
-                        <option value="class-hierarchy"><?php esc_html_e('Class Hierarchy', 'wpseed'); ?></option>
-                        <option value="hook-system"><?php esc_html_e('Hook System', 'wpseed'); ?></option>
+                        <option value="plugin-structure"><?php esc_html_e('Plugin Structure', 'evolvewp-core'); ?></option>
+                        <option value="class-hierarchy"><?php esc_html_e('Class Hierarchy', 'evolvewp-core'); ?></option>
+                        <option value="hook-system"><?php esc_html_e('Hook System', 'evolvewp-core'); ?></option>
                     </optgroup>
                     <optgroup label="Data Flow">
-                        <option value="data-flow"><?php esc_html_e('Data Flow Architecture', 'wpseed'); ?></option>
-                        <option value="rest-api-flow"><?php esc_html_e('REST API Flow', 'wpseed'); ?></option>
-                        <option value="admin-flow"><?php esc_html_e('Admin Interface Flow', 'wpseed'); ?></option>
+                        <option value="data-flow"><?php esc_html_e('Data Flow Architecture', 'evolvewp-core'); ?></option>
+                        <option value="rest-api-flow"><?php esc_html_e('REST API Flow', 'evolvewp-core'); ?></option>
+                        <option value="admin-flow"><?php esc_html_e('Admin Interface Flow', 'evolvewp-core'); ?></option>
                     </optgroup>
                     <optgroup label="Systems">
-                        <option value="logging-system"><?php esc_html_e('Logging System', 'wpseed'); ?></option>
-                        <option value="ai-integration"><?php esc_html_e('AI Integration', 'wpseed'); ?></option>
-                        <option value="asset-management"><?php esc_html_e('Asset Management', 'wpseed'); ?></option>
+                        <option value="logging-system"><?php esc_html_e('Logging System', 'evolvewp-core'); ?></option>
+                        <option value="ai-integration"><?php esc_html_e('AI Integration', 'evolvewp-core'); ?></option>
+                        <option value="asset-management"><?php esc_html_e('Asset Management', 'evolvewp-core'); ?></option>
                     </optgroup>
                 </select>
-                <button id="fullscreen-btn" class="button"><?php esc_html_e('Fullscreen', 'wpseed'); ?></button>
-                <button id="export-btn" class="button"><?php esc_html_e('Export SVG', 'wpseed'); ?></button>
+                <button id="fullscreen-btn" class="button"><?php esc_html_e('Fullscreen', 'evolvewp-core'); ?></button>
+                <button id="export-btn" class="button"><?php esc_html_e('Export SVG', 'evolvewp-core'); ?></button>
             </div>
             
             <div id="diagram-container" class="diagram-viewer">
@@ -55,7 +55,7 @@ class WPSeed_Admin_Development_Diagrams {
         </div>
         
         <style>
-        .wpseed-diagrams-container { max-width: 100%; margin: 20px 0; }
+        .evolvewp-core-diagrams-container { max-width: 100%; margin: 20px 0; }
         .diagrams-header { margin-bottom: 20px; }
         .diagram-controls { display: flex; gap: 10px; margin-bottom: 20px; align-items: center; }
         .diagram-viewer { border: 1px solid #ddd; border-radius: 4px; padding: 20px; background: #fff; min-height: 400px; overflow: auto; }
@@ -81,10 +81,10 @@ class WPSeed_Admin_Development_Diagrams {
             const diagrams = {
                 'plugin-structure': {
                     title: 'Plugin Structure',
-                    description: 'File and folder organization of WPSeed plugin',
+                    description: 'File and folder organization of EvolveWP Core plugin',
                     mermaid: `
                         flowchart TD
-                            A[wpseed/] --> B[includes/]
+                            A[evolvewp-core/] --> B[includes/]
                             A --> C[admin/]
                             A --> D[assets/]
                             A --> E[api/]
@@ -114,17 +114,17 @@ class WPSeed_Admin_Development_Diagrams {
                     description: 'Core classes and their relationships',
                     mermaid: `
                         flowchart TD
-                            A[WordPressPluginSeed] --> B[WPSeed_Install]
-                            A --> C[WPSeed_Logger]
-                            A --> D[WPSeed_REST_Controller]
-                            A --> E[WPSeed_AI_Assistant]
+                            A[EvolveWPCore] --> B[EvolveWP_Core_Install]
+                            A --> C[EvolveWP_Core_Logger]
+                            A --> D[EvolveWP_Core_REST_Controller]
+                            A --> E[EvolveWP_Core_AI_Assistant]
                             
-                            D --> F[WPSeed_REST_Example]
+                            D --> F[EvolveWP_Core_REST_Example]
                             D --> G[Custom REST Controllers]
                             
-                            E --> H[WPSeed_AI_Provider_Factory]
-                            H --> I[WPSeed_AI_Provider_Gemini]
-                            H --> J[WPSeed_AI_Provider_AmazonQ]
+                            E --> H[EvolveWP_Core_AI_Provider_Factory]
+                            H --> I[EvolveWP_Core_AI_Provider_Gemini]
+                            H --> J[EvolveWP_Core_AI_Provider_AmazonQ]
                             
                             style A fill:#e3f2fd
                             style D fill:#fff3e0
@@ -133,11 +133,11 @@ class WPSeed_Admin_Development_Diagrams {
                 },
                 'hook-system': {
                     title: 'WordPress Hook System',
-                    description: 'Actions and filters used throughout WPSeed',
+                    description: 'Actions and filters used throughout EvolveWP Core',
                     mermaid: `
                         flowchart LR
-                            A[WordPress Init] --> B[wpseed_loaded]
-                            B --> C[wpseed_init]
+                            A[WordPress Init] --> B[evolvewp_core_loaded]
+                            B --> C[evolvewp_core_init]
                             C --> D[admin_menu]
                             C --> E[rest_api_init]
                             C --> F[wp_enqueue_scripts]
@@ -221,18 +221,18 @@ class WPSeed_Admin_Development_Diagrams {
                     description: 'File-based and database logging architecture',
                     mermaid: `
                         flowchart TD
-                            A[Event Occurs] --> B[WPSeed_Logger]
+                            A[Event Occurs] --> B[EvolveWP_Core_Logger]
                             B --> C{Log Level}
                             C -->|Error| D[Error Log]
                             C -->|Info| E[Info Log]
                             C -->|Debug| F[Debug Log]
                             
-                            D --> G[File: wpseed-errors.log]
-                            E --> H[File: wpseed-info.log]
-                            F --> I[File: wpseed-debug.log]
+                            D --> G[File: evolvewp-core-errors.log]
+                            E --> H[File: evolvewp-core-info.log]
+                            F --> I[File: evolvewp-core-debug.log]
                             
                             B --> J[Database Logger]
-                            J --> K[wp_wpseed_logs table]
+                            J --> K[wp_evolvewp_core_logs table]
                             
                             style A fill:#e3f2fd
                             style B fill:#fff3e0
@@ -244,8 +244,8 @@ class WPSeed_Admin_Development_Diagrams {
                     description: 'AI provider management and request routing',
                     mermaid: `
                         flowchart TD
-                            A[AI Request] --> B[WPSeed_AI_Assistant]
-                            B --> C[WPSeed_AI_Router]
+                            A[AI Request] --> B[EvolveWP_Core_AI_Assistant]
+                            B --> C[EvolveWP_Core_AI_Router]
                             C --> D{Task Type}
                             D -->|Code Gen| E[Amazon Q]
                             D -->|Analysis| F[Gemini]
@@ -334,7 +334,7 @@ class WPSeed_Admin_Development_Diagrams {
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'wpseed-diagram.svg';
+                    a.download = 'evolvewp-core-diagram.svg';
                     a.click();
                     URL.revokeObjectURL(url);
                 }

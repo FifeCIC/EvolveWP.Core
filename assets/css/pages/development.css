@@ -1,21 +1,21 @@
 /**
- * wpseed - Development Page Styles
+ * evolvewp-core - Development Page Styles
  * 
- * @package wpseed/CSS/Pages
+ * @package evolvewp-core/CSS/Pages
  * @since 1.0.0
  * @created 2024-12-20
  */
 
 /* Development tabs styles */
-.wpseed-development-wrap .nav-tab-wrapper {
+.evolvewp-core-development-wrap .nav-tab-wrapper {
     margin-bottom: 20px;
 }
 
-.wpseed-subtabs-wrapper {
+.evolvewp-core-subtabs-wrapper {
     margin-bottom: 20px;
 }
 
-.wpseed-subtabs {
+.evolvewp-core-subtabs {
     display: flex;
     list-style: none;
     margin: 0;
@@ -23,18 +23,18 @@
     border-bottom: 1px solid #ccc;
 }
 
-.wpseed-subtabs li {
+.evolvewp-core-subtabs li {
     margin-bottom: -1px;
 }
 
-.wpseed-subtabs li a {
+.evolvewp-core-subtabs li a {
     padding: 10px 15px;
     display: block;
     text-decoration: none;
     border: 1px solid transparent;
 }
 
-.wpseed-subtabs li.active a {
+.evolvewp-core-subtabs li.active a {
     background-color: #fff;
     border: 1px solid #ccc;
     border-bottom-color: #fff;
@@ -87,7 +87,7 @@
 }
 
 /* Development page specific styles */
-.wpseed-development-page .nav-tab {
+.evolvewp-core-development-page .nav-tab {
     cursor: pointer;
 }
 
@@ -125,7 +125,7 @@
     color: #23282d;
 }
 
-.feature-status-tab .wpseed-accordion-controls {
+.feature-status-tab .evolvewp-core-accordion-controls {
     margin-bottom: 15px;
 }
 
@@ -207,13 +207,13 @@
 }
 
 /* Accordion Styling Improvements */
-.feature-status-tab .wpseed-accordion-item {
+.feature-status-tab .evolvewp-core-accordion-item {
     margin-bottom: 10px;
     border: 1px solid #ddd;
     border-radius: 4px;
 }
 
-.feature-status-tab .wpseed-accordion-header {
+.feature-status-tab .evolvewp-core-accordion-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -224,24 +224,24 @@
     transition: background-color 0.2s ease;
 }
 
-.feature-status-tab .wpseed-accordion-header:hover {
+.feature-status-tab .evolvewp-core-accordion-header:hover {
     background: #e9ecef;
 }
 
-.feature-status-tab .wpseed-accordion-title {
+.feature-status-tab .evolvewp-core-accordion-title {
     margin: 0;
     font-size: 16px;
     font-weight: 600;
     color: #23282d;
 }
 
-.feature-status-tab .wpseed-accordion-icon {
+.feature-status-tab .evolvewp-core-accordion-icon {
     font-size: 16px;
     color: #666;
     transition: transform 0.2s ease;
 }
 
-.feature-status-tab .wpseed-accordion-content {
+.feature-status-tab .evolvewp-core-accordion-content {
     padding: 15px;
     background: #fff;
 }

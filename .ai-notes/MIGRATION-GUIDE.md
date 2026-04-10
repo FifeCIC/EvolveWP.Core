@@ -119,7 +119,7 @@ run_plugin_name();
 **New Way (WPSeed):**
 ```php
 function WPSeed() {
-    return WordPressPluginSeed::instance();
+    return EvolveWPCore::instance();
 }
 WPSeed();
 ```
@@ -135,8 +135,8 @@ WPSeed();
 2. **Update Class Names**
    ```bash
    # Find and replace
-   Plugin_Name_Admin → WPSeed_Admin
-   Plugin_Name_Public → WPSeed_Public
+   Plugin_Name_Admin → EvolveWP_Core_Admin
+   Plugin_Name_Public → EvolveWP_Core_Public
    ```
 
 3. **Register Assets**
@@ -185,7 +185,7 @@ wp_schedule_event(time(), 'hourly', 'my_cron_hook');
 **New Way (WPSeed):**
 ```php
 // Use Action Scheduler (reliable)
-WPSeed_Task_Scheduler::schedule_recurring(
+EvolveWP_Core_Task_Scheduler::schedule_recurring(
     'my_task',
     array('data' => 'value'),
     time(),
@@ -222,7 +222,7 @@ Container::make('theme_options', 'Settings')
    wp_schedule_event(time(), 'hourly', 'my_hook');
    
    // New
-   WPSeed_Task_Scheduler::schedule_recurring('my_hook', array(), time(), 3600);
+   EvolveWP_Core_Task_Scheduler::schedule_recurring('my_hook', array(), time(), 3600);
    ```
 
 2. **Upgrade Settings to Carbon Fields**
@@ -240,7 +240,7 @@ Container::make('theme_options', 'Settings')
 ### What You Get
 
 #### 1. Instant Development Dashboard
-Access at: `wp-admin/admin.php?page=wpseed-development`
+Access at: `wp-admin/admin.php?page=evolvewp-core-development`
 
 - **Assets Tab**: Track all CSS/JS files
 - **Performance Tab**: Query monitoring
@@ -252,7 +252,7 @@ Access at: `wp-admin/admin.php?page=wpseed-development`
 #### 2. Background Task System
 ```php
 // Schedule a task
-WPSeed_Task_Scheduler::schedule_single(
+EvolveWP_Core_Task_Scheduler::schedule_single(
     'send_email',
     array('to' => 'user@example.com'),
     time() + 300  // 5 minutes
@@ -267,7 +267,7 @@ add_action('send_email', function($to) {
 #### 3. Notification System
 ```php
 // Add notification
-WPSeed_Notifications::add_notification(
+EvolveWP_Core_Notifications::add_notification(
     get_current_user_id(),
     'Task Complete',
     'Your export is ready',
@@ -281,9 +281,9 @@ WPSeed_Notifications::add_notification(
 #### 4. Enhanced Logging
 ```php
 // Log anything
-WPSeed_Enhanced_Logger::log_query($sql, $time, $function);
-WPSeed_Enhanced_Logger::log_hook($hook, $callback, $time);
-WPSeed_Enhanced_Logger::log_error($message, $type, $source);
+EvolveWP_Core_Enhanced_Logger::log_query($sql, $time, $function);
+EvolveWP_Core_Enhanced_Logger::log_hook($hook, $callback, $time);
+EvolveWP_Core_Enhanced_Logger::log_error($message, $type, $source);
 
 // View in Performance tab
 ```
@@ -334,7 +334,7 @@ Container::make('theme_options', 'My Settings')
 ### Phase 1: Setup (30 minutes)
 - [ ] Download WPSeed
 - [ ] Rename plugin (find/replace)
-- [ ] Update plugin header in `wpseed.php`
+- [ ] Update plugin header in `evolvewp-core.php`
 - [ ] Update constants in `loader.php`
 - [ ] Test activation
 
@@ -413,7 +413,7 @@ wp_enqueue_style('my-style');
 wp_schedule_event(time(), 'hourly', 'my_hook');
 
 // ✅ Use Action Scheduler
-WPSeed_Task_Scheduler::schedule_recurring('my_hook', array(), time(), 3600);
+EvolveWP_Core_Task_Scheduler::schedule_recurring('my_hook', array(), time(), 3600);
 ```
 
 ### 3. Use Carbon Fields
@@ -435,7 +435,7 @@ Container::make('theme_options', 'Settings')
 error_log('Query took ' . $time . ' seconds');
 
 // ✅ Use Enhanced Logger
-WPSeed_Enhanced_Logger::log_query($sql, $time, $function);
+EvolveWP_Core_Enhanced_Logger::log_query($sql, $time, $function);
 ```
 
 ### 5. Use Notifications
@@ -446,7 +446,7 @@ add_action('admin_notices', function() {
 });
 
 // ✅ Use Notification System
-WPSeed_Notifications::add_notification(
+EvolveWP_Core_Notifications::add_notification(
     get_current_user_id(),
     'Title',
     'Message',
@@ -479,7 +479,7 @@ WPSeed_Notifications::add_notification(
 
 - **Documentation**: `/docs/` folder
 - **Examples**: `/examples/` folder
-- **Development Dashboard**: `wp-admin/admin.php?page=wpseed-development`
+- **Development Dashboard**: `wp-admin/admin.php?page=evolvewp-core-development`
 - **GitHub Issues**: Report bugs and ask questions
 
 ---

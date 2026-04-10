@@ -38,8 +38,8 @@ WPSeed includes a **Plugin Ecosystem Framework** that enables seamless communica
 Each plugin registers itself with the ecosystem:
 
 ```php
-add_action('wpseed_ecosystem_register', function() {
-    wpseed_ecosystem()->register_plugin('myplugin', array(
+add_action('evolvewp_core_ecosystem_register', function() {
+    evolvewp_core_ecosystem()->register_plugin('myplugin', array(
         'name' => 'My Plugin',
         'version' => '1.0.0',
         'path' => plugin_dir_path(__FILE__),
@@ -58,14 +58,14 @@ Plugins can register shared resources:
 
 ```php
 // Register logging view
-wpseed_ecosystem()->register_shared_resource('logging', function($plugin_slug) {
+evolvewp_core_ecosystem()->register_shared_resource('logging', function($plugin_slug) {
     // Render logging interface for this plugin
     echo '<h3>Logs for ' . $plugin_slug . '</h3>';
     // ... your logging code
 }, 10);
 
 // Register background task view
-wpseed_ecosystem()->register_shared_resource('background_tasks', function() {
+evolvewp_core_ecosystem()->register_shared_resource('background_tasks', function() {
     // Render background tasks for this plugin
     echo '<tr><td>My Task</td><td>Running</td></tr>';
 }, 10);
@@ -74,7 +74,7 @@ wpseed_ecosystem()->register_shared_resource('background_tasks', function() {
 ### Check Ecosystem Mode
 
 ```php
-if (wpseed_ecosystem()->is_ecosystem_mode()) {
+if (evolvewp_core_ecosystem()->is_ecosystem_mode()) {
     // 2+ plugins installed
     // Use shared menus
 } else {
@@ -129,7 +129,7 @@ WordPress Admin
 **Usage**:
 ```php
 // In your plugin
-wpseed_ecosystem()->register_shared_resource('logging', 'myplugin_render_logs', 10);
+evolvewp_core_ecosystem()->register_shared_resource('logging', 'myplugin_render_logs', 10);
 
 function myplugin_render_logs($plugin_slug) {
     // Render your plugin's logs
@@ -182,13 +182,13 @@ function myplugin_render_logs($plugin_slug) {
 **Usage**:
 ```php
 // Define available plugins
-add_filter('wpseed_ecosystem_available_plugins', function($plugins) {
+add_filter('evolvewp_core_ecosystem_available_plugins', function($plugins) {
     $plugins['myplugin'] = array(
         'name' => 'My Plugin',
         'description' => 'Does amazing things',
         'download_url' => 'https://github.com/user/myplugin/archive/main.zip',
         'required_by' => array(),
-        'integrates_with' => array('wpseed', 'wpseed'),
+        'integrates_with' => array('evolvewp-core', 'evolvewp-core'),
     );
     return $plugins;
 });
@@ -202,13 +202,13 @@ The ecosystem automatically detects integrations:
 
 ```php
 // Check if specific plugin is installed
-if (wpseed_ecosystem()->is_registered('wpseed')) {
+if (evolvewp_core_ecosystem()->is_registered('evolvewp-core')) {
     // wpseed is installed
-    // Enable wpseed-specific features
+    // Enable evolvewp-core-specific features
 }
 
 // Get all installed plugins
-$plugins = wpseed_ecosystem()->get_plugins();
+$plugins = evolvewp_core_ecosystem()->get_plugins();
 foreach ($plugins as $slug => $plugin) {
     echo $plugin['name'] . ' v' . $plugin['version'];
 }
@@ -222,11 +222,11 @@ Enable features based on installed plugins:
 
 ```php
 // In your plugin
-add_action('wpseed_ecosystem_plugin_registered', function($slug, $plugin) {
-    if ($slug === 'wpseed') {
+add_action('evolvewp_core_ecosystem_plugin_registered', function($slug, $plugin) {
+    if ($slug === 'evolvewp-core') {
         // wpseed was just registered
         // Enable wpseed integration features
-        update_option('myplugin_wpseed_integration', true);
+        update_option('myplugin_evolvewp_core_integration', true);
     }
 }, 10, 2);
 ```
@@ -237,7 +237,7 @@ add_action('wpseed_ecosystem_plugin_registered', function($slug, $plugin) {
 
 ### 1. **Always Register Your Plugin**
 ```php
-add_action('wpseed_ecosystem_register', 'myplugin_register_ecosystem');
+add_action('evolvewp_core_ecosystem_register', 'myplugin_register_ecosystem');
 ```
 
 ### 2. **Use Shared Resources**
@@ -263,8 +263,8 @@ Honor the menu location setting from Ecosystem Settings.
  */
 
 // 1. Register with ecosystem
-add_action('wpseed_ecosystem_register', function() {
-    wpseed_ecosystem()->register_plugin('myplugin', array(
+add_action('evolvewp_core_ecosystem_register', function() {
+    evolvewp_core_ecosystem()->register_plugin('myplugin', array(
         'name' => 'My Plugin',
         'version' => '1.0.0',
         'path' => plugin_dir_path(__FILE__),
@@ -276,7 +276,7 @@ add_action('wpseed_ecosystem_register', function() {
 });
 
 // 2. Register shared logging
-wpseed_ecosystem()->register_shared_resource('logging', function($plugin_slug) {
+evolvewp_core_ecosystem()->register_shared_resource('logging', function($plugin_slug) {
     if ($plugin_slug !== 'myplugin') return;
     
     $logs = get_option('myplugin_logs', array());
@@ -289,7 +289,7 @@ wpseed_ecosystem()->register_shared_resource('logging', function($plugin_slug) {
 }, 10);
 
 // 3. Register background tasks
-wpseed_ecosystem()->register_shared_resource('background_tasks', function() {
+evolvewp_core_ecosystem()->register_shared_resource('background_tasks', function() {
     $tasks = get_option('myplugin_background_tasks', array());
     foreach ($tasks as $task) {
         echo '<tr>';
@@ -303,7 +303,7 @@ wpseed_ecosystem()->register_shared_resource('background_tasks', function() {
 
 // 4. Adjust menus based on ecosystem mode
 add_action('admin_menu', function() {
-    if (wpseed_ecosystem()->use_shared_menu()) {
+    if (evolvewp_core_ecosystem()->use_shared_menu()) {
         // Don't add logging/CRON menus - they're in shared location
     } else {
         // Add plugin-specific menus
@@ -313,10 +313,10 @@ add_action('admin_menu', function() {
 }, 999);
 
 // 5. Detect other plugins
-add_action('wpseed_ecosystem_plugin_registered', function($slug, $plugin) {
-    if ($slug === 'wpseed') {
+add_action('evolvewp_core_ecosystem_plugin_registered', function($slug, $plugin) {
+    if ($slug === 'evolvewp-core') {
         // Enable wpseed integration
-        update_option('myplugin_wpseed_enabled', true);
+        update_option('myplugin_evolvewp_core_enabled', true);
     }
 }, 10, 2);
 ```
@@ -327,8 +327,8 @@ add_action('wpseed_ecosystem_plugin_registered', function($slug, $plugin) {
 
 ### Functions
 
-**`wpseed_ecosystem()`**
-- Returns: `WPSeed_Ecosystem_Registry` instance
+**`evolvewp_core_ecosystem()`**
+- Returns: `EvolveWP_Core_Ecosystem_Registry` instance
 - Global accessor for ecosystem registry
 
 ### Registry Methods
@@ -367,15 +367,15 @@ add_action('wpseed_ecosystem_plugin_registered', function($slug, $plugin) {
 
 ### Hooks
 
-**`wpseed_ecosystem_register`**
+**`evolvewp_core_ecosystem_register`**
 - Action: Register your plugin with ecosystem
 - When: `plugins_loaded` priority 5
 
-**`wpseed_ecosystem_plugin_registered`**
+**`evolvewp_core_ecosystem_plugin_registered`**
 - Action: Fired when a plugin registers
 - Parameters: `$slug`, `$plugin_data`
 
-**`wpseed_ecosystem_available_plugins`**
+**`evolvewp_core_ecosystem_available_plugins`**
 - Filter: Add plugins to installer
 - Returns: Array of available plugins
 
@@ -393,9 +393,9 @@ add_action('wpseed_ecosystem_plugin_registered', function($slug, $plugin) {
 **Solution**:
 ```php
 // Debug
-var_dump(wpseed_ecosystem()->is_ecosystem_mode());
-var_dump(wpseed_ecosystem()->get_plugins());
-var_dump(get_option('wpseed_ecosystem_menu_location'));
+var_dump(evolvewp_core_ecosystem()->is_ecosystem_mode());
+var_dump(evolvewp_core_ecosystem()->get_plugins());
+var_dump(get_option('evolvewp_core_ecosystem_menu_location'));
 ```
 
 ### Shared Resources Not Appearing
@@ -408,7 +408,7 @@ var_dump(get_option('wpseed_ecosystem_menu_location'));
 **Solution**:
 ```php
 // Debug
-var_dump(wpseed_ecosystem()->get_shared_resources('logging'));
+var_dump(evolvewp_core_ecosystem()->get_shared_resources('logging'));
 ```
 
 ---
@@ -427,5 +427,5 @@ var_dump(wpseed_ecosystem()->get_shared_resources('logging'));
 ## Support
 
 For ecosystem-related issues:
-- GitHub: [Report Issue](https://github.com/ryanbayne/wpseed/issues)
-- Documentation: [Wiki](https://github.com/ryanbayne/wpseed/wiki)
+- GitHub: [Report Issue](https://github.com/ryanbayne/evolvewp-core/issues)
+- Documentation: [Wiki](https://github.com/ryanbayne/evolvewp-core/wiki)

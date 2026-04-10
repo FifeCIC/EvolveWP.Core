@@ -1,13 +1,13 @@
 <?php          
 /**
- * WPSeed - Shortcodes
+ * EvolveWP Core - Shortcodes
  *
  * This is one of the best approaches to shortcodes I could find. Not too bloated
  * and I've taking the opportunity to introduce some of WPMUDEV work into my plugin.  
  *
  * @author   WPMUDEV, Ignacio Cruz (igmoweb)
  * @category Shortcodes
- * @package  WPSeed/Shortcodes
+ * @package  EvolveWP Core/Shortcodes
  * @since    1.0.0
  */
  
@@ -15,9 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! class_exists( 'WPSeed_Shortcode' ) ) :
+if ( ! class_exists( 'EvolveWP_Core_Shortcode' ) ) :
        
-abstract class WPSeed_Shortcode extends WPSeed_Codec_Instance {
+abstract class EvolveWP_Core_Shortcode extends EvolveWP_Core_Codec_Instance {
 
     private $_defaults = array();
     protected $_key;
@@ -31,8 +31,8 @@ abstract class WPSeed_Shortcode extends WPSeed_Codec_Instance {
     public function register ($key) {
         $this->_key = $key;
         add_shortcode($key, array($this, "process_shortcode"));
-        add_action('wpseed-shortcodes-shortcode_help', array($this, "add_shortcode_help"));
-        add_filter('wpseed-shortcodes-shortcode_help-string', array($this, 'get_shortcode_help'));
+        add_action('evolvewp-core-shortcodes-shortcode_help', array($this, "add_shortcode_help"));
+        add_filter('evolvewp-core-shortcodes-shortcode_help-string', array($this, 'get_shortcode_help'));
     }
 
     public function get_shortcode_help ($all='') {             
@@ -43,7 +43,7 @@ abstract class WPSeed_Shortcode extends WPSeed_Codec_Instance {
 
         $args_help = '';
         if (!empty($arguments)) {
-            $args_help .= '<h4>' . __('Arguments', 'wpseed') . '</h4><dl>';
+            $args_help .= '<h4>' . __('Arguments', 'evolvewp-core') . '</h4><dl>';
             foreach ($arguments as $key => $help) {
                 $args_help .= '' .
                               '<dt><code>' . $key . '</code></dt>' .
@@ -57,12 +57,12 @@ abstract class WPSeed_Shortcode extends WPSeed_Codec_Instance {
                 '<div class="postbox">' .
                 '<h3 class="hndle"><span>' .
                 /* translators: %s: Shortcode key */
-                sprintf(__('Shortcode <code>%s</code>', 'wpseed'), $this->_key) .
+                sprintf(__('Shortcode <code>%s</code>', 'evolvewp-core'), $this->_key) .
                 '</span></h3>' .
                 '<div class="inside">' .
-                '<h4>' . __('Shortcode', 'wpseed') . '</h4>' .
+                '<h4>' . __('Shortcode', 'evolvewp-core') . '</h4>' .
                 '<pre><code>[' . esc_html($this->_key) . ']</code></pre>' .
-                '<h4>' . __('Description', 'wpseed'). '</h4>' .
+                '<h4>' . __('Description', 'evolvewp-core'). '</h4>' .
                 $usage .
                 $args_help .
                 '</div>' .
@@ -100,10 +100,10 @@ abstract class WPSeed_Shortcode extends WPSeed_Codec_Instance {
             $ret[] = $help['help'];
         }
         if (!empty($help['allowed_values'])) {
-            $ret[] = __('Allowed values:', 'wpseed') . ' <code>' . join('</code>, <code>', $help['allowed_values']) . '</code>';
+            $ret[] = __('Allowed values:', 'evolvewp-core') . ' <code>' . join('</code>, <code>', $help['allowed_values']) . '</code>';
         }
         if (!empty($help['example'])) {
-            $ret[] = __('Example:', 'wpseed') . ' <code>[' . $this->_key . ' ... ' . $arg . '="' . $help['example'] . '"]</code>';
+            $ret[] = __('Example:', 'evolvewp-core') . ' <code>[' . $this->_key . ' ... ' . $arg . '="' . $help['example'] . '"]</code>';
         }
         return join('<br />', $ret);
     }

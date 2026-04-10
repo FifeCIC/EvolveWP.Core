@@ -1,13 +1,13 @@
 /**
- * wpseed - Data Filter Component Styles
+ * evolvewp-core - Data Filter Component Styles
  * 
  * For filtering and searching data tables.
  * 
  * HTML Structure:
- * <div class="wpseed-filter-form">
- *   <div class="wpseed-filter-controls">
- *     <div class="wpseed-filter-row">
- *       <div class="wpseed-filter-item">
+ * <div class="evolvewp-core-filter-form">
+ *   <div class="evolvewp-core-filter-controls">
+ *     <div class="evolvewp-core-filter-row">
+ *       <div class="evolvewp-core-filter-item">
  *         <label>Filter Label</label>
  *         <select></select>
  *       </div>
@@ -15,104 +15,104 @@
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Filter Form */
-.wpseed-filter-form {
-    background: var(--wpseed-color-white);
+.evolvewp-core-filter-form {
+    background: var(--evolvewp-core-color-white);
     border: 1px solid #ccd0d4;
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-lg);
-    margin-bottom: var(--wpseed-spacing-xl);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
 /* Filter Controls */
-.wpseed-filter-controls {
+.evolvewp-core-filter-controls {
     display: flex;
     flex-direction: column;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-filter-row {
+.evolvewp-core-filter-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-lg);
+    gap: var(--evolvewp-core-spacing-lg);
     align-items: flex-end;
 }
 
-.wpseed-filter-item {
+.evolvewp-core-filter-item {
     display: flex;
     flex-direction: column;
 }
 
-.wpseed-filter-actions {
+.evolvewp-core-filter-actions {
     display: flex;
     gap: 5px;
 }
 
 /* Data Filter Controls */
-.wpseed-data-filter-controls {
-    margin-bottom: var(--wpseed-spacing-lg);
-    padding: var(--wpseed-spacing-md);
+.evolvewp-core-data-filter-controls {
+    margin-bottom: var(--evolvewp-core-spacing-lg);
+    padding: var(--evolvewp-core-spacing-md);
     background: #f8f8f8;
     border: 1px solid #e5e5e5;
     border-radius: 3px;
 }
 
-.wpseed-data-search {
+.evolvewp-core-data-search {
     flex-grow: 1;
 }
 
 /* Data Table Preview */
-.wpseed-table-data-preview {
+.evolvewp-core-table-data-preview {
     overflow-x: auto;
-    margin-bottom: var(--wpseed-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-table-data-preview table {
+.evolvewp-core-table-data-preview table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.wpseed-table-data-preview th, 
-.wpseed-table-data-preview td {
+.evolvewp-core-table-data-preview th, 
+.evolvewp-core-table-data-preview td {
     padding: 8px;
     text-align: left;
     border: 1px solid #e5e5e5;
 }
 
-.wpseed-table-data-preview th {
+.evolvewp-core-table-data-preview th {
     background: #f8f8f8;
     font-weight: bold;
 }
 
-.wpseed-table-data-preview tr:nth-child(even) {
+.evolvewp-core-table-data-preview tr:nth-child(even) {
     background: #f9f9f9;
 }
 
 /* Data Pagination */
-.wpseed-data-pagination {
+.evolvewp-core-data-pagination {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-pagination-info {
+.evolvewp-core-pagination-info {
     font-size: 13px;
     color: #666;
 }
 
-.wpseed-current-page, .wpseed-total-pages {
+.evolvewp-core-current-page, .evolvewp-core-total-pages {
     font-weight: bold;
 }
 
 /* Loading State */
-.wpseed-loading {
+.evolvewp-core-loading {
     text-align: center;
-    padding: var(--wpseed-spacing-xl);
+    padding: var(--evolvewp-core-spacing-xl);
     color: #666;
 }
 

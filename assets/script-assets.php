@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Script Assets Registry
+ * EvolveWP Core Script Assets Registry
  *
- * @package WPSeed/Assets
+ * @package EvolveWP Core/Assets
  * @version 1.0.0
  */
 
@@ -15,7 +15,7 @@ return array(
         'development-tabs' => array(
             'path' => 'js/development-tabs.js',
             'purpose' => 'Development page tab navigation',
-            'pages' => array('wpseed_development'),
+            'pages' => array('evolvewp_core_development'),
             'dependencies' => array('jquery')
         ),
     ),
@@ -36,7 +36,7 @@ return array(
         'jquery-ui' => array(
             'path' => 'external',
             'purpose' => 'jQuery UI components',
-            'pages' => array('wpseed-jquery-ui'),
+            'pages' => array('evolvewp-core-jquery-ui'),
             'dependencies' => array('jquery'),
             'external' => array('jquery-ui-datepicker', 'jquery-ui-slider', 'jquery-ui-progressbar', 'jquery-ui-autocomplete', 'jquery-ui-accordion', 'jquery-ui-tabs', 'jquery-ui-dialog', 'jquery-ui-sortable', 'jquery-ui-spinner')
         ),

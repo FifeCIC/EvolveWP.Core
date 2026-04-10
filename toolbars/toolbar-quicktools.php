@@ -2,7 +2,7 @@
 /**
  * Admin Toolbar - Quick Tools
  * 
- * @package WPSeed
+ * @package EvolveWP Core
  */
 
 defined( 'ABSPATH' ) || die;
@@ -10,30 +10,30 @@ defined( 'ABSPATH' ) || die;
 global $wp_admin_bar;
 
 $wp_admin_bar->add_menu( array(
-    'id'    => 'wpseed_toolbar',
-    'title' => '⚡ WPSeed',
-    'href'  => admin_url( 'admin.php?page=wpseed-development' ),
+    'id'    => 'evolvewp_core_toolbar',
+    'title' => '⚡ EvolveWP Core',
+    'href'  => admin_url( 'admin.php?page=evolvewp-core-development' ),
 ) );
 
 $wp_admin_bar->add_menu( array(
-    'parent' => 'wpseed_toolbar',
-    'id'     => 'wpseed_development',
+    'parent' => 'evolvewp_core_toolbar',
+    'id'     => 'evolvewp_core_development',
     'title'  => 'Development',
-    'href'   => admin_url( 'admin.php?page=wpseed-development' ),
+    'href'   => admin_url( 'admin.php?page=evolvewp-core-development' ),
 ) );
 
 $wp_admin_bar->add_menu( array(
-    'parent' => 'wpseed_toolbar',
-    'id'     => 'wpseed_settings',
+    'parent' => 'evolvewp_core_toolbar',
+    'id'     => 'evolvewp_core_settings',
     'title'  => 'Settings',
-    'href'   => admin_url( 'admin.php?page=wpseed-settings' ),
+    'href'   => admin_url( 'admin.php?page=evolvewp-core-settings' ),
 ) );
 
-if ( function_exists( 'wpseed_is_developer_mode' ) && wpseed_is_developer_mode() ) {
+if ( function_exists( 'evolvewp_core_is_developer_mode' ) && evolvewp_core_is_developer_mode() ) {
     $wp_admin_bar->add_menu( array(
-        'parent' => 'wpseed_toolbar',
-        'id'     => 'wpseed_clear_cache',
+        'parent' => 'evolvewp_core_toolbar',
+        'id'     => 'evolvewp_core_clear_cache',
         'title'  => 'Clear Cache',
-        'href'   => wp_nonce_url( admin_url( 'admin-post.php?action=wpseed_clear_cache' ), 'wpseed_clear_cache' ),
+        'href'   => wp_nonce_url( admin_url( 'admin-post.php?action=evolvewp_core_clear_cache' ), 'evolvewp_core_clear_cache' ),
     ) );
 }

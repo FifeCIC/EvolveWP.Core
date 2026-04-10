@@ -28,7 +28,7 @@ jQuery( document).ready( function( $ ) {
 
         if ( answer === 39 ) {
             advancedGroup = $( '<optgroup />' )
-                .attr( 'label', "<?php esc_html_e( 'Advanced: This part of FAQ requires some knowledge about HTML, PHP and/or WordPress coding.', 'wpseed' ); ?>" );
+                .attr( 'label', "<?php esc_html_e( 'Advanced: This part of FAQ requires some knowledge about HTML, PHP and/or WordPress coding.', 'evolvewp-core' ); ?>" );
 
             indexSelector.append( advancedGroup );
         }
@@ -52,7 +52,7 @@ jQuery( document).ready( function( $ ) {
     indexSelector.before(
         $('<label />')
             .attr( 'for', 'question-selector' )
-            .text( "<?php esc_html_e( 'Select a question', 'wpseed' ); ?>" )
+            .text( "<?php esc_html_e( 'Select a question', 'evolvewp-core' ); ?>" )
             .addClass( 'screen-reader-text' )
     );
 

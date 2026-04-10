@@ -1,5 +1,5 @@
 /**
- * wpseed - Accordion Component Styles
+ * evolvewp-core - Accordion Component Styles
  * 
  * Styles for accordion UI elements.
  * 
@@ -14,7 +14,7 @@
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
@@ -25,29 +25,29 @@
 
 .accordion-item {
     margin-bottom: 10px;
-    border: 1px solid var(--wpseed-color-gray-400);
-    background-color: var(--wpseed-color-white);
-    box-shadow: var(--wpseed-shadow);
+    border: 1px solid var(--evolvewp-core-color-gray-400);
+    background-color: var(--evolvewp-core-color-white);
+    box-shadow: var(--evolvewp-core-shadow);
 }
 
 .accordion-header {
     padding: 10px 15px;
-    background-color: var(--wpseed-color-gray-50);
+    background-color: var(--evolvewp-core-color-gray-50);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--wpseed-color-gray-400);
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-400);
 }
 
 .accordion-title {
     margin: 0;
-    font-size: var(--wpseed-font-size);
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-size: var(--evolvewp-core-font-size);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
 .accordion-icon {
-    color: var(--wpseed-color-wp-blue);
+    color: var(--evolvewp-core-color-wp-blue);
 }
 
 .accordion-content {
@@ -66,15 +66,15 @@
 /* Legacy class mapping for Alert Decoder Accordion */
 .alert-decoder-accordion {
     margin-bottom: 20px !important;
-    border: 1px solid var(--wpseed-color-gray-300, #ddd) !important;
-    border-radius: var(--wpseed-border-radius, 4px) !important;
+    border: 1px solid var(--evolvewp-core-color-gray-300, #ddd) !important;
+    border-radius: var(--evolvewp-core-border-radius, 4px) !important;
     overflow: hidden !important;
-    box-shadow: var(--wpseed-shadow, 0 1px 1px rgba(0, 0, 0, 0.04)) !important;
+    box-shadow: var(--evolvewp-core-shadow, 0 1px 1px rgba(0, 0, 0, 0.04)) !important;
     display: block !important;
 }
 
 .alert-decoder-accordion-item {
-    border-bottom: 1px solid var(--wpseed-color-gray-300, #ddd) !important;
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-300, #ddd) !important;
     display: block !important;
 }
 
@@ -84,24 +84,24 @@
 
 .alert-decoder-accordion-header {
     padding: 12px 15px !important;
-    background-color: var(--wpseed-color-gray-50, #f5f5f5) !important;
+    background-color: var(--evolvewp-core-color-gray-50, #f5f5f5) !important;
     cursor: pointer !important;
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
     visibility: visible !important;
-    border-bottom: 1px solid var(--wpseed-color-gray-300, #ddd) !important;
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-300, #ddd) !important;
 }
 
 .alert-decoder-accordion-header h4 {
     margin: 0 !important;
-    font-size: var(--wpseed-font-size, 14px) !important;
-    font-weight: var(--wpseed-font-weight-semibold, 600) !important;
+    font-size: var(--evolvewp-core-font-size, 14px) !important;
+    font-weight: var(--evolvewp-core-font-weight-semibold, 600) !important;
 }
 
 .alert-decoder-accordion-content {
     padding: 15px !important;
-    background-color: var(--wpseed-color-white, #fff) !important;
+    background-color: var(--evolvewp-core-color-white, #fff) !important;
     border-top: none !important;
 }
 
@@ -121,10 +121,10 @@
 /* Feature page section accordion */
 .feature-page-section {
     margin-bottom: 20px;
-    border: 1px solid var(--wpseed-color-gray-300);
-    border-radius: var(--wpseed-border-radius-sm);
-    background: var(--wpseed-color-white);
-    box-shadow: var(--wpseed-shadow);
+    border: 1px solid var(--evolvewp-core-color-gray-300);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    background: var(--evolvewp-core-color-white);
+    box-shadow: var(--evolvewp-core-shadow);
 }
 
 .feature-page-header {
@@ -132,9 +132,9 @@
     justify-content: space-between !important;
     align-items: center !important;
     padding: 10px 15px !important;
-    background: var(--wpseed-status-success-bg) !important;
-    border-left: 3px solid var(--wpseed-color-success) !important;
-    border-bottom: 1px solid var(--wpseed-color-gray-300) !important;
+    background: var(--evolvewp-core-status-success-bg) !important;
+    border-left: 3px solid var(--evolvewp-core-color-success) !important;
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-300) !important;
     cursor: pointer !important;
 }
 
@@ -144,7 +144,7 @@
 
 .feature-page-header h3 a {
     text-decoration: none !important;
-    color: var(--wpseed-status-success-text) !important;
+    color: var(--evolvewp-core-status-success-text) !important;
 }
 
 .feature-page-header h3 .dashicons {
@@ -153,7 +153,7 @@
 }
 
 .feature-page-header .toggle-section {
-    color: var(--wpseed-color-success) !important;
+    color: var(--evolvewp-core-color-success) !important;
 }
 
 .feature-page-content {
@@ -162,17 +162,17 @@
 }
 
 /* Generic jQuery UI / Custom Accordion Styles */
-.wpseed-accordion,
-.wpseed-custom-accordion {
+.evolvewp-core-accordion,
+.evolvewp-core-custom-accordion {
     margin-bottom: 20px;
     border: 1px solid #ddd;
     background: #fff;
     border-radius: 3px;
 }
 
-.wpseed-accordion .accordion-header,
-.wpseed-accordion .ui-accordion-header,
-.wpseed-custom-accordion .accordion-header {
+.evolvewp-core-accordion .accordion-header,
+.evolvewp-core-accordion .ui-accordion-header,
+.evolvewp-core-custom-accordion .accordion-header {
     padding: 12px 15px;
     background: #f7f7f7;
     border-bottom: 1px solid #eee;
@@ -183,9 +183,9 @@
     position: relative;
 }
 
-.wpseed-accordion .accordion-header:after,
-.wpseed-accordion .ui-accordion-header:after,
-.wpseed-custom-accordion .accordion-header:after {
+.evolvewp-core-accordion .accordion-header:after,
+.evolvewp-core-accordion .ui-accordion-header:after,
+.evolvewp-core-custom-accordion .accordion-header:after {
     content: "\f140"; /* down arrow */
     font-family: dashicons;
     position: absolute;
@@ -197,49 +197,49 @@
     line-height: 1;
 }
 
-.wpseed-accordion .accordion-header.active:after,
-.wpseed-accordion .ui-accordion-header-active:after,
-.wpseed-custom-accordion .accordion-header.active:after {
+.evolvewp-core-accordion .accordion-header.active:after,
+.evolvewp-core-accordion .ui-accordion-header-active:after,
+.evolvewp-core-custom-accordion .accordion-header.active:after {
     content: "\f142"; /* up arrow */
 }
 
-.wpseed-accordion .accordion-content,
-.wpseed-accordion .ui-accordion-content,
-.wpseed-custom-accordion .accordion-content {
+.evolvewp-core-accordion .accordion-content,
+.evolvewp-core-accordion .ui-accordion-content,
+.evolvewp-core-custom-accordion .accordion-content {
     padding: 15px;
     border-top: 1px solid #eee;
     background: #fff;
 }
 
-.wpseed-custom-accordion .accordion-content {
+.evolvewp-core-custom-accordion .accordion-content {
     display: none;
 }
 
-.wpseed-custom-accordion .accordion-header.active + .accordion-content {
+.evolvewp-core-custom-accordion .accordion-header.active + .accordion-content {
     display: block;
 }
 
 /* Theme specific overrides */
-.wp-core-ui .wpseed-accordion .accordion-header,
-.wp-core-ui .wpseed-custom-accordion .accordion-header {
+.wp-core-ui .evolvewp-core-accordion .accordion-header,
+.wp-core-ui .evolvewp-core-custom-accordion .accordion-header {
     color: #23282d;
 }
 
-.wp-core-ui .wpseed-accordion .accordion-header:hover,
-.wp-core-ui .wpseed-custom-accordion .accordion-header:hover {
+.wp-core-ui .evolvewp-core-accordion .accordion-header:hover,
+.wp-core-ui .evolvewp-core-custom-accordion .accordion-header:hover {
     background: #f0f0f0;
 }
 
-/* Original .wpseed-accordion styles from this file, now deprecated by the above */
-.wpseed-accordion-item {
+/* Original .evolvewp-core-accordion styles from this file, now deprecated by the above */
+.evolvewp-core-accordion-item {
     margin-bottom: 10px;
-    border: 1px solid var(--wpseed-color-gray-200);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
-.wpseed-accordion-header {
+.evolvewp-core-accordion-header {
     padding: 12px 15px;
-    background: var(--wpseed-color-gray-50);
+    background: var(--evolvewp-core-color-gray-50);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -247,38 +247,38 @@
     border-radius: 3px;
 }
 
-.wpseed-accordion-header h4 {
+.evolvewp-core-accordion-header h4 {
     margin: 0;
-    font-size: var(--wpseed-font-size);
+    font-size: var(--evolvewp-core-font-size);
 }
 
-.wpseed-accordion-content {
+.evolvewp-core-accordion-content {
     padding: 15px;
-    background: var(--wpseed-color-white);
-    border-top: 1px solid var(--wpseed-color-gray-200);
+    background: var(--evolvewp-core-color-white);
+    border-top: 1px solid var(--evolvewp-core-color-gray-200);
 }
 
-.wpseed-accordion-content p:first-child {
+.evolvewp-core-accordion-content p:first-child {
     margin-top: 0;
 }
 
-.wpseed-accordion-content p:last-child {
+.evolvewp-core-accordion-content p:last-child {
     margin-bottom: 0;
 }
 
 /* Enhanced accordion styling from admin-development.css */
-.wpseed-accordion-container {
+.evolvewp-core-accordion-container {
     margin: 20px 0;
 }
 
-.wpseed-accordion-item {
+.evolvewp-core-accordion-item {
     margin-bottom: 10px;
     border: 1px solid #ddd;
     border-radius: 3px;
     background-color: #fff;
 }
 
-.wpseed-accordion-header {
+.evolvewp-core-accordion-header {
     padding: 12px 15px;
     cursor: pointer;
     background-color: #f7f7f7;
@@ -287,50 +287,50 @@
     align-items: center;
 }
 
-.wpseed-accordion-header:hover {
+.evolvewp-core-accordion-header:hover {
     background-color: #f0f0f0;
 }
 
-.wpseed-accordion-title {
+.evolvewp-core-accordion-title {
     margin: 0;
     font-size: 1.1em;
 }
 
-.wpseed-accordion-icon {
+.evolvewp-core-accordion-icon {
     font-size: 20px;
 }
 
-.wpseed-accordion-content {
+.evolvewp-core-accordion-content {
     padding: 15px;
     display: none;
     border-top: 1px solid #ddd;
 }
 
-.wpseed-accordion-controls {
+.evolvewp-core-accordion-controls {
     margin: 20px 0;
 }
-.wpseed-accordion-controls {
+.evolvewp-core-accordion-controls {
     margin: 20px 0;
 }
 
 /* Tree Component Styles */
-.wpseed-tree-view {
+.evolvewp-core-tree-view {
     border: 1px solid #ddd;
     background: #fff;
     border-radius: 4px;
     margin: 10px 0;
 }
 
-.wpseed-tree-item {
+.evolvewp-core-tree-item {
     border-bottom: 1px solid #f0f0f1;
     position: relative;
 }
 
-.wpseed-tree-item:last-child {
+.evolvewp-core-tree-item:last-child {
     border-bottom: none;
 }
 
-.wpseed-tree-header {
+.evolvewp-core-tree-header {
     display: flex;
     align-items: center;
     padding: 8px 12px;
@@ -339,20 +339,20 @@
     min-height: 36px;
 }
 
-.wpseed-tree-header:hover {
+.evolvewp-core-tree-header:hover {
     background: #f6f7f7;
 }
 
-.wpseed-tree-header.wpseed-tree-selected {
+.evolvewp-core-tree-header.evolvewp-core-tree-selected {
     background: #0073aa;
     color: #fff;
 }
 
-.wpseed-tree-expanded .wpseed-tree-children {
+.evolvewp-core-tree-expanded .evolvewp-core-tree-children {
     display: block;
 }
 
-.wpseed-tree-toggle {
+.evolvewp-core-tree-toggle {
     margin-right: 8px;
     width: 16px;
     height: 16px;
@@ -362,11 +362,11 @@
     cursor: pointer;
 }
 
-.wpseed-tree-expanded .wpseed-tree-toggle {
+.evolvewp-core-tree-expanded .evolvewp-core-tree-toggle {
     transform: rotate(90deg);
 }
 
-.wpseed-tree-icon {
+.evolvewp-core-tree-icon {
     margin-right: 8px;
     width: 16px;
     height: 16px;
@@ -374,11 +374,11 @@
     flex-shrink: 0;
 }
 
-.wpseed-tree-selected .wpseed-tree-icon {
+.evolvewp-core-tree-selected .evolvewp-core-tree-icon {
     color: #fff;
 }
 
-.wpseed-tree-label {
+.evolvewp-core-tree-label {
     flex: 1;
     font-weight: 500;
     color: #1d2327;
@@ -387,11 +387,11 @@
     text-overflow: ellipsis;
 }
 
-.wpseed-tree-selected .wpseed-tree-label {
+.evolvewp-core-tree-selected .evolvewp-core-tree-label {
     color: #fff;
 }
 
-.wpseed-tree-badge {
+.evolvewp-core-tree-badge {
     background: #646970;
     color: #fff;
     font-size: 11px;
@@ -401,37 +401,37 @@
     flex-shrink: 0;
 }
 
-.wpseed-tree-selected .wpseed-tree-badge {
+.evolvewp-core-tree-selected .evolvewp-core-tree-badge {
     background: rgba(255, 255, 255, 0.2);
 }
 
-.wpseed-tree-children {
+.evolvewp-core-tree-children {
     display: none;
     border-left: 2px solid #f0f0f1;
     margin-left: 20px;
     background: #fafafa;
 }
 
-.wpseed-tree-leaf {
+.evolvewp-core-tree-leaf {
     padding-left: 24px;
 }
 
-.wpseed-tree-leaf .wpseed-tree-toggle {
+.evolvewp-core-tree-leaf .evolvewp-core-tree-toggle {
     visibility: hidden;
 }
 
-.wpseed-tree-value {
+.evolvewp-core-tree-value {
     font-weight: 600;
     color: #1d2327;
     margin-left: auto;
     margin-right: 8px;
 }
 
-.wpseed-tree-selected .wpseed-tree-value {
+.evolvewp-core-tree-selected .evolvewp-core-tree-value {
     color: #fff;
 }
 
-.wpseed-tree-change {
+.evolvewp-core-tree-change {
     font-size: 12px;
     font-weight: 500;
     padding: 2px 6px;
@@ -439,136 +439,136 @@
     white-space: nowrap;
 }
 
-.wpseed-tree-change.positive {
+.evolvewp-core-tree-change.positive {
     background: #d1e7dd;
     color: #0f5132;
 }
 
-.wpseed-tree-change.negative {
+.evolvewp-core-tree-change.negative {
     background: #f8d7da;
     color: #842029;
 }
 
-.wpseed-tree-selected .wpseed-tree-change.positive {
+.evolvewp-core-tree-selected .evolvewp-core-tree-change.positive {
     background: rgba(255, 255, 255, 0.2);
     color: #fff;
 }
 
-.wpseed-tree-selected .wpseed-tree-change.negative {
+.evolvewp-core-tree-selected .evolvewp-core-tree-change.negative {
     background: rgba(255, 255, 255, 0.2);
     color: #fff;
 }
 
 /* Nested tree items */
-.wpseed-tree-children .wpseed-tree-item {
+.evolvewp-core-tree-children .evolvewp-core-tree-item {
     border-left: none;
 }
 
-.wpseed-tree-children .wpseed-tree-header {
+.evolvewp-core-tree-children .evolvewp-core-tree-header {
     padding-left: 20px;
 }
 
 /* Tree focus states for accessibility */
-.wpseed-tree-header:focus {
+.evolvewp-core-tree-header:focus {
     outline: 2px solid #0073aa;
     outline-offset: -2px;
 }
 
 /* Tree hover states */
-.wpseed-tree-header:hover .wpseed-tree-icon {
+.evolvewp-core-tree-header:hover .evolvewp-core-tree-icon {
     color: #0073aa;
 }
 
-.wpseed-tree-header:hover .wpseed-tree-toggle {
+.evolvewp-core-tree-header:hover .evolvewp-core-tree-toggle {
     color: #0073aa;
 }
 
 /* Nested Accordion Styles */
-.wpseed-accordion-nested {
+.evolvewp-core-accordion-nested {
     border: none;
     background: transparent;
 }
 
-.wpseed-accordion-nested .wpseed-accordion-item {
-    border: 1px solid var(--wpseed-color-border, #e0e0e0);
+.evolvewp-core-accordion-nested .evolvewp-core-accordion-item {
+    border: 1px solid var(--evolvewp-core-color-border, #e0e0e0);
     border-radius: 6px;
     margin-bottom: 8px;
-    background: var(--wpseed-color-surface-secondary, #fafafa);
+    background: var(--evolvewp-core-color-surface-secondary, #fafafa);
 }
 
-.wpseed-accordion-nested .wpseed-accordion-header {
+.evolvewp-core-accordion-nested .evolvewp-core-accordion-header {
     padding: 12px 16px;
-    background: var(--wpseed-color-surface-secondary, #fafafa);
+    background: var(--evolvewp-core-color-surface-secondary, #fafafa);
     border-radius: 6px;
 }
 
-.wpseed-accordion-nested .wpseed-accordion-header:hover {
-    background: var(--wpseed-color-surface-hover, #f0f0f0);
+.evolvewp-core-accordion-nested .evolvewp-core-accordion-header:hover {
+    background: var(--evolvewp-core-color-surface-hover, #f0f0f0);
 }
 
-.wpseed-accordion-nested .wpseed-accordion-content {
+.evolvewp-core-accordion-nested .evolvewp-core-accordion-content {
     padding: 16px;
-    background: var(--wpseed-color-surface, #ffffff);
-    border-top: 1px solid var(--wpseed-color-border, #e0e0e0);
+    background: var(--evolvewp-core-color-surface, #ffffff);
+    border-top: 1px solid var(--evolvewp-core-color-border, #e0e0e0);
     border-radius: 0 0 6px 6px;
 }
 
 /* Nested Child Accordion Styles */
-.wpseed-accordion-nested-child {
+.evolvewp-core-accordion-nested-child {
     margin: 0;
     border: none;
     background: transparent;
 }
 
-.wpseed-accordion-nested-child .wpseed-accordion-item {
-    border: 1px solid var(--wpseed-color-border-light, #f0f0f0);
+.evolvewp-core-accordion-nested-child .evolvewp-core-accordion-item {
+    border: 1px solid var(--evolvewp-core-color-border-light, #f0f0f0);
     border-radius: 4px;
     margin-bottom: 6px;
-    background: var(--wpseed-color-surface, #ffffff);
+    background: var(--evolvewp-core-color-surface, #ffffff);
 }
 
-.wpseed-accordion-nested-child .wpseed-accordion-header {
+.evolvewp-core-accordion-nested-child .evolvewp-core-accordion-header {
     padding: 10px 14px;
-    background: var(--wpseed-color-surface, #ffffff);
+    background: var(--evolvewp-core-color-surface, #ffffff);
     border-radius: 4px;
     font-size: 14px;
 }
 
-.wpseed-accordion-nested-child .wpseed-accordion-header h5 {
+.evolvewp-core-accordion-nested-child .evolvewp-core-accordion-header h5 {
     margin: 0;
     font-size: 14px;
     font-weight: 600;
-    color: var(--wpseed-color-text-secondary, #666666);
+    color: var(--evolvewp-core-color-text-secondary, #666666);
 }
 
-.wpseed-accordion-nested-child .wpseed-accordion-header:hover {
-    background: var(--wpseed-color-surface-hover, #f8f8f8);
+.evolvewp-core-accordion-nested-child .evolvewp-core-accordion-header:hover {
+    background: var(--evolvewp-core-color-surface-hover, #f8f8f8);
 }
 
-.wpseed-accordion-nested-child .wpseed-accordion-content {
+.evolvewp-core-accordion-nested-child .evolvewp-core-accordion-content {
     padding: 12px 14px;
-    background: var(--wpseed-color-surface, #ffffff);
-    border-top: 1px solid var(--wpseed-color-border-light, #f0f0f0);
+    background: var(--evolvewp-core-color-surface, #ffffff);
+    border-top: 1px solid var(--evolvewp-core-color-border-light, #f0f0f0);
     border-radius: 0 0 4px 4px;
     font-size: 14px;
 }
 
-.wpseed-accordion-nested-child .wpseed-accordion-icon {
+.evolvewp-core-accordion-nested-child .evolvewp-core-accordion-icon {
     font-size: 14px;
-    color: var(--wpseed-color-text-muted, #999999);
+    color: var(--evolvewp-core-color-text-muted, #999999);
 }
 
 /* Nested Accordion Indentation */
-.wpseed-accordion-nested .wpseed-accordion-content .wpseed-accordion-nested-child {
+.evolvewp-core-accordion-nested .evolvewp-core-accordion-content .evolvewp-core-accordion-nested-child {
     margin-left: 0;
     margin-top: 12px;
 }
 
 /* Interactive States for Nested Accordions */
-.wpseed-accordion-nested .wpseed-accordion-item.wpseed-accordion-expanded > .wpseed-accordion-header {
+.evolvewp-core-accordion-nested .evolvewp-core-accordion-item.evolvewp-core-accordion-expanded > .evolvewp-core-accordion-header {
     border-radius: 6px 6px 0 0;
 }
 
-.wpseed-accordion-nested-child .wpseed-accordion-item.wpseed-accordion-expanded > .wpseed-accordion-header {
+.evolvewp-core-accordion-nested-child .evolvewp-core-accordion-item.evolvewp-core-accordion-expanded > .evolvewp-core-accordion-header {
     border-radius: 4px 4px 0 0;
 }

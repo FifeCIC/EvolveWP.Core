@@ -2,7 +2,7 @@
 /**
  * REST API Controller Base
  *
- * @package WPSeed/API
+ * @package EvolveWP Core/API
  * @version 1.0.0
  */
 
@@ -10,9 +10,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-abstract class WPSeed_REST_Controller extends WP_REST_Controller {
+abstract class EvolveWP_Core_REST_Controller extends WP_REST_Controller {
     
-    protected $namespace = 'wpseed/v1';
+    protected $namespace = 'evolvewp-core/v1';
     
     public function register_routes() {
         // Override in child classes

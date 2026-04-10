@@ -1,15 +1,15 @@
 <?php
 /**
- * WPSeed Notification Bell
+ * EvolveWP Core Notification Bell
  * Admin bar notification indicator
  *
- * @package WPSeed/Admin
+ * @package EvolveWP Core/Admin
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Notification_Bell {
+class EvolveWP_Core_Notification_Bell {
     
     public static function init() {
         add_action('admin_bar_menu', array(__CLASS__, 'add_notification_bell'), 999);
@@ -21,14 +21,14 @@ class WPSeed_Notification_Bell {
             return;
         }
         
-        $unread_count = WPSeed_Notifications::get_unread_count(get_current_user_id());
+        $unread_count = EvolveWP_Core_Notifications::get_unread_count(get_current_user_id());
         
         $wp_admin_bar->add_node(array(
-            'id' => 'wpseed-notifications',
+            'id' => 'evolvewp-core-notifications',
             'title' => self::get_bell_html($unread_count),
-            'href' => admin_url('admin.php?page=wpseed-notifications'),
+            'href' => admin_url('admin.php?page=evolvewp-core-notifications'),
             'meta' => array(
-                'class' => 'wpseed-notification-bell',
+                'class' => 'evolvewp-core-notification-bell',
             ),
         ));
     }
@@ -37,7 +37,7 @@ class WPSeed_Notification_Bell {
         $html = '<span class="ab-icon dashicons dashicons-bell"></span>';
         
         if ($count > 0) {
-            $html .= '<span class="wpseed-notification-count">' . $count . '</span>';
+            $html .= '<span class="evolvewp-core-notification-count">' . $count . '</span>';
         }
         
         return $html;
@@ -45,11 +45,11 @@ class WPSeed_Notification_Bell {
     
     public static function enqueue_assets() {
         wp_add_inline_style('admin-bar', '
-            #wp-admin-bar-wpseed-notifications .ab-icon {
+            #wp-admin-bar-evolvewp-core-notifications .ab-icon {
                 font-size: 20px;
                 margin-top: 2px;
             }
-            .wpseed-notification-count {
+            .evolvewp-core-notification-count {
                 display: inline-block;
                 background: #d63638;
                 color: #fff;
@@ -60,11 +60,11 @@ class WPSeed_Notification_Bell {
                 margin-left: 5px;
                 line-height: 1;
             }
-            #wp-admin-bar-wpseed-notifications:hover .ab-icon {
+            #wp-admin-bar-evolvewp-core-notifications:hover .ab-icon {
                 color: #00a0d2;
             }
         ');
     }
 }
 
-WPSeed_Notification_Bell::init();
+EvolveWP_Core_Notification_Bell::init();

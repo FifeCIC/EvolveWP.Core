@@ -40,7 +40,7 @@
  *
  * DATA FLOW:
  *   Input  → none
- *   Output → defines WPSEED_* constants, requires vendor/autoload.php and loader.php
+ *   Output → defines EVOLVEWP_CORE_* constants, requires vendor/autoload.php and loader.php
  *
  * @package  WPSeed
  * @since    1.0.0
@@ -59,14 +59,14 @@
  * ROLE: admin-ui
  *
  * DEPENDS ON:
- *   - WPSeed_Admin_Settings in includes/admin/admin-settings.php
- *   - global wpseed_get_screen_ids() in includes/admin/admin-functions.php
+ *   - EvolveWP_Core_Admin_Settings in includes/admin/admin-settings.php
+ *   - global evolvewp_core_get_screen_ids() in includes/admin/admin-functions.php
  *
  * CONSUMED BY:
  *   - Hook: admin_menu (registered in includes/admin/admin-menus.php)
  *
  * DATA FLOW:
- *   Input  → get_option( 'wpseed_settings' )
+ *   Input  → get_option( 'evolvewp_core_settings' )
  *   Output → HTML rendered to screen
  *
  * @package  WPSeed
@@ -90,7 +90,7 @@
  *   - WPSeed\Core\AJAX_Handler (base class) in includes/Core/AJAX_Handler.php
  *
  * CONSUMED BY:
- *   - Hook: wp_ajax_wpseed_save_settings
+ *   - Hook: wp_ajax_evolvewp_core_save_settings
  *
  * DATA FLOW:
  *   Input  → $_POST['nonce'], $_POST['settings'] (JSON)
@@ -109,19 +109,19 @@
 ```php
 <?php
 /**
- * Plugin settings storage — reads and writes the wpseed_settings option.
+ * Plugin settings storage — reads and writes the evolvewp_core_settings option.
  *
  * ROLE: data-model
  *
  * DEPENDS ON: WordPress options API
  *
  * CONSUMED BY:
- *   - WPSeed_Admin_Settings::save() in includes/admin/admin-settings.php
- *   - WPSeed_Admin_Settings::get() in includes/admin/admin-settings.php
+ *   - EvolveWP_Core_Admin_Settings::save() in includes/admin/admin-settings.php
+ *   - EvolveWP_Core_Admin_Settings::get() in includes/admin/admin-settings.php
  *
  * DATA FLOW:
- *   Input  → get_option( 'wpseed_settings' )
- *   Output → update_option( 'wpseed_settings', $data )
+ *   Input  → get_option( 'evolvewp_core_settings' )
+ *   Output → update_option( 'evolvewp_core_settings', $data )
  *
  * @package  WPSeed
  * @category Core
@@ -203,10 +203,10 @@
  * controller and passed as local variables before this file is included.
  *
  * DEPENDS ON:
- *   - $data array prepared by WPSeed_Admin_Dashboard::render()
+ *   - $data array prepared by EvolveWP_Core_Admin_Dashboard::render()
  *
  * CONSUMED BY:
- *   - WPSeed_Admin_Dashboard::render() in includes/Admin/Dashboard.php
+ *   - EvolveWP_Core_Admin_Dashboard::render() in includes/Admin/Dashboard.php
  *
  * DATA FLOW:
  *   Input  → $data (local variable set by caller)
@@ -261,7 +261,7 @@
  *
  * CONSUMED BY:
  *   - Hook: rest_api_init
- *   - Route: GET/POST /wp-json/wpseed/v1/settings
+ *   - Route: GET/POST /wp-json/evolvewp-core/v1/settings
  *
  * DATA FLOW:
  *   Input  → WP_REST_Request object
@@ -292,12 +292,12 @@
  *   - WordPress functions: add_action, do_action, update_option, get_option
  *
  * CONSUMED BY:
- *   - functions.php  wpseed_ecosystem() global accessor
- *   - Hook: wpseed_ecosystem_register
+ *   - functions.php  evolvewp_core_ecosystem() global accessor
+ *   - Hook: evolvewp_core_ecosystem_register
  *
  * DATA FLOW:
- *   Input  → wpseed_ecosystem_register action (plugin registration calls)
- *   Output → wpseed_ecosystem_mode option, wpseed_ecosystem_plugins option
+ *   Input  → evolvewp_core_ecosystem_register action (plugin registration calls)
+ *   Output → evolvewp_core_ecosystem_mode option, evolvewp_core_ecosystem_plugins option
  *
  * @package  WPSeed\Ecosystem
  * @since    3.0.0

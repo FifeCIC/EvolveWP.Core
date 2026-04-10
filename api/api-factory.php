@@ -1,6 +1,6 @@
 <?php
 /**
- * WPSeed API Factory — creates connector instances.
+ * EvolveWP Core API Factory — creates connector instances.
  *
  * ROLE: api-endpoint
  *
@@ -9,12 +9,12 @@
  * implements Connector_Interface.
  *
  * DEPENDS ON:
- *   - WPSeed_API_Directory (looks up provider metadata)
- *   - WPSeed\API\Connector_Interface (validates instances)
+ *   - EvolveWP_Core_API_Directory (looks up provider metadata)
+ *   - EvolveWP Core\API\Connector_Interface (validates instances)
  *   - WordPress functions: get_option, is_wp_error
  *
  * CONSUMED BY:
- *   - wpseed_connector() global accessor in functions.php
+ *   - evolvewp_core_connector() global accessor in functions.php
  *   - Admin UI "Test Connection" handler
  *   - REST Bridge (creates connector to execute actions)
  *   - Any code that needs an API connector instance
@@ -23,7 +23,7 @@
  *   Input  → Provider ID + optional credentials array
  *   Output → Connector instance (implements Connector_Interface) or WP_Error
  *
- * @package  WPSeed
+ * @package  EvolveWP Core
  * @category API
  * @since    1.0.0
  */
@@ -42,13 +42,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 3.1.0 Validates Connector_Interface. Added multi-account support,
  *              instance caching, create_all().
  */
-class WPSeed_API_Factory {
+class EvolveWP_Core_API_Factory {
 
 	/**
 	 * Cached connector instances keyed by "provider_id:account_id".
 	 *
 	 * @since 3.1.0
-	 * @var   array<string, \WPSeed\API\Connector_Interface>
+	 * @var   array<string, \EvolveWP\Core\API\Connector_Interface>
 	 */
 	private static $instances = array();
 
@@ -67,17 +67,17 @@ class WPSeed_API_Factory {
 	 *     @type string $base_url   Base URL for API requests.
 	 *     @type string $account_id Account identifier for multi-account setups.
 	 * }
-	 * @return \WPSeed\API\Connector_Interface|\WP_Error Connector instance or error.
+	 * @return \EvolveWP\Core\API\Connector_Interface|\WP_Error Connector instance or error.
 	 */
 	public static function create( $provider_id, $args = array() ) {
-		$provider = WPSeed_API_Directory::get_provider( $provider_id );
+		$provider = EvolveWP_Core_API_Directory::get_provider( $provider_id );
 
 		if ( ! $provider ) {
 			return new \WP_Error(
 				'unknown_provider',
 				sprintf(
 					/* translators: %s: provider ID */
-					__( 'Unknown API provider: %s', 'wpseed' ),
+					__( 'Unknown API provider: %s', 'evolvewp-core' ),
 					$provider_id
 				)
 			);
@@ -85,14 +85,14 @@ class WPSeed_API_Factory {
 
 		// Load the class file if a path is specified and class isn't autoloaded.
 		if ( ! empty( $provider['class_path'] ) && ! class_exists( $provider['class_name'], false ) ) {
-			$class_file = WPSEED_PLUGIN_DIR_PATH . 'api/' . $provider['class_path'];
+			$class_file = EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'api/' . $provider['class_path'];
 
 			if ( ! file_exists( $class_file ) ) {
 				return new \WP_Error(
 					'missing_class_file',
 					sprintf(
 						/* translators: 1: file path, 2: provider ID */
-						__( 'Connector class file not found: %1$s (provider: %2$s)', 'wpseed' ),
+						__( 'Connector class file not found: %1$s (provider: %2$s)', 'evolvewp-core' ),
 						$provider['class_path'],
 						$provider_id
 					)
@@ -108,7 +108,7 @@ class WPSeed_API_Factory {
 				'missing_class',
 				sprintf(
 					/* translators: 1: class name, 2: provider ID */
-					__( 'Connector class not found: %1$s (provider: %2$s)', 'wpseed' ),
+					__( 'Connector class not found: %1$s (provider: %2$s)', 'evolvewp-core' ),
 					$provider['class_name'],
 					$provider_id
 				)
@@ -122,21 +122,21 @@ class WPSeed_API_Factory {
 				'instantiation_error',
 				sprintf(
 					/* translators: 1: provider ID, 2: error message */
-					__( 'Failed to create %1$s connector: %2$s', 'wpseed' ),
+					__( 'Failed to create %1$s connector: %2$s', 'evolvewp-core' ),
 					$provider_id,
 					$e->getMessage()
 				)
 			);
 		}
 
-		if ( ! ( $instance instanceof \WPSeed\API\Connector_Interface ) ) {
+		if ( ! ( $instance instanceof \EvolveWP\Core\API\Connector_Interface ) ) {
 			return new \WP_Error(
 				'invalid_connector',
 				sprintf(
 					/* translators: 1: class name, 2: interface name */
-					__( '%1$s must implement %2$s.', 'wpseed' ),
+					__( '%1$s must implement %2$s.', 'evolvewp-core' ),
 					$provider['class_name'],
-					'WPSeed\\API\\Connector_Interface'
+					'EvolveWP\Core\\API\\Connector_Interface'
 				)
 			);
 		}
@@ -148,8 +148,8 @@ class WPSeed_API_Factory {
 	 * Create a connector instance using credentials stored in wp_options.
 	 *
 	 * Loads credentials from the standard option naming convention:
-	 *   wpseed_api_{provider_id}_{field}           (default account)
-	 *   wpseed_api_{provider_id}_{account_id}_{field}  (named account)
+	 *   evolvewp_core_api_{provider_id}_{field}           (default account)
+	 *   evolvewp_core_api_{provider_id}_{account_id}_{field}  (named account)
 	 *
 	 * @since  1.0.0
 	 * @since  3.1.0 Added $account_id parameter for multi-account support.
@@ -157,7 +157,7 @@ class WPSeed_API_Factory {
 	 * @param  string $provider_id Provider identifier.
 	 * @param  string $account_id  Optional. Account identifier for multi-account
 	 *                             setups. Empty string for the default account.
-	 * @return \WPSeed\API\Connector_Interface|\WP_Error Connector instance or error.
+	 * @return \EvolveWP\Core\API\Connector_Interface|\WP_Error Connector instance or error.
 	 */
 	public static function create_from_settings( $provider_id, $account_id = '' ) {
 		$cache_key = $provider_id . ':' . $account_id;
@@ -167,8 +167,8 @@ class WPSeed_API_Factory {
 		}
 
 		$prefix = empty( $account_id )
-			? "wpseed_api_{$provider_id}"
-			: "wpseed_api_{$provider_id}_{$account_id}";
+			? "evolvewp_core_api_{$provider_id}"
+			: "evolvewp_core_api_{$provider_id}_{$account_id}";
 
 		$args = array(
 			'api_key'    => get_option( "{$prefix}_key", '' ),
@@ -189,7 +189,7 @@ class WPSeed_API_Factory {
 		 * @param string $provider_id Provider identifier.
 		 * @param string $account_id  Account identifier (empty for default).
 		 */
-		$args = apply_filters( 'wpseed_connector_credentials', $args, $provider_id, $account_id );
+		$args = apply_filters( 'evolvewp_core_connector_credentials', $args, $provider_id, $account_id );
 
 		$instance = self::create( $provider_id, $args );
 
@@ -208,10 +208,10 @@ class WPSeed_API_Factory {
 	 *
 	 * @since  3.1.0
 	 *
-	 * @return array<string, \WPSeed\API\Connector_Interface> Keyed by provider ID.
+	 * @return array<string, \EvolveWP\Core\API\Connector_Interface> Keyed by provider ID.
 	 */
 	public static function create_all_configured() {
-		$configured = WPSeed_API_Directory::get_configured_providers();
+		$configured = EvolveWP_Core_API_Directory::get_configured_providers();
 		$instances  = array();
 
 		foreach ( $configured as $provider_id => $provider ) {

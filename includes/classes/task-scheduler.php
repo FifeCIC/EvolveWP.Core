@@ -1,15 +1,15 @@
 <?php
 /**
- * WPSeed Task Scheduler
+ * EvolveWP Core Task Scheduler
  * Wrapper for Action Scheduler library
  *
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 1.2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Task_Scheduler {
+class EvolveWP_Core_Task_Scheduler {
 
     private static $instance = null;
 
@@ -26,13 +26,13 @@ class WPSeed_Task_Scheduler {
 
     public function init() {
         // Action Scheduler is loaded in loader.php
-        do_action('wpseed_task_scheduler_init');
+        do_action('evolvewp_core_task_scheduler_init');
     }
 
     /**
      * Schedule a single action
      */
-    public function schedule_single($hook, $args = array(), $timestamp = null, $group = 'wpseed') {
+    public function schedule_single($hook, $args = array(), $timestamp = null, $group = 'evolvewp-core') {
         if (!function_exists('as_schedule_single_action')) {
             return false;
         }
@@ -44,7 +44,7 @@ class WPSeed_Task_Scheduler {
     /**
      * Schedule a recurring action
      */
-    public function schedule_recurring($hook, $interval, $args = array(), $timestamp = null, $group = 'wpseed') {
+    public function schedule_recurring($hook, $interval, $args = array(), $timestamp = null, $group = 'evolvewp-core') {
         if (!function_exists('as_schedule_recurring_action')) {
             return false;
         }
@@ -56,7 +56,7 @@ class WPSeed_Task_Scheduler {
     /**
      * Schedule a cron action
      */
-    public function schedule_cron($hook, $cron_expression, $args = array(), $timestamp = null, $group = 'wpseed') {
+    public function schedule_cron($hook, $cron_expression, $args = array(), $timestamp = null, $group = 'evolvewp-core') {
         if (!function_exists('as_schedule_cron_action')) {
             return false;
         }
@@ -68,7 +68,7 @@ class WPSeed_Task_Scheduler {
     /**
      * Unschedule an action
      */
-    public function unschedule($hook, $args = array(), $group = 'wpseed') {
+    public function unschedule($hook, $args = array(), $group = 'evolvewp-core') {
         if (!function_exists('as_unschedule_action')) {
             return false;
         }
@@ -79,7 +79,7 @@ class WPSeed_Task_Scheduler {
     /**
      * Unschedule all actions for a hook
      */
-    public function unschedule_all($hook, $args = array(), $group = 'wpseed') {
+    public function unschedule_all($hook, $args = array(), $group = 'evolvewp-core') {
         if (!function_exists('as_unschedule_all_actions')) {
             return false;
         }
@@ -90,7 +90,7 @@ class WPSeed_Task_Scheduler {
     /**
      * Get next scheduled time for an action
      */
-    public function next_scheduled($hook, $args = array(), $group = 'wpseed') {
+    public function next_scheduled($hook, $args = array(), $group = 'evolvewp-core') {
         if (!function_exists('as_next_scheduled_action')) {
             return false;
         }
@@ -101,7 +101,7 @@ class WPSeed_Task_Scheduler {
     /**
      * Check if action is scheduled
      */
-    public function is_scheduled($hook, $args = array(), $group = 'wpseed') {
+    public function is_scheduled($hook, $args = array(), $group = 'evolvewp-core') {
         return $this->next_scheduled($hook, $args, $group) !== false;
     }
 
@@ -114,7 +114,7 @@ class WPSeed_Task_Scheduler {
         }
         
         $defaults = array(
-            'group' => 'wpseed',
+            'group' => 'evolvewp-core',
             'status' => ActionScheduler_Store::STATUS_PENDING,
             'per_page' => 25,
         );
@@ -125,4 +125,4 @@ class WPSeed_Task_Scheduler {
 }
 
 // Initialize
-WPSeed_Task_Scheduler::instance();
+EvolveWP_Core_Task_Scheduler::instance();

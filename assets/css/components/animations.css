@@ -1,15 +1,15 @@
 /**
- * wpseed Animations
+ * evolvewp-core Animations
  *
  * CSS animations and transitions for UI components
  * Used across all pages for interactive elements
  *
- * @package wpseed/Assets/CSS
+ * @package evolvewp-core/Assets/CSS
  * @since 1.0.5
  */
 
 /* Animation Showcase Layout */
-.wpseed-component-showcase {
+.evolvewp-core-component-showcase {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 20px;
@@ -87,8 +87,8 @@
     margin: 5px;
 }
 
-/* Ensure wpseed-card class has basic styling */
-.wpseed-card {
+/* Ensure evolvewp-core-card class has basic styling */
+.evolvewp-core-card {
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 4px;
@@ -97,85 +97,85 @@
     transition: all 0.3s ease;
 }
 
-.wpseed-card:hover {
+.evolvewp-core-card:hover {
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
 
 /* Core Animation Classes */
-.wpseed-pulse {
-    animation: wpseed-pulse 2s infinite;
+.evolvewp-core-pulse {
+    animation: evolvewp-core-pulse 2s infinite;
 }
 
-.wpseed-heartbeat {
-    animation: wpseed-heartbeat 1.5s ease-in-out infinite;
+.evolvewp-core-heartbeat {
+    animation: evolvewp-core-heartbeat 1.5s ease-in-out infinite;
 }
 
-.wpseed-spin {
-    animation: wpseed-spin 1s linear infinite;
+.evolvewp-core-spin {
+    animation: evolvewp-core-spin 1s linear infinite;
 }
 
-.wpseed-bounce {
-    animation: wpseed-bounce 2s infinite;
+.evolvewp-core-bounce {
+    animation: evolvewp-core-bounce 2s infinite;
 }
 
-.wpseed-flash {
-    animation: wpseed-flash 1s infinite;
+.evolvewp-core-flash {
+    animation: evolvewp-core-flash 1s infinite;
 }
 
-.wpseed-shake {
-    animation: wpseed-shake 0.5s ease-in-out;
+.evolvewp-core-shake {
+    animation: evolvewp-core-shake 0.5s ease-in-out;
 }
 
-.wpseed-highlight {
-    animation: wpseed-highlight 1s ease-in-out;
+.evolvewp-core-highlight {
+    animation: evolvewp-core-highlight 1s ease-in-out;
 }
 
-.wpseed-fade-in {
-    animation: wpseed-fade-in 0.5s ease-in-out;
+.evolvewp-core-fade-in {
+    animation: evolvewp-core-fade-in 0.5s ease-in-out;
 }
 
-.wpseed-fade-out {
-    animation: wpseed-fade-out 0.5s ease-in-out;
+.evolvewp-core-fade-out {
+    animation: evolvewp-core-fade-out 0.5s ease-in-out;
 }
 
-.wpseed-scale-in {
-    animation: wpseed-scale-in 0.3s ease-out;
+.evolvewp-core-scale-in {
+    animation: evolvewp-core-scale-in 0.3s ease-out;
 }
 
-.wpseed-scale-out {
-    animation: wpseed-scale-out 0.3s ease-in;
+.evolvewp-core-scale-out {
+    animation: evolvewp-core-scale-out 0.3s ease-in;
 }
 
-.wpseed-slide-in-down {
-    animation: wpseed-slide-in-down 0.5s ease-out;
+.evolvewp-core-slide-in-down {
+    animation: evolvewp-core-slide-in-down 0.5s ease-out;
 }
 
-.wpseed-slide-in-up {
-    animation: wpseed-slide-in-up 0.5s ease-out;
+.evolvewp-core-slide-in-up {
+    animation: evolvewp-core-slide-in-up 0.5s ease-out;
 }
 
-.wpseed-slide-in-left {
-    animation: wpseed-slide-in-left 0.5s ease-out;
+.evolvewp-core-slide-in-left {
+    animation: evolvewp-core-slide-in-left 0.5s ease-out;
 }
 
-.wpseed-slide-in-right {
-    animation: wpseed-slide-in-right 0.5s ease-out;
+.evolvewp-core-slide-in-right {
+    animation: evolvewp-core-slide-in-right 0.5s ease-out;
 }
 
 /* Transition Classes */
-.wpseed-transition-colors {
+.evolvewp-core-transition-colors {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.wpseed-transition-transform {
+.evolvewp-core-transition-transform {
     transition: transform 0.3s ease;
 }
 
-.wpseed-transition-fast {
+.evolvewp-core-transition-fast {
     transition: all 0.15s ease;
 }
 
-.wpseed-transition-slow {
+.evolvewp-core-transition-slow {
     transition: all 0.6s ease;
 }
 
@@ -218,24 +218,24 @@
 }
 
 /* Delay Classes */
-.wpseed-delay-100 {
+.evolvewp-core-delay-100 {
     animation-delay: 0.1s;
 }
 
-.wpseed-delay-300 {
+.evolvewp-core-delay-300 {
     animation-delay: 0.3s;
 }
 
-.wpseed-delay-500 {
+.evolvewp-core-delay-500 {
     animation-delay: 0.5s;
 }
 
-.wpseed-delay-700 {
+.evolvewp-core-delay-700 {
     animation-delay: 0.7s;
 }
 
 /* Keyframe Animations */
-@keyframes wpseed-pulse {
+@keyframes evolvewp-core-pulse {
     0%, 100% {
         transform: scale(1);
         opacity: 1;
@@ -246,7 +246,7 @@
     }
 }
 
-@keyframes wpseed-heartbeat {
+@keyframes evolvewp-core-heartbeat {
     0%, 14%, 28%, 100% {
         transform: scale(1);
     }
@@ -255,7 +255,7 @@
     }
 }
 
-@keyframes wpseed-spin {
+@keyframes evolvewp-core-spin {
     from {
         transform: rotate(0deg);
     }
@@ -264,7 +264,7 @@
     }
 }
 
-@keyframes wpseed-bounce {
+@keyframes evolvewp-core-bounce {
     0%, 20%, 53%, 80%, 100% {
         transform: translateY(0);
     }
@@ -279,7 +279,7 @@
     }
 }
 
-@keyframes wpseed-flash {
+@keyframes evolvewp-core-flash {
     0%, 50%, 100% {
         opacity: 1;
     }
@@ -288,7 +288,7 @@
     }
 }
 
-@keyframes wpseed-shake {
+@keyframes evolvewp-core-shake {
     0%, 100% {
         transform: translateX(0);
     }
@@ -300,7 +300,7 @@
     }
 }
 
-@keyframes wpseed-highlight {
+@keyframes evolvewp-core-highlight {
     0% {
         background-color: inherit;
     }
@@ -312,7 +312,7 @@
     }
 }
 
-@keyframes wpseed-fade-in {
+@keyframes evolvewp-core-fade-in {
     from {
         opacity: 0;
     }
@@ -321,7 +321,7 @@
     }
 }
 
-@keyframes wpseed-fade-out {
+@keyframes evolvewp-core-fade-out {
     from {
         opacity: 1;
     }
@@ -330,7 +330,7 @@
     }
 }
 
-@keyframes wpseed-scale-in {
+@keyframes evolvewp-core-scale-in {
     from {
         transform: scale(0.8);
         opacity: 0;
@@ -341,7 +341,7 @@
     }
 }
 
-@keyframes wpseed-scale-out {
+@keyframes evolvewp-core-scale-out {
     from {
         transform: scale(1);
         opacity: 1;
@@ -352,7 +352,7 @@
     }
 }
 
-@keyframes wpseed-slide-in-down {
+@keyframes evolvewp-core-slide-in-down {
     from {
         transform: translateY(-20px);
         opacity: 0;
@@ -363,7 +363,7 @@
     }
 }
 
-@keyframes wpseed-slide-in-up {
+@keyframes evolvewp-core-slide-in-up {
     from {
         transform: translateY(20px);
         opacity: 0;
@@ -374,7 +374,7 @@
     }
 }
 
-@keyframes wpseed-slide-in-left {
+@keyframes evolvewp-core-slide-in-left {
     from {
         transform: translateX(-20px);
         opacity: 0;
@@ -385,7 +385,7 @@
     }
 }
 
-@keyframes wpseed-slide-in-right {
+@keyframes evolvewp-core-slide-in-right {
     from {
         transform: translateX(20px);
         opacity: 0;

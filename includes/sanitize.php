@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed - Santization Functions
+ * EvolveWP Core - Santization Functions
  *
  * @author   Ryan Bayne
  * @category Security
- * @package  WPSeed/Core
+ * @package  EvolveWP Core/Core
  * @since    1.0.0
  */
  
@@ -20,19 +20,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param mixed $taxonomy
  * @return string
  */
-function wpseed_sanitize_taxonomy_name( $taxonomy ) {
-    return apply_filters( 'wpseed_sanitize_taxonomy_name', urldecode( sanitize_title( urldecode( $taxonomy ) ) ), $taxonomy );
+function evolvewp_core_sanitize_taxonomy_name( $taxonomy ) {
+    return apply_filters( 'evolvewp_core_sanitize_taxonomy_name', urldecode( sanitize_title( urldecode( $taxonomy ) ) ), $taxonomy );
 }
 
 /**
  * Sanitize permalink values before insertion into DB.
  *
- * Cannot use wpseed_clean because it sometimes strips % chars and breaks the user's setting.
+ * Cannot use evolvewp_core_clean because it sometimes strips % chars and breaks the user's setting.
  *
  * @param  string $value
  * @return string
  */                                              
-function wpseed_sanitize_permalink( $value ) {       
+function evolvewp_core_sanitize_permalink( $value ) {       
     global $wpdb;
 
     $value = $wpdb->strip_invalid_text_for_column( $wpdb->options, 'option_value', $value );
@@ -52,7 +52,7 @@ function wpseed_sanitize_permalink( $value ) {
  * @param string $var
  * @return string
  */
-function wpseed_sanitize_tooltip( $var ) { 
+function evolvewp_core_sanitize_tooltip( $var ) { 
     // Tooltips are encoded with htmlspecialchars to prevent XSS. Should not be used in conjunction with esc_attr()    
     return htmlspecialchars( wp_kses( html_entity_decode( $var ), array(
         'br'     => array(),

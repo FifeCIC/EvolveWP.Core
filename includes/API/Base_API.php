@@ -10,10 +10,10 @@
  * methods: test_connection(), get_capabilities(), and execute().
  *
  * DEPENDS ON:
- *   - WPSeed\API\Connector_Interface (implements)
+ *   - EvolveWP Core\API\Connector_Interface (implements)
  *   - WordPress functions: wp_remote_request, wp_remote_retrieve_body,
  *     wp_remote_retrieve_response_code, add_query_arg, is_wp_error, wp_json_encode
- *   - WPSeed_API_Logging (global class, not yet namespaced)
+ *   - EvolveWP_Core_API_Logging (global class, not yet namespaced)
  *
  * CONSUMED BY:
  *   - Concrete connector classes (GitHub, Discord, payment gateways, etc.)
@@ -22,14 +22,14 @@
  *
  * DATA FLOW:
  *   Input  → API credentials, endpoint URLs, action name + parameters
- *   Output → Parsed JSON response data, logged API calls via WPSeed_API_Logging
+ *   Output → Parsed JSON response data, logged API calls via EvolveWP_Core_API_Logging
  *
- * @package  WPSeed\API
+ * @package  EvolveWP\Core\API
  * @category API
  * @since    1.0.0
  */
 
-namespace WPSeed\API;
+namespace EvolveWP\Core\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -213,7 +213,7 @@ abstract class Base_API implements Connector_Interface {
 				'unsupported_action',
 				sprintf(
 					/* translators: 1: action name, 2: provider ID */
-					__( 'Action "%1$s" is not supported by the %2$s connector.', 'wpseed' ),
+					__( 'Action "%1$s" is not supported by the %2$s connector.', 'evolvewp-core' ),
 					$action,
 					$this->provider_id
 				),
@@ -225,7 +225,7 @@ abstract class Base_API implements Connector_Interface {
 			'not_implemented',
 			sprintf(
 				/* translators: 1: action name, 2: class name */
-				__( 'Action "%1$s" is declared but not implemented. Override execute() in %2$s.', 'wpseed' ),
+				__( 'Action "%1$s" is declared but not implemented. Override execute() in %2$s.', 'evolvewp-core' ),
 				$action,
 				static::class
 			),
@@ -251,8 +251,8 @@ abstract class Base_API implements Connector_Interface {
 	protected function make_request( $endpoint, $params = array(), $method = 'GET' ) {
 		$call_id = 0;
 
-		if ( class_exists( '\\WPSeed_API_Logging', false ) ) {
-			$call_id = \WPSeed_API_Logging::log_call(
+		if ( class_exists( '\\EvolveWP_Core_API_Logging', false ) ) {
+			$call_id = \EvolveWP_Core_API_Logging::log_call(
 				$this->provider_id,
 				$endpoint,
 				$method,
@@ -285,14 +285,14 @@ abstract class Base_API implements Connector_Interface {
 		 * @param string $provider_id Connector provider ID.
 		 * @param string $endpoint    API endpoint path.
 		 */
-		$args = apply_filters( 'wpseed_connector_request_args', $args, $url, $this->provider_id, $endpoint );
+		$args = apply_filters( 'evolvewp_core_connector_request_args', $args, $url, $this->provider_id, $endpoint );
 
 		$response = wp_remote_request( $url, $args );
 
 		if ( is_wp_error( $response ) ) {
-			if ( $call_id && class_exists( '\\WPSeed_API_Logging', false ) ) {
-				\WPSeed_API_Logging::log_error( $call_id, 'request_failed', $response->get_error_message() );
-				\WPSeed_API_Logging::update_call_outcome( $call_id, 'Error: ' . $response->get_error_message(), 'error' );
+			if ( $call_id && class_exists( '\\EvolveWP_Core_API_Logging', false ) ) {
+				\EvolveWP_Core_API_Logging::log_error( $call_id, 'request_failed', $response->get_error_message() );
+				\EvolveWP_Core_API_Logging::update_call_outcome( $call_id, 'Error: ' . $response->get_error_message(), 'error' );
 			}
 			return $response;
 		}
@@ -304,9 +304,9 @@ abstract class Base_API implements Connector_Interface {
 		if ( $status_code >= 400 ) {
 			$error_message = $data['message'] ?? $body;
 
-			if ( $call_id && class_exists( '\\WPSeed_API_Logging', false ) ) {
-				\WPSeed_API_Logging::log_error( $call_id, 'http_' . $status_code, $error_message );
-				\WPSeed_API_Logging::update_call_outcome( $call_id, 'HTTP ' . $status_code . ': ' . $error_message, 'error' );
+			if ( $call_id && class_exists( '\\EvolveWP_Core_API_Logging', false ) ) {
+				\EvolveWP_Core_API_Logging::log_error( $call_id, 'http_' . $status_code, $error_message );
+				\EvolveWP_Core_API_Logging::update_call_outcome( $call_id, 'HTTP ' . $status_code . ': ' . $error_message, 'error' );
 			}
 
 			return new \WP_Error(
@@ -319,8 +319,8 @@ abstract class Base_API implements Connector_Interface {
 			);
 		}
 
-		if ( $call_id && class_exists( '\\WPSeed_API_Logging', false ) ) {
-			\WPSeed_API_Logging::update_call_outcome( $call_id, 'HTTP ' . $status_code, 'success' );
+		if ( $call_id && class_exists( '\\EvolveWP_Core_API_Logging', false ) ) {
+			\EvolveWP_Core_API_Logging::update_call_outcome( $call_id, 'HTTP ' . $status_code, 'success' );
 		}
 
 		return $data ?? array();
@@ -428,7 +428,7 @@ abstract class Base_API implements Connector_Interface {
 		if ( empty( $message ) ) {
 			$message = sprintf(
 				/* translators: %s: provider ID */
-				__( 'Successfully connected to %s.', 'wpseed' ),
+				__( 'Successfully connected to %s.', 'evolvewp-core' ),
 				$this->provider_id
 			);
 		}
@@ -455,7 +455,7 @@ abstract class Base_API implements Connector_Interface {
 		if ( empty( $message ) ) {
 			$message = sprintf(
 				/* translators: %s: provider ID */
-				__( 'Failed to connect to %s.', 'wpseed' ),
+				__( 'Failed to connect to %s.', 'evolvewp-core' ),
 				$this->provider_id
 			);
 		}

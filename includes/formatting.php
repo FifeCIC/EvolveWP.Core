@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed - Data Formatting Functions
+ * EvolveWP Core - Data Formatting Functions
  *
  * @author   Ryan Bayne
  * @category Core
- * @package  WPSeed/Core
+ * @package  EvolveWP Core/Core
  * @since    1.0.0
  */
  
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 * @returns mixed 
 * @version 1.0
 */
-function wpseed_string_half( $string, $ret = null ) {        
+function evolvewp_core_string_half( $string, $ret = null ) {        
     $a = array();
     $splitstring1 = substr( $string, 0, floor( strlen( $string ) / 2 ) );
     $splitstring2 = substr( $string, floor (strlen( $string ) / 2 ) );
@@ -57,7 +57,7 @@ function wpseed_string_half( $string, $ret = null ) {
  * @param string $postcode
  * @return string Sanitized postcode.
  */
-function wpseed_normalize_postcode( $postcode ) {          
+function evolvewp_core_normalize_postcode( $postcode ) {          
     return preg_replace( '/[\s\-]/', '', trim( strtoupper( $postcode ) ) );
 }
 
@@ -67,7 +67,7 @@ function wpseed_normalize_postcode( $postcode ) {
  * @param mixed $tel
  * @return string
  */
-function wpseed_format_phone_number( $tel ) {            
+function evolvewp_core_format_phone_number( $tel ) {            
     return str_replace( '.', '-', $tel );
 }
 
@@ -78,7 +78,7 @@ function wpseed_format_phone_number( $tel ) {
  * @param  string $string
  * @return string
  */
-function wpseed_strtolower( $string ) {                    
+function evolvewp_core_strtolower( $string ) {                    
     return function_exists( 'mb_strtolower' ) ? mb_strtolower( $string ) : strtolower( $string );
 }
 
@@ -89,7 +89,7 @@ function wpseed_strtolower( $string ) {
  * @param  string  $suffix
  * @return string
  */
-function wpseed_trim_string( $string, $chars = 200, $suffix = '...' ) {      
+function evolvewp_core_trim_string( $string, $chars = 200, $suffix = '...' ) {      
     if ( strlen( $string ) > $chars ) {
         if ( function_exists( 'mb_substr' ) ) {
             $string = mb_substr( $string, 0, ( $chars - mb_strlen( $suffix ) ) ) . $suffix;
@@ -107,9 +107,9 @@ function wpseed_trim_string( $string, $chars = 200, $suffix = '...' ) {
  * @param string|array $var
  * @return string|array
  */
-function wpseed_clean( $var ) {
+function evolvewp_core_clean( $var ) {
     if ( is_array( $var ) ) {
-        return array_map( 'wpseed_clean', $var );
+        return array_map( 'evolvewp_core_clean', $var );
     } else {
         return is_scalar( $var ) ? sanitize_text_field( $var ) : $var;
     }

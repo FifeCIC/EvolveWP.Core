@@ -1,12 +1,12 @@
 <?php
 /**
- * WPSeed - Plugin Menus
+ * EvolveWP Core - Plugin Menus
  *
  * Maintain plugins admin menu and tab-menus here.  
  *
  * @author   Ryan Bayne
  * @category User Interface
- * @package  WPSeed/Admin
+ * @package  EvolveWP Core/Admin
  * @since    1.0.0
  */
  
@@ -14,12 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! class_exists( 'WPSeed_Admin_Menus' ) ) :
+if ( ! class_exists( 'EvolveWP_Core_Admin_Menus' ) ) :
 
 /**
- * WPSeed_Admin_Menus Class.
+ * EvolveWP_Core_Admin_Menus Class.
  */
-class WPSeed_Admin_Menus {
+class EvolveWP_Core_Admin_Menus {
 
     /**
      * Hook in tabs.
@@ -34,38 +34,38 @@ class WPSeed_Admin_Menus {
      * Add menu items.
      */
     public function toplevel_menu() {
-        //add_menu_page( __( 'WPSeed', 'wpseed' ), __( 'WPSeed', 'wpseed' ), 'activate_plugins', 'wpseed', array( $this, 'main_page' ), null, '55.5' );
+        //add_menu_page( __( 'EvolveWP Core', 'evolvewp-core' ), __( 'EvolveWP Core', 'evolvewp-core' ), 'activate_plugins', 'evolvewp-core', array( $this, 'main_page' ), null, '55.5' );
     }
 
     /**
      * Add settings menu item to the existing Settings menu.
      */
     public function settings_menu() {
-        //$settings_page = add_submenu_page( 'wpseed', __( 'WPSeed Settings', 'wpseed' ),  __( 'Settings', 'wpseed' ) , 'activate_plugins', 'wpseed-settings', array( $this, 'settings_page' ) ); 
+        //$settings_page = add_submenu_page( 'evolvewp-core', __( 'EvolveWP Core Settings', 'evolvewp-core' ),  __( 'Settings', 'evolvewp-core' ) , 'activate_plugins', 'evolvewp-core-settings', array( $this, 'settings_page' ) ); 
         //add_action( 'load-' . $settings_page, array( $this, 'settings_page_init' ) );
         
-        add_options_page( __( 'WPSeed Settings', 'wpseed' ), __( 'WPSeed Settings', 'wpseed' ), 'activate_plugins', 'wpseed-settings', array( $this, 'settings_page' ) );
+        add_options_page( __( 'EvolveWP Core Settings', 'evolvewp-core' ), __( 'EvolveWP Core Settings', 'evolvewp-core' ), 'activate_plugins', 'evolvewp-core-settings', array( $this, 'settings_page' ) );
     }
 
     /**
     * Add the main tables views to the existing Plugins menu.  
     */
     public function mainviews_menu() {
-        add_plugins_page( __( 'WPSeed Plugin', 'wpseed' ), __( 'WPSeed Plugin', 'wpseed' ), 'activate_plugins', 'wpseed', array( $this, 'main_page' ) );        
+        add_plugins_page( __( 'EvolveWP Core Plugin', 'evolvewp-core' ), __( 'EvolveWP Core Plugin', 'evolvewp-core' ), 'activate_plugins', 'evolvewp-core', array( $this, 'main_page' ) );        
     } 
         
     /**
     * Init the main page. 
     */
     public function main_page() { 
-        WPSeed_Admin_Main_Views::output(); 
+        EvolveWP_Core_Admin_Main_Views::output(); 
     }
         
     /**
      * Init the settings page.
      */
     public function settings_page() {    
-        WPSeed_Admin_Settings::output();
+        EvolveWP_Core_Admin_Settings::output();
     }
     
     /**
@@ -79,4 +79,4 @@ class WPSeed_Admin_Menus {
 
 endif;
 
-return new WPSeed_Admin_Menus();
+return new EvolveWP_Core_Admin_Menus();

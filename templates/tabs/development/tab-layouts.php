@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Development Layouts View
+ * EvolveWP Core Development Layouts View
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  * @version 1.0.0
  */
 
@@ -11,9 +11,9 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * WPSeed_Admin_Development_Layouts Class
+ * EvolveWP_Core_Admin_Development_Layouts Class
  */
-class WPSeed_Admin_Development_Layouts {
+class EvolveWP_Core_Admin_Development_Layouts {
     
     /**
      * Output the layouts view
@@ -74,22 +74,22 @@ class WPSeed_Admin_Development_Layouts {
         </style>
 
         <div class="wrap">
-            <h2><?php esc_html_e('Layout Examples', 'wpseed'); ?></h2>
-            <p><?php esc_html_e('Reference layouts for two-column and three-column page structures.', 'wpseed'); ?></p>
+            <h2><?php esc_html_e('Layout Examples', 'evolvewp-core'); ?></h2>
+            <p><?php esc_html_e('Reference layouts for two-column and three-column page structures.', 'evolvewp-core'); ?></p>
 
             <!-- Two Column Layout -->
             <div class="layout-demo">
-                <h3><?php esc_html_e('Two Column Layout', 'wpseed'); ?></h3>
-                <p><?php esc_html_e('Left column wider (2/3), right column narrower (1/3)', 'wpseed'); ?></p>
+                <h3><?php esc_html_e('Two Column Layout', 'evolvewp-core'); ?></h3>
+                <p><?php esc_html_e('Left column wider (2/3), right column narrower (1/3)', 'evolvewp-core'); ?></p>
                 
                 <div class="layout-container two-column">
                     <div class="layout-column layout-left">
-                        <h4><?php esc_html_e('Main Content Area', 'wpseed'); ?></h4>
+                        <h4><?php esc_html_e('Main Content Area', 'evolvewp-core'); ?></h4>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                         <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
                     </div>
                     <div class="layout-column layout-right">
-                        <h4><?php esc_html_e('Sidebar Content', 'wpseed'); ?></h4>
+                        <h4><?php esc_html_e('Sidebar Content', 'evolvewp-core'); ?></h4>
                         <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
                     </div>
                 </div>
@@ -97,23 +97,23 @@ class WPSeed_Admin_Development_Layouts {
 
             <!-- Two Column with Stacked Right -->
             <div class="layout-demo">
-                <h3><?php esc_html_e('Two Column with Stacked Right', 'wpseed'); ?></h3>
-                <p><?php esc_html_e('Left column for main content, right column with stacked containers', 'wpseed'); ?></p>
+                <h3><?php esc_html_e('Two Column with Stacked Right', 'evolvewp-core'); ?></h3>
+                <p><?php esc_html_e('Left column for main content, right column with stacked containers', 'evolvewp-core'); ?></p>
                 
                 <div class="layout-container two-column">
                     <div class="layout-column layout-left">
-                        <h4><?php esc_html_e('Main Configuration', 'wpseed'); ?></h4>
+                        <h4><?php esc_html_e('Main Configuration', 'evolvewp-core'); ?></h4>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                         <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
                     </div>
                     <div class="layout-right">
                         <div class="stacked-right">
                             <div class="layout-column">
-                                <h4><?php esc_html_e('Section 1', 'wpseed'); ?></h4>
+                                <h4><?php esc_html_e('Section 1', 'evolvewp-core'); ?></h4>
                                 <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium.</p>
                             </div>
                             <div class="layout-column">
-                                <h4><?php esc_html_e('Section 2', 'wpseed'); ?></h4>
+                                <h4><?php esc_html_e('Section 2', 'evolvewp-core'); ?></h4>
                                 <p>Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum.</p>
                             </div>
                         </div>
@@ -123,20 +123,20 @@ class WPSeed_Admin_Development_Layouts {
 
             <!-- Three Column Layout -->
             <div class="layout-demo">
-                <h3><?php esc_html_e('Three Column Layout', 'wpseed'); ?></h3>
-                <p><?php esc_html_e('Equal width columns (1/3 each)', 'wpseed'); ?></p>
+                <h3><?php esc_html_e('Three Column Layout', 'evolvewp-core'); ?></h3>
+                <p><?php esc_html_e('Equal width columns (1/3 each)', 'evolvewp-core'); ?></p>
                 
                 <div class="layout-container three-column">
                     <div class="layout-column">
-                        <h4><?php esc_html_e('Left Column', 'wpseed'); ?></h4>
+                        <h4><?php esc_html_e('Left Column', 'evolvewp-core'); ?></h4>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                     </div>
                     <div class="layout-column">
-                        <h4><?php esc_html_e('Center Column', 'wpseed'); ?></h4>
+                        <h4><?php esc_html_e('Center Column', 'evolvewp-core'); ?></h4>
                         <p>Duis aute irure dolor in reprehenderit in voluptate velit.</p>
                     </div>
                     <div class="layout-column">
-                        <h4><?php esc_html_e('Right Column', 'wpseed'); ?></h4>
+                        <h4><?php esc_html_e('Right Column', 'evolvewp-core'); ?></h4>
                         <p>Sed ut perspiciatis unde omnis iste natus error sit.</p>
                     </div>
                 </div>
@@ -144,8 +144,8 @@ class WPSeed_Admin_Development_Layouts {
 
             <!-- Code Examples -->
             <div class="layout-demo">
-                <h3><?php esc_html_e('CSS Structure', 'wpseed'); ?></h3>
-                <p><?php esc_html_e('Key CSS classes for implementing these layouts:', 'wpseed'); ?></p>
+                <h3><?php esc_html_e('CSS Structure', 'evolvewp-core'); ?></h3>
+                <p><?php esc_html_e('Key CSS classes for implementing these layouts:', 'evolvewp-core'); ?></p>
                 
                 <pre style="background: #f1f1f1; padding: 15px; border-radius: 4px; overflow-x: auto;"><code>.layout-container {
     display: flex;

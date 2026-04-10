@@ -1,44 +1,44 @@
 /**
- * wpseed - Metrics Component Styles
+ * evolvewp-core - Metrics Component Styles
  * 
  * Styles for displaying metrics, stats, and data visualizations.
  * 
  * HTML Structure:
- * <div class="wpseed-metrics-grid">
- *   <div class="wpseed-metric-item">
- *     <span class="wpseed-metric-label">Label</span>
- *     <span class="wpseed-metric-value">Value</span>
+ * <div class="evolvewp-core-metrics-grid">
+ *   <div class="evolvewp-core-metric-item">
+ *     <span class="evolvewp-core-metric-label">Label</span>
+ *     <span class="evolvewp-core-metric-value">Value</span>
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Metrics Grid */
-.wpseed-metrics-grid {
+.evolvewp-core-metrics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: var(--wpseed-spacing-lg);
-    margin-top: var(--wpseed-spacing-lg);
+    gap: var(--evolvewp-core-spacing-lg);
+    margin-top: var(--evolvewp-core-spacing-lg);
 }
 
 /* Metric Item */
-.wpseed-metric-item {
-    padding: var(--wpseed-spacing-lg);
-    background: var(--wpseed-color-gray-100);
-    border: 1px solid var(--wpseed-color-gray-200);
+.evolvewp-core-metric-item {
+    padding: var(--evolvewp-core-spacing-lg);
+    background: var(--evolvewp-core-color-gray-100);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
     text-align: center;
 }
 
-.wpseed-metric-label {
+.evolvewp-core-metric-label {
     display: block;
-    font-weight: var(--wpseed-font-weight-semibold);
-    margin-bottom: var(--wpseed-spacing-xs);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
     color: #444;
 }
 
-.wpseed-metric-value {
+.evolvewp-core-metric-value {
     display: block;
     font-size: 24px;
     font-weight: 700;
@@ -46,86 +46,86 @@
 }
 
 /* Component Metrics - Used in automation */
-.wpseed-component-metrics {
+.evolvewp-core-component-metrics {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--wpseed-spacing-md);
-    margin: var(--wpseed-spacing-lg) 0;
+    gap: var(--evolvewp-core-spacing-md);
+    margin: var(--evolvewp-core-spacing-lg) 0;
 }
 
 /* Legacy classes mapping for backward compatibility */
 /**
- * wpseed - Metrics Component Styles
+ * evolvewp-core - Metrics Component Styles
  * 
  * For displaying data metrics, stats, and numerical information.
  * 
  * HTML Structure:
- * <div class="wpseed-stats-grid">
- *   <div class="wpseed-stat-item">
- *     <div class="wpseed-stat-label">Label</div>
- *     <div class="wpseed-stat-value">Value</div>
+ * <div class="evolvewp-core-stats-grid">
+ *   <div class="evolvewp-core-stat-item">
+ *     <div class="evolvewp-core-stat-label">Label</div>
+ *     <div class="evolvewp-core-stat-value">Value</div>
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Stats Numbers */
-.wpseed-stat-numbers {
+.evolvewp-core-stat-numbers {
     display: flex;
     justify-content: space-between;
 }
 
-.wpseed-stat-item {
+.evolvewp-core-stat-item {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.wpseed-stat-value {
+.evolvewp-core-stat-value {
     font-size: 24px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
-.wpseed-stat-label {
+.evolvewp-core-stat-label {
     font-size: 12px;
     color: #666;
 }
 
-.wpseed-stat-detail-item {
+.evolvewp-core-stat-detail-item {
     display: flex;
     flex-direction: column;
 }
 
-.wpseed-stat-detail-label {
+.evolvewp-core-stat-detail-label {
     font-size: 12px;
     color: #666;
 }
 
-.wpseed-stat-detail-value {
+.evolvewp-core-stat-detail-value {
     font-size: 14px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
 /* Success/Error Stats */
-.wpseed-stat-item.success .wpseed-stat-value {
+.evolvewp-core-stat-item.success .evolvewp-core-stat-value {
     color: #46b450;
 }
 
-.wpseed-stat-item.error .wpseed-stat-value {
+.evolvewp-core-stat-item.error .evolvewp-core-stat-value {
     color: #dc3232;
 }
 
 /* Table Stats */
-.wpseed-table-stats {
+.evolvewp-core-table-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px 10px;
 }
 
 /* Process Count */
-.wpseed-process-count {
+.evolvewp-core-process-count {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -133,27 +133,27 @@
 
 /* Legacy classes mapping for backward compatibility */
 /**
- * wpseed - Metrics Component Styles
+ * evolvewp-core - Metrics Component Styles
  * 
  * Styles for metrics, scores, charts and data visualization elements.
  * 
  * HTML Structure:
- * <div class="wpseed-metric-card">
- *   <div class="wpseed-metric-label">Label</div>
- *   <div class="wpseed-metric-value">Value</div>
+ * <div class="evolvewp-core-metric-card">
+ *   <div class="evolvewp-core-metric-label">Label</div>
+ *   <div class="evolvewp-core-metric-value">Value</div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Base metrics container */
-.wpseed-metrics-container {
+.evolvewp-core-metrics-container {
     margin: 20px 0;
 }
 
 /* Metric score visualization */
-.wpseed-score-container {
+.evolvewp-core-score-container {
     position: relative;
     height: 24px;
     width: 100%;
@@ -162,7 +162,7 @@
     overflow: hidden;
 }
 
-.wpseed-score-value {
+.evolvewp-core-score-value {
     position: absolute;
     top: 0;
     left: 0;
@@ -176,7 +176,7 @@
     color: #333;
 }
 
-.wpseed-score-bar {
+.evolvewp-core-score-bar {
     position: absolute;
     top: 0;
     left: 0;
@@ -185,26 +185,26 @@
     transition: width 0.3s ease;
 }
 
-.wpseed-score-high .wpseed-score-bar {
+.evolvewp-core-score-high .evolvewp-core-score-bar {
     background-color: #46b450;
 }
 
-.wpseed-score-medium .wpseed-score-bar {
+.evolvewp-core-score-medium .evolvewp-core-score-bar {
     background-color: #ffb900;
 }
 
-.wpseed-score-low .wpseed-score-bar {
+.evolvewp-core-score-low .evolvewp-core-score-bar {
     background-color: #dc3232;
 }
 
-.wpseed-score-star {
+.evolvewp-core-score-star {
     color: gold;
     margin-left: 2px;
     font-size: 14px;
 }
 
 /* Loading indicators */
-.wpseed-loader-spinner {
+.evolvewp-core-loader-spinner {
     border: 5px solid #f3f3f3;
     border-top: 5px solid #3498db;
     border-radius: 50%;
@@ -220,22 +220,22 @@
 }
 
 /* EPS Change indicators */
-.wpseed-value-positive {
+.evolvewp-core-value-positive {
     color: #46b450;
     font-weight: bold;
 }
 
-.wpseed-value-negative {
+.evolvewp-core-value-negative {
     color: #dc3232;
     font-weight: bold;
 }
 
-.wpseed-value-neutral {
+.evolvewp-core-value-neutral {
     color: #767676;
 }
 
 /* Whisper difference indicators */
-.wpseed-whisper-diff {
+.evolvewp-core-whisper-diff {
     display: block;
     font-size: 11px;
     padding: 1px 4px;
@@ -243,38 +243,38 @@
     margin-top: 2px;
 }
 
-.wpseed-whisper-positive {
+.evolvewp-core-whisper-positive {
     background-color: rgba(70, 180, 80, 0.1);
     color: #46b450;
 }
 
-.wpseed-whisper-negative {
+.evolvewp-core-whisper-negative {
     background-color: rgba(220, 50, 50, 0.1);
     color: #dc3232;
 }
 
 /* Importance indicators */
-.wpseed-importance-high {
+.evolvewp-core-importance-high {
     background-color: rgba(214, 54, 56, 0.05);
 }
 
-.wpseed-importance-indicator {
+.evolvewp-core-importance-indicator {
     color: #d63638;
     margin-left: 5px;
 }
 
 /* Legacy classes mapping for backward compatibility */
 /**
- * wpseed - Metrics Component Styles
+ * evolvewp-core - Metrics Component Styles
  * 
  * Styles for displaying metrics and statistics.
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Stat items */
-.wpseed-stat-item {
+.evolvewp-core-stat-item {
     display: flex;
     justify-content: space-between;
     padding: 5px 10px;
@@ -282,18 +282,18 @@
     border-radius: 3px;
 }
 
-.wpseed-live-count {
+.evolvewp-core-live-count {
     color: #46b450;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
-.wpseed-demo-count {
+.evolvewp-core-demo-count {
     color: #f0c33c;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
 /* Stats grid */
-.wpseed-stats-grid {
+.evolvewp-core-stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 15px;

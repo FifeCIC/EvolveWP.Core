@@ -1,12 +1,12 @@
 <?php  
 /**
- * WPSeed - Pointers
+ * EvolveWP Core - Pointers
  *
  * Manage multiple step tutorial like process using WP core points.  
  *
  * @author   Ryan Bayne
  * @category Support
- * @package  WPSeed/Admin
+ * @package  EvolveWP Core/Admin
  * @since    1.0.0
  */
  
@@ -14,12 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
                       
-if ( ! class_exists( 'WPSeed_Admin_Pointers' ) ) :
+if ( ! class_exists( 'EvolveWP_Core_Admin_Pointers' ) ) :
 
 /**
- * WPSeed_Admin_Pointers Class.
+ * EvolveWP_Core_Admin_Pointers Class.
  */
-class WPSeed_Admin_Pointers {
+class EvolveWP_Core_Admin_Pointers {
 
     /**
      * Constructor.
@@ -37,7 +37,7 @@ class WPSeed_Admin_Pointers {
         }
              
         switch ( $screen->id ) {
-            case 'plugins_page_wpseed' :
+            case 'plugins_page_evolvewp-core' :
                 $this->create_tables_tutorial();
             break;
         }
@@ -47,7 +47,7 @@ class WPSeed_Admin_Pointers {
      * Pointers example.
      */
     public function create_tables_tutorial() {
-        if ( ! isset( $_GET['wpseedtutorial'] ) || ! current_user_can( 'manage_options' ) ) {
+        if ( ! isset( $_GET['evolvewp-coretutorial'] ) || ! current_user_can( 'manage_options' ) ) {
             return;
         }                            
            
@@ -62,8 +62,8 @@ class WPSeed_Admin_Pointers {
                         'event'  => 'input'
                     ),
                     'options'      => array(
-                        'content'  =>     '<h3>' . esc_html__( 'Help and Information Tab', 'wpseed' ) . '</h3>' .
-                                        '<p>' . esc_html__( 'Over here is your first step to getting help. You will also find information about supporting the project as a developer or donator.', 'wpseed' ) . '</p>',
+                        'content'  =>     '<h3>' . esc_html__( 'Help and Information Tab', 'evolvewp-core' ) . '</h3>' .
+                                        '<p>' . esc_html__( 'Over here is your first step to getting help. You will also find information about supporting the project as a developer or donator.', 'evolvewp-core' ) . '</p>',
                         'position' => array(
                             'edge'  => 'top',
                             'align' => 'right'
@@ -75,8 +75,8 @@ class WPSeed_Admin_Pointers {
                     'next'         => 'the-next-pointer',
                     'next_trigger' => array(),
                     'options'      => array(
-                        'content'  =>     '<h3>' . esc_html__( 'Second', 'wpseed' ) . '</h3>' .
-                                        '<p>' . esc_html__( 'Second content.', 'wpseed' ) . '</p>',
+                        'content'  =>     '<h3>' . esc_html__( 'Second', 'evolvewp-core' ) . '</h3>' .
+                                        '<p>' . esc_html__( 'Second content.', 'evolvewp-core' ) . '</p>',
                         'position' => array(
                             'edge'  => 'bottom',
                             'align' => 'middle'
@@ -97,25 +97,25 @@ class WPSeed_Admin_Pointers {
         $pointers = wp_json_encode( $pointers );
         wp_enqueue_style( 'wp-pointer' );
         wp_enqueue_script( 'wp-pointer' );
-        wpseed_enqueue_js( "
+        evolvewp_core_enqueue_js( "
             jQuery( function( $ ) {
-                var wpseed_pointers = {$pointers};
+                var evolvewp_core_pointers = {$pointers};
 
-                setTimeout( init_wpseed_pointers, 800 );
+                setTimeout( init_evolvewp_core_pointers, 800 );
 
-                function init_wpseed_pointers() {
-                    $.each( wpseed_pointers.pointers, function( i ) {
-                        show_wpseed_pointer( i );
+                function init_evolvewp_core_pointers() {
+                    $.each( evolvewp_core_pointers.pointers, function( i ) {
+                        show_evolvewp_core_pointer( i );
                         return false;
                     });
                 }
 
-                function show_wpseed_pointer( id ) {
-                    var pointer = wpseed_pointers.pointers[ id ];
+                function show_evolvewp_core_pointer( id ) {
+                    var pointer = evolvewp_core_pointers.pointers[ id ];
                     var options = $.extend( pointer.options, {
                         close: function() {
                             if ( pointer.next ) {
-                                show_wpseed_pointer( pointer.next );
+                                show_evolvewp_core_pointer( pointer.next );
                             }
                         }
                     } );
@@ -135,4 +135,4 @@ class WPSeed_Admin_Pointers {
 
 endif;
 
-new WPSeed_Admin_Pointers();
+new EvolveWP_Core_Admin_Pointers();

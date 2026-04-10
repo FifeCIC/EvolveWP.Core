@@ -5,12 +5,12 @@
  * ROLE: api-endpoint
  *
  * Single responsibility: Provide a base class with default permission checks,
- * namespace configuration, and REST Bridge integration for all WPSeed REST
+ * namespace configuration, and REST Bridge integration for all EvolveWP Core REST
  * API endpoints. Concrete controllers extend this and implement register_routes().
  *
  * DEPENDS ON:
  *   - WordPress WP_REST_Controller class
- *   - WPSeed\API\REST_Bridge (for register_endpoint convenience method)
+ *   - EvolveWP Core\API\REST_Bridge (for register_endpoint convenience method)
  *
  * CONSUMED BY:
  *   - Any REST controller class in the plugin
@@ -20,11 +20,11 @@
  *   Input  → WP_REST_Request objects
  *   Output → WP_REST_Response objects (JSON)
  *
- * @package  WPSeed\API
+ * @package  EvolveWP\Core\API
  * @since    1.0.0
  */
 
-namespace WPSeed\API;
+namespace EvolveWP\Core\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -50,7 +50,7 @@ abstract class REST_Controller extends \WP_REST_Controller {
 	 * @since 1.0.0
 	 * @var   string
 	 */
-	protected $namespace = 'wpseed/v1';
+	protected $namespace = 'evolvewp-core/v1';
 
 	/**
 	 * Register routes. Override in child classes.
@@ -76,7 +76,7 @@ abstract class REST_Controller extends \WP_REST_Controller {
 	 *         $this->register_endpoint( '/projects', array(
 	 *             'method'      => 'GET',
 	 *             'callback'    => array( $this, 'get_projects' ),
-	 *             'capability'  => 'wpseed_manage_settings',
+	 *             'capability'  => 'evolvewp_core_manage_settings',
 	 *             'label'       => 'List Projects',
 	 *             'description' => 'Returns all projects for the current user.',
 	 *         ) );

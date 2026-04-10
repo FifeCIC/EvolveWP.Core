@@ -1,129 +1,129 @@
 /**
- * wpseed - Database Layout Styles
+ * evolvewp-core - Database Layout Styles
  * 
  * Layout structures for database administration pages.
  * 
- * @package wpseed/CSS/Layouts
+ * @package evolvewp-core/CSS/Layouts
  * @since 1.0.0
  */
 
 /* Database Settings Container */
-.wpseed-database-settings {
-    margin: var(--wpseed-spacing-xl) 0;
+.evolvewp-core-database-settings {
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
 /* Install Tables Action */
-.wpseed-install-tables-action {
-    margin-top: var(--wpseed-spacing-lg);
+.evolvewp-core-install-tables-action {
+    margin-top: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-install-tables-action .spinner {
+.evolvewp-core-install-tables-action .spinner {
     visibility: hidden;
-    margin-left: var(--wpseed-spacing-md);
+    margin-left: var(--evolvewp-core-spacing-md);
     vertical-align: middle;
 }
 
-.wpseed-install-tables-action .spinner.is-active {
+.evolvewp-core-install-tables-action .spinner.is-active {
     visibility: visible;
 }
 
 /* Data Tables Container */
-.wpseed-data-tables-container {
-    margin: var(--wpseed-spacing-xl) 0;
+.evolvewp-core-data-tables-container {
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
 /* Section Header */
-.wpseed-section-header {
+.evolvewp-core-section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-section-header h2 {
+.evolvewp-core-section-header h2 {
     margin: 0;
 }
 
-.wpseed-section-actions {
+.evolvewp-core-section-actions {
     display: flex;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-section-actions .button {
+.evolvewp-core-section-actions .button {
     display: flex;
     align-items: center;
 }
 
-.wpseed-section-actions .dashicons {
+.evolvewp-core-section-actions .dashicons {
     margin-right: 5px;
 }
 
-.wpseed-section-description {
-    margin-bottom: var(--wpseed-spacing-xl);
+.evolvewp-core-section-description {
+    margin-bottom: var(--evolvewp-core-spacing-xl);
     color: #666;
 }
 
 /* Table Groups */
-.wpseed-table-group {
+.evolvewp-core-table-group {
     margin-bottom: 30px;
 }
 
-.wpseed-table-group h4 {
+.evolvewp-core-table-group h4 {
     margin: 15px 0 10px;
     padding-bottom: 5px;
     border-bottom: 1px solid #eee;
 }
 
 /* Tables Grid */
-.wpseed-tables-grid {
+.evolvewp-core-tables-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: var(--wpseed-spacing-xl);
-    margin-top: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
 /* Stats Layout */
-.wpseed-stats-cards {
+.evolvewp-core-stats-cards {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-lg);
-    margin-bottom: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-lg);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-stats-row {
+.evolvewp-core-stats-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-xl);
-    margin-bottom: var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-stats-column {
+.evolvewp-core-stats-column {
     flex: 1;
     min-width: 300px;
 }
 
-.wpseed-stats-table {
-    background: var(--wpseed-color-white);
+.evolvewp-core-stats-table {
+    background: var(--evolvewp-core-color-white);
     border: 1px solid #ccd0d4;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
     overflow: hidden;
 }
 
 /* API Details Section */
-.wpseed-api-details-section {
-    margin-bottom: var(--wpseed-spacing-xl);
+.evolvewp-core-api-details-section {
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-api-details-section h3 {
+.evolvewp-core-api-details-section h3 {
     margin-top: 0;
-    margin-bottom: var(--wpseed-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-md);
     font-size: 16px;
     border-bottom: 1px solid #eee;
     padding-bottom: 5px;
 }
 
 /* Database Summary */
-.wpseed-database-summary {
+.evolvewp-core-database-summary {
     margin: 20px 0;
     padding: 15px;
     background-color: #fff;
@@ -132,36 +132,36 @@
 }
 
 /* Table Status Styling */
-.wpseed-table-exists {
+.evolvewp-core-table-exists {
     color: #46b450;
     font-weight: bold;
 }
 
-.wpseed-table-missing {
+.evolvewp-core-table-missing {
     color: #dc3232;
     font-weight: bold;
 }
 
-.wpseed-missing-table {
+.evolvewp-core-missing-table {
     background-color: #fff9f9 !important;
 }
 
-.wpseed-warning-table {
+.evolvewp-core-warning-table {
     background-color: #ffffd8 !important;
 }
 
-.wpseed-table-warning {
+.evolvewp-core-table-warning {
     display: flex;
     align-items: center;
 }
 
-.wpseed-table-warning .dashicons {
+.evolvewp-core-table-warning .dashicons {
     color: #f0b849;
     margin-right: 5px;
 }
 
 /* Filter Forms */
-.wpseed-filter-form {
+.evolvewp-core-filter-form {
     background: #fff;
     border: 1px solid #ccd0d4;
     border-radius: 4px;

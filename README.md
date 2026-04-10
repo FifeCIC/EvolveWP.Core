@@ -3,7 +3,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-blue.svg)](https://wordpress.org/)
 [![PHP Version](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)](https://php.net)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ryanbayne/wpseed/pulls)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ryanbayne/evolvewp-core/pulls)
 
 > **The most advanced WordPress plugin boilerplate with built-in AI assistance, professional developer tools, and modern architecture.**
 
@@ -91,7 +91,7 @@ git clone https://github.com/ryanbayne/wpseed.git
 mv wpseed my-awesome-plugin
 
 # Find & Replace in all files:
-# "wpseed" → "myawesomeplugin"
+# evolvewp-core" → "myawesomeplugin"
 # "WPSeed" → "MyAwesomePlugin"
 # "WPSEED" → "MYAWESOMEPLUGIN"
 # "Plugin Seed" → "My Awesome Plugin"
@@ -209,7 +209,7 @@ wpseed/
 ### Background Processing
 ```php
 // Process large tasks in background
-class My_Process extends WPSeed_Background_Process {
+class My_Process extends EvolveWP_Core_Background_Process {
     protected $action = 'my_process';
     
     protected function task( $item ) {
@@ -226,14 +226,14 @@ $process->save()->dispatch();
 ### Object Registry
 ```php
 // Store and access objects globally
-WPSeed_Object_Registry::add( 'my_object', $object );
-$obj = WPSeed_Object_Registry::get( 'my_object' );
+EvolveWP_Core_Object_Registry::add( 'my_object', $object );
+$obj = EvolveWP_Core_Object_Registry::get( 'my_object' );
 ```
 
 ### Data Freshness Manager
 ```php
 // Ensure cache freshness
-$data = WPSeed_Data_Freshness_Manager::ensure_freshness(
+$data = EvolveWP_Core_Data_Freshness_Manager::ensure_freshness(
     'cache_key',
     'hourly',
     function() {
@@ -245,9 +245,9 @@ $data = WPSeed_Data_Freshness_Manager::ensure_freshness(
 ### Developer Flow Logger
 ```php
 // Track decision flows (developer mode only)
-WPSeed_Developer_Flow_Logger::start_flow( 'data_processing' );
-WPSeed_Developer_Flow_Logger::log_decision( 'Check cache', 'HIT' );
-WPSeed_Developer_Flow_Logger::end_flow( 'Success' );
+EvolveWP_Core_Developer_Flow_Logger::start_flow( 'data_processing' );
+EvolveWP_Core_Developer_Flow_Logger::log_decision( 'Check cache', 'HIT' );
+EvolveWP_Core_Developer_Flow_Logger::end_flow( 'Success' );
 ```
 
 See [docs/ADVANCED-FEATURES.md](docs/ADVANCED-FEATURES.md) for complete guide.
@@ -270,7 +270,7 @@ wp wpseed generate settings "API Settings"
 ### REST API Example
 ```php
 // Create custom endpoint
-class My_REST_Controller extends WPSeed_REST_Controller {
+class My_REST_Controller extends EvolveWP_Core_REST_Controller {
     protected $rest_base = 'myendpoint';
     
     public function register_routes() {
@@ -290,7 +290,7 @@ class My_REST_Controller extends WPSeed_REST_Controller {
 ### AI Integration Example
 ```php
 // Use AI assistant in your code
-$ai = new WPSeed_AI_Assistant();
+$ai = new EvolveWP_Core_AI_Assistant();
 $response = $ai->process_request('Generate a custom post type for books');
 echo $response['message'];
 ```
@@ -349,7 +349,7 @@ WPSeed is translation-ready:
 
 ```bash
 # Generate POT file
-wp i18n make-pot . languages/wpseed.pot
+wp i18n make-pot . languages/evolvewp-core.pot
 
 # Create translation
 # Use Poedit or Loco Translate to create .po/.mo files
@@ -471,12 +471,12 @@ If you find WPSeed valuable, consider supporting its development:
 
 ## ⚡ Quick Links
 
-- [Download Latest Release](https://github.com/fifecic/wpseed/releases/latest)
+- [Download Latest Release](https://github.com/fifecic/evolvewp-core/releases/latest)
 - [View Changelog](CHANGELOG.md)
 - [Read Documentation](docs/)
 - [Watch Video Tutorial](https://youtube.com/watch?v=...)
-- [Report an Issue](https://github.com/fifecic/wpseed/issues/new)
-- [Request a Feature](https://github.com/fifecic/wpseed/issues/new?labels=enhancement)
+- [Report an Issue](https://github.com/fifecic/evolvewp-core/issues/new)
+- [Request a Feature](https://github.com/fifecic/evolvewp-core/issues/new?labels=enhancement)
 
 ---
 
@@ -502,9 +502,9 @@ wp wpseed cache clear
 5. **Write tests** for critical functionality
 
 ### Common Customizations
-- Change plugin name: Find & replace "wpseed" throughout
+- Change plugin name: Find & replace evolvewp-core" throughout
 - Add custom post type: Edit `includes/classes/install.php`
-- Create REST endpoint: Extend `WPSeed_REST_Controller`
+- Create REST endpoint: Extend `EvolveWP_Core_REST_Controller`
 - Add settings tab: Create file in `includes/admin/settings/`
 
 ---
@@ -513,6 +513,6 @@ wp wpseed cache clear
 
 **Made with ❤️ by the WordPress Community**
 
-[⭐ Star on GitHub](https://github.com/ryanbayne/wpseed) • [📖 Read Docs](docs/) • [🐛 Report Bug](https://github.com/ryanbayne/wpseed/issues) • [💡 Request Feature](https://github.com/ryanbayne/wpseed/issues)
+[⭐ Star on GitHub](https://github.com/ryanbayne/wpseed) • [📖 Read Docs](docs/) • [🐛 Report Bug](https://github.com/ryanbayne/evolvewp-core/issues) • [💡 Request Feature](https://github.com/ryanbayne/evolvewp-core/issues)
 
 </div>

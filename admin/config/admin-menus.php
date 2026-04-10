@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Admin Menu Configuration
+ * EvolveWP Core Admin Menu Configuration
  *
- * @package WPSeed/Admin
+ * @package EvolveWP Core/Admin
  * @version 1.0.0
  */
 
@@ -11,103 +11,103 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Register WPSeed admin menus
+ * Register EvolveWP Core admin menus
  */
-function wpseed_register_admin_menus() {
+function evolvewp_core_register_admin_menus() {
     // Main menu
     add_menu_page(
-        __('WPSeed', 'wpseed'),
-        __('WPSeed', 'wpseed'),
+        __('EvolveWP Core', 'evolvewp-core'),
+        __('EvolveWP Core', 'evolvewp-core'),
         'manage_options',
-        'wpseed',
-        'wpseed_main_page',
+        'evolvewp-core',
+        'evolvewp_core_main_page',
         'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12,22C12,22 11,17 11,13C11,9 13,6 17,4C17,4 16,8 16,11C16,14 17,17 17,17M7,18C7,18 6,14 8,11C10,8 13,7 13,7C13,7 12,10 11,12C10,14 10,18 10,18" /></svg>'),
         30
     );
 
     // Development submenu
     add_submenu_page(
-        'wpseed',
-        __('Development', 'wpseed'),
-        __('Development', 'wpseed'),
+        'evolvewp-core',
+        __('Development', 'evolvewp-core'),
+        __('Development', 'evolvewp-core'),
         'manage_options',
-        'wpseed_development',
-        'wpseed_development_page'
+        'evolvewp_core_development',
+        'evolvewp_core_development_page'
     );
     
     // jQuery UI Gallery
     add_submenu_page(
-        'wpseed',
-        __('jQuery UI Gallery', 'wpseed'),
-        __('jQuery UI Gallery', 'wpseed'),
+        'evolvewp-core',
+        __('jQuery UI Gallery', 'evolvewp-core'),
+        __('jQuery UI Gallery', 'evolvewp-core'),
         'manage_options',
-        'wpseed-jquery-ui',
-        'wpseed_jquery_ui_page'
+        'evolvewp-core-jquery-ui',
+        'evolvewp_core_jquery_ui_page'
     );
     
     // Component Library - file missing, disabled
     /*
     add_submenu_page(
-        'wpseed',
-        __('Component Library', 'wpseed'),
-        __('Component Library', 'wpseed'),
+        'evolvewp-core',
+        __('Component Library', 'evolvewp-core'),
+        __('Component Library', 'evolvewp-core'),
         'manage_options',
-        'wpseed-components',
-        'wpseed_components_page'
+        'evolvewp-core-components',
+        'evolvewp_core_components_page'
     );
     */
     
     // Notifications
     add_submenu_page(
-        'wpseed',
-        __('Notifications', 'wpseed'),
-        __('Notifications', 'wpseed'),
+        'evolvewp-core',
+        __('Notifications', 'evolvewp-core'),
+        __('Notifications', 'evolvewp-core'),
         'manage_options',
-        'wpseed-notifications',
-        'wpseed_notifications_page'
+        'evolvewp-core-notifications',
+        'evolvewp_core_notifications_page'
     );
     
     // License - disabled pending full development
     /*
     add_submenu_page(
-        'wpseed',
-        __('License', 'wpseed'),
-        __('License', 'wpseed'),
+        'evolvewp-core',
+        __('License', 'evolvewp-core'),
+        __('License', 'evolvewp-core'),
         'manage_options',
-        'wpseed-license',
-        'wpseed_license_page'
+        'evolvewp-core-license',
+        'evolvewp_core_license_page'
     );
     */
     
     // Scheduled Actions (Action Scheduler)
     if (function_exists('as_enqueue_async_action')) {
         add_submenu_page(
-            'wpseed',
-            __('Scheduled Actions', 'wpseed'),
-            __('Scheduled Actions', 'wpseed'),
+            'evolvewp-core',
+            __('Scheduled Actions', 'evolvewp-core'),
+            __('Scheduled Actions', 'evolvewp-core'),
             'manage_options',
-            'wpseed-scheduled-actions',
-            'wpseed_scheduled_actions_page'
+            'evolvewp-core-scheduled-actions',
+            'evolvewp_core_scheduled_actions_page'
         );
     }
 }
-add_action('admin_menu', 'wpseed_register_admin_menus');
+add_action('admin_menu', 'evolvewp_core_register_admin_menus');
 
 /**
  * Main page callback
  */
-function wpseed_main_page() {
+function evolvewp_core_main_page() {
     ?>
     <div class="wrap">
-        <h1><?php esc_html_e('WPSeed', 'wpseed'); ?></h1>
-        <p><?php esc_html_e('Welcome to WPSeed - Your WordPress Plugin Boilerplate', 'wpseed'); ?></p>
+        <h1><?php esc_html_e('EvolveWP Core', 'evolvewp-core'); ?></h1>
+        <p><?php esc_html_e('Welcome to EvolveWP Core - Your WordPress Plugin Boilerplate', 'evolvewp-core'); ?></p>
         <div class="card">
-            <h2><?php esc_html_e('Getting Started', 'wpseed'); ?></h2>
-            <p><?php esc_html_e('This is a boilerplate plugin with developer tools and examples.', 'wpseed'); ?></p>
+            <h2><?php esc_html_e('Getting Started', 'evolvewp-core'); ?></h2>
+            <p><?php esc_html_e('This is a boilerplate plugin with developer tools and examples.', 'evolvewp-core'); ?></p>
             <ul>
-                <li><?php esc_html_e('Visit the Development page to access debugging tools', 'wpseed'); ?></li>
-                <li><?php esc_html_e('Check the code examples in the plugin directory', 'wpseed'); ?></li>
-                <li><?php esc_html_e('Customize this plugin to build your own WordPress solution', 'wpseed'); ?></li>
+                <li><?php esc_html_e('Visit the Development page to access debugging tools', 'evolvewp-core'); ?></li>
+                <li><?php esc_html_e('Check the code examples in the plugin directory', 'evolvewp-core'); ?></li>
+                <li><?php esc_html_e('Customize this plugin to build your own WordPress solution', 'evolvewp-core'); ?></li>
             </ul>
         </div>
     </div>
@@ -117,26 +117,26 @@ function wpseed_main_page() {
 /**
  * Development page callback
  */
-function wpseed_development_page() {
-    if (!class_exists('WPSeed_Admin_Development_Page')) {
-        require_once WPSEED_PLUGIN_DIR_PATH . 'admin/page/development/development-tabs.php';
+function evolvewp_core_development_page() {
+    if (!class_exists('EvolveWP_Core_Admin_Development_Page')) {
+        require_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'admin/page/development/development-tabs.php';
     }
-    WPSeed_Admin_Development_Page::output();
+    EvolveWP_Core_Admin_Development_Page::output();
 }
 
 /**
  * jQuery UI Gallery page callback
  */
-function wpseed_jquery_ui_page() {
-    require_once WPSEED_PLUGIN_DIR_PATH . 'includes/admin/settings/settings-jquery-ui.php';
-    wpseed_render_jquery_ui_gallery();
+function evolvewp_core_jquery_ui_page() {
+    require_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'includes/admin/settings/settings-jquery-ui.php';
+    evolvewp_core_render_jquery_ui_gallery();
 }
 
 /**
  * Enqueue jQuery UI styles for gallery page
  */
-function wpseed_jquery_ui_enqueue_assets($hook) {
-    if ($hook !== 'wpseed_page_wpseed-jquery-ui') {
+function evolvewp_core_jquery_ui_enqueue_assets($hook) {
+    if ($hook !== 'evolvewp_core_page_evolvewp-core-jquery-ui') {
         return;
     }
     
@@ -154,40 +154,40 @@ function wpseed_jquery_ui_enqueue_assets($hook) {
     // Enqueue WordPress jQuery UI styles
     wp_enqueue_style('wp-jquery-ui-dialog');
 }
-add_action('admin_enqueue_scripts', 'wpseed_jquery_ui_enqueue_assets');
+add_action('admin_enqueue_scripts', 'evolvewp_core_jquery_ui_enqueue_assets');
 
 /**
  * Component Library page callback - disabled (file missing)
  */
 /*
-function wpseed_components_page() {
-    require_once WPSEED_PLUGIN_DIR_PATH . 'admin/page/component-library/component-library.php';
-    wpseed_render_component_library();
+function evolvewp_core_components_page() {
+    require_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'admin/page/component-library/component-library.php';
+    evolvewp_core_render_component_library();
 }
 */
 
 /**
  * Notifications page callback
  */
-function wpseed_notifications_page() {
-    require_once WPSEED_PLUGIN_DIR_PATH . 'admin/page/notification-center.php';
+function evolvewp_core_notifications_page() {
+    require_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'admin/page/notification-center.php';
 }
 
 /**
  * License page callback - disabled pending full development
  */
 /*
-function wpseed_license_page() {
-    require_once WPSEED_PLUGIN_DIR_PATH . 'admin/page/license-management.php';
+function evolvewp_core_license_page() {
+    require_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'admin/page/license-management.php';
 }
 */
 
 /**
  * Scheduled Actions page callback
  */
-function wpseed_scheduled_actions_page() {
+function evolvewp_core_scheduled_actions_page() {
     if (!class_exists('ActionScheduler_AdminView')) {
-        wp_die(esc_html__('Action Scheduler is not available.', 'wpseed'));
+        wp_die(esc_html__('Action Scheduler is not available.', 'evolvewp-core'));
     }
     
     $admin_view = ActionScheduler_AdminView::instance();

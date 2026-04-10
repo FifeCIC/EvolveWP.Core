@@ -1,6 +1,6 @@
 <?php
 /**
- * WPSeed - Validation Functions
+ * EvolveWP Core - Validation Functions
  *
  * Functions with strict conditions. Functions here can have unlimited arguments
  * and should not be constrained for the sake for performance. The input should
@@ -8,7 +8,7 @@
  *
  * @author   Ryan Bayne
  * @category Core
- * @package  WPSeed/Core
+ * @package  EvolveWP Core/Core
  * @since    1.0.0
  */
  
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 * @param string $giving_extension (name of the extension)
 * @return boolean 
 */
-function wpseed_is_extensionloaded( $giving_extension ){      
+function evolvewp_core_is_extensionloaded( $giving_extension ){      
     $loaded_extensions = get_loaded_extensions();
     foreach( $loaded_extensions as $key => $extension){
         if( $extension == $giving_extension){
@@ -41,7 +41,7 @@ function wpseed_is_extensionloaded( $giving_extension ){
 * @return true if valid false if not a valid url
 * @param url $url
 */
-function wpseed_is_url( $url ){            
+function evolvewp_core_is_url( $url ){            
     if (!preg_match( "/\b(?:(?:https?|ftp):\/\/|www\.)[-a-z0-9+&@#\/%?=~_|!:,.;]*[-a-z0-9+&@#\/%=~_|]/i", $url ) ){
         return false;
     } else {
@@ -54,7 +54,7 @@ function wpseed_is_url( $url ){
 * 1. checks if value is actually numeric first
 * @returns boolean
 */
-function wpseed_is_decimalnumber( $img_url){       
+function evolvewp_core_is_decimalnumber( $img_url){       
     return is_numeric( $img_url ) && floor( $img_url ) != $img_url;    
 }
         
@@ -62,7 +62,7 @@ function wpseed_is_decimalnumber( $img_url){
 * Checks if url has an image extension, does not validate that resource exists
 * @returns boolean
 */
-function wpseed_is_image_url( $img_url ){       
+function evolvewp_core_is_image_url( $img_url ){       
     $img_formats = array( "png", "jpg", "jpeg", "gif", "tiff", "bmp"); 
     $path_info = pathinfo( $img_url );
     if(is_array( $path_info) && isset( $path_info['extension'] ) ){

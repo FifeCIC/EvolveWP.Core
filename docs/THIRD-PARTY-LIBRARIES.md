@@ -24,25 +24,25 @@ Action Scheduler is a battle-tested job queue system used by WooCommerce to hand
 
 ```php
 // Schedule a one-time action
-as_schedule_single_action( time() + 3600, 'wpseed_process_data', array( 'user_id' => 123 ) );
+as_schedule_single_action( time() + 3600, 'evolvewp_core_process_data', array( 'user_id' => 123 ) );
 
 // Schedule a recurring action (every hour)
-as_schedule_recurring_action( time(), HOUR_IN_SECONDS, 'wpseed_hourly_sync' );
+as_schedule_recurring_action( time(), HOUR_IN_SECONDS, 'evolvewp_core_hourly_sync' );
 
 // Hook your callback
-add_action( 'wpseed_process_data', 'wpseed_handle_data_processing' );
-function wpseed_handle_data_processing( $user_id ) {
+add_action( 'evolvewp_core_process_data', 'evolvewp_core_handle_data_processing' );
+function evolvewp_core_handle_data_processing( $user_id ) {
     // Your processing logic here
     error_log( 'Processing data for user: ' . $user_id );
 }
 
 // Check if action is scheduled
-if ( as_next_scheduled_action( 'wpseed_process_data' ) ) {
+if ( as_next_scheduled_action( 'evolvewp_core_process_data' ) ) {
     // Action is already scheduled
 }
 
 // Cancel scheduled action
-as_unschedule_action( 'wpseed_process_data', array( 'user_id' => 123 ) );
+as_unschedule_action( 'evolvewp_core_process_data', array( 'user_id' => 123 ) );
 ```
 
 #### When to Use
@@ -76,30 +76,30 @@ use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
 // Boot Carbon Fields (already done in WPSeed loader.php)
-add_action( 'after_setup_theme', 'wpseed_load_carbon_fields' );
-function wpseed_load_carbon_fields() {
+add_action( 'after_setup_theme', 'evolvewp_core_load_carbon_fields' );
+function evolvewp_core_load_carbon_fields() {
     \Carbon_Fields\Carbon_Fields::boot();
 }
 
 // Register fields
-add_action( 'carbon_fields_register_fields', 'wpseed_register_custom_fields' );
-function wpseed_register_custom_fields() {
+add_action( 'carbon_fields_register_fields', 'evolvewp_core_register_custom_fields' );
+function evolvewp_core_register_custom_fields() {
     
     // Theme Options Page
     Container::make( 'theme_options', __( 'Theme Settings' ) )
         ->add_fields( array(
-            Field::make( 'text', 'wpseed_site_tagline', 'Site Tagline' ),
-            Field::make( 'textarea', 'wpseed_footer_text', 'Footer Text' ),
-            Field::make( 'image', 'wpseed_logo', 'Logo' ),
+            Field::make( 'text', 'evolvewp_core_site_tagline', 'Site Tagline' ),
+            Field::make( 'textarea', 'evolvewp_core_footer_text', 'Footer Text' ),
+            Field::make( 'image', 'evolvewp_core_logo', 'Logo' ),
         ) );
     
     // Post Meta Box
     Container::make( 'post_meta', __( 'Custom Fields' ) )
         ->where( 'post_type', '=', 'post' )
         ->add_fields( array(
-            Field::make( 'text', 'wpseed_subtitle', 'Subtitle' ),
-            Field::make( 'checkbox', 'wpseed_featured', 'Featured Post' ),
-            Field::make( 'complex', 'wpseed_gallery', 'Gallery' )
+            Field::make( 'text', 'evolvewp_core_subtitle', 'Subtitle' ),
+            Field::make( 'checkbox', 'evolvewp_core_featured', 'Featured Post' ),
+            Field::make( 'complex', 'evolvewp_core_gallery', 'Gallery' )
                 ->add_fields( array(
                     Field::make( 'image', 'image', 'Image' ),
                     Field::make( 'text', 'caption', 'Caption' ),
@@ -109,15 +109,15 @@ function wpseed_register_custom_fields() {
     // User Meta
     Container::make( 'user_meta', __( 'Social Profiles' ) )
         ->add_fields( array(
-            Field::make( 'text', 'wpseed_twitter', 'Twitter URL' ),
-            Field::make( 'text', 'wpseed_linkedin', 'LinkedIn URL' ),
+            Field::make( 'text', 'evolvewp_core_twitter', 'Twitter URL' ),
+            Field::make( 'text', 'evolvewp_core_linkedin', 'LinkedIn URL' ),
         ) );
 }
 
 // Retrieve values
-$tagline = carbon_get_theme_option( 'wpseed_site_tagline' );
-$subtitle = carbon_get_post_meta( get_the_ID(), 'wpseed_subtitle' );
-$twitter = carbon_get_user_meta( $user_id, 'wpseed_twitter' );
+$tagline = carbon_get_theme_option( 'evolvewp_core_site_tagline' );
+$subtitle = carbon_get_post_meta( get_the_ID(), 'evolvewp_core_subtitle' );
+$twitter = carbon_get_user_meta( $user_id, 'evolvewp_core_twitter' );
 ```
 
 #### When to Use
@@ -142,7 +142,7 @@ Fast and extensible Markdown parser for PHP. Used in WPSeed for rendering docume
 #### Usage Example
 
 ```php
-require_once WPSEED_PLUGIN_DIR_PATH . 'includes/libraries/parsedown/Parsedown.php';
+require_once EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'includes/libraries/parsedown/Parsedown.php';
 
 $parsedown = new Parsedown();
 
@@ -204,7 +204,7 @@ add_filter( 'action_scheduler_queue_runner_batch_size', function( $batch_size ) 
 #### 2. Wrapper Classes
 ```php
 // Create a wrapper for Carbon Fields
-class WPSeed_Settings {
+class EvolveWP_Core_Settings {
     public static function register_fields() {
         // Your custom logic
         \Carbon_Fields\Container::make( 'theme_options', 'Settings' )
@@ -223,7 +223,7 @@ class WPSeed_Settings {
 #### 3. Extend Classes
 ```php
 // Extend library classes (if supported)
-class WPSeed_Custom_Field extends \Carbon_Fields\Field\Field {
+class EvolveWP_Core_Custom_Field extends \Carbon_Fields\Field\Field {
     // Your custom field type
 }
 ```
@@ -291,11 +291,11 @@ WPSeed will support one-click library updates in future versions via the **Devel
 
 ## 🚀 Migration Guides
 
-### From WPSeed_Background_Process to Action Scheduler
+### From EvolveWP_Core_Background_Process to Action Scheduler
 
 **Old Code:**
 ```php
-class My_Background_Process extends WPSeed_Background_Process {
+class My_Background_Process extends EvolveWP_Core_Background_Process {
     protected $action = 'my_process';
     
     protected function task( $item ) {
@@ -312,11 +312,11 @@ $process->save()->dispatch();
 **New Code:**
 ```php
 // Schedule action
-as_enqueue_async_action( 'wpseed_my_process', array( 'id' => 1 ) );
+as_enqueue_async_action( 'evolvewp_core_my_process', array( 'id' => 1 ) );
 
 // Hook callback
-add_action( 'wpseed_my_process', 'wpseed_process_item' );
-function wpseed_process_item( $id ) {
+add_action( 'evolvewp_core_my_process', 'evolvewp_core_process_item' );
+function evolvewp_core_process_item( $id ) {
     // Process item
 }
 ```
@@ -325,9 +325,9 @@ function wpseed_process_item( $id ) {
 
 **Old Code:**
 ```php
-add_settings_section( 'wpseed_section', 'Settings', null, 'wpseed' );
-add_settings_field( 'wpseed_api_key', 'API Key', 'wpseed_api_key_callback', 'wpseed', 'wpseed_section' );
-register_setting( 'wpseed', 'wpseed_api_key' );
+add_settings_section( 'evolvewp_core_section', 'Settings', null, 'evolvewp-core' );
+add_settings_field( 'evolvewp_core_api_key', 'API Key', 'evolvewp_core_api_key_callback', 'evolvewp-core', 'evolvewp_core_section' );
+register_setting( 'evolvewp-core', 'evolvewp_core_api_key' );
 ```
 
 **New Code:**
@@ -337,7 +337,7 @@ use Carbon_Fields\Field;
 
 Container::make( 'theme_options', 'Settings' )
     ->add_fields( array(
-        Field::make( 'text', 'wpseed_api_key', 'API Key' ),
+        Field::make( 'text', 'evolvewp_core_api_key', 'API Key' ),
     ) );
 ```
 

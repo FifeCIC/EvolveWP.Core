@@ -1,13 +1,13 @@
 <?php
 /**
- * WPSeed - Core Functions
+ * EvolveWP Core - Core Functions
  *
  * Place a function here when it is doesn't make sense in other files or needs
  * to be obviously available to third-party developers. 
  * 
  * @author   Ryan Bayne
  * @category Core
- * @package  WPSeed/Core
+ * @package  EvolveWP Core/Core
  * @since    1.0.0
  */
  
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 
  * @return bool
  */
-function wpseed_is_ajax() {          
+function evolvewp_core_is_ajax() {          
     return defined( 'DOING_AJAX' );
 }
     
@@ -32,7 +32,7 @@ function wpseed_is_ajax() {
 *
 * @return bool
 */
-function wpseed_is_https() {      
+function evolvewp_core_is_https() {      
     return false !== strstr( get_option( 'home' ), 'https:' );
 }
 
@@ -42,7 +42,7 @@ function wpseed_is_https() {
 * $current_screen is not set early enough for calling in some actions. So use this
 * function instead.
 */
-function wpseed_is_dashboard() {      
+function evolvewp_core_is_dashboard() {      
     global $pagenow;
     // method one: check $pagenow value which could be "index.php" and that means the dashboard
     if( isset( $pagenow ) && $pagenow == 'index.php' ) { return true; }
@@ -54,7 +54,7 @@ function wpseed_is_dashboard() {
 * Use to check for Ajax or XMLRPC request. Use this function to avoid
 * running none urgent tasks during existing operations and demanding requests.
 */
-function wpseed_is_background_process() {        
+function evolvewp_core_is_background_process() {        
     if ( ( isset( $_SERVER['SCRIPT_FILENAME'] ) && 'wp-login.php' === basename( sanitize_text_field( wp_unslash( $_SERVER['SCRIPT_FILENAME'] ) ) ) )
             || ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST )
             || ( defined( 'DOING_CRON' ) && DOING_CRON )
@@ -68,28 +68,28 @@ function wpseed_is_background_process() {
 /**
  * Output any queued javascript code in the footer.
  */
-function wpseed_print_js() {
-    global $wpseed_queued_js;
+function evolvewp_core_print_js() {
+    global $evolvewp_core_queued_js;
 
-    if ( ! empty( $wpseed_queued_js ) ) {
+    if ( ! empty( $evolvewp_core_queued_js ) ) {
         // Sanitize.
-        $wpseed_queued_js = wp_check_invalid_utf8( $wpseed_queued_js );
-        $wpseed_queued_js = preg_replace( '/&#(x)?0*(?(1)27|39);?/i', "'", $wpseed_queued_js );
-        $wpseed_queued_js = str_replace( "\r", '', $wpseed_queued_js );
+        $evolvewp_core_queued_js = wp_check_invalid_utf8( $evolvewp_core_queued_js );
+        $evolvewp_core_queued_js = preg_replace( '/&#(x)?0*(?(1)27|39);?/i', "'", $evolvewp_core_queued_js );
+        $evolvewp_core_queued_js = str_replace( "\r", '', $evolvewp_core_queued_js );
 
-        $js = "<!-- WPSeed JavaScript -->\n<script type=\"text/javascript\">\njQuery(function($) { $wpseed_queued_js });\n</script>\n";
+        $js = "<!-- EvolveWP Core JavaScript -->\n<script type=\"text/javascript\">\njQuery(function($) { $evolvewp_core_queued_js });\n</script>\n";
 
         /**
-         * wpseed_queued_js filter.
+         * evolvewp_core_queued_js filter.
          *
          * @since 2.6.0
          * @param string $js JavaScript code.
          */
-        echo wp_kses( apply_filters( 'wpseed_queued_js', $js ), array(
+        echo wp_kses( apply_filters( 'evolvewp_core_queued_js', $js ), array(
             'script' => array( 'type' => array() )
         ) );
 
-        unset( $wpseed_queued_js );
+        unset( $evolvewp_core_queued_js );
     }
 }
 
@@ -102,14 +102,14 @@ function wpseed_print_js() {
  * @param  bool   $allow_html Allow sanitized HTML if true or escape
  * @return string
  */
-function wpseed_help_tip( $tip, $allow_html = false ) {
+function evolvewp_core_help_tip( $tip, $allow_html = false ) {
     if ( $allow_html ) {
-        $tip = wpseed_sanitize_tooltip( $tip );
+        $tip = evolvewp_core_sanitize_tooltip( $tip );
     } else {
         $tip = esc_attr( $tip );
     }
 
-    return '<span class="wpseed-help-tip" data-tip="' . $tip . '"></span>';
+    return '<span class="evolvewp-core-help-tip" data-tip="' . $tip . '"></span>';
 }
 
 /**
@@ -117,14 +117,14 @@ function wpseed_help_tip( $tip, $allow_html = false ) {
  *
  * @param string $code
  */
-function wpseed_enqueue_js( $code ) {
-    global $wpseed_queued_js;
+function evolvewp_core_enqueue_js( $code ) {
+    global $evolvewp_core_queued_js;
 
-    if ( empty( $wpseed_queued_js ) ) {
-        $wpseed_queued_js = '';
+    if ( empty( $evolvewp_core_queued_js ) ) {
+        $evolvewp_core_queued_js = '';
     }
 
-    $wpseed_queued_js .= "\n" . $code . "\n";
+    $evolvewp_core_queued_js .= "\n" . $code . "\n";
 }
 
 /**
@@ -132,6 +132,6 @@ function wpseed_enqueue_js( $code ) {
  *
  * @return bool
  */
-function wpseed_is_developer_mode() {
-    return defined('WPSEED_DEV_MODE') && WPSEED_DEV_MODE;
+function evolvewp_core_is_developer_mode() {
+    return defined('EVOLVEWP_CORE_DEV_MODE') && EVOLVEWP_CORE_DEV_MODE;
 }

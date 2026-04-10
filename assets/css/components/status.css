@@ -1,45 +1,45 @@
 /**
- * wpseed - Status Component Styles
+ * evolvewp-core - Status Component Styles
  * 
  * Status indicators, badges, and operational status elements.
  * 
  * HTML Structure:
- * <div class="wpseed-status wpseed-status-active">
- *   <span class="wpseed-status-indicator"></span>
- *   <span class="wpseed-status-text">Status Text</span>
+ * <div class="evolvewp-core-status evolvewp-core-status-active">
+ *   <span class="evolvewp-core-status-indicator"></span>
+ *   <span class="evolvewp-core-status-text">Status Text</span>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Status Badges */
-.wpseed-status {
+.evolvewp-core-status {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: var(--wpseed-border-radius-sm);
-    font-size: var(--wpseed-font-size-xs);
-    font-weight: var(--wpseed-font-weight-medium);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    font-size: var(--evolvewp-core-font-size-xs);
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
-.wpseed-status-success {
+.evolvewp-core-status-success {
     background-color: #dff0d8;
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-status-warning {
+.evolvewp-core-status-warning {
     background-color: #fcf8e3;
-    color: var(--wpseed-color-warning-dark);
+    color: var(--evolvewp-core-color-warning-dark);
 }
 
-.wpseed-status-error {
+.evolvewp-core-status-error {
     background-color: #f2dede;
-    color: var(--wpseed-color-error-dark);
+    color: var(--evolvewp-core-color-error-dark);
 }
 
-.wpseed-status-info {
+.evolvewp-core-status-info {
     background-color: #d9edf7;
-    color: var(--wpseed-color-info-dark);
+    color: var(--evolvewp-core-color-info-dark);
 }
 
 /* Old Styles Mapping */
@@ -47,59 +47,59 @@
 .service-status-badge {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: var(--wpseed-border-radius-sm);
-    font-weight: var(--wpseed-font-weight-bold);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    font-weight: var(--evolvewp-core-font-weight-bold);
 }
 
 .service-status-badge.operational {
     background-color: #edfaef;
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
 }
 
 .service-status-badge.disruption {
-    background-color: var(--wpseed-color-warning-light);
-    color: var(--wpseed-color-warning-dark);
+    background-color: var(--evolvewp-core-color-warning-light);
+    color: var(--evolvewp-core-color-warning-dark);
 }
 
 .service-status-badge.outage {
     background-color: #fbeaea;
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 /* Method Badges */
 .method-badge {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: var(--wpseed-border-radius-sm);
-    font-size: var(--wpseed-font-size-xs);
-    font-weight: var(--wpseed-font-weight-bold);
-    color: var(--wpseed-color-white);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    font-size: var(--evolvewp-core-font-size-xs);
+    font-weight: var(--evolvewp-core-font-weight-bold);
+    color: var(--evolvewp-core-color-white);
     text-align: center;
     min-width: 50px;
 }
 
 .method-get {
-    background-color: var(--wpseed-color-method-get);
+    background-color: var(--evolvewp-core-color-method-get);
 }
 
 .method-post {
-    background-color: var(--wpseed-color-method-post);
+    background-color: var(--evolvewp-core-color-method-post);
 }
 
 .method-put {
-    background-color: var(--wpseed-color-method-put);
+    background-color: var(--evolvewp-core-color-method-put);
 }
 
 .method-delete {
-    background-color: var(--wpseed-color-method-delete);
+    background-color: var(--evolvewp-core-color-method-delete);
 }
 
 .method-ws {
-    background-color: var(--wpseed-color-method-ws);
+    background-color: var(--evolvewp-core-color-method-ws);
 }
 
 /* Directive Type Badges */
-.wpseed-directive-type {
+.evolvewp-core-directive-type {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 3px;
@@ -107,23 +107,23 @@
     font-weight: 500;
 }
 
-.wpseed-directive-type.bullish {
+.evolvewp-core-directive-type.bullish {
     background-color: #c8e6c9;
     color: #2e7d32;
 }
 
-.wpseed-directive-type.bearish {
+.evolvewp-core-directive-type.bearish {
     background-color: #ffcdd2;
     color: #c62828;
 }
 
-.wpseed-directive-type.neutral {
+.evolvewp-core-directive-type.neutral {
     background-color: #e0e0e0;
     color: #616161;
 }
 
 /* Directive Status Badges */
-.wpseed-directive-status {
+.evolvewp-core-directive-status {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 3px;
@@ -131,12 +131,12 @@
     font-weight: 500;
 }
 
-.wpseed-directive-status.ready {
+.evolvewp-core-directive-status.ready {
     background-color: #bbdefb;
     color: #1565c0;
 }
 
-.wpseed-directive-status.not-ready {
+.evolvewp-core-directive-status.not-ready {
     background-color: #ffe0b2;
     color: #ef6c00;
 }
@@ -145,11 +145,11 @@
 /* Premium Badge */
 .premium-badge {
     display: inline-block;
-    background: var(--wpseed-color-premium);
-    color: var(--wpseed-color-white);
+    background: var(--evolvewp-core-color-premium);
+    color: var(--evolvewp-core-color-white);
     font-size: 10px;
     padding: 2px 5px;
-    border-radius: var(--wpseed-border-radius-sm);
+    border-radius: var(--evolvewp-core-border-radius-sm);
     margin-left: 5px;
 }
 
@@ -157,18 +157,18 @@
 .feature-status-badge {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: var(--wpseed-border-radius-sm);
-    font-size: var(--wpseed-font-size-xs);
-    font-weight: var(--wpseed-font-weight-medium);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    font-size: var(--evolvewp-core-font-size-xs);
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
 .status-live {
     background: #d1ffd6;
-    color: var(--wpseed-color-success-dark);
+    color: var(--evolvewp-core-color-success-dark);
 }
 
 .status-demo {
-    background: var(--wpseed-color-warning-light);
+    background: var(--evolvewp-core-color-warning-light);
     color: #96600c;
 }
 
@@ -177,8 +177,8 @@
     display: flex;
     flex-wrap: wrap;
     margin-bottom: 20px;
-    background: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-color-gray-200);
+    background: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
     padding: 15px;
 }
 
@@ -188,18 +188,18 @@
 }
 
 .stat-label {
-    font-weight: var(--wpseed-font-weight-bold);
+    font-weight: var(--evolvewp-core-font-weight-bold);
     margin-right: 5px;
 }
 
 .feature-tab-link {
     margin-left: 10px;
     text-decoration: none;
-    color: var(--wpseed-color-wp-blue);
+    color: var(--evolvewp-core-color-wp-blue);
 }
 
 .feature-tab-link:hover {
-    color: var(--wpseed-color-wp-blue-hover);
+    color: var(--evolvewp-core-color-wp-blue-hover);
     text-decoration: underline;
 }
 
@@ -207,19 +207,19 @@
 .issue-status-badge {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: var(--wpseed-border-radius-sm);
-    font-size: var(--wpseed-font-size-xs);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    font-size: var(--evolvewp-core-font-size-xs);
     text-transform: capitalize;
 }
 
 .issue-status-badge.open {
     background-color: #2cbe4e;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
 }
 
 .issue-status-badge.closed {
     background-color: #cb2431;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
 }
 
 /* Status Indicator System */
@@ -237,15 +237,15 @@
 }
 
 .status-green {
-    background-color: var(--wpseed-color-success);
+    background-color: var(--evolvewp-core-color-success);
 }
 
 .status-orange {
-    background-color: var(--wpseed-color-warning);
+    background-color: var(--evolvewp-core-color-warning);
 }
 
 .status-red {
-    background-color: var(--wpseed-color-error);
+    background-color: var(--evolvewp-core-color-error);
 }
 
 .status-grey {
@@ -274,236 +274,236 @@
     background-color: #f0f0f1;
     height: 16px;
     position: relative;
-    border-radius: var(--wpseed-border-radius-sm);
+    border-radius: var(--evolvewp-core-border-radius-sm);
     margin-top: 5px;
     margin-bottom: 15px;
 }
 
 .progress-bar {
-    background-color: var(--wpseed-color-wp-blue);
+    background-color: var(--evolvewp-core-color-wp-blue);
     height: 100%;
-    border-radius: var(--wpseed-border-radius-sm);
+    border-radius: var(--evolvewp-core-border-radius-sm);
 }
 
 /* Environment indicators */
 .demo-env {
-    color: var(--wpseed-color-orange);
+    color: var(--evolvewp-core-color-orange);
     font-weight: bold;
 }
 
 .live-env {
-    color: var(--wpseed-color-success);
+    color: var(--evolvewp-core-color-success);
     font-weight: bold;
 }
 
 .live-trading {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
     font-weight: bold;
 }
 
 .paper-trading {
-    color: var(--wpseed-color-info);
+    color: var(--evolvewp-core-color-info);
     font-weight: bold;
 }
 
 /* Consensus indicators */
 .consensus-high { 
-    color: var(--wpseed-color-success); 
+    color: var(--evolvewp-core-color-success); 
     font-weight: bold; 
 }
 
 .consensus-medium { 
-    color: var(--wpseed-color-warning); 
+    color: var(--evolvewp-core-color-warning); 
     font-weight: bold; 
 }
 
 .consensus-low { 
-    color: var(--wpseed-color-error-dark); 
+    color: var(--evolvewp-core-color-error-dark); 
     font-weight: bold; 
 }
 
 /* Percentage difference indicators */
 .positive-pct { 
-    color: var(--wpseed-color-success); 
+    color: var(--evolvewp-core-color-success); 
     font-weight: bold; 
 }
 
 .negative-pct { 
-    color: var(--wpseed-color-error-dark); 
+    color: var(--evolvewp-core-color-error-dark); 
     font-weight: bold; 
 }
 
 /* Status Containers */
-.wpseed-status-header {
-    border-bottom: 1px solid var(--wpseed-color-gray-200);
-    padding: var(--wpseed-spacing-lg);
+.evolvewp-core-status-header {
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-200);
+    padding: var(--evolvewp-core-spacing-lg);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--wpseed-color-gray-100);
+    background: var(--evolvewp-core-color-gray-100);
 }
 
-.wpseed-status-header h3 {
+.evolvewp-core-status-header h3 {
     margin: 0;
-    font-size: var(--wpseed-font-size);
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-size: var(--evolvewp-core-font-size);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
-.wpseed-status-actions {
+.evolvewp-core-status-actions {
     display: flex;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-status-actions a {
+.evolvewp-core-status-actions a {
     text-decoration: none;
     color: #555;
 }
 
-.wpseed-status-actions a:hover {
+.evolvewp-core-status-actions a:hover {
     color: #0073aa;
 }
 
 /* Status Data Display */
-.wpseed-status-data-columns {
+.evolvewp-core-status-data-columns {
     display: flex;
     flex-wrap: wrap;
-    padding: var(--wpseed-spacing-lg);
-    gap: var(--wpseed-spacing-xl);
+    padding: var(--evolvewp-core-spacing-lg);
+    gap: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-status-data-column {
+.evolvewp-core-status-data-column {
     flex: 1;
     min-width: 250px;
 }
 
-.wpseed-status-data-item {
-    margin-bottom: var(--wpseed-spacing-xl);
+.evolvewp-core-status-data-item {
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-status-label {
-    font-weight: var(--wpseed-font-weight-semibold);
-    margin-bottom: var(--wpseed-spacing-xs);
+.evolvewp-core-status-label {
+    font-weight: var(--evolvewp-core-font-weight-semibold);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-status-value {
+.evolvewp-core-status-value {
     font-size: 16px;
-    font-weight: var(--wpseed-font-weight-medium);
-    margin-bottom: var(--wpseed-spacing-xs);
+    font-weight: var(--evolvewp-core-font-weight-medium);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-status-value.active {
+.evolvewp-core-status-value.active {
     color: #46b450;
 }
 
-.wpseed-status-value.inactive {
+.evolvewp-core-status-value.inactive {
     color: #dc3232;
 }
 
-.wpseed-status-value.operational {
+.evolvewp-core-status-value.operational {
     color: #46b450;
 }
 
-.wpseed-status-value.disruption, 
-.wpseed-status-value.outage, 
-.wpseed-status-value.maintenance {
+.evolvewp-core-status-value.disruption, 
+.evolvewp-core-status-value.outage, 
+.evolvewp-core-status-value.maintenance {
     color: #dc3232;
 }
 
-.wpseed-status-message {
+.evolvewp-core-status-message {
     color: #666;
     font-size: 13px;
-    margin-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-status-timestamp {
+.evolvewp-core-status-timestamp {
     font-size: 12px;
     color: #999;
 }
 
 /* Rate Limits */
-.wpseed-rate-limits {
-    margin-top: var(--wpseed-spacing-xs);
+.evolvewp-core-rate-limits {
+    margin-top: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-rate-limit-item {
-    margin-bottom: var(--wpseed-spacing-md);
+.evolvewp-core-rate-limit-item {
+    margin-bottom: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-rate-limit-title {
-    font-weight: var(--wpseed-font-weight-medium);
-    margin-bottom: var(--wpseed-spacing-xs);
+.evolvewp-core-rate-limit-title {
+    font-weight: var(--evolvewp-core-font-weight-medium);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-rate-limit-bar {
+.evolvewp-core-rate-limit-bar {
     height: 6px;
     background-color: #f1f1f1;
     border-radius: 3px;
     overflow: hidden;
-    margin-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-rate-limit-progress {
+.evolvewp-core-rate-limit-progress {
     height: 100%;
     background-color: #0073aa;
     width: 0;
 }
 
-.wpseed-rate-limit-text {
+.evolvewp-core-rate-limit-text {
     font-size: 12px;
     color: #666;
 }
 
-.wpseed-rate-limit-reset {
+.evolvewp-core-rate-limit-reset {
     font-size: 12px;
     color: #999;
-    margin-top: var(--wpseed-spacing-md);
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
 /* API Status Indicators */
-.wpseed-api-status {
+.evolvewp-core-api-status {
     display: flex;
     align-items: center;
-    gap: var(--wpseed-spacing-md);
-    padding: var(--wpseed-spacing-md) var(--wpseed-spacing-xl);
+    gap: var(--evolvewp-core-spacing-md);
+    padding: var(--evolvewp-core-spacing-md) var(--evolvewp-core-spacing-xl);
     margin-left: auto;
 }
 
-.wpseed-api-status.active .wpseed-status-indicator {
+.evolvewp-core-api-status.active .evolvewp-core-status-indicator {
     width: 10px;
     height: 10px;
     border-radius: 50%;
     background-color: #46b450;
 }
 
-.wpseed-api-status.inactive .wpseed-status-indicator {
+.evolvewp-core-api-status.inactive .evolvewp-core-status-indicator {
     width: 10px;
     height: 10px;
     border-radius: 50%;
     background-color: #dc3232;
 }
 
-.wpseed-status-text {
-    font-weight: var(--wpseed-font-weight-medium);
+.evolvewp-core-status-text {
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
-.wpseed-api-status.active .wpseed-status-text {
+.evolvewp-core-api-status.active .evolvewp-core-status-text {
     color: #46b450;
 }
 
-.wpseed-api-status.inactive .wpseed-status-text {
+.evolvewp-core-api-status.inactive .evolvewp-core-status-text {
     color: #dc3232;
 }
 
 /* API Badges */
-.wpseed-api-badges {
+.evolvewp-core-api-badges {
     display: flex;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-api-badge {
+.evolvewp-core-api-badge {
     display: inline-flex;
     align-items: center;
-    gap: var(--wpseed-spacing-xs);
+    gap: var(--evolvewp-core-spacing-xs);
     background: #f1f1f1;
     color: #555;
     font-size: 12px;
@@ -512,19 +512,19 @@
 }
 
 /* Key Status */
-.wpseed-key-status-container {
-    margin-bottom: var(--wpseed-spacing-lg);
+.evolvewp-core-key-status-container {
+    margin-bottom: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-key-status-container h5 {
-    margin: var(--wpseed-spacing-md) 0 var(--wpseed-spacing-xs);
-    font-size: var(--wpseed-font-size);
-    font-weight: var(--wpseed-font-weight-semibold);
+.evolvewp-core-key-status-container h5 {
+    margin: var(--evolvewp-core-spacing-md) 0 var(--evolvewp-core-spacing-xs);
+    font-size: var(--evolvewp-core-font-size);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     color: #50575e;
 }
 
-.wpseed-key-status {
-    margin-bottom: var(--wpseed-spacing-md);
+.evolvewp-core-key-status {
+    margin-bottom: var(--evolvewp-core-spacing-md);
     padding: 8px 10px;
     border-radius: 3px;
     font-size: 13px;
@@ -533,36 +533,36 @@
     align-items: center;
 }
 
-.wpseed-key-status.missing-key {
+.evolvewp-core-key-status.missing-key {
     background-color: #fdf2f2;
     border-left: 4px solid #dc3232;
 }
 
-.wpseed-key-status.valid-key {
+.evolvewp-core-key-status.valid-key {
     background-color: #f0f9eb;
     border-left: 4px solid #46b450;
 }
 
-.wpseed-key-status .dashicons {
-    margin-right: var(--wpseed-spacing-xs);
+.evolvewp-core-key-status .dashicons {
+    margin-right: var(--evolvewp-core-spacing-xs);
     vertical-align: middle;
 }
 
-.wpseed-key-status .dashicons-warning {
+.evolvewp-core-key-status .dashicons-warning {
     color: #dc3232;
 }
 
-.wpseed-key-status .dashicons-yes {
+.evolvewp-core-key-status .dashicons-yes {
     color: #46b450;
 }
 
 /* Mode Toggle Buttons */
-.wpseed-mode-toggle-button {
+.evolvewp-core-mode-toggle-button {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     text-transform: uppercase;
     margin-left: 8px;
     border: none;
@@ -570,54 +570,54 @@
 }
 
 /* Trading Mode Button Styles */
-.wpseed-trading-mode-toggle-button.paper {
+.evolvewp-core-trading-mode-toggle-button.paper {
     background-color: #f0c33c;
     color: #644c00;
 }
 
-.wpseed-trading-mode-toggle-button.live {
+.evolvewp-core-trading-mode-toggle-button.live {
     background-color: #46b450;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
 }
 
 /* Service Status Button Styles */
-.wpseed-service-status-toggle-button.operational {
+.evolvewp-core-service-status-toggle-button.operational {
     background-color: #46b450;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
 }
 
-.wpseed-service-status-toggle-button.disabled {
+.evolvewp-core-service-status-toggle-button.disabled {
     background-color: #dc3232;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
 }
 
 /* Demo Mode Button Styles */
-.wpseed-demo-mode-toggle-button.demo-on {
+.evolvewp-core-demo-mode-toggle-button.demo-on {
     background-color: #f0c33c;
     color: #644c00;
 }
 
-.wpseed-demo-mode-toggle-button.demo-off {
+.evolvewp-core-demo-mode-toggle-button.demo-off {
     background-color: #47a8d7;
-    color: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-white);
 }
 
 /* Button Forms */
-.wpseed-service-status-form, 
-.wpseed-trading-mode-button-form, 
-.wpseed-demo-mode-button-form {
+.evolvewp-core-service-status-form, 
+.evolvewp-core-trading-mode-button-form, 
+.evolvewp-core-demo-mode-button-form {
     display: inline-block;
     margin-left: 8px;
 }
 
 /* Legacy classes mapping for backward compatibility */
 /* Algorithm Status Indicators */
-.wpseed-status-indicator-wrapper {
+.evolvewp-core-status-indicator-wrapper {
     text-align: center;
-    margin: var(--wpseed-spacing-xl) 0;
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
-.wpseed-status-indicator {
+.evolvewp-core-status-indicator {
     display: inline-flex;
     align-items: center;
     border-radius: 20px;
@@ -625,17 +625,17 @@
     background: #f1f1f1;
 }
 
-.wpseed-status-running {
+.evolvewp-core-status-running {
     background: #d4f4e2;
     color: #1d9d74;
 }
 
-.wpseed-status-stopped {
+.evolvewp-core-status-stopped {
     background: #f8d7da;
     color: #dc3545;
 }
 
-.wpseed-status-dot {
+.evolvewp-core-status-dot {
     display: inline-block;
     width: 12px;
     height: 12px;
@@ -643,215 +643,215 @@
     margin-right: 8px;
 }
 
-.wpseed-status-running .wpseed-status-dot {
+.evolvewp-core-status-running .evolvewp-core-status-dot {
     background-color: #1d9d74;
     animation: pulse 2s infinite;
 }
 
-.wpseed-status-stopped .wpseed-status-dot {
+.evolvewp-core-status-stopped .evolvewp-core-status-dot {
     background-color: #dc3545;
 }
 
-.wpseed-runtime-display {
+.evolvewp-core-runtime-display {
     text-align: center;
-    margin: var(--wpseed-spacing-xl) 0;
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
 /* Trade Action Status */
-.wpseed-trade-action {
+.evolvewp-core-trade-action {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
     font-size: 12px;
     font-weight: bold;
 }
 
-.wpseed-trade-buy {
+.evolvewp-core-trade-buy {
     background-color: #d4f4e2;
     color: #1d9d74;
 }
 
-.wpseed-trade-sell {
+.evolvewp-core-trade-sell {
     background-color: #f8d7da;
     color: #dc3545;
 }
 
-.wpseed-score {
+.evolvewp-core-score {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
     font-weight: bold;
 }
 
-.wpseed-score-high {
+.evolvewp-core-score-high {
     background-color: #d4f4e2;
     color: #1d9d74;
 }
 
-.wpseed-score-medium {
+.evolvewp-core-score-medium {
     background-color: #fff3cd;
     color: #856404;
 }
 
-.wpseed-score-low {
+.evolvewp-core-score-low {
     background-color: #f8d7da;
     color: #dc3545;
 }
 
 /* Legacy classes mapping for backward compatibility */
 /* Automation Status Indicators */
-.wpseed-status-card {
+.evolvewp-core-status-card {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    padding: var(--wpseed-spacing-lg);
-    background: var(--wpseed-color-gray-100);
-    border: 1px solid var(--wpseed-color-gray-200);
-    margin-bottom: var(--wpseed-spacing-xl);
+    padding: var(--evolvewp-core-spacing-lg);
+    background: var(--evolvewp-core-color-gray-100);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
+    margin-bottom: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-status-dot {
+.evolvewp-core-status-dot {
     display: inline-block;
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    margin-right: var(--wpseed-spacing-sm);
+    margin-right: var(--evolvewp-core-spacing-sm);
 }
 
-.wpseed-status-running .wpseed-status-dot {
+.evolvewp-core-status-running .evolvewp-core-status-dot {
     background-color: #46b450;
     box-shadow: 0 0 0 3px rgba(70, 180, 80, 0.3);
 }
 
-.wpseed-status-stopped .wpseed-status-dot {
+.evolvewp-core-status-stopped .evolvewp-core-status-dot {
     background-color: #dc3232;
     box-shadow: 0 0 0 3px rgba(220, 50, 50, 0.3);
 }
 
-.wpseed-runtime-display {
-    margin-right: var(--wpseed-spacing-xl);
+.evolvewp-core-runtime-display {
+    margin-right: var(--evolvewp-core-spacing-xl);
 }
 
 /* Legacy classes mapping for backward compatibility */
 /* Database Table Status */
-.wpseed-table-status {
+.evolvewp-core-table-status {
     padding: 4px 8px;
     border-radius: 3px;
     font-size: 12px;
     font-weight: bold;
 }
 
-.wpseed-status-good {
+.evolvewp-core-status-good {
     background-color: #d4f9d4;
     color: #1e7e1e;
 }
 
-.wpseed-status-warning {
+.evolvewp-core-status-warning {
     background-color: #fff8e5;
     color: #956d00;
 }
 
-.wpseed-status-error {
+.evolvewp-core-status-error {
     background-color: #ffd6d6;
     color: #c72121;
 }
 
-.wpseed-process-status-badge {
+.evolvewp-core-process-status-badge {
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
     font-weight: bold;
 }
 
-.wpseed-status-badge-active {
+.evolvewp-core-status-badge-active {
     background-color: #d4f9d4;
     color: #1e7e1e;
 }
 
-.wpseed-status-badge-warning {
+.evolvewp-core-status-badge-warning {
     background-color: #fff8e5;
     color: #956d00;
 }
 
-.wpseed-status-badge-error, 
-.wpseed-status-badge-inactive {
+.evolvewp-core-status-badge-error, 
+.evolvewp-core-status-badge-inactive {
     background-color: #ffd6d6;
     color: #c72121;
 }
 
-.wpseed-status-badge-not-implemented {
+.evolvewp-core-status-badge-not-implemented {
     background-color: #f0f0f0;
     color: #6c6c6c;
 }
 
 /* Database Table Status */
-.wpseed-table-exists {
+.evolvewp-core-table-exists {
     color: #46b450;
     font-weight: bold;
 }
 
-.wpseed-table-missing {
+.evolvewp-core-table-missing {
     color: #dc3232;
     font-weight: bold;
 }
 
-.wpseed-missing-table {
+.evolvewp-core-missing-table {
     background-color: #fff9f9 !important;
 }
 
-.wpseed-warning-table {
+.evolvewp-core-warning-table {
     background-color: #ffffd8 !important;
 }
 
-.wpseed-table-warning {
+.evolvewp-core-table-warning {
     display: flex;
     align-items: center;
 }
 
-.wpseed-table-warning .dashicons {
+.evolvewp-core-table-warning .dashicons {
     color: #f0b849;
     margin-right: 5px;
 }
 
 /* Process Status */
-.wpseed-process-status-good {
+.evolvewp-core-process-status-good {
     color: #1e7e1e;
 }
 
-.wpseed-process-status-warning {
+.evolvewp-core-process-status-warning {
     color: #956d00;
 }
 
-.wpseed-process-status-error {
+.evolvewp-core-process-status-error {
     color: #c72121;
 }
 
-.wpseed-process-status-not-implemented {
+.evolvewp-core-process-status-not-implemented {
     color: #6c6c6c;
 }
 
-.wpseed-not-implemented-count {
+.evolvewp-core-not-implemented-count {
     font-size: 11px;
     font-weight: normal;
     font-style: italic;
     color: #6c6c6c;
 }
 
-.wpseed-process-issues {
+.evolvewp-core-process-issues {
     font-size: 11px;
     font-weight: normal;
 }
 
-.wpseed-warning-count {
+.evolvewp-core-warning-count {
     color: #956d00;
 }
 
-.wpseed-error-count {
+.evolvewp-core-error-count {
     color: #c72121;
 }
 
 /* API Status Badge */
-.wpseed-status-badge {
+.evolvewp-core-status-badge {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 3px;
@@ -859,159 +859,159 @@
     font-weight: bold;
 }
 
-.wpseed-status-success {
+.evolvewp-core-status-success {
     background-color: #d4f9d4;
     color: #1e7e1e;
 }
 
-.wpseed-status-error {
+.evolvewp-core-status-error {
     background-color: #ffd6d6;
     color: #c72121;
 }
 
-.wpseed-status-pending {
+.evolvewp-core-status-pending {
     background-color: #e5e5e5;
     color: #666;
 }
 
 /* Status badge styling */
-.wpseed-status-badge {
+.evolvewp-core-status-badge {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     text-transform: uppercase;
     text-align: center;
     min-width: 60px;
 }
 
-.wpseed-status-badge.ready {
+.evolvewp-core-status-badge.ready {
     background-color: #e7f7ed;
     color: #46b450;
     border: 1px solid #c8e6d0;
 }
 
-.wpseed-status-badge.wip {
+.evolvewp-core-status-badge.wip {
     background-color: #f6f7f7;
     color: #72777c;
     border: 1px solid #ddd;
 }
 
-.wpseed-status-badge.live {
+.evolvewp-core-status-badge.live {
     background-color: #e7f7ed;
     color: #46b450;
     border: 1px solid #c8e6d0;
 }
 
-.wpseed-status-badge.demo {
+.evolvewp-core-status-badge.demo {
     background-color: #fef8e8;
     color: #f0c33c;
     border: 1px solid #f8e6b8;
 }
 
-.wpseed-status-badge.disabled {
+.evolvewp-core-status-badge.disabled {
     background-color: #f6f7f7;
     color: #72777c;
     border: 1px solid #ddd;
 }
 
 /* Feature Mode Indicators */
-.wpseed-feature-mode-indicator {
+.evolvewp-core-feature-mode-indicator {
     display: inline-block;
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     text-transform: uppercase;
     margin-left: 10px;
 }
 
-.wpseed-feature-mode-indicator.live {
+.evolvewp-core-feature-mode-indicator.live {
     background-color: #e7f7ed;
     color: #46b450;
     border: 1px solid #c8e6d0;
 }
 
-.wpseed-feature-mode-indicator.demo {
+.evolvewp-core-feature-mode-indicator.demo {
     background-color: #fef8e8;
     color: #f0c33c;
     border: 1px solid #f8e6b8;
 }
 
-.wpseed-feature-mode-indicator.disabled {
+.evolvewp-core-feature-mode-indicator.disabled {
     background-color: #f6f7f7;
     color: #72777c;
     border: 1px solid #ddd;
 }
 
-.wpseed-feature-mode.live {
+.evolvewp-core-feature-mode.live {
     color: #46b450;
 }
 
-.wpseed-feature-mode.demo {
+.evolvewp-core-feature-mode.demo {
     color: #f0c33c;
 }
 
 /* Legacy classes mapping for backward compatibility */
 /* Status Panel */
-.wpseed-status-panel {
+.evolvewp-core-status-panel {
     background: #f9f9f9;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
     padding: 15px;
 }
 
-.wpseed-status-section {
-    margin-bottom: var(--wpseed-spacing-xl);
-    border-bottom: 1px solid var(--wpseed-color-gray-200);
+.evolvewp-core-status-section {
+    margin-bottom: var(--evolvewp-core-spacing-xl);
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-200);
     padding-bottom: 15px;
 }
 
-.wpseed-status-section:last-child {
+.evolvewp-core-status-section:last-child {
     border-bottom: none;
     margin-bottom: 0;
 }
 
-.wpseed-status-section h4 {
-    margin: 0 0 var(--wpseed-spacing-md);
-    font-size: var(--wpseed-font-size);
-    font-weight: var(--wpseed-font-weight-semibold);
+.evolvewp-core-status-section h4 {
+    margin: 0 0 var(--evolvewp-core-spacing-md);
+    font-size: var(--evolvewp-core-font-size);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
 /* Status Indicators */
-.wpseed-status-indicator {
+.evolvewp-core-status-indicator {
     display: flex;
     align-items: center;
-    margin-bottom: var(--wpseed-spacing-xs);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
 }
 
-.wpseed-status-success {
+.evolvewp-core-status-success {
     color: #46b450;
 }
 
-.wpseed-status-error {
+.evolvewp-core-status-error {
     color: #dc3232;
 }
 
-.wpseed-status-neutral {
+.evolvewp-core-status-neutral {
     color: #646970;
 }
 
-.wpseed-status-text {
-    margin-left: var(--wpseed-spacing-xs);
+.evolvewp-core-status-text {
+    margin-left: var(--evolvewp-core-spacing-xs);
 }
 
 /* Status Actions */
-.wpseed-status-actions {
-    margin-top: var(--wpseed-spacing-lg);
+.evolvewp-core-status-actions {
+    margin-top: var(--evolvewp-core-spacing-lg);
     text-align: center;
 }
 
 /* Badge System */
-.wpseed-admin-badge {
+.evolvewp-core-admin-badge {
     position: absolute;
-    top: var(--wpseed-spacing-md);
-    right: var(--wpseed-spacing-md);
+    top: var(--evolvewp-core-spacing-md);
+    right: var(--evolvewp-core-spacing-md);
     background-color: #2271b1;
     color: white;
     padding: 2px 8px;
@@ -1020,10 +1020,10 @@
     font-weight: bold;
 }
 
-.wpseed-demo-badge {
+.evolvewp-core-demo-badge {
     position: absolute;
-    top: var(--wpseed-spacing-md);
-    right: var(--wpseed-spacing-md);
+    top: var(--evolvewp-core-spacing-md);
+    right: var(--evolvewp-core-spacing-md);
     background-color: #dba617;
     color: white;
     padding: 2px 8px;
@@ -1034,89 +1034,89 @@
 
 /* Legacy classes mapping for backward compatibility */
 /* Task Status Indicators */
-.wpseed-status-indicator {
+.evolvewp-core-status-indicator {
     width: 12px !important;
     height: 12px !important;
     border-radius: 50% !important;
     margin: 0 auto !important;
 }
 
-.wpseed-status-indicator.pending {
+.evolvewp-core-status-indicator.pending {
     background-color: #f0ad4e !important;
 }
 
-.wpseed-status-indicator.in-progress {
+.evolvewp-core-status-indicator.in-progress {
     background-color: #5bc0de !important;
 }
 
-.wpseed-status-indicator.completed {
+.evolvewp-core-status-indicator.completed {
     background-color: #5cb85c !important;
 }
 
 /* Priority Indicators */
-.wpseed-priority-indicator {
+.evolvewp-core-priority-indicator {
     display: inline-block !important;
     padding: 3px 8px !important;
     border-radius: 3px !important;
     font-size: 0.9em !important;
 }
 
-.wpseed-priority-indicator.priority-1 {
+.evolvewp-core-priority-indicator.priority-1 {
     background-color: #f2dede !important;
     color: #a94442 !important;
 }
 
-.wpseed-priority-indicator.priority-2 {
+.evolvewp-core-priority-indicator.priority-2 {
     background-color: #fcf8e3 !important;
     color: #8a6d3b !important;
 }
 
-.wpseed-priority-indicator.priority-3 {
+.evolvewp-core-priority-indicator.priority-3 {
     background-color: #d9edf7 !important;
     color: #31708f !important;
 }
 
 /* Detail Status */
-.wpseed-detail-status {
-    font-weight: var(--wpseed-font-weight-semibold) !important;
+.evolvewp-core-detail-status {
+    font-weight: var(--evolvewp-core-font-weight-semibold) !important;
 }
 
-.wpseed-detail-status.status-completed {
+.evolvewp-core-detail-status.status-completed {
     background-color: #e8f5e9 !important;
     color: #2e7d32 !important;
 }
 
-.wpseed-detail-status.status-pending {
+.evolvewp-core-detail-status.status-pending {
     background-color: #fff8e1 !important;
     color: #f57c00 !important;
 }
 
-.wpseed-detail-status.status-in-progress {
+.evolvewp-core-detail-status.status-in-progress {
     background-color: #e3f2fd !important;
     color: #1976d2 !important;
 }
 
 /* Cache Status */
-.wpseed-cache-status {
+.evolvewp-core-cache-status {
     display: inline-flex !important;
     align-items: center !important;
     gap: 8px !important;
-    margin-top: var(--wpseed-spacing-md) !important;
+    margin-top: var(--evolvewp-core-spacing-md) !important;
     padding: 8px 12px !important;
     background-color: #f9f9f9 !important;
-    border-radius: var(--wpseed-border-radius) !important;
+    border-radius: var(--evolvewp-core-border-radius) !important;
     font-size: 12px !important;
 }
 
-.wpseed-status-label {
-    font-weight: var(--wpseed-font-weight-semibold) !important;
+.evolvewp-core-status-label {
+    font-weight: var(--evolvewp-core-font-weight-semibold) !important;
 }
 
-.wpseed-status-fresh {
+.evolvewp-core-status-fresh {
     color: #46b450 !important;
 }
 
-.wpseed-status-stale {
+.evolvewp-core-status-stale {
     color: #ffb900 !important;
 }
 
@@ -1139,81 +1139,81 @@
     gap: 8px;
 }
 
-.wpseed-status-dot {
+.evolvewp-core-status-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
     display: inline-block;
 }
 
-.wpseed-status-success {
-    background-color: var(--wpseed-color-success);
+.evolvewp-core-status-success {
+    background-color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-status-warning {
-    background-color: var(--wpseed-color-warning);
+.evolvewp-core-status-warning {
+    background-color: var(--evolvewp-core-color-warning);
 }
 
-.wpseed-status-error {
-    background-color: var(--wpseed-color-error);
+.evolvewp-core-status-error {
+    background-color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-status-info {
-    background-color: var(--wpseed-color-info);
+.evolvewp-core-status-info {
+    background-color: var(--evolvewp-core-color-info);
 }
 
-.wpseed-status-processing {
-    background-color: var(--wpseed-color-primary);
+.evolvewp-core-status-processing {
+    background-color: var(--evolvewp-core-color-primary);
 }
 
-.wpseed-badge {
+.evolvewp-core-badge {
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 0.9em;
     display: inline-block;
 }
 
-.wpseed-badge-success {
-    background-color: var(--wpseed-color-success-light);
-    color: var(--wpseed-color-success);
+.evolvewp-core-badge-success {
+    background-color: var(--evolvewp-core-color-success-light);
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-badge-warning {
-    background-color: var(--wpseed-color-warning-light);
-    color: var(--wpseed-color-warning);
+.evolvewp-core-badge-warning {
+    background-color: var(--evolvewp-core-color-warning-light);
+    color: var(--evolvewp-core-color-warning);
 }
 
-.wpseed-badge-error {
-    background-color: var(--wpseed-color-error-light);
-    color: var(--wpseed-color-error);
+.evolvewp-core-badge-error {
+    background-color: var(--evolvewp-core-color-error-light);
+    color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-badge-info {
-    background-color: var(--wpseed-color-info-light);
-    color: var(--wpseed-color-info);
+.evolvewp-core-badge-info {
+    background-color: var(--evolvewp-core-color-info-light);
+    color: var(--evolvewp-core-color-info);
 }
 
-.wpseed-badge-neutral {
-    background-color: var(--wpseed-color-border-light);
-    color: var(--wpseed-color-text-light);
+.evolvewp-core-badge-neutral {
+    background-color: var(--evolvewp-core-color-border-light);
+    color: var(--evolvewp-core-color-text-light);
 }
 
-.wpseed-status-success-icon {
-    color: var(--wpseed-color-success);
+.evolvewp-core-status-success-icon {
+    color: var(--evolvewp-core-color-success);
 }
 
-.wpseed-status-warning-icon {
-    color: var(--wpseed-color-warning);
+.evolvewp-core-status-warning-icon {
+    color: var(--evolvewp-core-color-warning);
 }
 
-.wpseed-status-error-icon {
-    color: var(--wpseed-color-error);
+.evolvewp-core-status-error-icon {
+    color: var(--evolvewp-core-color-error);
 }
 
-.wpseed-status-info-icon {
-    color: var(--wpseed-color-info);
+.evolvewp-core-status-info-icon {
+    color: var(--evolvewp-core-color-info);
 }
 
-.wpseed-status-processing-icon {
-    color: var(--wpseed-color-primary);
+.evolvewp-core-status-processing-icon {
+    color: var(--evolvewp-core-color-primary);
 }

@@ -3,16 +3,16 @@
  * Developer Mode Detection
  * Determines if plugin is running in development environment
  *
- * @package WPSeed/Core
+ * @package EvolveWP Core/Core
  */
 
 if (!defined('ABSPATH')) exit;
 
-class WPSeed_Developer_Mode {
+class EvolveWP_Core_Developer_Mode {
     
     public static function is_dev_environment() {
         // Check if explicitly enabled
-        if (defined('WPSEED_DEV_MODE') && WPSEED_DEV_MODE) {
+        if (defined('EVOLVEWP_CORE_DEV_MODE') && EVOLVEWP_CORE_DEV_MODE) {
             return true;
         }
         
@@ -22,7 +22,7 @@ class WPSeed_Developer_Mode {
         }
         
         // Check allowed domains
-        $allowed_domains = get_option('wpseed_dev_domains', array());
+        $allowed_domains = get_option('evolvewp_core_dev_domains', array());
         if (!empty($allowed_domains) && self::is_allowed_domain($allowed_domains)) {
             return true;
         }

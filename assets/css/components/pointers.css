@@ -1,23 +1,23 @@
 /**
- * wpseed - WordPress Pointers Enhancement
+ * evolvewp-core - WordPress Pointers Enhancement
  * 
  * Enhanced pointer system with focus features and proper z-index layering
  * 
- * @package wpseed/Assets/CSS/Components
+ * @package evolvewp-core/Assets/CSS/Components
  * @version 1.0.0
  */
 
 /* Left Header Pointer Positioning */
-.wpseed-left-header-pointer {
+.evolvewp-core-left-header-pointer {
     margin-left: -15px !important;
 }
 
-.wpseed-left-header-pointer .wp-pointer-arrow {
+.evolvewp-core-left-header-pointer .wp-pointer-arrow {
     top: 20px !important;
 }
 
 /* Focus Overlay System */
-.wpseed-focus-overlay {
+.evolvewp-core-focus-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -28,7 +28,7 @@
     pointer-events: none;
 }
 
-.wpseed-focus-target {
+.evolvewp-core-focus-target {
     position: relative;
     z-index: 159999 !important;
     box-shadow: 0 0 20px rgba(0, 123, 170, 0.8) !important;
@@ -62,7 +62,7 @@
 }
 
 /* Pointers Testing Interface */
-.wpseed-pointers-testing {
+.evolvewp-core-pointers-testing {
     max-width: 1200px;
     margin: 20px 0;
 }

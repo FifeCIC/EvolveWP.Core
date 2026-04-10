@@ -1,7 +1,7 @@
 /**
- * WPSeed Accordion Table Functionality
+ * EvolveWP Core Accordion Table Functionality
  * 
- * @package WPSeed/JS
+ * @package EvolveWP Core/JS
  * @version 1.2.0
  */
 
@@ -10,7 +10,7 @@
     
     function initAccordionTable() {
         // Accordion row click handler
-        $('.wpseed-accordion-table .accordion-header').on('click', function() {
+        $('.evolvewp-core-accordion-table .accordion-header').on('click', function() {
             var $header = $(this);
             var $content = $header.next('.accordion-content');
             var $row = $header.parent('.accordion-row');
@@ -27,15 +27,15 @@
             }
             
             // Close other rows (optional - remove for multi-open)
-            $('.wpseed-accordion-table .accordion-header').not($header).removeClass('active');
-            $('.wpseed-accordion-table .accordion-content').not($content).removeClass('active').slideUp(200);
+            $('.evolvewp-core-accordion-table .accordion-header').not($header).removeClass('active');
+            $('.evolvewp-core-accordion-table .accordion-content').not($content).removeClass('active').slideUp(200);
         });
         
         // Search functionality
         $('#item-search').on('keyup', function() {
             var searchTerm = $(this).val().toLowerCase();
             
-            $('.wpseed-accordion-table .accordion-row').each(function() {
+            $('.evolvewp-core-accordion-table .accordion-row').each(function() {
                 var $row = $(this);
                 var text = $row.text().toLowerCase();
                 

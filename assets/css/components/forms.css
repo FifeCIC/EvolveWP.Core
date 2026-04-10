@@ -1,88 +1,88 @@
 /**
- * wpseed - Form Component Styles
+ * evolvewp-core - Form Component Styles
  * 
  * Styles for form elements and controls.
  * 
  * HTML Structure:
- * <div class="wpseed-form-row">
+ * <div class="evolvewp-core-form-row">
  *   <label for="example">Label</label>
- *   <input type="text" id="example" class="wpseed-input">
- *   <p class="wpseed-description">Description text</p>
+ *   <input type="text" id="example" class="evolvewp-core-input">
+ *   <p class="evolvewp-core-description">Description text</p>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Form Container */
-.wpseed-form {
+.evolvewp-core-form {
     margin: 0 !important;
 }
 
 /* Form Group */
-.wpseed-form-group {
-    margin-bottom: var(--wpseed-spacing-lg) !important;
+.evolvewp-core-form-group {
+    margin-bottom: var(--evolvewp-core-spacing-lg) !important;
 }
 
 /* Form Inputs */
-.wpseed-input,
-.wpseed-textarea {
+.evolvewp-core-input,
+.evolvewp-core-textarea {
     width: 100% !important;
-    padding: var(--wpseed-spacing-sm) !important;
+    padding: var(--evolvewp-core-spacing-sm) !important;
     box-sizing: border-box !important;
-    border: var(--wpseed-border-standard) !important;
-    border-radius: var(--wpseed-border-radius) !important;
+    border: var(--evolvewp-core-border-standard) !important;
+    border-radius: var(--evolvewp-core-border-radius) !important;
 }
 
-.wpseed-textarea {
+.evolvewp-core-textarea {
     min-height: 120px !important;
 }
 
 /* Form Actions */
-.wpseed-form-actions {
+.evolvewp-core-form-actions {
     display: flex !important;
-    gap: var(--wpseed-spacing-md) !important;
-    margin-top: var(--wpseed-spacing-md) !important;
+    gap: var(--evolvewp-core-spacing-md) !important;
+    margin-top: var(--evolvewp-core-spacing-md) !important;
 }
 
 /* Form Layouts */
-.wpseed-form-row {
+.evolvewp-core-form-row {
     display: flex;
     flex-wrap: wrap;
-    margin-bottom: var(--wpseed-spacing-lg);
-    gap: var(--wpseed-spacing-xl);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
+    gap: var(--evolvewp-core-spacing-xl);
 }
 
-.wpseed-form-row label {
+.evolvewp-core-form-row label {
     display: block;
     margin-bottom: 5px;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
-.wpseed-form-row input[type="text"],
-.wpseed-form-row input[type="number"],
-.wpseed-form-row select,
-.wpseed-input,
-.wpseed-select {
+.evolvewp-core-form-row input[type="text"],
+.evolvewp-core-form-row input[type="number"],
+.evolvewp-core-form-row select,
+.evolvewp-core-input,
+.evolvewp-core-select {
     width: 100%;
     max-width: 400px;
 }
 
 /* Select elements with specific sizing */
-.wpseed-select {
+.evolvewp-core-select {
     display: block;
     width: 100%;
-    padding: var(--wpseed-spacing-sm) var(--wpseed-spacing-md);
+    padding: var(--evolvewp-core-spacing-sm) var(--evolvewp-core-spacing-md);
     font-size: 14px;
     line-height: 1.4;
-    color: var(--wpseed-color-text);
-    background: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-text);
+    background: var(--evolvewp-core-color-white);
     background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23666' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 8px 10px;
-    border: 1px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
     appearance: none;
@@ -91,32 +91,32 @@
     cursor: pointer;
 }
 
-.wpseed-select:focus {
-    border-color: var(--wpseed-color-primary);
+.evolvewp-core-select:focus {
+    border-color: var(--evolvewp-core-color-primary);
     outline: 0;
-    box-shadow: 0 0 0 2px rgba(var(--wpseed-color-primary-rgb), 0.25);
+    box-shadow: 0 0 0 2px rgba(var(--evolvewp-core-color-primary-rgb), 0.25);
 }
 
-.wpseed-select:disabled {
-    background-color: var(--wpseed-color-bg-secondary);
+.evolvewp-core-select:disabled {
+    background-color: var(--evolvewp-core-color-bg-secondary);
     opacity: 1;
     cursor: not-allowed;
 }
 
-.wpseed-select-small {
+.evolvewp-core-select-small {
     display: inline-block;
     width: auto;
     min-width: 120px;
     padding: 4px 24px 4px 8px;
     font-size: 12px;
     line-height: 1.3;
-    color: var(--wpseed-color-text);
-    background: var(--wpseed-color-white);
+    color: var(--evolvewp-core-color-text);
+    background: var(--evolvewp-core-color-white);
     background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23666' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 6px center;
     background-size: 6px 8px;
-    border: 1px solid var(--wpseed-color-border);
+    border: 1px solid var(--evolvewp-core-color-border);
     border-radius: 3px;
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
@@ -127,77 +127,77 @@
     vertical-align: middle;
 }
 
-.wpseed-select-small:focus {
-    border-color: var(--wpseed-color-primary);
+.evolvewp-core-select-small:focus {
+    border-color: var(--evolvewp-core-color-primary);
     outline: 0;
-    box-shadow: 0 0 0 1px rgba(var(--wpseed-color-primary-rgb), 0.25);
+    box-shadow: 0 0 0 1px rgba(var(--evolvewp-core-color-primary-rgb), 0.25);
 }
 
-.wpseed-select-small:disabled {
-    background-color: var(--wpseed-color-bg-secondary);
+.evolvewp-core-select-small:disabled {
+    background-color: var(--evolvewp-core-color-bg-secondary);
     opacity: 1;
     cursor: not-allowed;
 }
 
 
 
-.wpseed-form-row .wpseed-description {
-    color: var(--wpseed-color-gray-600);
+.evolvewp-core-form-row .evolvewp-core-description {
+    color: var(--evolvewp-core-color-gray-600);
     font-style: italic;
-    font-size: var(--wpseed-font-size-sm);
+    font-size: var(--evolvewp-core-font-size-sm);
     margin-top: 5px;
 }
 
 /* Discord Settings */
-.wpseed-discord-settings-container {
+.evolvewp-core-discord-settings-container {
     display: flex;
     gap: 30px;
-    margin-top: var(--wpseed-spacing-xl);
+    margin-top: var(--evolvewp-core-spacing-xl);
 }
 
 /* Required Fields */
-span.wpseed-required {
+span.evolvewp-core-required {
     color: #dc3232;
     margin-left: 3px;
 }
 
 /* Auth URL Container */
-.wpseed-auth-url-container {
+.evolvewp-core-auth-url-container {
     background: #f9f9f9;
-    padding: var(--wpseed-spacing-md);
-    border-radius: var(--wpseed-border-radius);
+    padding: var(--evolvewp-core-spacing-md);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
-.wpseed-auth-url-box {
+.evolvewp-core-auth-url-box {
     position: relative;
     margin-top: 8px;
 }
 
-.wpseed-auth-url-box textarea {
+.evolvewp-core-auth-url-box textarea {
     height: 60px;
     font-size: 12px;
     padding: 8px;
     resize: none;
 }
 
-.wpseed-copy-auth-url {
+.evolvewp-core-copy-auth-url {
     position: absolute;
     bottom: 5px;
     right: 5px;
 }
 
-.wpseed-oauth-actions {
-    margin-top: var(--wpseed-spacing-lg);
+.evolvewp-core-oauth-actions {
+    margin-top: var(--evolvewp-core-spacing-lg);
     text-align: center;
 }
 
-.wpseed-oauth-divider {
-    border-top: 1px solid var(--wpseed-color-gray-200);
+.evolvewp-core-oauth-divider {
+    border-top: 1px solid var(--evolvewp-core-color-gray-200);
     padding-top: 15px;
-    margin-top: var(--wpseed-spacing-md);
+    margin-top: var(--evolvewp-core-spacing-md);
 }
 
-.wpseed-oauth-divider h4 {
+.evolvewp-core-oauth-divider h4 {
     margin: 0 0 8px;
 }
 
@@ -240,16 +240,16 @@ span.wpseed-required {
     width: 16px;
     left: 4px;
     bottom: 4px;
-    background-color: var(--wpseed-color-white);
+    background-color: var(--evolvewp-core-color-white);
     transition: .4s;
 }
 
 input:checked + .slider {
-    background-color: var(--wpseed-color-wp-blue);
+    background-color: var(--evolvewp-core-color-wp-blue);
 }
 
 input:focus + .slider {
-    box-shadow: 0 0 1px var(--wpseed-color-wp-blue);
+    box-shadow: 0 0 1px var(--evolvewp-core-color-wp-blue);
 }
 
 input:checked + .slider:before {
@@ -268,16 +268,16 @@ input:checked + .slider:before {
 
 /* API Response */
 .api-response {
-    background-color: var(--wpseed-color-gray-50);
-    border: 1px solid var(--wpseed-color-gray-300);
+    background-color: var(--evolvewp-core-color-gray-50);
+    border: 1px solid var(--evolvewp-core-color-gray-300);
     padding: 15px;
     overflow: auto;
     max-height: 300px;
     font-family: monospace;
     white-space: pre-wrap;
-    font-size: var(--wpseed-font-size-sm);
+    font-size: var(--evolvewp-core-font-size-sm);
     line-height: 1.5;
-    color: var(--wpseed-color-gray-900);
+    color: var(--evolvewp-core-color-gray-900);
     word-wrap: break-word;
 }
 
@@ -285,10 +285,10 @@ input:checked + .slider:before {
 .response-data {
     max-height: 400px;
     overflow: auto;
-    background-color: var(--wpseed-color-gray-50);
+    background-color: var(--evolvewp-core-color-gray-50);
     padding: 10px;
-    border-radius: var(--wpseed-border-radius);
-    border: 1px solid var(--wpseed-color-gray-300);
+    border-radius: var(--evolvewp-core-border-radius);
+    border: 1px solid var(--evolvewp-core-color-gray-300);
 }
 
 /* GitHub Form Styles */
@@ -298,7 +298,7 @@ input:checked + .slider:before {
 
 .github-form-row label {
     display: block;
-    font-weight: var(--wpseed-font-weight-semibold);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
     margin-bottom: 5px;
 }
 
@@ -315,7 +315,7 @@ input:checked + .slider:before {
 }
 
 .github-form-row .required {
-    color: var(--wpseed-color-error);
+    color: var(--evolvewp-core-color-error);
 }
 
 .github-form-layout {
@@ -357,7 +357,7 @@ input:checked + .slider:before {
     gap: 8px;
     max-height: 200px;
     overflow-y: auto;
-    border: 1px solid var(--wpseed-color-gray-300);
+    border: 1px solid var(--evolvewp-core-color-gray-300);
     padding: 10px;
 }
 
@@ -369,7 +369,7 @@ input:checked + .slider:before {
 }
 
 .assignee-checkbox:hover {
-    background: var(--wpseed-color-gray-50);
+    background: var(--evolvewp-core-color-gray-50);
 }
 
 .assignee-checkbox input {
@@ -746,77 +746,77 @@ input:checked + .slider:before {
    ========================================================================== */
 
 /* Horizontal Form Layout */
-.wpseed-form-layout-horizontal {
+.evolvewp-core-form-layout-horizontal {
     display: flex;
     flex-direction: column;
-    gap: var(--wpseed-spacing-lg);
-    background: var(--wpseed-color-white);
-    border: 2px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-lg);
+    gap: var(--evolvewp-core-spacing-lg);
+    background: var(--evolvewp-core-color-white);
+    border: 2px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-lg);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.wpseed-form-layout-horizontal .wpseed-form-row {
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-row {
     display: flex;
     align-items: center;
-    gap: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
     margin-bottom: 0;
 }
 
-.wpseed-form-layout-horizontal .wpseed-form-label {
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-label {
     flex: 0 0 120px;
     font-weight: 600;
-    color: var(--wpseed-color-text);
+    color: var(--evolvewp-core-color-text);
     margin-bottom: 0;
     font-size: 14px;
     text-align: right;
-    padding-right: var(--wpseed-spacing-sm);
+    padding-right: var(--evolvewp-core-spacing-sm);
 }
 
-.wpseed-form-layout-horizontal .wpseed-form-input,
-.wpseed-form-layout-horizontal .wpseed-form-select,
-.wpseed-form-layout-horizontal .wpseed-form-textarea {
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-input,
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-select,
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-textarea {
     flex: 1;
     min-width: 0;
     padding: 12px 16px;
-    border: 2px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
+    border: 2px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
     font-size: 14px;
     transition: all 0.2s ease;
-    background: var(--wpseed-color-white);
-    color: var(--wpseed-color-text);
+    background: var(--evolvewp-core-color-white);
+    color: var(--evolvewp-core-color-text);
 }
 
-.wpseed-form-layout-horizontal .wpseed-form-input:focus,
-.wpseed-form-layout-horizontal .wpseed-form-select:focus,
-.wpseed-form-layout-horizontal .wpseed-form-textarea:focus {
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-input:focus,
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-select:focus,
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-textarea:focus {
     outline: none;
-    border-color: var(--wpseed-color-primary);
-    box-shadow: 0 0 0 3px rgba(var(--wpseed-color-primary-rgb), 0.1);
+    border-color: var(--evolvewp-core-color-primary);
+    box-shadow: 0 0 0 3px rgba(var(--evolvewp-core-color-primary-rgb), 0.1);
 }
 
-.wpseed-form-layout-horizontal .wpseed-form-feedback {
+.evolvewp-core-form-layout-horizontal .evolvewp-core-form-feedback {
     flex: 0 0 auto;
-    margin-left: var(--wpseed-spacing-sm);
+    margin-left: var(--evolvewp-core-spacing-sm);
     font-size: 12px;
     line-height: 1.4;
 }
 
 /* Inline Form Layout */
-.wpseed-form-layout-inline {
+.evolvewp-core-form-layout-inline {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--wpseed-spacing-md);
-    background: var(--wpseed-color-bg-secondary);
-    border: 1px solid var(--wpseed-color-border-light);
-    border-radius: var(--wpseed-border-radius);
-    padding: var(--wpseed-spacing-md);
+    gap: var(--evolvewp-core-spacing-md);
+    background: var(--evolvewp-core-color-bg-secondary);
+    border: 1px solid var(--evolvewp-core-color-border-light);
+    border-radius: var(--evolvewp-core-border-radius);
+    padding: var(--evolvewp-core-spacing-md);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.wpseed-form-layout-inline .wpseed-form-row {
+.evolvewp-core-form-layout-inline .evolvewp-core-form-row {
     display: flex;
     flex-direction: column;
     margin-bottom: 0;
@@ -824,44 +824,44 @@ input:checked + .slider:before {
     flex: 1;
 }
 
-.wpseed-form-layout-inline .wpseed-form-label {
+.evolvewp-core-form-layout-inline .evolvewp-core-form-label {
     font-weight: 600;
-    color: var(--wpseed-color-text);
-    margin-bottom: var(--wpseed-spacing-xs);
+    color: var(--evolvewp-core-color-text);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
     font-size: 13px;
     line-height: 1.3;
 }
 
-.wpseed-form-layout-inline .wpseed-form-input,
-.wpseed-form-layout-inline .wpseed-form-select {
+.evolvewp-core-form-layout-inline .evolvewp-core-form-input,
+.evolvewp-core-form-layout-inline .evolvewp-core-form-select {
     padding: 10px 12px;
-    border: 1px solid var(--wpseed-color-border);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-color-border);
+    border-radius: var(--evolvewp-core-border-radius);
     font-size: 14px;
     transition: all 0.2s ease;
-    background: var(--wpseed-color-white);
-    color: var(--wpseed-color-text);
+    background: var(--evolvewp-core-color-white);
+    color: var(--evolvewp-core-color-text);
     width: 100%;
 }
 
-.wpseed-form-layout-inline .wpseed-form-input:focus,
-.wpseed-form-layout-inline .wpseed-form-select:focus {
+.evolvewp-core-form-layout-inline .evolvewp-core-form-input:focus,
+.evolvewp-core-form-layout-inline .evolvewp-core-form-select:focus {
     outline: none;
-    border-color: var(--wpseed-color-primary);
-    box-shadow: 0 0 0 2px rgba(var(--wpseed-color-primary-rgb), 0.1);
+    border-color: var(--evolvewp-core-color-primary);
+    box-shadow: 0 0 0 2px rgba(var(--evolvewp-core-color-primary-rgb), 0.1);
 }
 
-.wpseed-form-layout-inline .wpseed-form-actions {
+.evolvewp-core-form-layout-inline .evolvewp-core-form-actions {
     display: flex;
     align-items: flex-end;
     margin: 0;
-    gap: var(--wpseed-spacing-sm);
+    gap: var(--evolvewp-core-spacing-sm);
 }
 
-.wpseed-form-layout-inline .wpseed-button {
+.evolvewp-core-form-layout-inline .evolvewp-core-button {
     padding: 10px 20px;
     border: none;
-    border-radius: var(--wpseed-border-radius);
+    border-radius: var(--evolvewp-core-border-radius);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
@@ -869,62 +869,62 @@ input:checked + .slider:before {
     white-space: nowrap;
 }
 
-.wpseed-form-layout-inline .wpseed-button-primary {
-    background: var(--wpseed-color-primary);
-    color: var(--wpseed-color-white);
+.evolvewp-core-form-layout-inline .evolvewp-core-button-primary {
+    background: var(--evolvewp-core-color-primary);
+    color: var(--evolvewp-core-color-white);
 }
 
-.wpseed-form-layout-inline .wpseed-button-primary:hover {
-    background: var(--wpseed-color-primary-dark);
+.evolvewp-core-form-layout-inline .evolvewp-core-button-primary:hover {
+    background: var(--evolvewp-core-color-primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(var(--wpseed-color-primary-rgb), 0.3);
+    box-shadow: 0 4px 12px rgba(var(--evolvewp-core-color-primary-rgb), 0.3);
 }
 
-.wpseed-form-layout-inline .wpseed-button-secondary {
-    background: var(--wpseed-color-bg-secondary);
-    color: var(--wpseed-color-text);
-    border: 1px solid var(--wpseed-color-border);
+.evolvewp-core-form-layout-inline .evolvewp-core-button-secondary {
+    background: var(--evolvewp-core-color-bg-secondary);
+    color: var(--evolvewp-core-color-text);
+    border: 1px solid var(--evolvewp-core-color-border);
 }
 
-.wpseed-form-layout-inline .wpseed-button-secondary:hover {
-    background: var(--wpseed-color-bg-hover);
-    border-color: var(--wpseed-color-primary);
+.evolvewp-core-form-layout-inline .evolvewp-core-button-secondary:hover {
+    background: var(--evolvewp-core-color-bg-hover);
+    border-color: var(--evolvewp-core-color-primary);
 }
 
 
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .wpseed-form-layout-horizontal .wpseed-form-row {
+    .evolvewp-core-form-layout-horizontal .evolvewp-core-form-row {
         flex-direction: column;
         align-items: stretch;
-        gap: var(--wpseed-spacing-sm);
+        gap: var(--evolvewp-core-spacing-sm);
     }
     
-    .wpseed-form-layout-horizontal .wpseed-form-label {
+    .evolvewp-core-form-layout-horizontal .evolvewp-core-form-label {
         flex: none;
         text-align: left;
         padding-right: 0;
-        margin-bottom: var(--wpseed-spacing-xs);
+        margin-bottom: var(--evolvewp-core-spacing-xs);
     }
     
-    .wpseed-form-layout-inline {
+    .evolvewp-core-form-layout-inline {
         flex-direction: column;
-        gap: var(--wpseed-spacing-sm);
+        gap: var(--evolvewp-core-spacing-sm);
     }
     
-    .wpseed-form-layout-inline .wpseed-form-row {
+    .evolvewp-core-form-layout-inline .evolvewp-core-form-row {
         min-width: auto;
         flex: none;
         width: 100%;
     }
     
-    .wpseed-form-layout-inline .wpseed-form-actions {
+    .evolvewp-core-form-layout-inline .evolvewp-core-form-actions {
         width: 100%;
         justify-content: stretch;
     }
     
-    .wpseed-form-layout-inline .wpseed-button {
+    .evolvewp-core-form-layout-inline .evolvewp-core-button {
         flex: 1;
     }
 }

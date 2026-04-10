@@ -1,32 +1,32 @@
 /**
- * wpseed - Notices Component Styles
+ * evolvewp-core - Notices Component Styles
  * 
  * Styles for admin notices, alerts, and messages.
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Activation Message */
-div.wpseed-message {
+div.evolvewp-core-message {
     overflow: hidden;
     position: relative;
     border-left-width: 4px;
     border-left-style: solid;
 }
 
-div.wpseed-message p {
+div.evolvewp-core-message p {
     max-width: 700px;
 }
 
 /* Specific Activation Message Colors */
-div.wpseed-message.updated,
-div.wpseed-message.notice {
+div.evolvewp-core-message.updated,
+div.evolvewp-core-message.notice {
     border-left-color: #472F75 !important; /* Custom purple for activation */
 }
 
-.wpseed-message a.button-primary,
-p.wpseed-actions a.button-primary {
+.evolvewp-core-message a.button-primary,
+p.evolvewp-core-actions a.button-primary {
     background: #472F75;
     border-color: #472F75;
     -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 1px 0 #472F75;
@@ -35,19 +35,19 @@ p.wpseed-actions a.button-primary {
     text-shadow: 0 -1px 1px #472F75, 1px 0 1px #472F75, 0 1px 1px #472F75, -1px 0 1px #472F75;
 }
 
-.wpseed-message a.button-primary:hover,
-.wpseed-message a.button-primary:focus,
-.wpseed-message a.button-primary:active,
-p.wpseed-actions a.button-primary:hover,
-p.wpseed-actions a.button-primary:focus,
-p.wpseed-actions a.button-primary:active {
+.evolvewp-core-message a.button-primary:hover,
+.evolvewp-core-message a.button-primary:focus,
+.evolvewp-core-message a.button-primary:active,
+p.evolvewp-core-actions a.button-primary:hover,
+p.evolvewp-core-actions a.button-primary:focus,
+p.evolvewp-core-actions a.button-primary:active {
     background: #472F75;
     border-color: #472F75;
     -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 1px 0 #472F75;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 1px 0 #472F75;
 }
 
-.wpseed-message a.wpseed-message-close {
+.evolvewp-core-message a.evolvewp-core-message-close {
     position: absolute;
     top: 0;
     right: 0;
@@ -57,7 +57,7 @@ p.wpseed-actions a.button-primary:active {
     text-decoration: none;
 }
 
-.wpseed-message a.wpseed-message-close:before {
+.evolvewp-core-message a.evolvewp-core-message-close:before {
     position: absolute;
     top: 8px;
     left: 0;
@@ -65,47 +65,47 @@ p.wpseed-actions a.button-primary:active {
     transition: all .1s ease-in-out;
 }
 
-.wpseed-message a.button-primary,
-.wpseed-message a.button-secondary {
+.evolvewp-core-message a.button-primary,
+.evolvewp-core-message a.button-secondary {
     text-decoration: none !important;
 }
 
-.wpseed-message .wpseed-about-text,
-p.wpseed-actions {
+.evolvewp-core-message .evolvewp-core-about-text,
+p.evolvewp-core-actions {
     margin-bottom: 1em !important;
 }
     color: #dc3232;
 }
 
 /* Notice Content */
-.wpseed-notice-content {
+.evolvewp-core-notice-content {
     flex: 1;
 }
 
-.wpseed-notice-content h4 {
+.evolvewp-core-notice-content h4 {
     margin: 0 0 5px 0;
     color: #0073aa;
 }
 
-.wpseed-notice-content p {
+.evolvewp-core-notice-content p {
     margin: 0;
     color: #555;
 }
 
-.wpseed-notice-success .wpseed-notice-content h4 {
+.evolvewp-core-notice-success .evolvewp-core-notice-content h4 {
     color: #46b450;
 }
 
-.wpseed-notice-warning .wpseed-notice-content h4 {
+.evolvewp-core-notice-warning .evolvewp-core-notice-content h4 {
     color: #f0c33c;
 }
 
-.wpseed-notice-error .wpseed-notice-content h4 {
+.evolvewp-core-notice-error .evolvewp-core-notice-content h4 {
     color: #dc3232;
 }
 
 /* Notice Badge */
-.wpseed-notice-badge {
+.evolvewp-core-notice-badge {
     position: absolute;
     right: 15px;
     top: 12px;
@@ -117,25 +117,25 @@ p.wpseed-actions {
     font-weight: bold;
 }
 
-.wpseed-notice-success .wpseed-notice-badge {
+.evolvewp-core-notice-success .evolvewp-core-notice-badge {
     background: #46b450;
 }
 
-.wpseed-notice-warning .wpseed-notice-badge {
+.evolvewp-core-notice-warning .evolvewp-core-notice-badge {
     background: #f0c33c;
     color: #644c00;
 }
 
-.wpseed-notice-error .wpseed-notice-badge {
+.evolvewp-core-notice-error .evolvewp-core-notice-badge {
     background: #dc3232;
 }
 
 /* Coming Soon Notice */
-.wpseed-coming-soon-notice {
-    padding: var(--wpseed-spacing-xl);
+.evolvewp-core-coming-soon-notice {
+    padding: var(--evolvewp-core-spacing-xl);
     background: #f0f0f0;
     border-left: 4px solid #ccc;
-    margin: var(--wpseed-spacing-xl) 0;
+    margin: var(--evolvewp-core-spacing-xl) 0;
 }
 
 /* Demo Mode and Live Mode Indicators */
@@ -201,7 +201,7 @@ p.wpseed-actions {
 }
 
 /* Notice Wrapper Styling Fixes */
-.wpseed-notice-wrapper {
+.evolvewp-core-notice-wrapper {
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
@@ -209,7 +209,7 @@ p.wpseed-actions {
 }
 
 /* Welcome Panel Notice Styling */
-.wpseed-notice-wrapper .welcome-panel {
+.evolvewp-core-notice-wrapper .welcome-panel {
     background: #fff !important;
     border: 1px solid #c3c4c7 !important;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04) !important;
@@ -217,17 +217,17 @@ p.wpseed-actions {
     padding: 0 !important;
 }
 
-.wpseed-notice-wrapper .welcome-panel-content {
+.evolvewp-core-notice-wrapper .welcome-panel-content {
     padding: 20px !important;
     background: transparent !important;
 }
 
 /* Progress Box Styling */
-.wpseed_status_box_container {
+.evolvewp_core_status_box_container {
     margin: 15px 0;
 }
 
-.wpseed_status_box_container .welcome-panel {
+.evolvewp_core_status_box_container .welcome-panel {
     background: #fff;
     border: 1px solid #c3c4c7;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
@@ -235,7 +235,7 @@ p.wpseed-actions {
     padding: 0;
 }
 
-.wpseed_status_box_container .welcome-panel h3 {
+.evolvewp_core_status_box_container .welcome-panel h3 {
     margin: 0 0 15px 0;
     padding: 20px 20px 0 20px;
     color: #23282d;
@@ -244,12 +244,12 @@ p.wpseed-actions {
     line-height: 1.2;
 }
 
-.wpseed_status_box_container .welcome-panel-content {
+.evolvewp_core_status_box_container .welcome-panel-content {
     padding: 0 20px 20px 20px;
     background: transparent;
 }
 
-.wpseed_status_box_container .about-description {
+.evolvewp_core_status_box_container .about-description {
     margin: 0 0 15px 0;
     color: #646970;
     font-size: 14px;
@@ -257,7 +257,7 @@ p.wpseed-actions {
 }
 
 /* Info Area Notice Styling */
-.wpseed-notice-wrapper div[style*="background:#f0f0f1"] {
+.evolvewp-core-notice-wrapper div[style*="background:#f0f0f1"] {
     background: #f0f0f1 !important;
     border: 1px solid #c3c4c7 !important;
     padding: 12px 16px !important;
@@ -266,8 +266,8 @@ p.wpseed-actions {
 }
 
 /* Progress Bar Styling in Notices */
-.wpseed-notice-wrapper progress,
-.wpseed_status_box_container progress {
+.evolvewp-core-notice-wrapper progress,
+.evolvewp_core_status_box_container progress {
     width: 200px;
     height: 20px;
     margin: 5px 8px 5px 0;
@@ -277,32 +277,32 @@ p.wpseed-actions {
     vertical-align: middle;
 }
 
-.wpseed-notice-wrapper progress::-webkit-progress-bar,
-.wpseed_status_box_container progress::-webkit-progress-bar {
+.evolvewp-core-notice-wrapper progress::-webkit-progress-bar,
+.evolvewp_core_status_box_container progress::-webkit-progress-bar {
     background-color: #f0f0f1;
     border-radius: 3px;
 }
 
-.wpseed-notice-wrapper progress::-webkit-progress-value,
-.wpseed_status_box_container progress::-webkit-progress-value {
+.evolvewp-core-notice-wrapper progress::-webkit-progress-value,
+.evolvewp_core_status_box_container progress::-webkit-progress-value {
     background-color: #00a32a;
     border-radius: 3px;
 }
 
-.wpseed-notice-wrapper progress::-moz-progress-bar,
-.wpseed_status_box_container progress::-moz-progress-bar {
+.evolvewp-core-notice-wrapper progress::-moz-progress-bar,
+.evolvewp_core_status_box_container progress::-moz-progress-bar {
     background-color: #00a32a;
     border-radius: 3px;
 }
 
-.wpseed_status_box_container p {
+.evolvewp_core_status_box_container p {
     margin: 8px 0;
     display: flex;
     align-items: center;
     font-size: 14px;
 }
 
-.wpseed_status_box_container p strong {
+.evolvewp_core_status_box_container p strong {
     min-width: 100px;
     margin-right: 10px;
 }
@@ -402,7 +402,7 @@ p.wpseed-actions {
 }
 
 /* Compact styling for better space usage */
-.wpseed-card-body {
+.evolvewp-core-card-body {
     padding: 15px;
 }
 

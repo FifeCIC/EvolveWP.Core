@@ -1,25 +1,25 @@
 <?php
 /**
- * wpseed UI Library - Notice Components
+ * evolvewp-core UI Library - Notice Components
  *
- * @package wpseed/Admin/Views/Partials
+ * @package evolvewp-core/Admin/Views/Partials
  * @version 1.1.0
  */
 
 defined('ABSPATH') || exit;
 ?>
 
-<div class="wpseed-ui-section" data-section="notice-components">
-    <div class="wpseed-card">
-        <div class="wpseed-card-header">
-            <h3><?php esc_html_e('Notice Components', 'wpseed'); ?></h3>
+<div class="evolvewp-core-ui-section" data-section="notice-components">
+    <div class="evolvewp-core-card">
+        <div class="evolvewp-core-card-header">
+            <h3><?php esc_html_e('Notice Components', 'evolvewp-core'); ?></h3>
         </div>
         
-        <div class="wpseed-card-body">
+        <div class="evolvewp-core-card-body">
             
             <!-- WordPress Standard Notices -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('WordPress Standard Notices', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('WordPress Standard Notices', 'evolvewp-core'); ?></h5>
             
                 <div class="notice notice-warning">
                     <p><strong>API Limit:</strong> You have used 80% of your monthly API quota.</p>
@@ -36,7 +36,7 @@ defined('ABSPATH') || exit;
 
             <!-- Demo Mode Indicators -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Demo Mode Indicators', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('Demo Mode Indicators', 'evolvewp-core'); ?></h5>
                 
                 <div class="notice notice-info">
                     <p><strong>Demo Mode:</strong> This is a demonstration environment.</p>
@@ -45,7 +45,7 @@ defined('ABSPATH') || exit;
 
             <!-- Custom Notice Boxes -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Custom Notice Boxes', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('Custom Notice Boxes', 'evolvewp-core'); ?></h5>
                 
                 <div class="notice notice-info">
                     <p><strong>Trading Tip:</strong> Diversification reduces risk. Consider spreading investments across different sectors.</p>
@@ -54,11 +54,11 @@ defined('ABSPATH') || exit;
 
             <!-- Notice Files from /notices folder -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('System Notices', 'wpseed'); ?></h5>
-                <p><?php __('You will find this notice at the top of the page.', 'wpseed'); ?></p>
+                <h5><?php esc_html_e('System Notices', 'evolvewp-core'); ?></h5>
+                <p><?php __('You will find this notice at the top of the page.', 'evolvewp-core'); ?></p>
                 
                 <!-- Custom Notice -->
-                <div id="message" class="updated wpseed-message">
+                <div id="message" class="updated evolvewp-core-message">
                     <p><strong>API Connected:</strong> Successfully connected to Alpha Vantage API. Real-time data is now available.</p>
                 </div>
                 
@@ -66,8 +66,8 @@ defined('ABSPATH') || exit;
 
             <!-- Inline Alert Patterns -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Inline Alert Patterns', 'wpseed'); ?></h5>
-                <p><?php __('You will find this notice at the top of the page.', 'wpseed'); ?></p>
+                <h5><?php esc_html_e('Inline Alert Patterns', 'evolvewp-core'); ?></h5>
+                <p><?php __('You will find this notice at the top of the page.', 'evolvewp-core'); ?></p>
                 
                 <div class="notice notice-info">
                     <p><strong>Market Alert:</strong> High volatility detected in <code>TSLA</code>, <code>NVDA</code>. 
@@ -83,7 +83,7 @@ defined('ABSPATH') || exit;
 
             <!-- Status Messages -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Status Messages', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('Status Messages', 'evolvewp-core'); ?></h5>
                 
                 <div class="status-message connecting">
                     <span class="dashicons dashicons-update spin"></span>
@@ -103,7 +103,7 @@ defined('ABSPATH') || exit;
 
             <!-- Compact Guidelines -->
             <section class="notice-demo-group">
-                <h5><?php esc_html_e('Usage Guidelines', 'wpseed'); ?></h5>
+                <h5><?php esc_html_e('Usage Guidelines', 'evolvewp-core'); ?></h5>
                 <div class="notice notice-info">
                     <p><strong>Best Practices:</strong> Use specific titles • Provide clear actions • Make dismissible when appropriate • Test accessibility</p>
                 </div>

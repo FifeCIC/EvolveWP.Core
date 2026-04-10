@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed - Admin Only Functions
+ * EvolveWP Core - Admin Only Functions
  *
  * @author   Ryan Bayne
  * @category Admin
- * @package  WPSeed/Admin
+ * @package  EvolveWP Core/Admin
  * @since    1.0.0
  */
  
@@ -13,15 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Get all WordPress WPSeed screen ids.
+ * Get all WordPress EvolveWP Core screen ids.
  *
  * @return array
  */
-function wpseed_get_screen_ids() {
+function evolvewp_core_get_screen_ids() {
     $screen_ids = array(
-        'toplevel_page_wpseed',
-        'wpseed_page_wpseed-settings',
+        'toplevel_page_evolvewp-core',
+        'evolvewp_core_page_evolvewp-core-settings',
     );
 
-    return apply_filters( 'wpseed_screen_ids', $screen_ids );
+    return apply_filters( 'evolvewp_core_screen_ids', $screen_ids );
 }

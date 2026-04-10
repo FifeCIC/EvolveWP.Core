@@ -14,13 +14,13 @@
 ┌─────────────────────────────────────────────────────────┐
 │                    Your Plugin Code                      │
 │                                                          │
-│   $github = wpseed_connector( 'github' );               │
+│   $github = evolvewp_core_connector( 'github' );               │
 │   $result = $github->execute( 'create_issue', $params ); │
 └──────────────┬───────────────────────────────────────────┘
                │
                ▼
 ┌──────────────────────┐     ┌──────────────────────────┐
-│   WPSeed_API_Factory │────▶│  WPSeed_API_Directory    │
+│   EvolveWP_Core_API_Factory │────▶│  EvolveWP_Core_API_Directory    │
 │                      │     │                          │
 │  - Loads credentials │     │  - Provider registry     │
 │  - Instantiates class│     │  - Static + runtime      │
@@ -43,7 +43,7 @@
 │                                                          │
 │   - HTTP request handling (GET/POST/PUT/PATCH/DELETE)    │
 │   - Bearer token authentication                          │
-│   - API call logging via WPSeed_API_Logging              │
+│   - API call logging via EvolveWP_Core_API_Logging              │
 │   - Error handling with WP_Error                         │
 │   - Connection test helpers                              │
 └──────────────────────────────────────────────────────────┘
@@ -180,7 +180,7 @@ In your plugin's init, register the connector with the API Directory:
 
 ```php
 add_action( 'init', function() {
-    WPSeed_API_Directory::register( 'github', array(
+    EvolveWP_Core_API_Directory::register( 'github', array(
         'name'        => 'GitHub',
         'description' => 'GitHub repository and issue management.',
         'url'         => 'https://github.com',
@@ -204,7 +204,7 @@ to the plugin's `api/` directory:
 
 ```php
 // Get a connector instance (credentials loaded from wp_options).
-$github = wpseed_connector( 'github' );
+$github = evolvewp_core_connector( 'github' );
 
 if ( is_wp_error( $github ) ) {
     // Provider not found or class missing.
@@ -239,9 +239,9 @@ if ( is_wp_error( $issues ) ) {
 Credentials are stored in `wp_options` using a standard naming convention:
 
 ```
-wpseed_api_{provider_id}_key       → API key / access token
-wpseed_api_{provider_id}_secret    → API secret (if needed)
-wpseed_api_{provider_id}_url       → Base URL (if configurable)
+evolvewp_core_api_{provider_id}_key       → API key / access token
+evolvewp_core_api_{provider_id}_secret    → API secret (if needed)
+evolvewp_core_api_{provider_id}_url       → Base URL (if configurable)
 ```
 
 ### Multi-Account Support
@@ -250,28 +250,28 @@ When a connector supports multiple accounts (e.g. two GitHub tokens for
 different organisations), an account ID is inserted:
 
 ```
-wpseed_api_{provider_id}_{account_id}_key
-wpseed_api_{provider_id}_{account_id}_secret
-wpseed_api_{provider_id}_{account_id}_url
+evolvewp_core_api_{provider_id}_{account_id}_key
+evolvewp_core_api_{provider_id}_{account_id}_secret
+evolvewp_core_api_{provider_id}_{account_id}_url
 ```
 
 Usage:
 
 ```php
 // Default account.
-$github = wpseed_connector( 'github' );
+$github = evolvewp_core_connector( 'github' );
 
 // Named account.
-$github_org = wpseed_connector( 'github', 'my-org' );
+$github_org = evolvewp_core_connector( 'github', 'my-org' );
 ```
 
 ### Injecting Credentials from Other Sources
 
-Use the `wpseed_connector_credentials` filter to load credentials from
+Use the `evolvewp_core_connector_credentials` filter to load credentials from
 environment variables, a secrets manager, or any other source:
 
 ```php
-add_filter( 'wpseed_connector_credentials', function( $args, $provider_id, $account_id ) {
+add_filter( 'evolvewp_core_connector_credentials', function( $args, $provider_id, $account_id ) {
     if ( 'github' === $provider_id ) {
         $env_token = getenv( 'GITHUB_TOKEN' );
         if ( $env_token ) {
@@ -320,10 +320,10 @@ action validation.
 
 ```php
 // From the Directory (no credentials needed for capability listing).
-$caps = WPSeed_API_Directory::get_provider_capabilities( 'github' );
+$caps = EvolveWP_Core_API_Directory::get_provider_capabilities( 'github' );
 
 // From an instance.
-$github = wpseed_connector( 'github' );
+$github = evolvewp_core_connector( 'github' );
 $caps   = $github->get_capabilities();
 
 // $caps = array(
@@ -336,12 +336,12 @@ $caps   = $github->get_capabilities();
 
 ## Filters Reference
 
-### wpseed_api_providers
+### evolvewp_core_api_providers
 
 Filter the complete list of registered connector providers.
 
 ```php
-add_filter( 'wpseed_api_providers', function( $providers ) {
+add_filter( 'evolvewp_core_api_providers', function( $providers ) {
     // Remove a provider.
     unset( $providers['discord'] );
 
@@ -356,7 +356,7 @@ add_filter( 'wpseed_api_providers', function( $providers ) {
 } );
 ```
 
-### wpseed_connector_credentials
+### evolvewp_core_connector_credentials
 
 Filter credentials before a connector is instantiated.
 
@@ -364,12 +364,12 @@ Parameters: `$args` (array), `$provider_id` (string), `$account_id` (string).
 
 See "Injecting Credentials from Other Sources" above.
 
-### wpseed_connector_request_args
+### evolvewp_core_connector_request_args
 
 Filter the `wp_remote_request()` arguments before every API call.
 
 ```php
-add_filter( 'wpseed_connector_request_args', function( $args, $url, $provider_id, $endpoint ) {
+add_filter( 'evolvewp_core_connector_request_args', function( $args, $url, $provider_id, $endpoint ) {
     if ( 'github' === $provider_id ) {
         $args['headers']['X-GitHub-Api-Version'] = '2022-11-28';
     }
@@ -387,7 +387,7 @@ add_filter( 'wpseed_connector_request_args', function( $args, $url, $provider_id
 | `includes/API/Base_API.php` | Abstract base class implementing the interface |
 | `api/api-directory.php` | Provider registry (static + runtime) |
 | `api/api-factory.php` | Instance creation with credential injection |
-| `functions.php` | `wpseed_connector()` global accessor |
+| `functions.php` | `evolvewp_core_connector()` global accessor |
 | `includes/api-logging.php` | API call logging (used by Base_API) |
 | `includes/Hook_Registry.php` | Documents all connector-related hooks |
 
@@ -404,5 +404,5 @@ After running the WPSeed cloning process (see `docs/CLONING-GUIDE.md`):
 3. Create your plugin's own connectors extending the renamed Base_API.
 4. Register them via the renamed Directory's `register()` method.
 
-The `wpseed_connector()` function becomes `yourprefix_connector()` and
-all option names change from `wpseed_api_*` to `yourprefix_api_*`.
+The `evolvewp_core_connector()` function becomes `yourprefix_connector()` and
+all option names change from `evolvewp_core_api_*` to `yourprefix_api_*`.

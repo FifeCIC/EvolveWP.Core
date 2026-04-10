@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed License Client
+ * EvolveWP Core License Client
  * 
  * Handles license validation, updates, and premium feature activation
  * 
- * @package WPSeed
+ * @package EvolveWP Core
  * @version 1.0.0
  */
 
@@ -12,17 +12,17 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class WPSeed_License_Client {
+class EvolveWP_Core_License_Client {
     
     private $license_server_url;
     private $plugin_slug;
     private $plugin_version;
-    private $option_name = 'wpseed_license_data';
+    private $option_name = 'evolvewp_core_license_data';
     
     public function __construct() {
-        $this->license_server_url = defined('WPSEED_LICENSE_SERVER') ? WPSEED_LICENSE_SERVER : '';
-        $this->plugin_slug = 'wpseed';
-        $this->plugin_version = WPSEED_VERSION;
+        $this->license_server_url = defined('EVOLVEWP_CORE_LICENSE_SERVER') ? EVOLVEWP_CORE_LICENSE_SERVER : '';
+        $this->plugin_slug = 'evolvewp-core';
+        $this->plugin_version = EVOLVEWP_CORE_VERSION;
         
         // License system disabled - pending full development
         // add_action('admin_init', array($this, 'check_license_status'));
@@ -96,7 +96,7 @@ class WPSeed_License_Client {
         }
         
         // Check once per day
-        $last_check = get_transient('wpseed_license_check');
+        $last_check = get_transient('evolvewp_core_license_check');
         if ($last_check) {
             return;
         }
@@ -112,7 +112,7 @@ class WPSeed_License_Client {
             $this->save_license_data($license_data);
         }
         
-        set_transient('wpseed_license_check', time(), DAY_IN_SECONDS);
+        set_transient('evolvewp_core_license_check', time(), DAY_IN_SECONDS);
     }
     
     /**
@@ -140,7 +140,7 @@ class WPSeed_License_Client {
         }
         
         if (isset($response['new_version']) && version_compare($this->plugin_version, $response['new_version'], '<')) {
-            $plugin_file = plugin_basename(WPSEED_PLUGIN_DIR_PATH . 'wpseed.php');
+            $plugin_file = plugin_basename(EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'evolvewp-core.php');
             
             $transient->response[$plugin_file] = (object) array(
                 'slug' => $this->plugin_slug,
@@ -243,7 +243,7 @@ class WPSeed_License_Client {
             return new WP_Error('no_server', 'License server URL not configured');
         }
         
-        $url = trailingslashit($this->license_server_url) . 'wp-json/wpseed-license/v1/' . $endpoint;
+        $url = trailingslashit($this->license_server_url) . 'wp-json/evolvewp-core-license/v1/' . $endpoint;
         
         $response = wp_remote_post($url, array(
             'timeout' => 15,
@@ -284,8 +284,8 @@ class WPSeed_License_Client {
         // No license
         if (empty($license_data)) {
             echo '<div class="notice notice-warning"><p>';
-            echo '<strong>WPSeed:</strong> ';
-            echo 'No license key activated. <a href="' . esc_url( admin_url('admin.php?page=wpseed-license') ) . '">Activate your license</a> to receive updates and premium features.';
+            echo '<strong>EvolveWP Core:</strong> ';
+            echo 'No license key activated. <a href="' . esc_url( admin_url('admin.php?page=evolvewp-core-license') ) . '">Activate your license</a> to receive updates and premium features.';
             echo '</p></div>';
             return;
         }
@@ -297,13 +297,13 @@ class WPSeed_License_Client {
             
             if ($days_left < 0) {
                 echo '<div class="notice notice-error"><p>';
-                echo '<strong>WPSeed:</strong> ';
-                echo 'Your license has expired. <a href="' . esc_url( admin_url('admin.php?page=wpseed-license') ) . '">Renew your license</a> to continue receiving updates.';
+                echo '<strong>EvolveWP Core:</strong> ';
+                echo 'Your license has expired. <a href="' . esc_url( admin_url('admin.php?page=evolvewp-core-license') ) . '">Renew your license</a> to continue receiving updates.';
                 echo '</p></div>';
             } elseif ($days_left < 30) {
                 echo '<div class="notice notice-warning"><p>';
-                echo '<strong>WPSeed:</strong> ';
-                echo 'Your license expires in ' . esc_html( $days_left ) . ' days. <a href="' . esc_url( admin_url('admin.php?page=wpseed-license') ) . '">Renew now</a> to avoid interruption.';
+                echo '<strong>EvolveWP Core:</strong> ';
+                echo 'Your license expires in ' . esc_html( $days_left ) . ' days. <a href="' . esc_url( admin_url('admin.php?page=evolvewp-core-license') ) . '">Renew now</a> to avoid interruption.';
                 echo '</p></div>';
             }
         }
@@ -311,4 +311,4 @@ class WPSeed_License_Client {
 }
 
 // Initialize - disabled pending full development
-// new WPSeed_License_Client();
+// new EvolveWP_Core_License_Client();

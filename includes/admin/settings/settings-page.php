@@ -1,10 +1,10 @@
 <?php
 /**
- * WPSeed Settings Page/Tab
+ * EvolveWP Core Settings Page/Tab
  *
- * @author      WPSeed
+ * @author      EvolveWP Core
  * @category    Admin
- * @package     WPSeed/Admin
+ * @package     EvolveWP Core/Admin
  * @version     1.0.0
  */
 
@@ -12,12 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-if ( ! class_exists( 'WPSeed_Settings_Page' ) ) :
+if ( ! class_exists( 'EvolveWP_Core_Settings_Page' ) ) :
 
 /**
- * WPSeed_Settings_Page.
+ * EvolveWP_Core_Settings_Page.
  */
-abstract class WPSeed_Settings_Page {
+abstract class EvolveWP_Core_Settings_Page {
 
     /**
      * Setting page id.
@@ -37,10 +37,10 @@ abstract class WPSeed_Settings_Page {
      * Constructor.
      */
     public function __construct() {
-        add_filter( 'wpseed_settings_tabs_array', array( $this, 'add_settings_page' ), 20 );
-        add_action( 'wpseed_sections_' . $this->id, array( $this, 'output_sections' ) );
-        add_action( 'wpseed_settings_' . $this->id, array( $this, 'output' ) );
-        add_action( 'wpseed_settings_save_' . $this->id, array( $this, 'save' ) );
+        add_filter( 'evolvewp_core_settings_tabs_array', array( $this, 'add_settings_page' ), 20 );
+        add_action( 'evolvewp_core_sections_' . $this->id, array( $this, 'output_sections' ) );
+        add_action( 'evolvewp_core_settings_' . $this->id, array( $this, 'output' ) );
+        add_action( 'evolvewp_core_settings_save_' . $this->id, array( $this, 'save' ) );
     }
 
     /**
@@ -57,7 +57,7 @@ abstract class WPSeed_Settings_Page {
      * @return array
      */
     public function get_settings() {
-        return apply_filters( 'wpseed_get_settings_' . $this->id, array() );
+        return apply_filters( 'evolvewp_core_get_settings_' . $this->id, array() );
     }
 
     /**
@@ -66,16 +66,16 @@ abstract class WPSeed_Settings_Page {
      * @return array
      */
     public function get_sections() {
-        return apply_filters( 'wpseed_get_sections_' . $this->id, array() );
+        return apply_filters( 'evolvewp_core_get_sections_' . $this->id, array() );
     }
 
     /**
      * Output sections.
      */
     public function output_sections() {
-        // $wpseed_current_section prefixed to satisfy WordPress global variable naming standards.
-        global $wpseed_current_section;
-        $current_section = $wpseed_current_section;
+        // $evolvewp_core_current_section prefixed to satisfy WordPress global variable naming standards.
+        global $evolvewp_core_current_section;
+        $current_section = $evolvewp_core_current_section;
 
         $sections = $this->get_sections();
 
@@ -88,7 +88,7 @@ abstract class WPSeed_Settings_Page {
         $array_keys = array_keys( $sections );
 
         foreach ( $sections as $id => $label ) {
-            echo '<li><a href="' . esc_url( admin_url( 'options-general.php?page=wpseed-settings&tab=' . $this->id . '&section=' . sanitize_title( $id ) ) ) . '" class="' . ( $current_section == $id ? 'current' : '' ) . '">' . esc_html( $label ) . '</a> ' . ( end( $array_keys ) == $id ? '' : '|' ) . ' </li>';
+            echo '<li><a href="' . esc_url( admin_url( 'options-general.php?page=evolvewp-core-settings&tab=' . $this->id . '&section=' . sanitize_title( $id ) ) ) . '" class="' . ( $current_section == $id ? 'current' : '' ) . '">' . esc_html( $label ) . '</a> ' . ( end( $array_keys ) == $id ? '' : '|' ) . ' </li>';
         }
 
         echo '</ul><br class="clear" />';
@@ -100,22 +100,22 @@ abstract class WPSeed_Settings_Page {
     public function output() {
         $settings = $this->get_settings();
               
-        WPSeed_Admin_Settings::output_fields( $settings );
+        EvolveWP_Core_Admin_Settings::output_fields( $settings );
     }
 
     /**
      * Save settings.
      */
     public function save() {
-        // $wpseed_current_section prefixed to satisfy WordPress global variable naming standards.
-        global $wpseed_current_section;
-        $current_section = $wpseed_current_section;
+        // $evolvewp_core_current_section prefixed to satisfy WordPress global variable naming standards.
+        global $evolvewp_core_current_section;
+        $current_section = $evolvewp_core_current_section;
 
         $settings = $this->get_settings();
-        WPSeed_Admin_Settings::save_fields( $settings );
+        EvolveWP_Core_Admin_Settings::save_fields( $settings );
 
         if ( $current_section ) {
-            do_action( 'wpseed_update_options_' . $this->id . '_' . $current_section );
+            do_action( 'evolvewp_core_update_options_' . $this->id . '_' . $current_section );
         }
     }
 }

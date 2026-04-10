@@ -25,7 +25,7 @@ You need:
 Copy the entire WPSeed plugin folder to a new folder named after your slug:
 
 ```
-wp-content/plugins/wpseed/          ← source
+wp-content/plugins/evolvewp-core/          ← source
 wp-content/plugins/evolvewp-verifier/  ← destination
 ```
 
@@ -35,10 +35,10 @@ Do **not** rename or delete the WPSeed source — it stays as the master boilerp
 
 ## Step 2 — Rename the main plugin file
 
-Inside the new folder, rename `wpseed.php` to match your slug:
+Inside the new folder, rename `evolvewp-core.php` to match your slug:
 
 ```
-evolvewp-verifier/wpseed.php  →  evolvewp-verifier/evolvewp-verifier.php
+evolvewp-verifier/evolvewp-core.php  →  evolvewp-verifier/evolvewp-verifier.php
 ```
 
 ---
@@ -50,12 +50,12 @@ editor's project-wide find-and-replace (not case-insensitive — order matters).
 
 | Find | Replace with | Notes |
 |---|---|---|
-| `WordPressPluginSeed` | `EvolveWP_Verifier` | Main class name in loader.php |
-| `WPSEED_` | `EVOLVEWP_VERIFIER_` | All constants |
-| `WPSeed\\` | `EvolveWP\\Verifier\\` | Namespace in PHP files |
-| `WPSeed_` | `EvolveWP_Verifier_` | Legacy global class prefixes |
-| `wpseed_` | `evolvewp_verifier_` | Functions, options, hooks |
-| `wpseed-` | `evolvewp-verifier-` | CSS/JS handles, text domain in some places |
+| `EvolveWPCore` | `EvolveWP_Verifier` | Main class name in loader.php |
+| `EVOLVEWP_CORE_` | `EVOLVEWP_VERIFIER_` | All constants |
+| `EvolveWP\Core\\` | `EvolveWP\\Verifier\\` | Namespace in PHP files |
+| `EvolveWP_Core_` | `EvolveWP_Verifier_` | Legacy global class prefixes |
+| `evolvewp_core_` | `evolvewp_verifier_` | Functions, options, hooks |
+| `evolvewp-core-` | `evolvewp-verifier-` | CSS/JS handles, text domain in some places |
 | `wpseed` | `evolvewp-verifier` | Text domain, remaining slug references |
 
 **Check after each replacement** that you haven't broken any string that should
@@ -148,12 +148,12 @@ define( 'EVOLVEWP_VERIFIER_DOCS',   'https://evolvewp.dev/docs/verifier' );
 
 ## Step 8 — Update the ecosystem self-registration
 
-In `loader.php`, find the `wpseed_ecosystem_register` action and update the
+In `loader.php`, find the `evolvewp_core_ecosystem_register` action and update the
 plugin registration to use your new slug and details:
 
 ```php
-add_action( 'wpseed_ecosystem_register', function() {
-    wpseed_ecosystem()->register_plugin( 'evolvewp-verifier', array(
+add_action( 'evolvewp_core_ecosystem_register', function() {
+    evolvewp_core_ecosystem()->register_plugin( 'evolvewp-verifier', array(
         'name'    => 'EvolveWP.Verifier',
         'version' => EVOLVEWP_VERIFIER_VERSION,
         'path'    => EVOLVEWP_VERIFIER_PLUGIN_DIR_PATH,

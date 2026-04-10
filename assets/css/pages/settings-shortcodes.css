@@ -1,12 +1,12 @@
 /**
- * wpseed Settings Shortcodes Styles
+ * evolvewp-core Settings Shortcodes Styles
  *
- * @package wpseed/Admin/CSS
+ * @package evolvewp-core/Admin/CSS
  * @version 1.0.0
  */
 
 /* Shortcodes Styles */
-.wpseed-shortcodes-header {
+.evolvewp-core-shortcodes-header {
     margin-bottom: 20px;
 }
 

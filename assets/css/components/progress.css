@@ -1,19 +1,19 @@
 /**
- * wpseed - Progress Component Styles
+ * evolvewp-core - Progress Component Styles
  * 
  * Progress bars and loading indicators.
  * 
  * HTML Structure:
- * <div class="wpseed-progress-container">
- *   <div class="wpseed-progress-bar" style="width: 75%;"></div>
+ * <div class="evolvewp-core-progress-container">
+ *   <div class="evolvewp-core-progress-bar" style="width: 75%;"></div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
 /* Progress bars */
-.wpseed-progress-container {
+.evolvewp-core-progress-container {
     height: 8px;
     width: 100%;
     background-color: #f0f0f1;
@@ -21,7 +21,7 @@
     margin-top: 10px;
 }
 
-.wpseed-progress-bar {
+.evolvewp-core-progress-bar {
     height: 100%;
     border-radius: 4px;
     background-color: #46b450;

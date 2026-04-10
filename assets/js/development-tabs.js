@@ -1,9 +1,9 @@
 /**
- * wpseed Development Tabs JavaScript
+ * evolvewp-core Development Tabs JavaScript
  *
  * Handles functionality for the Development page tabs.
  *
- * @package wpseed
+ * @package evolvewp-core
  * @since 1.0.0
  */
 
@@ -18,7 +18,7 @@
      * Initialize Development Tabs functionality
      */
     function initdevelopment() {
-        console.log('wpseed Development Tabs JS loaded');
+        console.log('evolvewp-core Development Tabs JS loaded');
         
         // Get active tab from URL or use default
         var urlParams = new URLSearchParams(window.location.search);
@@ -46,32 +46,32 @@
      */
     function initAccordions() {
         // Feature status accordions
-        if ($('.wpseed-accordion-container').length > 0) {
+        if ($('.evolvewp-core-accordion-container').length > 0) {
             console.log('Initializing feature status accordions');
             
             // Remove any existing click handlers first to prevent duplication
-            $('.wpseed-accordion-header').off('click');
+            $('.evolvewp-core-accordion-header').off('click');
             
             // Toggle individual accordion
-            $('.wpseed-accordion-header').on('click', function() {
-                var $content = $(this).next('.wpseed-accordion-content');
+            $('.evolvewp-core-accordion-header').on('click', function() {
+                var $content = $(this).next('.evolvewp-core-accordion-content');
                 $content.slideToggle();
-                $(this).find('.wpseed-accordion-icon')
+                $(this).find('.evolvewp-core-accordion-icon')
                        .toggleClass('dashicons-arrow-down-alt2 dashicons-arrow-up-alt2');
             });
             
             // Expand all accordions
             $('.expand-all').off('click').on('click', function() {
-                $('.wpseed-accordion-content').slideDown();
-                $('.wpseed-accordion-icon')
+                $('.evolvewp-core-accordion-content').slideDown();
+                $('.evolvewp-core-accordion-icon')
                     .removeClass('dashicons-arrow-down-alt2')
                     .addClass('dashicons-arrow-up-alt2');
             });
             
             // Collapse all accordions
             $('.collapse-all').off('click').on('click', function() {
-                $('.wpseed-accordion-content').slideUp();
-                $('.wpseed-accordion-icon')
+                $('.evolvewp-core-accordion-content').slideUp();
+                $('.evolvewp-core-accordion-icon')
                     .removeClass('dashicons-arrow-up-alt2')
                     .addClass('dashicons-arrow-down-alt2');
             });
@@ -115,9 +115,9 @@
         console.log('Initializing UI Library tab');
         
         // Initialize any UI Library specific functionality
-        if (typeof wpseedUILibrary !== 'undefined') {
+        if (typeof evolvewp-coreUILibrary !== 'undefined') {
             // UI Library JavaScript is loaded
-            console.log('wpseedUILibrary object detected');
+            console.log('evolvewp-coreUILibrary object detected');
         }
     }
     
@@ -194,8 +194,8 @@ jQuery(document).ready(function($) {
             url: ajaxurl,
             type: 'POST',
             data: {
-                action: 'wpseed_refresh_github_data',
-                nonce: wpseed_dev_tabs.nonce
+                action: 'evolvewp_core_refresh_github_data',
+                nonce: evolvewp_core_dev_tabs.nonce
             },
             success: function(response) {
                 if (response.success) {
@@ -258,7 +258,7 @@ jQuery(document).ready(function($) {
         $('.section-toggle-checkbox').each(function() {
             sectionStates[$(this).data('section')] = $(this).is(':checked');
         });
-        localStorage.setItem('wpseed_ui_library_sections', JSON.stringify(sectionStates));
+        localStorage.setItem('evolvewp_core_ui_library_sections', JSON.stringify(sectionStates));
     });
     
     // Show all sections
@@ -271,7 +271,7 @@ jQuery(document).ready(function($) {
         $('.section-toggle-checkbox').each(function() {
             sectionStates[$(this).data('section')] = true;
         });
-        localStorage.setItem('wpseed_ui_library_sections', JSON.stringify(sectionStates));
+        localStorage.setItem('evolvewp_core_ui_library_sections', JSON.stringify(sectionStates));
     });
     
     // Hide all sections
@@ -284,11 +284,11 @@ jQuery(document).ready(function($) {
         $('.section-toggle-checkbox').each(function() {
             sectionStates[$(this).data('section')] = false;
         });
-        localStorage.setItem('wpseed_ui_library_sections', JSON.stringify(sectionStates));
+        localStorage.setItem('evolvewp_core_ui_library_sections', JSON.stringify(sectionStates));
     });
     
     // Restore section visibility state from localStorage
-    var savedStates = localStorage.getItem('wpseed_ui_library_sections');
+    var savedStates = localStorage.getItem('evolvewp_core_ui_library_sections');
     if (savedStates) {
         try {
             var sectionStates = JSON.parse(savedStates);
@@ -391,12 +391,12 @@ jQuery(document).ready(function($) {
         var fileName = $btn.data('name');
         var filePath = $btn.data('file');
         
-        if (confirm(wpseedData.confirmMoveFile || 'Are you sure you want to move this file to the assets folder?')) {
-            $btn.prop('disabled', true).text(wpseedData.movingText || 'Moving...');
+        if (confirm(evolvewp-coreData.confirmMoveFile || 'Are you sure you want to move this file to the assets folder?')) {
+            $btn.prop('disabled', true).text(evolvewp-coreData.movingText || 'Moving...');
             
             setTimeout(function() {
-                alert(wpseedData.moveFileMessage || 'File move functionality would be implemented here');
-                $btn.prop('disabled', false).text(wpseedData.moveToAssetsText || 'Move to Assets');
+                alert(evolvewp-coreData.moveFileMessage || 'File move functionality would be implemented here');
+                $btn.prop('disabled', false).text(evolvewp-coreData.moveToAssetsText || 'Move to Assets');
             }, 1000);
         }
     });
@@ -407,12 +407,12 @@ jQuery(document).ready(function($) {
         var fileName = $btn.data('name');
         var filePath = $btn.data('file');
         
-        if (confirm(wpseedData.confirmDeleteFile || 'Are you sure you want to delete this file? This action cannot be undone.')) {
-            $btn.prop('disabled', true).text(wpseedData.deletingText || 'Deleting...');
+        if (confirm(evolvewp-coreData.confirmDeleteFile || 'Are you sure you want to delete this file? This action cannot be undone.')) {
+            $btn.prop('disabled', true).text(evolvewp-coreData.deletingText || 'Deleting...');
             
             setTimeout(function() {
-                alert(wpseedData.deleteFileMessage || 'File delete functionality would be implemented here');
-                $btn.prop('disabled', false).text(wpseedData.deleteText || 'Delete');
+                alert(evolvewp-coreData.deleteFileMessage || 'File delete functionality would be implemented here');
+                $btn.prop('disabled', false).text(evolvewp-coreData.deleteText || 'Delete');
             }, 1000);
         }
     });
@@ -444,26 +444,26 @@ jQuery(document).ready(function($) {
     if ($('.feature-status-tab').length > 0) {
         updateFeatureStats();
         
-        // Initialize wpseed-accordion functionality for feature status
-        $('.wpseed-accordion-header').on('click', function() {
-            var $content = $(this).next('.wpseed-accordion-content');
+        // Initialize evolvewp-core-accordion functionality for feature status
+        $('.evolvewp-core-accordion-header').on('click', function() {
+            var $content = $(this).next('.evolvewp-core-accordion-content');
             $content.slideToggle();
-            $(this).find('.wpseed-accordion-icon')
+            $(this).find('.evolvewp-core-accordion-icon')
                    .toggleClass('dashicons-arrow-down-alt2 dashicons-arrow-up-alt2');
         });
         
         // Expand all accordions
         $('.expand-all').on('click', function() {
-            $('.wpseed-accordion-content').slideDown();
-            $('.wpseed-accordion-icon')
+            $('.evolvewp-core-accordion-content').slideDown();
+            $('.evolvewp-core-accordion-icon')
                 .removeClass('dashicons-arrow-down-alt2')
                 .addClass('dashicons-arrow-up-alt2');
         });
         
         // Collapse all accordions
         $('.collapse-all').on('click', function() {
-            $('.wpseed-accordion-content').slideUp();
-            $('.wpseed-accordion-icon')
+            $('.evolvewp-core-accordion-content').slideUp();
+            $('.evolvewp-core-accordion-icon')
                 .removeClass('dashicons-arrow-up-alt2')
                 .addClass('dashicons-arrow-down-alt2');
         });
@@ -572,9 +572,9 @@ jQuery(document).ready(function($) {
             url: ajaxurl,
             type: 'POST',
             data: {
-                action: 'wpseed_load_log_file',
+                action: 'evolvewp_core_load_log_file',
                 log_file: logFile,
-                security: wpseed_dev_tabs.nonce
+                security: evolvewp_core_dev_tabs.nonce
             },
             success: function(response) {
                 if (response.success) {
@@ -598,22 +598,22 @@ jQuery(document).ready(function($) {
     });
     
     // Tasks functionality
-    if (typeof wpseedTasksData !== 'undefined') {
+    if (typeof evolvewp-coreTasksData !== 'undefined') {
         $('.start-task').on('click', function(e) {
             e.preventDefault();
             var taskId = $(this).data('task-id');
             var taskSource = $(this).data('task-source');
             
-            localStorage.setItem('wpseed_current_task_id', taskId);
-            localStorage.setItem('wpseed_current_task_source', taskSource);
+            localStorage.setItem('evolvewp_core_current_task_id', taskId);
+            localStorage.setItem('evolvewp_core_current_task_source', taskSource);
             
             $(this).closest('tr').attr('data-status', 'in-progress');
             
             if (taskSource !== 'github') {
                 var taskData = null;
-                for (var i = 0; i < wpseedTasksData.tasks.length; i++) {
-                    if (wpseedTasksData.tasks[i].id === taskId) {
-                        taskData = wpseedTasksData.tasks[i];
+                for (var i = 0; i < evolvewp-coreTasksData.tasks.length; i++) {
+                    if (evolvewp-coreTasksData.tasks[i].id === taskId) {
+                        taskData = evolvewp-coreTasksData.tasks[i];
                         break;
                     }
                 }
@@ -644,11 +644,11 @@ jQuery(document).ready(function($) {
                     labels.push('source:' + taskData.source);
                     
                     $.ajax({
-                        url: wpseed_dev_tabs.ajaxurl,
+                        url: evolvewp_core_dev_tabs.ajaxurl,
                         type: 'POST',
                         data: {
-                            action: 'wpseed_create_github_issue',
-                            nonce: wpseed_dev_tabs.nonce,
+                            action: 'evolvewp_core_create_github_issue',
+                            nonce: evolvewp_core_dev_tabs.nonce,
                             title: taskData.title,
                             body: description,
                             labels: labels,
@@ -657,9 +657,9 @@ jQuery(document).ready(function($) {
                         },
                         success: function(response) {
                             if (response.success) {
-                                localStorage.setItem('wpseed_GITHUB_issue_number', response.data.number);
-                                localStorage.setItem('wpseed_GITHUB_issue_url', response.data.html_url);
-                                window.location.href = 'admin.php?page=wpseed_development&tab=current_task';
+                                localStorage.setItem('evolvewp_core_GITHUB_issue_number', response.data.number);
+                                localStorage.setItem('evolvewp_core_GITHUB_issue_url', response.data.html_url);
+                                window.location.href = 'admin.php?page=evolvewp_core_development&tab=current_task';
                             } else {
                                 alert('Error creating GitHub issue: ' + response.data.message);
                             }
@@ -669,10 +669,10 @@ jQuery(document).ready(function($) {
                         }
                     });
                 } else {
-                    window.location.href = 'admin.php?page=wpseed_development&tab=current_task';
+                    window.location.href = 'admin.php?page=evolvewp_core_development&tab=current_task';
                 }
             } else {
-                window.location.href = 'admin.php?page=wpseed_development&tab=current_task';
+                window.location.href = 'admin.php?page=evolvewp_core_development&tab=current_task';
             }
         });
         

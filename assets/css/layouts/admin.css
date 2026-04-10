@@ -1,53 +1,53 @@
 /**
- * wpseed - Admin Layout Styles
+ * evolvewp-core - Admin Layout Styles
  * 
  * Styles for admin page layouts and structure.
  * 
- * @package wpseed/CSS/Layouts
+ * @package evolvewp-core/CSS/Layouts
  * @since 1.0.0
  */
 
 /* Debug & Development Styles */
-#wpseed-debugging-dump {
+#evolvewp-core-debugging-dump {
     margin: 0 0 0 200px;
     padding: 0;
 }
 
-#wpseed-debugging-filter {
+#evolvewp-core-debugging-filter {
     margin: 0 0 0 200px;
     text-align: center;
 }
 
 /* Admin Page Structure */
-.wpseed-admin-page {
+.evolvewp-core-admin-page {
     max-width: 1200px;
     margin: 20px 0;
 }
 
-.wpseed-admin-header {
+.evolvewp-core-admin-header {
     margin-bottom: 20px;
 }
 
-.wpseed-admin-section {
-    background: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-color-gray-400);
-    border-radius: var(--wpseed-border-radius);
+.evolvewp-core-admin-section {
+    background: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-color-gray-400);
+    border-radius: var(--evolvewp-core-border-radius);
     padding: 20px;
     margin-bottom: 20px;
-    box-shadow: var(--wpseed-shadow);
+    box-shadow: var(--evolvewp-core-shadow);
 }
 
-.wpseed-admin-section h2 {
+.evolvewp-core-admin-section h2 {
     margin-top: 0;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--wpseed-color-gray-200);
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-200);
 }
 
 /* Section Divider */
 .sidebar-divider {
     margin: 15px 0;
     border: 0;
-    border-top: 1px solid var(--wpseed-color-gray-200);
+    border-top: 1px solid var(--evolvewp-core-color-gray-200);
 }
 
 /* API Status Layout - 3-column layout */
@@ -114,9 +114,9 @@
     gap: 20px;
     padding: 20px;
     margin-bottom: 20px;
-    background: var(--wpseed-color-white);
-    border: var(--wpseed-border-standard);
-    border-radius: var(--wpseed-border-radius);
+    background: var(--evolvewp-core-color-white);
+    border: var(--evolvewp-core-border-standard);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
 .service-logo {
@@ -151,18 +151,18 @@
 }
 
 /* Import/Export Layout */
-.wpseed-import-export {
+.evolvewp-core-import-export {
     display: flex;
     gap: 20px;
 }
 
-.wpseed-import-section,
-.wpseed-export-section {
+.evolvewp-core-import-section,
+.evolvewp-core-export-section {
     flex: 1;
     padding: 15px;
-    background-color: var(--wpseed-color-gray-50);
-    border: 1px solid var(--wpseed-color-gray-200);
-    border-radius: var(--wpseed-border-radius);
+    background-color: var(--evolvewp-core-color-gray-50);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
 /* Documentation Links */
@@ -182,12 +182,12 @@
 }
 
 .documentation-link {
-    color: var(--wpseed-color-gray-800);
+    color: var(--evolvewp-core-color-gray-800);
     text-decoration: none;
 }
 
 .documentation-link:hover {
-    color: var(--wpseed-color-wp-blue);
+    color: var(--evolvewp-core-color-wp-blue);
 }
 
 /* Feature status specific styles */
@@ -200,30 +200,30 @@
 .feature-status-table th {
     text-align: left;
     padding: 8px 12px;
-    background: var(--wpseed-color-gray-50);
-    border-bottom: 1px solid var(--wpseed-color-gray-300);
+    background: var(--evolvewp-core-color-gray-50);
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-300);
 }
 
 .feature-status-table td {
     padding: 8px 12px;
-    border-bottom: 1px solid var(--wpseed-color-gray-50);
+    border-bottom: 1px solid var(--evolvewp-core-color-gray-50);
 }
 
 .feature-status-table tr:hover {
-    background: var(--wpseed-color-gray-50);
+    background: var(--evolvewp-core-color-gray-50);
 }
 
 .feature-tab-header {
-    font-weight: var(--wpseed-font-weight-semibold);
-    background: var(--wpseed-color-gray-100);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
+    background: var(--evolvewp-core-color-gray-100);
 }
 
 .completion-stats {
     display: flex;
     flex-wrap: wrap;
     margin-bottom: 20px;
-    background: var(--wpseed-color-white);
-    border: 1px solid var(--wpseed-color-gray-200);
+    background: var(--evolvewp-core-color-white);
+    border: 1px solid var(--evolvewp-core-color-gray-200);
     padding: 15px;
 }
 
@@ -243,7 +243,7 @@
 }
 
 /* Development Page Styles */
-.wpseed-development-wrap {
+.evolvewp-core-development-wrap {
     margin-top: 20px;
 }
 
@@ -266,8 +266,8 @@
 
 /* Button Styles */
 .test-button {
-    background-color: var(--wpseed-color-wp-blue);
-    color: var(--wpseed-color-white);
+    background-color: var(--evolvewp-core-color-wp-blue);
+    color: var(--evolvewp-core-color-white);
     border: none;
     padding: 6px 12px;
     border-radius: 3px;
@@ -280,14 +280,14 @@
 }
 
 .test-button.maintenance {
-    background-color: var(--wpseed-color-gray-400);
+    background-color: var(--evolvewp-core-color-gray-400);
     cursor: not-allowed;
 }
 
 /* Button refresh animation */
 .button-refresh {
     display: inline-block;
-    color: var(--wpseed-color-gray-800);
+    color: var(--evolvewp-core-color-gray-800);
     text-decoration: none;
     line-height: 1;
 }
@@ -306,10 +306,10 @@
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
-    background: var(--wpseed-color-white);
+    background: var(--evolvewp-core-color-white);
     padding: 10px 15px;
-    border: 1px solid var(--wpseed-color-gray-300);
-    border-radius: var(--wpseed-border-radius);
+    border: 1px solid var(--evolvewp-core-color-gray-300);
+    border-radius: var(--evolvewp-core-border-radius);
 }
 
 .quick-action-button {
@@ -317,18 +317,18 @@
     align-items: center;
     gap: 5px;
     padding: 5px 10px;
-    background: var(--wpseed-color-gray-50);
-    border: 1px solid var(--wpseed-color-gray-300);
-    border-radius: var(--wpseed-border-radius-sm);
-    color: var(--wpseed-color-gray-800);
+    background: var(--evolvewp-core-color-gray-50);
+    border: 1px solid var(--evolvewp-core-color-gray-300);
+    border-radius: var(--evolvewp-core-border-radius-sm);
+    color: var(--evolvewp-core-color-gray-800);
     text-decoration: none;
     font-size: 13px;
     cursor: pointer;
 }
 
 .quick-action-button:hover {
-    background: var(--wpseed-color-gray-100);
-    color: var(--wpseed-color-wp-blue);
+    background: var(--evolvewp-core-color-gray-100);
+    color: var(--evolvewp-core-color-wp-blue);
 }
 
 /* QuickTools Toolbar Styles */
@@ -355,8 +355,8 @@
 }
 
 /* Section headers - make them look like categories */
-#wpadminbar #wp-admin-bar-wpseed-favorite-tabs-section > .ab-item,
-#wpadminbar #wp-admin-bar-wpseed-quick-tools-section > .ab-item {
+#wpadminbar #wp-admin-bar-evolvewp-core-favorite-tabs-section > .ab-item,
+#wpadminbar #wp-admin-bar-evolvewp-core-quick-tools-section > .ab-item {
     background-color: #23282d;
     color: #e5e5e5;
     font-weight: bold;
@@ -364,14 +364,14 @@
 }
 
 /* Add spacing between sections */
-#wpadminbar #wp-admin-bar-wpseed-manage-favorites {
+#wpadminbar #wp-admin-bar-evolvewp-core-manage-favorites {
     margin-top: 5px;
     padding-top: 5px;
     border-top: 1px solid #32373c;
 }
 
 /* Style the "Manage Favorites" item */
-#wpadminbar #wp-admin-bar-wpseed-manage-favorites > .ab-item {
+#wpadminbar #wp-admin-bar-evolvewp-core-manage-favorites > .ab-item {
     color: #00b9eb; /* WordPress blue */
 }
 
@@ -382,23 +382,23 @@
 }
 
 /* Issues Tab Styles */
-.wpseed-issues-container {
+.evolvewp-core-issues-container {
     margin-top: 20px;
 }
 
-.wpseed-issues-header {
+.evolvewp-core-issues-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
 }
 
-.wpseed-issues-actions {
+.evolvewp-core-issues-actions {
     display: flex;
     gap: 10px;
 }
 
-.wpseed-issues-filters {
+.evolvewp-core-issues-filters {
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
@@ -409,7 +409,7 @@
     max-width: 300px;
 }
 
-.wpseed-issues-table {
+.evolvewp-core-issues-table {
     border-collapse: collapse;
     width: 100%;
 }
@@ -419,7 +419,7 @@
 }
 
 .issue-row:hover {
-    background-color: var(--wpseed-color-gray-100);
+    background-color: var(--evolvewp-core-color-gray-100);
 }
 
 .issue-row.closed {
@@ -433,7 +433,7 @@
 
 .bugnet-log-viewer h3 {
     margin-bottom: 15px;
-    color: var(--wpseed-color-gray-800);
+    color: var(--evolvewp-core-color-gray-800);
 }
 
 .bugnet-log-viewer textarea {
@@ -451,5 +451,5 @@
 .bugnet-log-viewer p {
     margin-top: 10px;
     font-size: 13px;
-    color: var(--wpseed-color-gray-600);
+    color: var(--evolvewp-core-color-gray-600);
 }

@@ -4,7 +4,7 @@
 > consistent, AI-navigable starting point. Development here is about standards,
 > structure, and reusable patterns — not features.
 >
-> All `wpseed` / `WPSEED_` / `WPSeed_` strings are placeholders. When a new
+> All `wpseed` / `EVOLVEWP_CORE_` / `EvolveWP_Core_` strings are placeholders. When a new
 > plugin is created from WPSeed, these are mass-replaced with the plugin's
 > own prefix via `docs/CLONING-GUIDE.md`.
 
@@ -72,10 +72,10 @@ WP-CLI clone command (Task 6.2) deferred — manual process works.
 ### Phase 7: CSS & JavaScript Audit ✅
 
 - **7.1** ✅ Created `docs/ASSET-INVENTORY.md` classifying all 144 CSS and 19 JS files
-- **7.2** ✅ Replaced all `--tp-` → `--wpseed-` (46 CSS), `.tp-` → `.wpseed-` (6 CSS, 1 JS, 7 PHP)
+- **7.2** ✅ Replaced all `--tp-` → `--evolvewp-core-` (46 CSS), `.tp-` → `.evolvewp-core-` (6 CSS, 1 JS, 7 PHP)
 - **7.3** ✅ Cleaned `variables.css`: removed aliases, trading vars, duplicates. Added focus-ring, accent tokens
 - **7.4** ✅ Deleted 61 TradePress/dead files (144 → 83 CSS files, 42% reduction)
-- **7.5** ✅ Removed invalid `@extend` from 27 files. Removed duplicate button defs from forms.css. Removed TradePress sections from forms.css. Scoped `reset.css` and `typography.css` to `.wpseed-admin-wrap`
+- **7.5** ✅ Removed invalid `@extend` from 27 files. Removed duplicate button defs from forms.css. Removed TradePress sections from forms.css. Scoped `reset.css` and `typography.css` to `.evolvewp-core-admin-wrap`
 - **7.6** ✅ JS audit — replaced `tp-` refs in `development-tabs.js`, all files clean
 - **7.7** ✅ Rewrote `style-assets.php` — all 83 files registered with page targeting and dependencies. Fixed dependency prefix bug in `queue-assets.php`
 - **7.8** ✅ Created `docs/ASSET-GUIDE.md` — variable system, naming convention, page-based loading, cloning guide
@@ -83,7 +83,7 @@ WP-CLI clone command (Task 6.2) deferred — manual process works.
 ### New Boilerplate Capabilities (v3.1.0) ✅
 
 - **Connector Interface** (`API/Connector_Interface.php`) — `test_connection()`, `get_capabilities()`, `execute()`. `Base_API` implements it. API Directory supports runtime registration. API Factory validates against interface. Multi-account credential support. Docs: `docs/CONNECTORS.md`
-- **Capability Manager** (`Core/Capability_Manager.php`) — Registration with metadata, install/uninstall lifecycle, `wpseed_user_can()` with filter hook. 7 default caps. Install.php delegates to it. Docs: `docs/CAPABILITIES.md`
+- **Capability Manager** (`Core/Capability_Manager.php`) — Registration with metadata, install/uninstall lifecycle, `evolvewp_core_user_can()` with filter hook. 7 default caps. Install.php delegates to it. Docs: `docs/CAPABILITIES.md`
 - **REST Bridge** (`API/REST_Bridge.php`) — Central endpoint registry, capability-based permissions, auto-generated connector routes, opt-in response helpers. REST_Controller integration via `register_endpoint()`. Docs: `docs/REST-BRIDGE.md`
 - **Dependency Version Checking** — `requires_core_version` in Ecosystem Registry. Version comparison on `plugins_loaded`. Admin notice on mismatch.
 
@@ -94,12 +94,12 @@ WP-CLI clone command (Task 6.2) deferred — manual process works.
 | Function | Returns | Since |
 |---|---|---|
 | `WPSeed()` | Main plugin instance | 1.0.0 |
-| `wpseed_ecosystem()` | Ecosystem Registry singleton | 3.0.0 |
-| `wpseed_log()` | Logger singleton | 3.0.0 |
-| `wpseed_trace()` | Records a trace entry | 3.0.0 |
-| `wpseed_connector()` | API connector instance | 3.1.0 |
-| `wpseed_user_can()` | Capability check (bool) | 3.1.0 |
-| `wpseed_rest_endpoints()` | Registered REST endpoint metadata | 3.1.0 |
+| `evolvewp_core_ecosystem()` | Ecosystem Registry singleton | 3.0.0 |
+| `evolvewp_core_log()` | Logger singleton | 3.0.0 |
+| `evolvewp_core_trace()` | Records a trace entry | 3.0.0 |
+| `evolvewp_core_connector()` | API connector instance | 3.1.0 |
+| `evolvewp_core_user_can()` | Capability check (bool) | 3.1.0 |
+| `evolvewp_core_rest_endpoints()` | Registered REST endpoint metadata | 3.1.0 |
 
 ---
 
@@ -121,5 +121,5 @@ WP-CLI clone command (Task 6.2) deferred — manual process works.
 | Asset Manager namespacing | Existing classes work, low risk to defer |
 | Legacy admin file migration | `includes/admin/*.php` procedural files |
 | Centralised hook registration | Moving `add_action` from constructors to Hook_Registry |
-| Unmigrated class references | `WPSeed_Developer_Mode`, `WPSeed_Notifications`, `WPSeed_API_Logging` |
+| Unmigrated class references | `EvolveWP_Core_Developer_Mode`, `EvolveWP_Core_Notifications`, `EvolveWP_Core_API_Logging` |
 | WP-CLI clone command (Task 6.2) | Manual process works, automate later |

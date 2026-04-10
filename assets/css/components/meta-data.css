@@ -1,72 +1,72 @@
 /**
- * wpseed - Meta Data Component Styles
+ * evolvewp-core - Meta Data Component Styles
  * 
  * Styles for displaying meta information like task details, assignments, timestamps.
  * 
  * HTML Structure:
- * <div class="wpseed-meta-block">
- *   <div class="wpseed-meta-item">
- *     <span class="wpseed-meta-label">Label</span>
- *     <span class="wpseed-meta-value">Value</span>
+ * <div class="evolvewp-core-meta-block">
+ *   <div class="evolvewp-core-meta-item">
+ *     <span class="evolvewp-core-meta-label">Label</span>
+ *     <span class="evolvewp-core-meta-value">Value</span>
  *   </div>
  * </div>
  * 
- * @package wpseed/CSS/Components
+ * @package evolvewp-core/CSS/Components
  * @since 1.0.0
  */
 
-.wpseed-meta {
+.evolvewp-core-meta {
     display: flex;
     flex-wrap: wrap;
     font-size: 13px;
     color: #555;
 }
 
-.wpseed-meta-item {
-    margin-right: var(--wpseed-spacing-lg);
+.evolvewp-core-meta-item {
+    margin-right: var(--evolvewp-core-spacing-lg);
     display: flex;
     align-items: center;
 }
 
-.wpseed-meta-item .dashicons {
-    margin-right: var(--wpseed-spacing-xs);
+.evolvewp-core-meta-item .dashicons {
+    margin-right: var(--evolvewp-core-spacing-xs);
     font-size: 16px;
     color: #666;
 }
 
-.wpseed-meta-block {
+.evolvewp-core-meta-block {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--wpseed-spacing-md);
-    margin-bottom: var(--wpseed-spacing-lg);
+    gap: var(--evolvewp-core-spacing-md);
+    margin-bottom: var(--evolvewp-core-spacing-lg);
 }
 
-.wpseed-meta-item {
+.evolvewp-core-meta-item {
     display: flex;
     flex-direction: column;
     min-width: 120px;
 }
 
-.wpseed-meta-label {
+.evolvewp-core-meta-label {
     font-size: 12px;
     color: #666;
-    margin-bottom: var(--wpseed-spacing-xs);
-    font-weight: var(--wpseed-font-weight-medium);
+    margin-bottom: var(--evolvewp-core-spacing-xs);
+    font-weight: var(--evolvewp-core-font-weight-medium);
 }
 
-.wpseed-meta-value {
-    font-size: var(--wpseed-font-size);
-    font-weight: var(--wpseed-font-weight-semibold);
+.evolvewp-core-meta-value {
+    font-size: var(--evolvewp-core-font-size);
+    font-weight: var(--evolvewp-core-font-weight-semibold);
 }
 
-.wpseed-meta-value.highlight {
+.evolvewp-core-meta-value.highlight {
     color: #2271b1;
 }
 
-.wpseed-meta-block.inline .wpseed-meta-item {
+.evolvewp-core-meta-block.inline .evolvewp-core-meta-item {
     flex-direction: row;
     align-items: center;
-    gap: var(--wpseed-spacing-xs);
+    gap: var(--evolvewp-core-spacing-xs);
 }
 
 /* Legacy classes mapping for backward compatibility */

@@ -2,29 +2,29 @@
 /**
  * UI Library Pointers Partial
  *
- * @package wpseed/Admin/Views/Partials
+ * @package evolvewp-core/Admin/Views/Partials
  * @version 1.0.0
  */
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wpseed-ui-section">
-    <h3><?php esc_html_e('WordPress Pointers', 'wpseed'); ?></h3>
-    <p><?php esc_html_e('WordPress core pointer system for contextual help and guidance using wpseed pointer classes.', 'wpseed'); ?></p>
+<div class="evolvewp-core-ui-section">
+    <h3><?php esc_html_e('WordPress Pointers', 'evolvewp-core'); ?></h3>
+    <p><?php esc_html_e('WordPress core pointer system for contextual help and guidance using evolvewp-core pointer classes.', 'evolvewp-core'); ?></p>
     
-    <div class="wpseed-component-group">
+    <div class="evolvewp-core-component-group">
         <!-- Left Header Pointer Demo -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Left Header Pointer', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Left Header Pointer', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div style="display: flex; gap: 20px; align-items: flex-start;">
                     <div style="flex: 1; background: #f9f9f9; padding: 20px; border: 1px solid #ddd;">
-                        <p><?php esc_html_e('Left content area', 'wpseed'); ?></p>
+                        <p><?php esc_html_e('Left content area', 'evolvewp-core'); ?></p>
                     </div>
                     <div class="test-pointer-container" style="flex: 1; background: #fff; padding: 20px; border: 1px solid #ddd; position: relative;">
-                        <h3><?php esc_html_e('Test Header', 'wpseed'); ?></h3>
-                        <p><?php esc_html_e('This container simulates the directive configuration area.', 'wpseed'); ?></p>
-                        <button class="button test-pointer-trigger"><?php esc_html_e('Show Pointer', 'wpseed'); ?></button>
+                        <h3><?php esc_html_e('Test Header', 'evolvewp-core'); ?></h3>
+                        <p><?php esc_html_e('This container simulates the directive configuration area.', 'evolvewp-core'); ?></p>
+                        <button class="button test-pointer-trigger"><?php esc_html_e('Show Pointer', 'evolvewp-core'); ?></button>
                     </div>
                 </div>
             </div>
@@ -32,16 +32,16 @@ defined('ABSPATH') || exit;
         
         <!-- Pointer Positioning Test -->
         <div class="component-demo">
-            <h4><?php esc_html_e('Pointer Positioning', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('Pointer Positioning', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 20px 0;">
                     <div class="pointer-test-box" data-position="left" style="background: #f0f0f0; padding: 15px; text-align: center; border: 1px solid #ccc;">
-                        <h4><?php esc_html_e('Left Position', 'wpseed'); ?></h4>
-                        <button class="button test-position-pointer"><?php esc_html_e('Test Left', 'wpseed'); ?></button>
+                        <h4><?php esc_html_e('Left Position', 'evolvewp-core'); ?></h4>
+                        <button class="button test-position-pointer"><?php esc_html_e('Test Left', 'evolvewp-core'); ?></button>
                     </div>
                     <div class="pointer-test-box" data-position="right" style="background: #f0f0f0; padding: 15px; text-align: center; border: 1px solid #ccc;">
-                        <h4><?php esc_html_e('Right Position', 'wpseed'); ?></h4>
-                        <button class="button test-position-pointer"><?php esc_html_e('Test Right', 'wpseed'); ?></button>
+                        <h4><?php esc_html_e('Right Position', 'evolvewp-core'); ?></h4>
+                        <button class="button test-position-pointer"><?php esc_html_e('Test Right', 'evolvewp-core'); ?></button>
                     </div>
                 </div>
             </div>
@@ -49,18 +49,18 @@ defined('ABSPATH') || exit;
         
         <!-- CSS Testing Area -->
         <div class="component-demo">
-            <h4><?php esc_html_e('CSS Testing', 'wpseed'); ?></h4>
-            <div class="wpseed-component-showcase">
+            <h4><?php esc_html_e('CSS Testing', 'evolvewp-core'); ?></h4>
+            <div class="evolvewp-core-component-showcase">
                 <textarea id="pointer-css-test" rows="8" style="width: 100%; font-family: monospace;">
-.wpseed-left-header-pointer {
+.evolvewp-core-left-header-pointer {
     margin-left: -15px !important;
 }
-.wpseed-left-header-pointer .wp-pointer-arrow {
+.evolvewp-core-left-header-pointer .wp-pointer-arrow {
     top: 20px !important;
 }
                 </textarea>
-                <button class="button button-primary" id="apply-pointer-css"><?php esc_html_e('Apply CSS', 'wpseed'); ?></button>
-                <button class="button" id="reset-pointer-css"><?php esc_html_e('Reset CSS', 'wpseed'); ?></button>
+                <button class="button button-primary" id="apply-pointer-css"><?php esc_html_e('Apply CSS', 'evolvewp-core'); ?></button>
+                <button class="button" id="reset-pointer-css"><?php esc_html_e('Reset CSS', 'evolvewp-core'); ?></button>
             </div>
         </div>
     </div>
@@ -70,7 +70,7 @@ defined('ABSPATH') || exit;
     wp_enqueue_style('wp-pointer');
     wp_enqueue_script('wp-pointer');
     
-    $wpseed_pointer_script = "
+    $evolvewp_core_pointer_script = "
         jQuery(document).ready(function($) {
             var testPointer = null;
             
@@ -88,7 +88,7 @@ defined('ABSPATH') || exit;
                         edge: 'right',
                         align: 'top'
                     },
-                    pointerClass: 'wp-pointer-right wpseed-left-header-pointer',
+                    pointerClass: 'wp-pointer-right evolvewp-core-left-header-pointer',
                     width: 320,
                     close: function() {
                         testPointer = null;
@@ -133,7 +133,7 @@ defined('ABSPATH') || exit;
             
             $('#reset-pointer-css').on('click', function() {
                 $('#dynamic-pointer-css').remove();
-                $('#pointer-css-test').val('.wpseed-left-header-pointer {\\n    margin-left: -15px !important;\\n}\\n.wpseed-left-header-pointer .wp-pointer-arrow {\\n    top: 20px !important;\\n}');
+                $('#pointer-css-test').val('.evolvewp-core-left-header-pointer {\\n    margin-left: -15px !important;\\n}\\n.evolvewp-core-left-header-pointer .wp-pointer-arrow {\\n    top: 20px !important;\\n}');
             });
             
             // Close pointers when clicking outside
@@ -147,6 +147,6 @@ defined('ABSPATH') || exit;
         });
     ";
     
-    wp_add_inline_script('wp-pointer', $wpseed_pointer_script);
+    wp_add_inline_script('wp-pointer', $evolvewp_core_pointer_script);
     ?>
 </div>

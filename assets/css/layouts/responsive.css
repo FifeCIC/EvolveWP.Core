@@ -1,9 +1,9 @@
 /**
- * wpseed - Responsive Layout Styles
+ * evolvewp-core - Responsive Layout Styles
  * 
  * Media queries and responsive adjustments.
  * 
- * @package wpseed/CSS/Layouts
+ * @package evolvewp-core/CSS/Layouts
  * @since 1.0.0
  */
 
@@ -12,33 +12,33 @@
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     }
     
-    .wpseed-discord-settings-container {
+    .evolvewp-core-discord-settings-container {
         flex-direction: column;
     }
     
-    .wpseed-discord-card + .wpseed-discord-card {
-        margin-top: var(--wpseed-spacing-xl);
+    .evolvewp-core-discord-card + .evolvewp-core-discord-card {
+        margin-top: var(--evolvewp-core-spacing-xl);
     }
 }
 
 @media screen and (max-width: 782px) {
-    .wpseed-grid-2col,
-    .wpseed-grid-3col,
-    .wpseed-grid-4col {
+    .evolvewp-core-grid-2col,
+    .evolvewp-core-grid-3col,
+    .evolvewp-core-grid-4col {
         grid-template-columns: 1fr !important;
     }
     
-    .wpseed-card-span2 {
+    .evolvewp-core-card-span2 {
         grid-column: span 1 !important;
     }
     
-    .wpseed-form-actions {
+    .evolvewp-core-form-actions {
         flex-direction: column !important;
     }
     
-    .wpseed-button {
+    .evolvewp-core-button {
         width: 100% !important;
-        margin-bottom: var(--wpseed-spacing-xs) !important;
+        margin-bottom: var(--evolvewp-core-spacing-xs) !important;
     }
     
     .api-quick-actions {
@@ -49,7 +49,7 @@
         flex-direction: column;
     }
     
-    .wpseed-import-export {
+    .evolvewp-core-import-export {
         flex-direction: column;
     }
     
@@ -84,18 +84,18 @@
 }
 
 @media screen and (max-width: 600px) {
-    .wpseed-hide-mobile {
+    .evolvewp-core-hide-mobile {
         display: none !important;
     }
     
-    .wpseed-card-footer,
-    .wpseed-form-actions {
+    .evolvewp-core-card-footer,
+    .evolvewp-core-form-actions {
         flex-direction: column;
     }
     
-    .wpseed-form-actions .button {
+    .evolvewp-core-form-actions .button {
         width: 100%;
-        margin-bottom: var(--wpseed-spacing-xs);
+        margin-bottom: var(--evolvewp-core-spacing-xs);
     }
     
     .api-main-section {

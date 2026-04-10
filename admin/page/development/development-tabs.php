@@ -1,8 +1,8 @@
 <?php
 /**
- * WPSeed Development Views
+ * EvolveWP Core Development Views
  *
- * @package WPSeed/Admin/Views
+ * @package EvolveWP Core/Admin/Views
  * @version 2.0.0
  */
 
@@ -11,12 +11,12 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * WPSeed_Admin_Development_Page Class
+ * EvolveWP_Core_Admin_Development_Page Class
  *
  * @since   1.0.0
  * @version 2.0.0
  */
-class WPSeed_Admin_Development_Page {
+class EvolveWP_Core_Admin_Development_Page {
 
     /**
      * Return the nonce action string used to sign development-page tab URLs.
@@ -28,7 +28,7 @@ class WPSeed_Admin_Development_Page {
      * @return string Nonce action slug.
      */
     private static function nonce_action() {
-        return 'wpseed_dev_tab_navigation';
+        return 'evolvewp_core_dev_tab_navigation';
     }
 
     /**
@@ -82,23 +82,23 @@ class WPSeed_Admin_Development_Page {
      */
     public static function get_tabs() {
         return array(
-            'assets' => array('title' => __('Assets', 'wpseed'), 'code' => 'AST01'),
-            'performance' => array('title' => __('Performance', 'wpseed'), 'code' => 'PRF01'),
-            'theme_info' => array('title' => __('Theme', 'wpseed'), 'code' => 'THM01'),
-            'debug_log' => array('title' => __('Debug Log', 'wpseed'), 'code' => 'DBG01'),
-            'database' => array('title' => __('Database', 'wpseed'), 'code' => 'DBS01'),
-            'phpinfo' => array('title' => __('PHP Info', 'wpseed'), 'code' => 'PHP01'),
-            'tasks' => array('title' => __('Tasks', 'wpseed'), 'code' => 'TSK01'),
-            'libraries' => array('title' => __('Libraries', 'wpseed'), 'code' => 'LIB01'),
-            'credits' => array('title' => __('Credits', 'wpseed'), 'code' => 'CRD01'),
-            'docs' => array('title' => __('Documentation', 'wpseed'), 'code' => 'DOC01'),
-            'dev_checklist' => array('title' => __('Dev Checklist', 'wpseed'), 'code' => 'CHK01'),
-            'layouts' => array('title' => __('Layouts', 'wpseed'), 'code' => 'LAY01'),
-            'diagrams' => array('title' => __('Diagrams', 'wpseed'), 'code' => 'DGM01'),
-            'architecture' => array('title' => __('Architecture', 'wpseed'), 'code' => 'ARC01'),
-            'roadmap' => array('title' => __('Roadmap', 'wpseed'), 'code' => 'RMP01'),
-            'connectors' => array('title' => __('Connectors', 'wpseed'), 'code' => 'CON01'),
-            'capabilities' => array('title' => __('Capabilities', 'wpseed'), 'code' => 'CAP01'),
+            'assets' => array('title' => __('Assets', 'evolvewp-core'), 'code' => 'AST01'),
+            'performance' => array('title' => __('Performance', 'evolvewp-core'), 'code' => 'PRF01'),
+            'theme_info' => array('title' => __('Theme', 'evolvewp-core'), 'code' => 'THM01'),
+            'debug_log' => array('title' => __('Debug Log', 'evolvewp-core'), 'code' => 'DBG01'),
+            'database' => array('title' => __('Database', 'evolvewp-core'), 'code' => 'DBS01'),
+            'phpinfo' => array('title' => __('PHP Info', 'evolvewp-core'), 'code' => 'PHP01'),
+            'tasks' => array('title' => __('Tasks', 'evolvewp-core'), 'code' => 'TSK01'),
+            'libraries' => array('title' => __('Libraries', 'evolvewp-core'), 'code' => 'LIB01'),
+            'credits' => array('title' => __('Credits', 'evolvewp-core'), 'code' => 'CRD01'),
+            'docs' => array('title' => __('Documentation', 'evolvewp-core'), 'code' => 'DOC01'),
+            'dev_checklist' => array('title' => __('Dev Checklist', 'evolvewp-core'), 'code' => 'CHK01'),
+            'layouts' => array('title' => __('Layouts', 'evolvewp-core'), 'code' => 'LAY01'),
+            'diagrams' => array('title' => __('Diagrams', 'evolvewp-core'), 'code' => 'DGM01'),
+            'architecture' => array('title' => __('Architecture', 'evolvewp-core'), 'code' => 'ARC01'),
+            'roadmap' => array('title' => __('Roadmap', 'evolvewp-core'), 'code' => 'RMP01'),
+            'connectors' => array('title' => __('Connectors', 'evolvewp-core'), 'code' => 'CON01'),
+            'capabilities' => array('title' => __('Capabilities', 'evolvewp-core'), 'code' => 'CAP01'),
         );
     }
 
@@ -106,12 +106,12 @@ class WPSeed_Admin_Development_Page {
      * Enqueue required assets
      */
     private static function enqueue_assets() {
-        wp_enqueue_style('wpseed-variables', WPSEED_PLUGIN_URL . 'assets/css/base/variables.css', array(), WPSEED_VERSION);
-        wp_enqueue_style('wpseed-roadmap', WPSEED_PLUGIN_URL . 'assets/css/components/roadmap.css', array(), WPSEED_VERSION);
-        wp_enqueue_style('wpseed-architecture', WPSEED_PLUGIN_URL . 'assets/css/components/architecture.css', array(), WPSEED_VERSION);
-        wp_enqueue_style('wpseed-help-tooltips', WPSEED_PLUGIN_URL . 'assets/css/components/help-tooltips.css', array('wpseed-variables'), WPSEED_VERSION);
-        wp_enqueue_script('wpseed-roadmap', WPSEED_PLUGIN_URL . 'assets/js/admin/roadmap.js', array('jquery'), WPSEED_VERSION, true);
-        wp_enqueue_script('wpseed-help-tooltips', WPSEED_PLUGIN_URL . 'assets/js/admin/help-tooltips.js', array('jquery'), WPSEED_VERSION, true);
+        wp_enqueue_style('evolvewp-core-variables', EVOLVEWP_CORE_PLUGIN_URL . 'assets/css/base/variables.css', array(), EVOLVEWP_CORE_VERSION);
+        wp_enqueue_style('evolvewp-core-roadmap', EVOLVEWP_CORE_PLUGIN_URL . 'assets/css/components/roadmap.css', array(), EVOLVEWP_CORE_VERSION);
+        wp_enqueue_style('evolvewp-core-architecture', EVOLVEWP_CORE_PLUGIN_URL . 'assets/css/components/architecture.css', array(), EVOLVEWP_CORE_VERSION);
+        wp_enqueue_style('evolvewp-core-help-tooltips', EVOLVEWP_CORE_PLUGIN_URL . 'assets/css/components/help-tooltips.css', array('evolvewp-core-variables'), EVOLVEWP_CORE_VERSION);
+        wp_enqueue_script('evolvewp-core-roadmap', EVOLVEWP_CORE_PLUGIN_URL . 'assets/js/admin/roadmap.js', array('jquery'), EVOLVEWP_CORE_VERSION, true);
+        wp_enqueue_script('evolvewp-core-help-tooltips', EVOLVEWP_CORE_PLUGIN_URL . 'assets/js/admin/help-tooltips.js', array('jquery'), EVOLVEWP_CORE_VERSION, true);
     }
     
     /**
@@ -124,9 +124,9 @@ class WPSeed_Admin_Development_Page {
         $tab_title = isset($tab_data['title']) ? $tab_data['title'] : '';
         
         ?>
-        <div class="wrap wpseed-development-wrap">
+        <div class="wrap evolvewp-core-development-wrap">
             <h1>
-                <?php esc_html_e('WPSeed Development', 'wpseed'); ?>
+                <?php esc_html_e('EvolveWP Core Development', 'evolvewp-core'); ?>
                 <?php if (!empty($tab_title)) : ?>
                     <span class="dashicons dashicons-arrow-right-alt2" style="font-size: 0.8em; vertical-align: middle; margin: 0 5px;"></span>
                     <?php echo esc_html($tab_title); ?>
@@ -192,80 +192,80 @@ class WPSeed_Admin_Development_Page {
      */
     private static function active_tab_content() {
         $current_tab = self::get_current_tab( 'assets' );
-        $tab_dir = WPSEED_PLUGIN_DIR_PATH . 'templates/tabs/development/';
+        $tab_dir = EVOLVEWP_CORE_PLUGIN_DIR_PATH . 'templates/tabs/development/';
         
         switch ($current_tab) {
             case 'assets':
                 require_once $tab_dir . 'tab-assets.php';
                 break;
             case 'performance':
-                if (!class_exists('WPSeed_Admin_Development_Performance')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Performance')) {
                     require_once $tab_dir . 'tab-performance.php';
                 }
-                WPSeed_Admin_Development_Performance::output();
+                EvolveWP_Core_Admin_Development_Performance::output();
                 break;
             case 'theme_info':
-                if (!class_exists('WPSeed_Admin_Development_UI_Library')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_UI_Library')) {
                     require_once $tab_dir . 'tab-theme.php';
                 }
-                WPSeed_Admin_Development_UI_Library::output();
+                EvolveWP_Core_Admin_Development_UI_Library::output();
                 break;
             case 'debug_log':
-                if (!class_exists('WPSeed_Admin_Development_Debug_Log')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Debug_Log')) {
                     require_once $tab_dir . 'tab-debug-log.php';
                 }
-                WPSeed_Admin_Development_Debug_Log::output();
+                EvolveWP_Core_Admin_Development_Debug_Log::output();
                 break;
             case 'database':
-                if (!class_exists('WPSeed_Admin_Development_Database')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Database')) {
                     require_once $tab_dir . 'tab-database.php';
                 }
-                WPSeed_Admin_Development_Database::output();
+                EvolveWP_Core_Admin_Development_Database::output();
                 break;
             case 'phpinfo':
-                if (!class_exists('WPSeed_Admin_Development_PHPInfo')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_PHPInfo')) {
                     require_once $tab_dir . 'tab-phpinfo.php';
                 }
-                WPSeed_Admin_Development_PHPInfo::output();
+                EvolveWP_Core_Admin_Development_PHPInfo::output();
                 break;
             case 'tasks':
-                if (!class_exists('WPSeed_Admin_Development_Tasks_Monitor')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Tasks_Monitor')) {
                     require_once $tab_dir . 'tab-tasks-monitor.php';
                 }
-                WPSeed_Admin_Development_Tasks_Monitor::output();
+                EvolveWP_Core_Admin_Development_Tasks_Monitor::output();
                 break;
             case 'libraries':
                 require_once $tab_dir . 'tab-libraries.php';
                 break;
             case 'credits':
-                if (!class_exists('WPSeed_Admin_Development_Credits')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Credits')) {
                     require_once $tab_dir . 'tab-credits.php';
                 }
-                WPSeed_Admin_Development_Credits::output();
+                EvolveWP_Core_Admin_Development_Credits::output();
                 break;
             case 'docs':
-                if (!class_exists('WPSeed_Admin_Development_Docs')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Docs')) {
                     require_once $tab_dir . 'tab-docs.php';
                 }
-                WPSeed_Admin_Development_Docs::output();
+                EvolveWP_Core_Admin_Development_Docs::output();
                 break;
             case 'dev_checklist':
-                if (!class_exists('WPSeed_Admin_Development_Checklist')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Checklist')) {
                     require_once $tab_dir . 'tab-checklist.php';
                 }
-                WPSeed_Admin_Development_Checklist::output();
+                EvolveWP_Core_Admin_Development_Checklist::output();
                 break;
             case 'layouts':
-                if (!class_exists('WPSeed_Admin_Development_Layouts')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Layouts')) {
                     require_once $tab_dir . 'tab-layouts.php';
                 }
-                WPSeed_Admin_Development_Layouts::output();
+                EvolveWP_Core_Admin_Development_Layouts::output();
                 break;
             case 'diagrams':
-                if (!class_exists('WPSeed_Admin_Development_Diagrams')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_Diagrams')) {
                     require_once $tab_dir . 'tab-diagrams.php';
                 }
-                WPSeed_Admin_Development_Diagrams::output();
+                EvolveWP_Core_Admin_Development_Diagrams::output();
                 break;
             case 'architecture':
                 require_once $tab_dir . 'tab-architecture.php';
@@ -280,10 +280,10 @@ class WPSeed_Admin_Development_Page {
                 require_once $tab_dir . 'tab-capabilities.php';
                 break;
             default:
-                if (!class_exists('WPSeed_Admin_Development_UI_Library')) {
+                if (!class_exists('EvolveWP_Core_Admin_Development_UI_Library')) {
                     require_once $tab_dir . 'tab-theme.php';
                 }
-                WPSeed_Admin_Development_UI_Library::output();
+                EvolveWP_Core_Admin_Development_UI_Library::output();
                 break;
         }
     }
