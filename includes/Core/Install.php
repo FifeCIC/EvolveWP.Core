@@ -411,6 +411,34 @@ class Install {
 	 * @return void
 	 */
 	private static function create_tables() {
+		// Shared ecosystem tables via the database abstraction layer.
+		$tables = array(
+			new \EvolveWP\Core\Database\Tables\Companies_Table(),
+			new \EvolveWP\Core\Database\Tables\Contacts_Table(),
+			new \EvolveWP\Core\Database\Tables\Statuses_Table(),
+			new \EvolveWP\Core\Database\Tables\Priorities_Table(),
+			new \EvolveWP\Core\Database\Tables\Categories_Table(),
+			new \EvolveWP\Core\Database\Tables\Audit_Log_Table(),
+		);
+
+		foreach ( $tables as $table ) {
+			$table->install();
+		}
+
+		// Legacy tables from WPSeed (API logging, debug logs, notifications).
+		self::create_legacy_tables();
+	}
+
+	/**
+	 * Create legacy tables inherited from WPSeed.
+	 *
+	 * These will be migrated to the database abstraction layer in a future version.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return void
+	 */
+	private static function create_legacy_tables() {
 		global $wpdb;
 
 		$charset_collate = $wpdb->get_charset_collate();

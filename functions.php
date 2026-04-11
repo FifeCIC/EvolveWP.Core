@@ -118,3 +118,21 @@ function evolvewp_core_user_can( $capability, $user_id = null ) {
 function evolvewp_core_rest_endpoints( $source = '' ) {
 	return \EvolveWP\Core\API\REST_Bridge::get_registered_endpoints( $source );
 }
+
+
+/**
+ * Register a module with the EvolveWP ecosystem.
+ *
+ * Global accessor for \EvolveWP\Core\Core\Modules::register().
+ * Called by modules on plugins_loaded.
+ *
+ * @since 1.0.0
+ *
+ * @param string $slug Module slug.
+ * @param array  $args Module registration arguments.
+ *
+ * @return void
+ */
+function evolvewp_register_module( $slug, $args = array() ) {
+	\EvolveWP\Core\Core\Modules::register( $slug, $args );
+}

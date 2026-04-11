@@ -107,6 +107,8 @@ class Registry {
 			'requires_core_version' => '',
 			'path'                  => '',
 			'url'                   => '',
+			'provides'              => array(),
+			'depends_on'            => array(),
 			'has_logging'           => false,
 			'has_cron'              => false,
 			'has_background_tasks'  => false,
@@ -133,6 +135,7 @@ class Registry {
 	public function detect_ecosystem() {
 		do_action( 'evolvewp_core_ecosystem_register' );
 		$this->check_version_requirements();
+		$this->check_plugin_dependencies();
 		update_option( 'evolvewp_core_ecosystem_mode', $this->is_ecosystem_mode() );
 		update_option( 'evolvewp_core_ecosystem_plugins', $this->registered_plugins );
 	}
@@ -156,6 +159,17 @@ class Registry {
 	 */
 	public function is_registered( $slug ) {
 		return isset( $this->registered_plugins[ $slug ] );
+	}
+
+	/**
+	 * Return registration data for a single plugin.
+	 *
+	 * @since  1.0.0
+	 * @param  string $slug Plugin slug.
+	 * @return array|null Plugin data or null if not registered.
+	 */
+	public function get_plugin( $slug ) {
+		return $this->registered_plugins[ $slug ] ?? null;
 	}
 
 	/**
@@ -247,17 +261,6 @@ class Registry {
 		return 'shared' === $this->get_menu_location();
 	}
 
-	/**
-	 * Check version requirements for all registered plugins.
-	 *
-	 * Compares each plugin's requires_core_version against the core plugin's
-	 * registered version. Fires an action and queues an admin notice for
-	 * any mismatches.
-	 *
-	 * @since  3.1.0
-	 *
-	 * @return void
-	 */
 	private function check_version_requirements() {
 		$core_slug    = $this->find_core_plugin();
 		$core_version = '';
@@ -277,7 +280,6 @@ class Registry {
 				continue;
 			}
 
-			// No core plugin registered at all.
 			if ( empty( $core_version ) ) {
 				$this->fire_version_mismatch( $slug, $plugin, $required, '0.0.0' );
 				continue;
@@ -290,12 +292,47 @@ class Registry {
 	}
 
 	/**
+	 * Check depends_on requirements for all registered plugins.
+	 *
+	 * Warns if a plugin declares a dependency on another plugin that is not
+	 * registered in the ecosystem.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return void
+	 */
+	private function check_plugin_dependencies() {
+		foreach ( $this->registered_plugins as $slug => $plugin ) {
+			if ( empty( $plugin['depends_on'] ) ) {
+				continue;
+			}
+
+			foreach ( $plugin['depends_on'] as $dependency ) {
+				if ( ! $this->is_registered( $dependency ) ) {
+					$plugin_name = $plugin['name'] ?: $slug;
+
+					add_action( 'admin_notices', static function () use ( $plugin_name, $dependency ) {
+						printf(
+							'<div class="notice notice-warning"><p><strong>%s</strong> %s</p></div>',
+							esc_html( $plugin_name ),
+							esc_html(
+								sprintf(
+									/* translators: %s: required plugin slug */
+									__( 'requires %s which is not active. Some features may not work correctly.', 'evolvewp-core' ),
+									$dependency
+								)
+							)
+						);
+					} );
+				}
+			}
+		}
+	}
+
+	/**
 	 * Find the core plugin slug in the registry.
 	 *
-	 * Looks for a plugin whose slug contains 'core'. In the EvolveWP ecosystem
-	 * this will be 'evolvewp-core'. In EvolveWP Core standalone it may not exist.
-	 *
-	 * @since  3.1.0
+	 * @since 1.0.0
 	 *
 	 * @return string|null Core plugin slug, or null if not found.
 	 */
@@ -309,30 +346,18 @@ class Registry {
 	}
 
 	/**
-	 * Handle a version mismatch between a plugin and Core.
+	 * Fire a version mismatch warning.
 	 *
-	 * Fires the evolvewp_core_ecosystem_version_mismatch action and queues an
-	 * admin notice warning the user.
+	 * @since 1.0.0
 	 *
-	 * @since  3.1.0
+	 * @param string $slug     Plugin slug.
+	 * @param array  $plugin   Plugin registration data.
+	 * @param string $required Required Core version.
+	 * @param string $actual   Installed Core version.
 	 *
-	 * @param  string $slug           Plugin slug with the requirement.
-	 * @param  array  $plugin         Plugin registration data.
-	 * @param  string $required       Required Core version.
-	 * @param  string $actual         Actual Core version installed.
 	 * @return void
 	 */
 	private function fire_version_mismatch( $slug, $plugin, $required, $actual ) {
-		/**
-		 * Fires when a plugin requires a newer Core version than installed.
-		 *
-		 * @since 3.1.0
-		 *
-		 * @param string $slug     Plugin slug.
-		 * @param array  $plugin   Plugin registration data.
-		 * @param string $required Required Core version.
-		 * @param string $actual   Installed Core version.
-		 */
 		do_action( 'evolvewp_core_ecosystem_version_mismatch', $slug, $plugin, $required, $actual );
 
 		$plugin_name = $plugin['name'] ?: $slug;

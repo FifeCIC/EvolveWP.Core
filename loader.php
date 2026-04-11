@@ -179,6 +179,7 @@ final class EvolveWPCore {
         register_deactivation_hook( EVOLVEWP_CORE_PLUGIN_FILE, array( '\EvolveWP\Core\Core\Install', 'deactivate' ) );
         \EvolveWP\Core\Core\Install::init();
         \EvolveWP\Core\Core\AJAX_Handler::init();
+        \EvolveWP\Core\Core\Audit_Hooks::init();
         add_action( 'init', array( $this, 'init' ), 0 );
     }
 
@@ -356,10 +357,15 @@ final class EvolveWPCore {
      * @since 1.0.0
      */
     public function init() {
-        // Before init action.
-        do_action( 'before_evolvewp_core_init' );
+        // Register Core's typed settings.
+        \EvolveWP\Core\Core\Settings::register( 'evolvewp-core', array(
+            'currency'           => array( 'type' => 'string', 'default' => 'GBP' ),
+            'currency_position'  => array( 'type' => 'string', 'default' => 'before' ),
+            'thousand_separator' => array( 'type' => 'string', 'default' => ',' ),
+            'decimal_separator'  => array( 'type' => 'string', 'default' => '.' ),
+        ) );
 
-        // Init action.
+        do_action( 'before_evolvewp_core_init' );
         do_action( 'evolvewp_core_init' );
     }
 
